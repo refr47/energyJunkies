@@ -5,6 +5,7 @@
 #include "esp32-hal-log.h"
 #include "esp_heap_trace.h"
 #include "esp_wifi.h"
+#include "LittleFS.h"
 
 #include "debugConsole.h"
 #include "wlan.h"
@@ -240,6 +241,15 @@ void setup()
         ArduinoOTA.setMdnsEnabled(false);
         ArduinoOTA.onStart([]() {
             LOG_INFO(TAG_MAIN, "OTA update started");
+                if (ArduinoOTA.getCommand() == U_FLASH)
+            {
+                LOG_INFO(TAG_MAIN, "OTA firmware update started");
+            }
+            else // U_SPIFFS (wird von ArduinoOTA auch für LittleFS genutzt!)
+            {
+                LOG_INFO(TAG_MAIN, "OTA filesystem update started - unmounting FS");
+                LittleFS.end(); // Falls du SPIFFS nutzt: SPIFFS.end();
+            }
         });
         ArduinoOTA.onError([](ota_error_t error) {
             const char *reason = "unknown";

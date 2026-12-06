@@ -1,10 +1,7 @@
 <template>
   <nav class="sticky top-0 z-50 overflow-visible border-b border-white/10 shadow-2xl">
     <div class="absolute inset-0 -z-10 bg-zinc-800">
-      <div class="absolute inset-0 opacity-60" style="background: 
-            radial-gradient(at 0% 0%, #10b981 0px, transparent 70%), 
-            radial-gradient(at 100% 0%, #3b82f6 0px, transparent 70%),
-            radial-gradient(at 50% 120%, #34d399 0px, transparent 80%);">
+      <div class="absolute inset-0 opacity-60" style="background: radial-gradient(at 0% 0%, #10b981 0px, transparent 70%), radial-gradient(at 100% 0%, #3b82f6 0px, transparent 70%), radial-gradient(at 50% 120%, #34d399 0px, transparent 80%);">
       </div>
 
       <div class="absolute inset-0 opacity-[0.05]"
@@ -60,7 +57,7 @@
             </div>
           </div>
 
-          <div class="hidden md:flex flex-col items-end mr-8">
+          <div class="hidden xl:flex flex-col items-end mr-8">
             <span class="text-[9px] font-black text-emerald-400 uppercase tracking-widest">System Time</span>
             <span class="font-mono text-xl font-bold text-slate-100 tabular-nums leading-none">
               {{ currentTime }}
@@ -68,7 +65,7 @@
           </div>
 
           <div
-            class="hidden sm:flex sm:items-center sm:gap-6 bg-zinc-900 border border-white/10 p-2 rounded-2xl shadow-inner">
+            class="hidden xl:flex xl:items-center xl:gap-6 bg-zinc-900 border border-white/10 p-2 rounded-2xl shadow-inner">
             <div class="relative flex items-center gap-2 px-4 py-3 border border-white/5 rounded-xl bg-zinc-900">
               <span
                 class="absolute -top-2 left-3 px-1.5 bg-slate-900 text-[8px] font-white text-emerald-400 uppercase tracking-[0.2em] border border-white/10 rounded-sm">
@@ -87,14 +84,21 @@
             <div class="flex items-center gap-1 pr-2">
               <router-link to="/" class="nav-btn" active-class="nav-btn-active">Dashboard</router-link>
               <router-link to="/setup" class="nav-btn" active-class="nav-btn-active">Setup</router-link>
-              <details class="relative text-white text-sm"><summary class="nav-btn cursor-pointer">Energie</summary><div class="absolute right-0 top-full bg-zinc-800 rounded-xl p-3 shadow-xl min-w-40 z-50 flex flex-col gap-2"><router-link to="/heizplan">Heizplan</router-link><router-link to="/netzbezug">Netzbezug</router-link><router-link to="/netzbezug/verlauf">Verlauf</router-link></div></details>
+              <details ref="energyMenu" class="relative text-white text-sm" @keydown.esc="closeEnergyMenu">
+                <summary class="nav-btn cursor-pointer select-none" :class="{ 'nav-btn-active': isEnergyRoute }">Energie</summary>
+                <div class="absolute right-0 top-full mt-2 bg-zinc-800 border border-white/10 rounded-xl p-2 shadow-xl min-w-44 z-50 flex flex-col">
+                  <router-link to="/heizplan" @click="closeEnergyMenu" class="energy-menu-link" active-class="energy-menu-link-active">Tagesplan</router-link>
+                  <router-link to="/netzbezug" @click="closeEnergyMenu" class="energy-menu-link" active-class="energy-menu-link-active">Netzbezug</router-link>
+                  <router-link to="/netzbezug/verlauf" @click="closeEnergyMenu" class="energy-menu-link" active-class="energy-menu-link-active">Viertelstundenverlauf</router-link>
+                </div>
+              </details>
               <router-link to="/logs" class="nav-btn" active-class="nav-btn-active">Logs</router-link>
             </div>
           </div>
         </div>
 
-        <div class="sm:hidden">
-          <button @click="isMobileMenuOpen = !isMobileMenuOpen" class="text-slate-300 p-2 hover:bg-white/10 rounded-lg">
+        <div class="xl:hidden">
+          <button @click="isMobileMenuOpen = !isMobileMenuOpen" :aria-expanded="isMobileMenuOpen" aria-label="Menü öffnen oder schließen" class="text-slate-300 p-2 hover:bg-white/10 rounded-lg">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path v-if="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4 6h16M4 12h16m-7 6h7" />
@@ -107,7 +111,7 @@
 
     <!-- Mobile Overlay Menu -->
     <transition name="mobile-menu">
-      <div v-if="isMobileMenuOpen" class="sm:hidden">
+      <div v-if="isMobileMenuOpen" class="xl:hidden">
         <!-- Backdrop -->
         <div class="fixed inset-0 bg-black/60 z-40" @click="isMobileMenuOpen = false"></div>
 
@@ -150,7 +154,7 @@
             </div>
 
             <!-- Navigation Links -->
-            <nav class="px-2 space-y-1">
+            <div class="px-2 space-y-1">
               <router-link to="/" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10 transition-colors" active-class="bg-emerald-500/20 text-emerald-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                 Dashboard
@@ -159,14 +163,15 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543-.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z" /></svg>
                 Setup
               </router-link>
-              <router-link to="/heizplan" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10">Heizplan</router-link>
-              <router-link to="/netzbezug" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10">Netzbezug</router-link>
-              <router-link to="/netzbezug/verlauf" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10">Viertelstundenverlauf</router-link>
+              <p class="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-emerald-400">Energie</p>
+              <router-link to="/heizplan" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" active-class="bg-emerald-500/20 text-emerald-400">Tagesplan</router-link>
+              <router-link to="/netzbezug" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" active-class="bg-emerald-500/20 text-emerald-400">Netzbezug</router-link>
+              <router-link to="/netzbezug/verlauf" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" active-class="bg-emerald-500/20 text-emerald-400">Viertelstundenverlauf</router-link>
               <router-link to="/logs" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10 transition-colors" active-class="bg-emerald-500/20 text-emerald-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
                 Logs
               </router-link>
-            </nav>
+            </div>
 
             <!-- Actions -->
             <div class="mx-4 mt-4 pt-4 border-t border-white/10 space-y-2">
@@ -190,10 +195,22 @@
 
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { useRoute } from 'vue-router';
 const currentTime = ref('');
 let timer = null;
 const isMobileMenuOpen = ref(false);
+const energyMenu = ref(null);
+const route = useRoute();
+const isEnergyRoute = computed(() => ['/heizplan', '/netzbezug', '/netzbezug/verlauf'].includes(route.path));
+
+const closeEnergyMenu = () => {
+  if (energyMenu.value) energyMenu.value.open = false;
+};
+const closeEnergyMenuOutside = event => {
+  if (energyMenu.value && !energyMenu.value.contains(event.target)) closeEnergyMenu();
+};
+watch(() => route.path, closeEnergyMenu);
 
 defineProps({
   weather: { type: Object, required: true },
@@ -214,7 +231,8 @@ const updateTime = () => {
 };
 
 const closeDesktopMenu = () => {
-  if (window.innerWidth >= 640) isMobileMenuOpen.value = false;
+  closeEnergyMenu();
+  if (window.innerWidth >= 1280) isMobileMenuOpen.value = false;
 };
 
 onMounted(() => {
@@ -223,11 +241,13 @@ onMounted(() => {
 
   // Menü schließen wenn Display auf Desktop wechselt
   window.addEventListener('resize', closeDesktopMenu);
+  document.addEventListener('pointerdown', closeEnergyMenuOutside);
 });
 
 onUnmounted(() => {
   clearInterval(timer);
   window.removeEventListener('resize', closeDesktopMenu);
+  document.removeEventListener('pointerdown', closeEnergyMenuOutside);
 });
 
 </script>
@@ -246,6 +266,14 @@ onUnmounted(() => {
 
 .nav-btn-active {
   @apply bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.4)];
+}
+
+.energy-menu-link {
+  @apply block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/10 hover:text-white;
+}
+
+.energy-menu-link-active {
+  @apply bg-emerald-500/20 text-emerald-300;
 }
 
 .nav-link {
