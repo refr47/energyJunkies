@@ -22,9 +22,12 @@ int main()
     assert(s.akkuPriori == 1);
     assert(!s.gridDemand.enabled && !s.gridDemand.enforceLimit && s.gridDemand.limitW == 10000);
     assert(!s.heatingPlan.enabled && s.heatingPlan.boilerLiters == 200);
+    assert(s.heatingPlan.startMinute == 600 && s.heatingPlan.endMinute == 960 && s.heatingPlan.evenDistribution);
     assert(!patch(s, R"({"heating_plan_enabled":true,"heating_plan_emergency_c":5})", 1));
     assert(patch(s, R"({"heating_plan_enabled":true,"heating_plan_start_minute":1260,"heating_plan_end_minute":360,"heating_plan_emergency_c":2,"heating_plan_boiler_liters":300})"));
     assert(!patch(s, R"({"heating_plan_start_minute":1440})", 1));
+    assert(patch(s, R"({"heating_plan_even_distribution":true,"heating_plan_max_power_w":1200})"));
+    assert(!patch(s, R"({"heating_plan_max_power_w":999999})", 1));
     assert(patch(s, R"({"heating_plan_enabled":false})"));
     assert(!patch(s, R"({"grid_demand_limit_w":0})", 1));
     assert(patch(s, R"({"grid_demand_enabled":true,"grid_demand_enforce_limit":true,"grid_demand_limit_w":9000})"));
@@ -47,6 +50,9 @@ int main()
     assert(patch(s, R"({"mqtt_enabled":false,"influx_enabled":false,"mqtt_server_ip":"---","influx_server_ip":null})"));
     assert(!s.mqttSetup.mqttHost[0] && !s.influxSetup.influxHost[0]);
     assert(eprom_storeSetup(s));
+    assert(eprom_legionellaSuccess() == 0);
+    assert(eprom_storeLegionellaSuccess(1800000000));
+    assert(eprom_legionellaSuccess() == 1800000000);
     Setup loaded; assert(eprom_getSetup(loaded));
     assert(!strcmp(loaded.mqttSetup.mqttUser, s.mqttSetup.mqttUser));
     Preferences::failWrite = true;
@@ -72,11 +78,14 @@ int main()
     oldDemand["settings"].remove("heating_plan_end_minute");
     oldDemand["settings"].remove("heating_plan_emergency_c");
     oldDemand["settings"].remove("heating_plan_boiler_liters");
+    oldDemand["settings"].remove("heating_plan_even_distribution");
+    oldDemand["settings"].remove("heating_plan_max_power_w");
     std::string oldPayload;
     serializeJson(oldDemand, oldPayload);
     Preferences::blobs["setup_v2"].assign(oldPayload.begin(), oldPayload.end());
     assert(eprom_getSetup(loaded) && !loaded.gridDemand.enabled && loaded.gridDemand.limitW == 10000);
     assert(!loaded.heatingPlan.enabled && loaded.heatingPlan.boilerLiters == 200);
+    assert(loaded.heatingPlan.evenDistribution && loaded.heatingPlan.maxPowerW == 0);
     Preferences::blobs["setup_v2"] = saved;
     assert(eprom_getSetup(loaded) && loaded.gridDemand.enabled && loaded.gridDemand.enforceLimit && loaded.gridDemand.limitW == 9000);
     JsonDocument retired;

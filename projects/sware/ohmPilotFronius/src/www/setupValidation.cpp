@@ -114,6 +114,8 @@ bool validateSetup(Setup &s, JsonArray errors)
     if (plan.startMinute >= 1440 || plan.endMinute >= 1440) error(errors, "heating_plan_start_minute", "Uhrzeit muss zwischen 00:00 und 23:59 liegen");
     if (plan.enabled && plan.startMinute == plan.endMinute) error(errors, "heating_plan_end_minute", "Beginn und Ende muessen verschieden sein");
     if (plan.boilerLiters < 20 || plan.boilerLiters > 5000) error(errors, "heating_plan_boiler_liters", "Erlaubt sind 20 bis 5000 Liter");
+    if (plan.maxPowerW > s.heizstab_leistung_in_watt) error(errors, "heating_plan_max_power_w", "Maximale Planleistung darf die Heizstableistung nicht uebersteigen");
+    if (s.legionellenDelta > 1000) error(errors, LEGIONELLEN_DELTA_TIME, "Intervall darf hoechstens 1000 Stunden betragen");
     if (plan.enabled && plan.emergencyC >= s.tempMinInGrad) error(errors, "heating_plan_emergency_c", "Notfallgrenze muss unter der Zieltemperatur liegen");
     const auto &c = s.energyPolling;
     if (c.daySeconds < 5 || c.daySeconds > 3600) error(errors, "energy_day_seconds", "Erlaubt sind 5 bis 3600 Sekunden");

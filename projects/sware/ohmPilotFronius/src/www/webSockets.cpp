@@ -178,6 +178,10 @@ static void buildHeatingPlan(JsonObject live, const HeatingPlanState &s)
     obj["pollingOverride"] = s.pollingOverride;
     obj["windowEnd"] = s.windowEnd;
     obj["requiredWh"] = s.requiredWh;
+    obj["plannedPowerW"] = s.plannedPowerW;
+    obj["legionellaDue"] = s.legionellaDue;
+    obj["legionellaActive"] = s.legionellaActive;
+    obj["legionellaLastSuccess"] = s.legionellaLastSuccess;
     obj["estimatedSeconds"] = s.estimatedSeconds;
     obj["latestStart"] = s.latestStart;
     obj["loadHeadroomW"] = nullptr;

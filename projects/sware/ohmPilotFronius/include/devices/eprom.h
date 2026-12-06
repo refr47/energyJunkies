@@ -42,6 +42,8 @@
 bool eprom_storeSetup(Setup &setup, uint32_t *revision = nullptr);
 bool eprom_getSetup(Setup &setup, uint32_t *revision = nullptr);
 uint32_t eprom_setupRevision();
+int64_t eprom_legionellaSuccess();
+bool eprom_storeLegionellaSuccess(int64_t epochSeconds);
 void eprom_isInit();
 // String& eprom_getInverter(Setup &setup, String &inverter);
 

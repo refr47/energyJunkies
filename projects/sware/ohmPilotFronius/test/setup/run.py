@@ -31,7 +31,7 @@ inline size_t strlcpy(char *d,const char*s,size_t n){size_t len=strlen(s);if(n){
     (dst / 'templ.h').write_text(templ)
     for name in ('setupFields.h', 'setupValidation.h', 'ajaxConst.h'):
         (dst / name).write_text((root / 'include/www' / name).read_text())
-    (dst / 'eprom.h').write_text('#include "defines.h"\nbool eprom_storeSetup(Setup&,uint32_t* = nullptr);\nbool eprom_getSetup(Setup&,uint32_t* = nullptr);\nuint32_t eprom_setupRevision();\nvoid printEprom(Setup&);\nbool eprom_test_write_Eprom(const char*,const char*);\n')
+    (dst / 'eprom.h').write_text('#include "defines.h"\nbool eprom_storeSetup(Setup&,uint32_t* = nullptr);\nbool eprom_getSetup(Setup&,uint32_t* = nullptr);\nuint32_t eprom_setupRevision();\nint64_t eprom_legionellaSuccess();\nbool eprom_storeLegionellaSuccess(int64_t);\nvoid printEprom(Setup&);\nbool eprom_test_write_Eprom(const char*,const char*);\n')
     (dst / 'utils.h').write_text('''#pragma once
 #include <cstdio>
 #define TAG_EPPROM "eprom"
@@ -55,6 +55,8 @@ struct Preferences {
  size_t getBytesLength(const char*k){return blobs[k].size();}
  size_t putUInt(const char*k,unsigned v){if(failWrite)return 0;(strcmp(k,"schema")?magic:schema)=v;return sizeof(v);}
  unsigned getUInt(const char*k,unsigned){return strcmp(k,"schema")?magic:schema;}
+ long long getLong64(const char*k,long long fallback){auto it=blobs.find(k);long long value=fallback;if(it!=blobs.end()&&it->second.size()==sizeof(value))memcpy(&value,it->second.data(),sizeof(value));return value;}
+ size_t putLong64(const char*k,long long value){return putBytes(k,&value,sizeof(value));}
 };
 ''')
     eprom = (root / 'src/devices/eprom.cpp').read_text().split('/* *************************** SHELLY */')[0]

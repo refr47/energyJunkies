@@ -10,10 +10,18 @@
       <p>Spätester geschätzter Start: {{ time(plan.latestStart) }}</p>
       <p>Geschätzter Wärmebedarf: {{ plan.requiredWh?.toFixed(0) }} Wh</p>
       <p>Geschätzte Heizdauer: {{ Math.ceil(plan.estimatedSeconds / 60) }} min</p>
+      <p>Geplante Heizleistung: {{ Math.round(plan.plannedPowerW || 0) }} W</p>
       <p v-if="plan.loadHeadroomW != null">Geschätzte freie Netzleistung: {{ Math.round(plan.loadHeadroomW) }} W</p>
     </div>
     <p class="text-xs text-slate-500">Schätzung aus Boilerinhalt und gemessener Temperatur, mit 20 % Zeitreserve. Wasserschichtung und Wärmeverluste können die tatsächliche Dauer verändern.</p>
     <p v-if="plan?.status === 'blockedDemand'" class="text-sm text-rose-700">Auch die Notfallheizung hält das Bezugslimit ein. Ohne zulässige Leistung bleibt sie aus.</p>
+    <div v-if="plan" class="border-t pt-3 text-sm space-y-1">
+      <p class="font-semibold">Legionellenzyklus</p>
+      <p v-if="plan.legionellaActive">Zyklus läuft.</p>
+      <p v-else-if="plan.legionellaDue">Zyklus fällig; Start bevorzugt im Tagesfenster.</p>
+      <p v-else>Derzeit nicht fällig.</p>
+      <p>Letztes erreichtes Ziel: {{ plan.legionellaLastSuccess ? new Date(plan.legionellaLastSuccess * 1000).toLocaleString('de-DE') : 'noch nicht gespeichert' }}</p>
+    </div>
   </section>
 </template>
 
@@ -23,7 +31,7 @@ const time = seconds => seconds ? new Date(seconds * 1000).toLocaleTimeString('d
 const labels = {
   disabled: 'Heizplan ausgeschaltet', sensorInvalid: 'Temperatursensor ungültig',
   timeInvalid: 'Uhrzeit ungültig; nur Notfallheizung möglich',
-  outsideWindow: 'Außerhalb des Tarifintervalls', atTarget: 'Zieltemperatur erreicht',
+  outsideWindow: 'Außerhalb des Tagesfensters', atTarget: 'Zieltemperatur erreicht',
   waitingLoad: 'Hohe Hauslast; Heizen wird verschoben', heating: 'Heizleistung angefordert',
   deadline: 'Spätester Start erreicht; Heizen angefordert',
   emergency: 'Notfallgrenze unterschritten; Heizen angefordert',

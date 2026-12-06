@@ -1,6 +1,7 @@
 # Heizplan, Notfallgrenze und lokaler Viertelstundenverlauf
 
-Der optionale Heizplan ist standardmäßig ausgeschaltet. In diesem Zustand bleibt
+Der optionale Tagesplan ist standardmäßig ausgeschaltet. Neue Einstellungen
+verwenden 10:00 bis 16:00 Uhr als frei veränderbaren Vorschlagswert. In diesem Zustand bleibt
 `heizstab_temp_min` die sofort wirksame Mindesttemperatur. Bei eingeschaltetem
 Plan ist dieser Wert die Zieltemperatur des Tarifintervalls. Die separate
 `heating_plan_emergency_c` gilt jederzeit, auch außerhalb des Intervalls und
@@ -18,11 +19,23 @@ Planung schätzt den Wärmebedarf als `Liter × (Zieltemperatur − Temperatur) 
 1,163 Wh` und die Heizdauer mit 20 % Zeitreserve aus der konfigurierten
 Heizleistung. Das ist keine Zusage: Wasserschichtung, Sensorposition,
 Wärmeverluste und Leistungsbegrenzung können die Dauer verändern. Der späteste
-Start ist Intervallende minus geschätzte Heizdauer. Bei gültiger Netz-Messung
-und aktiver Viertelstundenüberwachung wird vor diesem Zeitpunkt gewartet, wenn
-die geschätzte freie Netzleistung unter der Heizstableistung liegt. Am
-spätesten Start wird Leistung angefordert. PV-Überschussautomatik,
+Bei aktivierter gleichmäßiger Verteilung wird die fehlende Energie mit 20 %
+Reserve auf die Restzeit des Fensters aufgeteilt und die angeforderte Leistung
+bei jeder Temperaturänderung neu berechnet. `heating_plan_max_power_w` begrenzt
+diese Leistung; 0 verwendet die konfigurierte Heizstableistung. Kann die
+Restenergie wegen Leistungs- oder Netzbezugslimit nicht mehr geliefert werden,
+ist die Zieltemperatur bis Fensterende nicht garantiert. Bei ausgeschalteter
+Verteilung bleibt der bisherige späteste Start erhalten. PV-Überschussautomatik,
 Legionellenprogramm und manuelles Heizen bleiben eigenständige Betriebsarten.
+Der Zeitraum ist nur ein Näherungswert für EEG-Strom, solange keine EEG-Daten
+vorliegen.
+
+Das Legionellenintervall ist in Stunden. Der letzte erreichte Zielwert wird
+mit synchronisierter Uhrzeit im NVS gespeichert. Fällige Zyklen beginnen
+bevorzugt innerhalb des Tagesfensters; nach 24 Stunden Überfälligkeit dürfen
+sie auch außerhalb beginnen. Ein begonnener Zyklus läuft bis zum Zielwert
+weiter. Ohne synchronisierte Uhr läuft die bisherige `millis()`-Planung als
+Rückfall. Eine Haltezeit am Zielwert ist derzeit nicht konfigurierbar.
 
 Während des gesamten aktiven Tarifintervalls läuft die Energieabfrage im
 Normalintervall, auch wenn die nächtliche Abfragepause konfiguriert ist. Bei

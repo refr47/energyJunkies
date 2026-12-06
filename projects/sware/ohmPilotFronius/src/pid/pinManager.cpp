@@ -24,6 +24,7 @@
 #include "weather.h"
 #include "energyPolling.h"
 #include "curTime.h"
+#include "eprom.h"
 // ── Constants ──
 #define FASE_EINS_POWER 576     // W per phase (standard 3-phase heater)
 
@@ -34,6 +35,7 @@ static const char* modeStr(ControlMode m)
         case MODE_AUTO:       return "AUTO";
         case MODE_LEGIONELLA: return "LEGIONELLA";
         case MODE_MIN_TEMP:   return "FROST";
+        case MODE_PLAN:       return "PLAN";
         default:              return "???";
     }
 }
@@ -214,12 +216,34 @@ void PinManager::preCheck(int temp, unsigned long nowMS,
     ControlMode& mode, bool& doML)
 {
     int effectiveMax = std::min(WEATHER_PREHEAT_MAX_SAFE, m_tempMaxAllowed + m_weatherBonus);
+    if (!legionellaSuccessLoaded) {
+        lastLegionellaSuccess = eprom_legionellaSuccess();
+        legionellaSuccessLoaded = true;
+    }
+    if (wallNow > 0 && !legionella && m_legionellenDelta > 0) {
+        const int64_t period = int64_t(m_legionellenDelta) * 3600;
+        const bool due = lastLegionellaSuccess <= 0 || int64_t(wallNow) - lastLegionellaSuccess >= period;
+        const bool inWindow = !m_heatingPlan.enabled || heatingWindow(m_heatingPlan, wallNow);
+        const bool overdue = lastLegionellaSuccess > 0 && int64_t(wallNow) - lastLegionellaSuccess >= period + 86400;
+        // An overdue cycle may leave the preferred window after one day.
+        lastLegionella = due && (inWindow || overdue)
+            ? nowMS - static_cast<unsigned long>(period) : nowMS;
+    }
+    const bool wasActive = legionella;
     ThermalController::evaluateMode(
         temp, effectiveMax, m_heatingPlan.enabled ? m_heatingPlan.emergencyC : m_tempMin,
         m_legionellenMaxTemp, m_legionellenDelta,
         nowMS,
         legionella, lastLegionella,
         mode, doML);
+    if (wallNow > 0 && m_legionellenDelta > 0 &&
+        temp >= std::min(m_legionellenMaxTemp, WEATHER_PREHEAT_MAX_SAFE) &&
+        m_legionellenMaxTemp > 0 &&
+        (wasActive || (lastLegionellaSuccess <= 0 ||
+          int64_t(wallNow) - lastLegionellaSuccess >= int64_t(m_legionellenDelta) * 3600)) &&
+        !legionella && mode != MODE_MIN_TEMP) {
+        if (eprom_storeLegionellaSuccess(wallNow)) lastLegionellaSuccess = wallNow;
+    }
 }
 // ──────────────────────────────────────────────────────────────────────────
 // execModeOff — max-temp reached; heater off, log state
@@ -327,6 +351,16 @@ void PinManager::execModeMinTemp(int temp, unsigned long now,
     applyFullPower(MODE_MIN_TEMP, temp, now, webSockData);
     pidLockWrite(webSockData);
 }
+void PinManager::execModePlan(int temp, unsigned long now, WEBSOCK_DATA& data)
+{
+    LogEntry entry;
+    LogCommitter::fillEntry(entry, now, MODE_PLAN, 0, 0, temp);
+    applyDemandPower(data.heatingPlan.plannedPowerW, entry, data);
+    entry.state = MODE_PLAN;
+    entry.pwm = phaseCtrl.getPwm();
+    LogCommitter::writeToLog(entry, data);
+    pidLockWrite(data);
+}
 // ──────────────────────────────────────────────────────────────────────────
 // execModeAuto — PID-like controller for automatic mode
 //
@@ -392,7 +426,7 @@ void PinManager::stepControlMode(int temp, int effectiveMax, unsigned long now,
     bool doML;
     preCheck(temp, now, mode, doML);
     if (mode == MODE_AUTO && webSockData.heatingPlan.requestHeat && temp < m_tempMin) {
-        mode = MODE_MIN_TEMP;
+        mode = webSockData.heatingPlan.emergency ? MODE_MIN_TEMP : MODE_PLAN;
         doML = false;
     }
     const auto &sample = webSockData.energyState;
@@ -425,6 +459,11 @@ void PinManager::stepControlMode(int temp, int effectiveMax, unsigned long now,
     case MODE_MIN_TEMP:
     {
         execModeMinTemp(temp, now, webSockData);
+        break;
+    }
+    case MODE_PLAN:
+    {
+        execModePlan(temp, now, webSockData);
         break;
     }
     case MODE_AUTO:
@@ -469,6 +508,7 @@ void PinManager::update(WEBSOCK_DATA& webSockData,
     const int temp = resolveInputTemp();
     // A plausible RTC value alone does not prove that the quarter is aligned.
     const time_t wall = time_isSynchronized() ? time(nullptr) : 0;
+    wallNow = wall;
     gridDemand.update(webSockData.setupData.gridDemand, wall, now,
         isEnergyNight(webSockData.setupData.energyPolling),
         sample.valid, sample.sampleSequence, sample.sampledAt, sample.p_grid,
@@ -518,6 +558,10 @@ void PinManager::update(WEBSOCK_DATA& webSockData,
 
     // ── 4. Normal control loop ──
     stepControlMode(temp, effectiveMax, now, webSockData);
+    webSockData.heatingPlan.legionellaActive = legionella;
+    webSockData.heatingPlan.legionellaLastSuccess = lastLegionellaSuccess;
+    webSockData.heatingPlan.legionellaDue = wall > 0 && m_legionellenDelta > 0 && m_legionellenMaxTemp > 0 &&
+        (lastLegionellaSuccess <= 0 || int64_t(wall) - lastLegionellaSuccess >= int64_t(m_legionellenDelta) * 3600);
 }
 
 void PinManager::applyDemandPower(int requested, LogEntry &entry, WEBSOCK_DATA &data)

@@ -17,6 +17,9 @@ int main() {
     assert(heatingPlanNeedsPolling(c, localAt(9, 23, 0), 4, true, 5));
     assert(!heatingPlanNeedsPolling(c, localAt(9, 23, 0), 5, true, 5));
     c.enabled = true;
+    c.startMinute = 21 * 60;
+    c.endMinute = 6 * 60;
+    c.evenDistribution = false;
     time_t end = 0;
     assert(heatingWindow(c, localAt(9, 22, 0), &end));
     assert(end == localAt(10, 6, 0));
@@ -37,4 +40,13 @@ int main() {
     assert(deadline.requestHeat && deadline.windowActive);
     auto target = evaluateHeatingPlan(c, localAt(9, 22, 0), 45, 45, 4500, 0, true);
     assert(!target.requestHeat && target.requiredWh == 0);
+    c.startMinute = 10 * 60;
+    c.endMinute = 16 * 60;
+    c.evenDistribution = true;
+    c.maxPowerW = 1800;
+    auto day = evaluateHeatingPlan(c, localAt(9, 10, 0), 40, 45, 4500, 0, false);
+    assert(day.requestHeat && day.plannedPowerW > 0 && day.plannedPowerW <= 1800);
+    auto late = evaluateHeatingPlan(c, localAt(9, 15, 30), 40, 45, 4500, 0, false);
+    assert(late.plannedPowerW >= day.plannedPowerW);
+    assert(!evaluateHeatingPlan(c, localAt(9, 16, 0), 40, 45, 4500, 0, false).requestHeat);
 }

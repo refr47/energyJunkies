@@ -1,5 +1,6 @@
 #pragma once
 #include <Arduino.h>
+#include <time.h>
 #include "defines.h"
 #ifdef TINYNN_ENABLE
 #include "TinyNN.h"
@@ -48,6 +49,7 @@ private:
     GridDemandAspect gridDemand;
     void applyDemandPower(int requested, LogEntry &entry, WEBSOCK_DATA &data);
     void applyFullPower(uint8_t mode, int temp, unsigned long now, WEBSOCK_DATA &data);
+    void execModePlan(int temp, unsigned long now, WEBSOCK_DATA &data);
 
     // ── ML Prediction & Training ──
     MlPredictor mlPredictor;
@@ -63,6 +65,9 @@ private:
     // Legionella
     unsigned long lastLegionella = 0;
     bool legionella = false;
+    int64_t lastLegionellaSuccess = 0;
+    bool legionellaSuccessLoaded = false;
+    time_t wallNow = 0;
 
 
 

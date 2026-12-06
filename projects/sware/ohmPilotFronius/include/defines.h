@@ -93,7 +93,8 @@ enum ControlMode
     MODE_LEGIONELLA, // Vollgas (Legionellen-Programm)
     MODE_MIN_TEMP,   // Vollgas (Frostschutz / Min-Temp)
     MODE_MANUAL,     // Manuelle Steuerung
-    MODE_AUTO        // RL / PID Controller übernimmt
+    MODE_AUTO,       // RL / PID Controller übernimmt
+    MODE_PLAN        // Tagesplan mit begrenzter Leistung
 };
 
 #define UDP_LOCAL_PORT 5683

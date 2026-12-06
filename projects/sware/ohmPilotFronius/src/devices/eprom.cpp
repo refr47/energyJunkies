@@ -45,6 +45,24 @@ void eprom_stammDataUpdateReset()
 static std::atomic<uint32_t> setupRevision{0};
 uint32_t eprom_setupRevision() { return setupRevision.load(); }
 
+int64_t eprom_legionellaSuccess()
+{
+    std::lock_guard<std::mutex> lock(s_epromMutex);
+    if (!preferences.begin(SETUP_CREDENTIALS, true)) return 0;
+    const int64_t value = preferences.getLong64("legio_ok", 0);
+    preferences.end();
+    return value;
+}
+
+bool eprom_storeLegionellaSuccess(int64_t epochSeconds)
+{
+    std::lock_guard<std::mutex> lock(s_epromMutex);
+    if (!preferences.begin(SETUP_CREDENTIALS, false)) return false;
+    const bool ok = preferences.putLong64("legio_ok", epochSeconds) == sizeof(int64_t);
+    preferences.end();
+    return ok;
+}
+
 bool eprom_storeSetup(Setup &setup, uint32_t *savedRevision)
 {
     JsonDocument doc;
@@ -116,6 +134,8 @@ bool eprom_getSetup(Setup &setup, uint32_t *revision)
             fields["heating_plan_emergency_c"] = 2;
             fields["heating_plan_boiler_liters"] = 200;
         }
+        if (!fields.containsKey("heating_plan_even_distribution")) fields["heating_plan_even_distribution"] = true;
+        if (!fields.containsKey("heating_plan_max_power_w")) fields["heating_plan_max_power_w"] = 0;
         // Stored documents are full snapshots, not partial HTTP patches.
         for (size_t i = 0; i < setupFieldsCount; ++i)
             if (fields[setupFields[i]->getKey()].isNull()) return false;

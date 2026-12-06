@@ -29,6 +29,8 @@ namespace Fields
     static const LambdaNumericField<uint16_t, Setup> planEnd("heating_plan_end_minute", [](const Setup &s) { return s.heatingPlan.endMinute; }, [](Setup &s, uint16_t v) { s.heatingPlan.endMinute = v; });
     static const LambdaNumericField<uint16_t, Setup> planEmergency("heating_plan_emergency_c", [](const Setup &s) { return s.heatingPlan.emergencyC; }, [](Setup &s, uint16_t v) { s.heatingPlan.emergencyC = v; });
     static const LambdaNumericField<uint16_t, Setup> planLiters("heating_plan_boiler_liters", [](const Setup &s) { return s.heatingPlan.boilerLiters; }, [](Setup &s, uint16_t v) { s.heatingPlan.boilerLiters = v; });
+    static const LambdaBooleanField<Setup> planEven("heating_plan_even_distribution", [](const Setup &s) { return s.heatingPlan.evenDistribution; }, [](Setup &s, bool v) { s.heatingPlan.evenDistribution = v; });
+    static const LambdaNumericField<uint32_t, Setup> planMaxPower("heating_plan_max_power_w", [](const Setup &s) { return s.heatingPlan.maxPowerW; }, [](Setup &s, uint32_t v) { s.heatingPlan.maxPowerW = v; });
     static const BooleanField<Setup> mqttEnabled("mqtt_enabled", &Setup::mqttEnabled);
     static const NumericField<unsigned short, Setup> mqttPort("mqtt_port", &Setup::mqttPort);
     static const BooleanField<Setup> influxEnabled("influx_enabled", &Setup::influxEnabled);
@@ -72,7 +74,7 @@ namespace Fields
 const FieldBase<Setup> *setupFields[] = {
     &Fields::demandEnabled, &Fields::demandEnforce, &Fields::demandLimit,
     &Fields::planEnabled, &Fields::planStart, &Fields::planEnd,
-    &Fields::planEmergency, &Fields::planLiters,
+    &Fields::planEmergency, &Fields::planLiters, &Fields::planEven, &Fields::planMaxPower,
     &Fields::mqttEnabled, &Fields::mqttPort, &Fields::influxEnabled,
     &Fields::daySeconds,
     &Fields::savingSeconds,
