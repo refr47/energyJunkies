@@ -120,9 +120,9 @@ void setup()
     tft_init();
     tft_printSetup();
 
-      //eprom_test_write_Eprom("FRITZ!Box 7530 YK", "reitinger");
-    //eprom_test_write_Eprom("Milchbehaelter", "47754775");
-    // FIX A: NVS nur lesen — nicht bei jedem Boot überschreiben!
+    //eprom_test_write_Eprom("FRITZ!Box 7530 YK", "reitinger");
+  //eprom_test_write_Eprom("Milchbehaelter", "47754775");
+  // FIX A: NVS nur lesen — nicht bei jedem Boot überschreiben!
     if (!eprom_getSetup(g_app.webSockData.setupData))
     {
         // NVS leer oder korrupt → Defaults + Magic-Flag anlegen
@@ -148,7 +148,7 @@ void setup()
         LOG_DEBUG(TAG_MAIN, "main:: Network credentials in eeprom, trying to connect to wifi");
         g_app.networkCredentialsInEEprom = true;
         appTasks_init(false); // ap-mode false, because wifi found
-    } 
+    }
 
     if (g_app.networkCredentialsInEEprom)
     {
@@ -202,8 +202,8 @@ void setup()
 #endif
 
         g_app.webSockData.states.tempSensorOK = temp_init();
-       
-        
+
+
 
 
 
@@ -241,7 +241,7 @@ void setup()
         ArduinoOTA.setMdnsEnabled(false);
         ArduinoOTA.onStart([]() {
             LOG_INFO(TAG_MAIN, "OTA update started");
-                if (ArduinoOTA.getCommand() == U_FLASH)
+            if (ArduinoOTA.getCommand() == U_FLASH)
             {
                 LOG_INFO(TAG_MAIN, "OTA firmware update started");
             }
@@ -250,9 +250,9 @@ void setup()
                 LOG_INFO(TAG_MAIN, "OTA filesystem update started - unmounting FS");
                 LittleFS.end(); // Falls du SPIFFS nutzt: SPIFFS.end();
             }
-        });
+            });
         ArduinoOTA.onError([](ota_error_t error) {
-            const char *reason = "unknown";
+            const char* reason = "unknown";
             switch (error)
             {
             case OTA_AUTH_ERROR: reason = "authentication"; break;
@@ -263,11 +263,11 @@ void setup()
             }
             if (error == OTA_BEGIN_ERROR)
                 LOG_ERROR(TAG_MAIN, "OTA update failed: %s (%u): %s", reason,
-                          static_cast<unsigned>(error), Update.errorString());
+                    static_cast<unsigned>(error), Update.errorString());
             else
                 LOG_ERROR(TAG_MAIN, "OTA update failed: %s (%u)", reason,
-                          static_cast<unsigned>(error));
-        });
+                    static_cast<unsigned>(error));
+            });
     }
     logReader_init();
 
@@ -284,9 +284,9 @@ void setup()
         LOG_INFO(TAG_MAIN, "Network: %c", g_app.webSockData.states.networkOK == true ? 'y' : 'n');
         LOG_INFO(TAG_MAIN, "IP-Address: %s", g_app.webSockData.setupData.currentIP);
         LOG_INFO(TAG_MAIN, "EnergySource: initialization pending in Energy task");
-         LOG_INFO(TAG_MAIN, "EnergySource Initialized: %d",
-                 (g_app.webSockData.states.device == true ? 1 : 0));
-        
+        LOG_INFO(TAG_MAIN, "EnergySource Initialized: %d",
+            (g_app.webSockData.states.device == true ? 1 : 0));
+
         LOG_INFO(TAG_MAIN, "IP-Address WRichter/AmisR: %s", g_app.webSockData.setupData.inverter);
         LOG_INFO(TAG_MAIN, "CardWrite: %c", g_app.webSockData.states.cardWriterOK == true ? 'y' : 'n');
         LOG_INFO(TAG_MAIN, "FlashFS: %c", g_app.webSockData.states.flashOK == true ? 'y' : 'n');

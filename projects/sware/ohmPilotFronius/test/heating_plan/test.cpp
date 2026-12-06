@@ -1,4 +1,5 @@
 #include "heatingPlan.h"
+#include "legionellaPlan.h"
 #include <cassert>
 #include <cstdlib>
 
@@ -49,4 +50,27 @@ int main() {
     auto late = evaluateHeatingPlan(c, localAt(9, 15, 30), 40, 45, 4500, 0, false);
     assert(late.plannedPowerW >= day.plannedPowerW);
     assert(!evaluateHeatingPlan(c, localAt(9, 16, 0), 40, 45, 4500, 0, false).requestHeat);
+
+    c.boilerLiters = 200;
+    const time_t lastSuccess = localAt(9, 15, 30);
+    const auto scheduled = evaluateLegionellaSchedule(c, localAt(16, 13, 0),
+        lastSuccess, 168, 40, 65, 4500);
+    assert(scheduled.dueAt == localAt(16, 15, 30));
+    assert(scheduled.startAt >= localAt(16, 10, 0));
+    assert(scheduled.startAt < scheduled.dueAt && !scheduled.startNow);
+    const auto starting = evaluateLegionellaSchedule(c, scheduled.startAt,
+        lastSuccess, 168, 40, 65, 4500);
+    assert(starting.startNow && !starting.due);
+    const auto due = evaluateLegionellaSchedule(c, scheduled.dueAt,
+        lastSuccess, 168, 40, 65, 4500);
+    assert(due.startNow && due.due);
+    const auto immediate = evaluateLegionellaSchedule(c, localAt(9, 9, 0),
+        0, 168, 40, 65, 4500);
+    assert(immediate.startNow && immediate.due);
+    const auto beforeWindow = evaluateLegionellaSchedule(c, localAt(16, 8, 0),
+        localAt(9, 9, 0), 168, 40, 65, 4500);
+    assert(beforeWindow.startAt < beforeWindow.dueAt && beforeWindow.startNow);
+    const auto disabled = evaluateLegionellaSchedule(c, localAt(9, 10, 0),
+        lastSuccess, 0, 40, 65, 4500);
+    assert(!disabled.startNow && disabled.dueAt == 0);
 }

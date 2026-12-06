@@ -30,6 +30,12 @@ struct HeatingPlanState {
     bool legionellaDue = false;
     bool legionellaActive = false;
     int64_t legionellaLastSuccess = 0;
+    int64_t legionellaNextDue = 0;
+    int64_t legionellaPlannedStart = 0;
+    uint32_t legionellaEstimatedSeconds = 0;
+    int legionellaTargetC = 0;
+    int legionellaCurrentC = -1;
+    const char *legionellaStatus = "disabled";
 };
 
 inline bool heatingWindow(const HeatingPlanConfig &c, time_t now, time_t *endAt = nullptr) {

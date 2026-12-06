@@ -71,7 +71,8 @@
           <div class="space-y-4">
             <div class="p-4 bg-amber-50/50 rounded-2xl border border-amber-100">
               <ConfigInput label="Legionellen Ziel-Temp" v-model="setup.legionellen_temp" type="number" unit="°C" />
-              <ConfigInput label="Legionellenintervall" v-model="setup.legionellen_differenz" type="number" unit="h" />
+              <ConfigInput label="Legionellenintervall" v-model="setup.legionellen_differenz" type="number" unit="Stunden" />
+              <router-link to="/heizplan" class="mt-3 inline-block text-sm font-semibold text-amber-800 underline">Fälligkeit und Zyklusstatus ansehen</router-link>
             </div>
             <div class="pt-4">
               <label class="text-[10px] font-bold text-slate-400 uppercase ml-1 text-emerald-600">

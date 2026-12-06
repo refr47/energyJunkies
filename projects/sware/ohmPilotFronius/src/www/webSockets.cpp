@@ -182,6 +182,12 @@ static void buildHeatingPlan(JsonObject live, const HeatingPlanState &s)
     obj["legionellaDue"] = s.legionellaDue;
     obj["legionellaActive"] = s.legionellaActive;
     obj["legionellaLastSuccess"] = s.legionellaLastSuccess;
+    obj["legionellaNextDue"] = s.legionellaNextDue;
+    obj["legionellaPlannedStart"] = s.legionellaPlannedStart;
+    obj["legionellaEstimatedSeconds"] = s.legionellaEstimatedSeconds;
+    obj["legionellaTargetC"] = s.legionellaTargetC;
+    obj["legionellaCurrentC"] = s.legionellaCurrentC;
+    obj["legionellaStatus"] = s.legionellaStatus;
     obj["estimatedSeconds"] = s.estimatedSeconds;
     obj["latestStart"] = s.latestStart;
     obj["loadHeadroomW"] = nullptr;

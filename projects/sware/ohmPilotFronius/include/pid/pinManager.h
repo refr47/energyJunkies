@@ -12,6 +12,7 @@
 #include "batteryMonitor.h"
 #include "mlPredictor.h"
 #include "thermalController.h"
+#include "legionellaPlan.h"
 #include "logCommitter.h"
 
 
@@ -68,6 +69,7 @@ private:
     int64_t lastLegionellaSuccess = 0;
     bool legionellaSuccessLoaded = false;
     time_t wallNow = 0;
+    LegionellaSchedule legionellaSchedule;
 
 
 

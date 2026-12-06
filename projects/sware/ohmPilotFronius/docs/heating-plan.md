@@ -18,7 +18,7 @@ Lesen einen ausgeschalteten Heizplan; bestehendes Heizverhalten bleibt erhalten.
 Planung schätzt den Wärmebedarf als `Liter × (Zieltemperatur − Temperatur) ×
 1,163 Wh` und die Heizdauer mit 20 % Zeitreserve aus der konfigurierten
 Heizleistung. Das ist keine Zusage: Wasserschichtung, Sensorposition,
-Wärmeverluste und Leistungsbegrenzung können die Dauer verändern. Der späteste
+Wärmeverluste und Leistungsbegrenzung können die Dauer verändern.
 Bei aktivierter gleichmäßiger Verteilung wird die fehlende Energie mit 20 %
 Reserve auf die Restzeit des Fensters aufgeteilt und die angeforderte Leistung
 bei jeder Temperaturänderung neu berechnet. `heating_plan_max_power_w` begrenzt
@@ -31,11 +31,17 @@ Der Zeitraum ist nur ein Näherungswert für EEG-Strom, solange keine EEG-Daten
 vorliegen.
 
 Das Legionellenintervall ist in Stunden. Der letzte erreichte Zielwert wird
-mit synchronisierter Uhrzeit im NVS gespeichert. Fällige Zyklen beginnen
-bevorzugt innerhalb des Tagesfensters; nach 24 Stunden Überfälligkeit dürfen
-sie auch außerhalb beginnen. Ein begonnener Zyklus läuft bis zum Zielwert
-weiter. Ohne synchronisierte Uhr läuft die bisherige `millis()`-Planung als
-Rückfall. Eine Haltezeit am Zielwert ist derzeit nicht konfigurierbar.
+mit synchronisierter Uhrzeit im NVS gespeichert. Der nächste Fälligkeitstermin
+ist dieser Zeitpunkt plus Intervall. Aus Boilerinhalt, Temperaturdifferenz und
+Heizstableistung wird die erforderliche Startzeit mit 20 % Reserve geschätzt.
+Wenn ein Tagesfenster vor der Fälligkeit genügend Zeit bietet, wird sein
+spätester passender Start gewählt. Sonst beginnt der eigenständige Zyklus zum
+berechneten Start auch außerhalb des Fensters. Bei ausgeschaltetem Tagesplan
+gilt derselbe Fälligkeitstermin ohne bevorzugtes Fenster. Ein begonnener Zyklus
+läuft bis zum Zielwert weiter. Absolute Temperatur- und Netzbezugsgrenzen bleiben aktiv;
+sie können den Zyklus blockieren. Ohne synchronisierte Uhr läuft die bisherige
+`millis()`-Planung als Rückfall. Eine Haltezeit am Zielwert ist derzeit nicht
+konfigurierbar.
 
 Während des gesamten aktiven Tarifintervalls läuft die Energieabfrage im
 Normalintervall, auch wenn die nächtliche Abfragepause konfiguriert ist. Bei

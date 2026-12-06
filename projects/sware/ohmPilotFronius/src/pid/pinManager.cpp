@@ -16,7 +16,17 @@
 // 4. Battery priority: charger first, boiler only on excess
 
 // 5. Phase-safe: relays only ON when full phase-power available
+
+
 // =============================================================================
+/*
+| Temp Min / Zieltemperatur | Ziel, das möglichst innerhalb des eingestellten Zeitfensters erreicht wird | Unter diesem Wert wird sofort geheizt |
+| Notfallgrenze | Unter diesem Wert wird auch außerhalb des Zeitfensters sofort Heizleistung angefordert | Ohne Wirkung |
+
+Die Notfallgrenze muss unter der Zieltemperatur liegen; andernfalls lässt sich die Einstellung nicht speichern. Zwischen beiden Temperaturen darf die Heizung bei aktivem Tagesplan auf das Zeitfenster warten. PV-Überschuss kann unabhängig davon weiterhin zum Heizen genutzt werden. Validierung, Regelpfad
+
+Die Notfallgrenze muss unter der Zieltemperatur liegen; andernfalls lässt sich die Einstellung nicht speichern. Zwischen beiden Temperaturen darf die Heizung bei aktivem Tagesplan auf das Zeitfenster warten. PV-Überschuss kann unabhängig davon weiterhin zum Heizen genutzt werden. Validierung, Regelpfad
+*/
 #include "utils.h"
 #include "pinManager.h"
 #include "batteryMonitor.h"
@@ -196,6 +206,35 @@ void PinManager::pidLockWrite(WEBSOCK_DATA& webSockData)
     // Boiler heating status
     m_out_boilerHeating = (cp > 0 || cw > 0);
     webSockData.states.boilerHeating = m_out_boilerHeating;
+    legionellaSchedule = evaluateLegionellaSchedule(m_heatingPlan, wallNow,
+        lastLegionellaSuccess, m_legionellenDelta, resolveInputTemp(),
+        std::min(m_legionellenMaxTemp, WEATHER_PREHEAT_MAX_SAFE),
+        phaseCtrl.getOnePhase() * 3);
+    auto &plan = webSockData.heatingPlan;
+    plan.legionellaActive = legionella;
+    plan.legionellaLastSuccess = lastLegionellaSuccess;
+    plan.legionellaDue = legionellaSchedule.due;
+    plan.legionellaNextDue = legionellaSchedule.dueAt;
+    plan.legionellaPlannedStart = legionellaSchedule.startAt;
+    plan.legionellaEstimatedSeconds = legionellaSchedule.estimatedSeconds;
+    plan.legionellaTargetC = m_legionellenMaxTemp;
+    plan.legionellaCurrentC = resolveInputTemp();
+    plan.legionellaStatus = legionellaSchedule.status;
+    if (m_legionellenDelta > 0 && m_legionellenMaxTemp > 0 &&
+        ThermalController::mustStopHeating(m_sensor1, m_sensor2))
+        plan.legionellaStatus = "blockedSafety";
+    else if (legionella || legionellaSchedule.startNow) {
+        if (webSockData.setupData.gridDemand.enabled &&
+            webSockData.setupData.gridDemand.enforceLimit &&
+            gridDemand.state().maxHeaterPowerW == 0)
+            plan.legionellaStatus = "blockedDemand";
+        else if (m_forceHeatingStop > 0 || m_forceHeating > 0)
+            plan.legionellaStatus = "manualOverride";
+        else if (phaseCtrl.getHeaterPower() > 0)
+            plan.legionellaStatus = "heating";
+        else if (legionella)
+            plan.legionellaStatus = "waitingPower";
+    }
 #ifdef TINYNN_ENABLE
     webSockData.pidContainer.tinyNN_preheat_score = m_tinyNN_preheat;
     webSockData.pidContainer.tinyNN_buffer_pct = m_tinyNN_buffer;
@@ -216,17 +255,12 @@ void PinManager::preCheck(int temp, unsigned long nowMS,
     ControlMode& mode, bool& doML)
 {
     int effectiveMax = std::min(WEATHER_PREHEAT_MAX_SAFE, m_tempMaxAllowed + m_weatherBonus);
-    if (!legionellaSuccessLoaded) {
-        lastLegionellaSuccess = eprom_legionellaSuccess();
-        legionellaSuccessLoaded = true;
-    }
     if (wallNow > 0 && !legionella && m_legionellenDelta > 0) {
         const int64_t period = int64_t(m_legionellenDelta) * 3600;
-        const bool due = lastLegionellaSuccess <= 0 || int64_t(wallNow) - lastLegionellaSuccess >= period;
-        const bool inWindow = !m_heatingPlan.enabled || heatingWindow(m_heatingPlan, wallNow);
-        const bool overdue = lastLegionellaSuccess > 0 && int64_t(wallNow) - lastLegionellaSuccess >= period + 86400;
-        // An overdue cycle may leave the preferred window after one day.
-        lastLegionella = due && (inWindow || overdue)
+        // A scheduled hygiene cycle has its own deadline. Once its planned
+        // start arrives it preempts the ordinary day plan, even outside the
+        // preferred window. The demand and absolute temperature caps remain.
+        lastLegionella = legionellaSchedule.startNow
             ? nowMS - static_cast<unsigned long>(period) : nowMS;
     }
     const bool wasActive = legionella;
@@ -239,8 +273,7 @@ void PinManager::preCheck(int temp, unsigned long nowMS,
     if (wallNow > 0 && m_legionellenDelta > 0 &&
         temp >= std::min(m_legionellenMaxTemp, WEATHER_PREHEAT_MAX_SAFE) &&
         m_legionellenMaxTemp > 0 &&
-        (wasActive || (lastLegionellaSuccess <= 0 ||
-          int64_t(wallNow) - lastLegionellaSuccess >= int64_t(m_legionellenDelta) * 3600)) &&
+        (wasActive || legionellaSchedule.startNow) &&
         !legionella && mode != MODE_MIN_TEMP) {
         if (eprom_storeLegionellaSuccess(wallNow)) lastLegionellaSuccess = wallNow;
     }
@@ -509,8 +542,21 @@ void PinManager::update(WEBSOCK_DATA& webSockData,
     // A plausible RTC value alone does not prove that the quarter is aligned.
     const time_t wall = time_isSynchronized() ? time(nullptr) : 0;
     wallNow = wall;
+    if (!legionellaSuccessLoaded) {
+        lastLegionellaSuccess = eprom_legionellaSuccess();
+        legionellaSuccessLoaded = true;
+    }
+    legionellaSchedule = evaluateLegionellaSchedule(m_heatingPlan, wallNow,
+        lastLegionellaSuccess, m_legionellenDelta, temp,
+        std::min(m_legionellenMaxTemp, WEATHER_PREHEAT_MAX_SAFE),
+        phaseCtrl.getOnePhase() * 3);
+    const bool planNeedsPolling = heatingPlanNeedsPolling(m_heatingPlan, wall, temp,
+        webSockData.setupData.gridDemand.enabled &&
+        webSockData.setupData.gridDemand.enforceLimit, m_tempMin);
+    const bool nightPaused = isEnergyNight(webSockData.setupData.energyPolling) &&
+        !planNeedsPolling && !legionellaSchedule.startNow && !legionella;
     gridDemand.update(webSockData.setupData.gridDemand, wall, now,
-        isEnergyNight(webSockData.setupData.energyPolling),
+        nightPaused,
         sample.valid, sample.sampleSequence, sample.sampledAt, sample.p_grid,
         sample.heaterPowerAtSample, energyMaxAge(webSockData.setupData.energyPolling, sample.saving));
     webSockData.gridDemand = gridDemand.state();
@@ -529,10 +575,7 @@ void PinManager::update(WEBSOCK_DATA& webSockData,
     webSockData.heatingPlan.loadHeadroomW = measured ? availableW : -1;
     webSockData.heatingPlan.pollingOverride =
         isEnergyNight(webSockData.setupData.energyPolling) &&
-        heatingPlanNeedsPolling(m_heatingPlan, wall, temp,
-            webSockData.setupData.gridDemand.enabled &&
-            webSockData.setupData.gridDemand.enforceLimit,
-            m_tempMin);
+        (planNeedsPolling || legionellaSchedule.startNow || legionella);
     if (webSockData.heatingPlan.requestHeat && webSockData.setupData.gridDemand.enabled &&
         webSockData.setupData.gridDemand.enforceLimit && gridDemand.state().maxHeaterPowerW == 0)
         webSockData.heatingPlan.status = "blockedDemand";
@@ -558,10 +601,6 @@ void PinManager::update(WEBSOCK_DATA& webSockData,
 
     // ── 4. Normal control loop ──
     stepControlMode(temp, effectiveMax, now, webSockData);
-    webSockData.heatingPlan.legionellaActive = legionella;
-    webSockData.heatingPlan.legionellaLastSuccess = lastLegionellaSuccess;
-    webSockData.heatingPlan.legionellaDue = wall > 0 && m_legionellenDelta > 0 && m_legionellenMaxTemp > 0 &&
-        (lastLegionellaSuccess <= 0 || int64_t(wall) - lastLegionellaSuccess >= int64_t(m_legionellenDelta) * 3600);
 }
 
 void PinManager::applyDemandPower(int requested, LogEntry &entry, WEBSOCK_DATA &data)

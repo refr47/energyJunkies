@@ -6,6 +6,7 @@
     <p role="status" class="text-sm text-slate-700">{{ message }}</p>
     <ul v-if="errors.length" role="alert" class="text-rose-700 list-disc pl-5"><li v-for="error in errors" :key="error.field">{{ error.field }}: {{ error.message }}</li></ul>
     <HeatingPlanStatus :plan="liveData?.heatingPlan" :connected="isConnected" />
+    <LegionellaStatus :plan="liveData?.heatingPlan" :connected="isConnected" />
   </div>
 </template>
 
@@ -13,6 +14,7 @@
 import { onMounted } from 'vue';
 import HeatingPlanSettings from '../components/heating/HeatingPlanSettings.vue';
 import HeatingPlanStatus from '../components/heating/HeatingPlanStatus.vue';
+import LegionellaStatus from '../components/heating/LegionellaStatus.vue';
 import { useSetupPatch } from '../composables/useSetupPatch';
 defineProps({ liveData: Object, isConnected: Boolean });
 const { values, loading, saving, message, errors, load, save } = useSetupPatch({

@@ -586,8 +586,13 @@ bool isEnergyNight(const EnergyPollingConfig &config)
 
 bool isEnergyNightForSetup(const Setup &setup, int tempC)
 {
+    const time_t now = time(nullptr);
+    const auto &hygiene = g_app.webSockData.heatingPlan;
+    const bool legionellaPolling = hygiene.legionellaActive ||
+        (hygiene.legionellaPlannedStart > 0 && now >= hygiene.legionellaPlannedStart);
     return isEnergyNight(setup.energyPolling) &&
-        !heatingPlanNeedsPolling(setup.heatingPlan, time(nullptr), tempC,
+        !legionellaPolling &&
+        !heatingPlanNeedsPolling(setup.heatingPlan, now, tempC,
             setup.gridDemand.enabled && setup.gridDemand.enforceLimit,
             setup.tempMinInGrad);
 }
@@ -613,8 +618,11 @@ uint32_t getAdaptiveEnergyInterval(void)
     const bool planPolling = heatingPlanNeedsPolling(setup.heatingPlan, time(nullptr), temp,
         setup.gridDemand.enabled && setup.gridDemand.enforceLimit,
         setup.tempMinInGrad);
-    const uint32_t interval = planPolling ? config.daySeconds * 1000U : policyInterval;
-    const bool saving = night || (!planPolling && policy.isSaving());
+    const auto &hygiene = g_app.webSockData.heatingPlan;
+    const bool legionellaPolling = hygiene.legionellaActive ||
+        (hygiene.legionellaPlannedStart > 0 && time(nullptr) >= hygiene.legionellaPlannedStart);
+    const uint32_t interval = (planPolling || legionellaPolling) ? config.daySeconds * 1000U : policyInterval;
+    const bool saving = night || (!(planPolling || legionellaPolling) && policy.isSaving());
     if (saving != sample.saving || night != sample.night)
         LOG_INFO(TAG_UTILS, "Energy polling: %s", night ? "night" : saving ? "low PV" : "normal");
     sample.saving = saving;
