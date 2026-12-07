@@ -23,6 +23,12 @@ static bool enabled = false;
 static unsigned short port = 0;
 static uint32_t lastAttempt = 0;
 static bool attempted = false;
+static int lastFailureState = 127;
+static uint32_t lastFailureLog = 0;
+static portMUX_TYPE connectionCountMux = portMUX_INITIALIZER_UNLOCKED;
+static RTC_DATA_ATTR uint32_t connectionCountMagic = 0;
+static RTC_DATA_ATTR uint32_t connectionCount = 0;
+static constexpr uint32_t MQTT_CONNECTION_COUNT_MAGIC = 0x4D515454;
 static const char *const *receiverTopics = nullptr;
 static unsigned receiverTopicCount = 0;
 static MqttMessageHandler receiverMessage = nullptr;
@@ -42,6 +48,17 @@ static bool heatingSnapshotPending = false;
 #endif
 static std::atomic<uint32_t> applied{0};
 uint32_t mqtt_appliedRevision() { return applied.load(); }
+uint32_t mqtt_connectionCount()
+{
+    portENTER_CRITICAL(&connectionCountMux);
+    if (connectionCountMagic != MQTT_CONNECTION_COUNT_MAGIC) {
+        connectionCount = 0;
+        connectionCountMagic = MQTT_CONNECTION_COUNT_MAGIC;
+    }
+    const uint32_t count = connectionCount;
+    portEXIT_CRITICAL(&connectionCountMux);
+    return count;
+}
 
 bool mqtt_init()
 {
@@ -120,6 +137,7 @@ bool mqtt_loop()
         enabled = nextEnabled;
         port = nextPort;
         attempted = false;
+        lastFailureState = 127;
         if (messages) xQueueReset(messages);
         if (enabled) client.setServer(config.mqttHost, port);
     }
@@ -140,11 +158,30 @@ bool mqtt_loop()
     if (!client.connected() && (!attempted || uint32_t(now - lastAttempt) >= 5000)) {
         attempted = true;
         lastAttempt = now;
+        const bool connectedNow = client.connect("Energy-Harvester", config.mqttUser[0] ? config.mqttUser : nullptr, config.mqttPass);
+        if (connectedNow) {
+            portENTER_CRITICAL(&connectionCountMux);
+            if (connectionCountMagic != MQTT_CONNECTION_COUNT_MAGIC) {
+                connectionCount = 0;
+                connectionCountMagic = MQTT_CONNECTION_COUNT_MAGIC;
+            }
+            ++connectionCount;
+            portEXIT_CRITICAL(&connectionCountMux);
+            lastFailureState = 127;
+            LOG_INFO(TAG_MQTT, "MQTT connected: host=%s port=%u user=%s (password hidden)",
+                     config.mqttHost, port, config.mqttUser[0] ? config.mqttUser : "-");
+        } else {
+            const int state = client.state();
+            if (state != lastFailureState || uint32_t(now - lastFailureLog) >= 60000) {
+                LOG_ERROR(TAG_MQTT, "MQTT connection failed: host=%s port=%u user=%s state=%d",
+                          config.mqttHost, port, config.mqttUser[0] ? config.mqttUser : "-", state);
+                lastFailureLog = now;
+                lastFailureState = state;
+            }
+        }
 #ifdef LOXONE_API
-        justConnected = client.connect("Energy-Harvester", config.mqttUser[0] ? config.mqttUser : nullptr, config.mqttPass);
+        justConnected = connectedNow;
         if (justConnected) heatingSnapshotPending = true;
-#else
-        client.connect("Energy-Harvester", config.mqttUser[0] ? config.mqttUser : nullptr, config.mqttPass);
 #endif
     }
     if (!client.connected()) {

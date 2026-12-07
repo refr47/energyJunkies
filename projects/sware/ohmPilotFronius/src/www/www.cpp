@@ -7,6 +7,7 @@
 
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+#include <atomic>
 
 #include "tft.h"
 #include "eprom.h"
@@ -47,7 +48,7 @@ static AsyncWebServer server(80);
 
 // Flag to check if the user is authenticated
 static bool isAuthenticated = false;
-static bool isAPModus = false; // only in APModus a reboot is required
+static std::atomic<bool> isAPModus{false}; // only in APModus a reboot is required
 
 // The request destructor frees _tempObject, including on disconnect.
 static constexpr size_t STORE_SETUP_MAX_BODY = 16384;
@@ -119,7 +120,7 @@ static void handleStoreSetupRequest(AsyncWebServerRequest *request)
         return;
     }
     LOG_INFO(TAG_WEB, "storeSetup phase=jsonParsed heap=%u", (unsigned)ESP.getFreeHeap());
-    ajaxCalls_handleStoreSetup(doc, request, isAPModus);
+    ajaxCalls_handleStoreSetup(doc, request, isAPModus.load());
 }
 
 static void handleLogin(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total)
@@ -223,7 +224,10 @@ bool www_init(Setup &setupData, char *ipAddr, char *wlanAsClientSSID, CALLBACK_G
         // connection timed out. taskWiFi can reconnect while setup stays reachable.
         WiFi.mode(setupData.ssid[0] && strcmp(setupData.ssid, EMPTY_VALUE_IN_SETUP) != 0
                       ? WIFI_AP_STA : WIFI_AP);
-        WiFi.softAP(SSID_FOR_ACCESS_POINT, DEFAULT_IP_ACCESS_POINT);
+        if (!WiFi.softAP(SSID_FOR_ACCESS_POINT, DEFAULT_IP_ACCESS_POINT))
+            LOG_ERROR(TAG_WEB, "Setup AP could not be started");
+        else
+            LOG_INFO(TAG_WEB, "Setup AP active: SSID=%s IP=%s", SSID_FOR_ACCESS_POINT, DEFAULT_IP_ACCESS_POINT);
         ipAddr = (char *)DEFAULT_IP_ACCESS_POINT;
         strcpy(setupData.currentIP, ipAddr);
     }
@@ -276,4 +280,16 @@ bool www_init(Setup &setupData, char *ipAddr, char *wlanAsClientSSID, CALLBACK_G
 
 void www_run()
 {
+}
+
+bool www_stopSetupAP()
+{
+    if (!isAPModus.load()) return true;
+    if (!WiFi.softAPdisconnect(true)) {
+        LOG_ERROR(TAG_WEB, "Setup AP could not be stopped after STA connection");
+        return false;
+    }
+    isAPModus.store(false);
+    LOG_INFO(TAG_WEB, "Setup AP stopped; web server remains available on STA");
+    return true;
 }

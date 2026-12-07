@@ -4,6 +4,7 @@
     class="min-h-screen bg-[#f1f5f9] p-4 md:p-8 font-sans text-slate-900"
   >
     <SystemStatusHeader :is-connected="isConnected" :error-list="errorList" />
+    <NetworkDiagnostics :network="liveData.network" :mqtt="liveData.mqtt" />
 
     <WeatherHeatingStatus :live-data="liveData" :is-connected="isConnected" />
     <HeatingPlanSummary :plan="liveData?.heatingPlan" />
@@ -56,6 +57,7 @@ import EnergyBalanceFallback from "../components/EnergyBalanceFallback.vue";
 import EnergyBalanceBattery from "../components/EnergyBalanceBattery.vue";
 
 import SystemStatusHeader from "../components/home/SystemStatusHeader.vue";
+import NetworkDiagnostics from "../components/home/NetworkDiagnostics.vue";
 import WeatherHeatingStatus from "../components/home/WeatherHeatingStatus.vue";
 import EnergyForecast from "../components/home/EnergyForecast.vue";
 import BoilerPanel from "../components/home/BoilerPanel.vue";

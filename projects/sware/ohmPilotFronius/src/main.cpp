@@ -157,8 +157,8 @@ void setup()
         // appTask_setupSystemConfigMode(); // Set the system to configuration mode
         if (!wifi_init(g_app.webSockData.setupData))
         {
+            wifi_recordApFallback();
             tft_clearScreen();
-            wifi_scan_network(g_app.webSockData.setupData.ssid);
             appTasks_init(true); // AP mode, because wifi connection failed
             LOG_DEBUG(TAG_MAIN, "main:: www_init ");
             www_init(g_app.webSockData.setupData, NULL, NULL, getDataForWebSocket, setSetupChanged);

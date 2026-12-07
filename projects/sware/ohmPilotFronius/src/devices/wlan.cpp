@@ -8,21 +8,64 @@
 #include "defines.h"
 
 static const char *Get_WiFiStatus(int status);
+static portMUX_TYPE diagnosticMux = portMUX_INITIALIZER_UNLOCKED;
+static RTC_DATA_ATTR uint32_t diagnosticMagic = 0;
+static RTC_DATA_ATTR WifiDiagnostics diagnostics{};
+static constexpr uint32_t WIFI_DIAGNOSTIC_MAGIC = 0x57494649;
+
+static void initDiagnosticsLocked()
+{
+    if (diagnosticMagic != WIFI_DIAGNOSTIC_MAGIC) {
+        diagnostics = {};
+        diagnosticMagic = WIFI_DIAGNOSTIC_MAGIC;
+    }
+}
+
+void wifi_recordApFallback()
+{
+    portENTER_CRITICAL(&diagnosticMux);
+    initDiagnosticsLocked();
+    ++diagnostics.apFallbackCount;
+    portEXIT_CRITICAL(&diagnosticMux);
+}
+
+WifiDiagnostics wifi_getDiagnostics()
+{
+    portENTER_CRITICAL(&diagnosticMux);
+    initDiagnosticsLocked();
+    const WifiDiagnostics snapshot = diagnostics;
+    portEXIT_CRITICAL(&diagnosticMux);
+    return snapshot;
+}
 
 void WiFiStationConnected(WiFiEvent_t event, WiFiEventInfo_t info)
 {
-    LOG_INFO("TAG_WLAN", "wlan::WiFiStationConnected - Connected to AP successfully!");
+    LOG_INFO(TAG_WLAN, "WLAN associated with SSID=%s BSSID=%s channel=%d RSSI=%d dBm",
+             WiFi.SSID().c_str(), WiFi.BSSIDstr().c_str(), WiFi.channel(), WiFi.RSSI());
 }
 
 void WiFiGotIP(WiFiEvent_t event, WiFiEventInfo_t info)
 {
-    LOG_INFO("TAG_WLAN", "WiFi connected, IP address: %s ", WiFi.localIP().toString().c_str());
+    wifi_logConnection("DHCP");
+}
+
+void wifi_logConnection(const char *source)
+{
+    LOG_INFO(TAG_WLAN, "WLAN %s: SSID=%s BSSID=%s channel=%d RSSI=%d dBm IP=%s",
+             source, WiFi.SSID().c_str(), WiFi.BSSIDstr().c_str(), WiFi.channel(),
+             WiFi.RSSI(), WiFi.localIP().toString().c_str());
 }
 
 void WiFiStationDisconnected(WiFiEvent_t event, WiFiEventInfo_t info)
 {
+    portENTER_CRITICAL(&diagnosticMux);
+    initDiagnosticsLocked();
+    ++diagnostics.disconnectCount;
+    diagnostics.lastDisconnectReason = info.wifi_sta_disconnected.reason;
+    portEXIT_CRITICAL(&diagnosticMux);
     LOG_ERROR("TAG_WLAN", "Disconnected from WiFi access point");
-    LOG_ERROR("TAG_WLAN", "WiFi lost connection. Reason: %d", info.wifi_sta_disconnected.reason);
+    LOG_ERROR(TAG_WLAN, "WLAN lost SSID=%s BSSID=%s reason=%d",
+              WiFi.SSID().c_str(), WiFi.BSSIDstr().c_str(), info.wifi_sta_disconnected.reason);
     // Handle the disconnection based on the reason code
     switch (info.wifi_sta_disconnected.reason)
     {
@@ -100,7 +143,7 @@ bool wifi_init(Setup &setup)
     WiFi.onEvent(WiFiGotIP, ARDUINO_EVENT_WIFI_STA_GOT_IP);
     WiFi.onEvent(WiFiStationDisconnected, ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
 
-    LOG_INFO(TAG_WLAN, "Connecting to configured SSID: %s", setup.ssid);
+    LOG_INFO(TAG_WLAN, "WLAN startup attempt: SSID=%s (password hidden), timeout=15s", setup.ssid);
     WiFi.begin(setup.ssid, setup.passwd);
     int retry = 0;
     while (WiFi.status() != WL_CONNECTED && retry < 30)
@@ -116,7 +159,7 @@ bool wifi_init(Setup &setup)
 
     if (wiFiStatus == WL_CONNECTED)
     {
-        LOG_INFO("TAG_WLAN", "wlan::WIFI connected ");
+        wifi_logConnection("startup");
 
         String s = WiFi.localIP().toString();
         Serial.print(WiFi.localIP());
@@ -127,7 +170,8 @@ bool wifi_init(Setup &setup)
     }
     else
     {
-        LOG_ERROR(TAG_WLAN, "Cannot connect to network ssid: %s", setup.ssid);
+        LOG_ERROR(TAG_WLAN, "WLAN startup timeout: SSID=%s status=%s; opening setup AP",
+                  setup.ssid, Get_WiFiStatus(wiFiStatus));
         tft_printInfo("", true);
         tft_printInfo("WiFi timeout - starting setup AP");
         return false;

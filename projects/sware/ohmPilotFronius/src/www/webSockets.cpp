@@ -16,8 +16,10 @@
 #include "utils.h"
 #include "app_state.h"        // appLockData / appUnlockData
 #include "energySource.h"     // g_activeSource
+#include "wlan.h"
 #ifdef FEATURE_MQTT
 #include "mqttActivity.h"
+#include "mqtt.h"
 #endif
 #include <ArduinoJson.h>
 #include <atomic>
@@ -210,6 +212,7 @@ static void buildMqttActivity(JsonObject live, const WEBSOCK_DATA &data,
     JsonObject mqtt = live["mqtt"].to<JsonObject>();
     mqtt["enabled"] = data.setupData.mqttEnabled;
     mqtt["connected"] = data.states.mqtt;
+    mqtt["connections"] = mqtt_connectionCount();
     JsonArray events = mqtt["events"].to<JsonArray>();
     if (!data.setupData.mqttEnabled) return;
 
@@ -230,6 +233,7 @@ static void buildLiveEnergyData(JsonObject &live, const WEBSOCK_DATA &data)
     JsonObject mqtt = live["mqtt"].to<JsonObject>();
     mqtt["enabled"] = data.setupData.mqttEnabled;
     mqtt["connected"] = data.states.mqtt;
+    mqtt["connections"] = mqtt_connectionCount();
 #endif
     auto &es = data.energyState;
     live["energyValid"] = es.valid;
@@ -281,6 +285,21 @@ static void buildLiveEnergyData(JsonObject &live, const WEBSOCK_DATA &data)
 
 static void buildLiveDeviceData(JsonObject &live, const WEBSOCK_DATA &data)
 {
+    const bool staConnected = WiFi.status() == WL_CONNECTED;
+    const wifi_mode_t wifiMode = WiFi.getMode();
+    const WifiDiagnostics wifiDiagnostics = wifi_getDiagnostics();
+    JsonObject network = live["network"].to<JsonObject>();
+    network["connected"] = staConnected;
+    network["apActive"] = wifiMode == WIFI_AP || wifiMode == WIFI_AP_STA;
+    network["ssid"] = data.setupData.ssid;
+    network["bssid"] = staConnected ? WiFi.BSSIDstr() : String();
+    network["channel"] = staConnected ? WiFi.channel() : 0;
+    network["rssi"] = staConnected ? WiFi.RSSI() : 0;
+    network["ip"] = staConnected ? WiFi.localIP().toString() : String(data.setupData.currentIP);
+    network["disconnectCount"] = wifiDiagnostics.disconnectCount;
+    network["apFallbackCount"] = wifiDiagnostics.apFallbackCount;
+    network["lastDisconnectReason"] = wifiDiagnostics.lastDisconnectReason;
+
     // Durchschnittstemperatur + Alarm-Formatierung
     char formatBuffer[FORMAT_BUFFER_LEN] = {0};
     int avgTemp = (data.temperature.sensor1 + data.temperature.sensor2) / 2;

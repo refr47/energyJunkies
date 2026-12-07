@@ -14,6 +14,7 @@
 #include "debugConsole.h"
 #include "app_tasks.h"
 #include "wlan.h"
+#include "www.h"
 #include "utils.h"
 #include "energySource.h"
 #ifdef LOXONE_API
@@ -309,7 +310,7 @@ static void taskWiFi(void* pvParameters)
             // 1. Signal auf "Rot" (Bit löschen), damit andere Tasks wissen: Funkstille
             xEventGroupClearBits(wifi_event_group, WIFI_STA_CONNECTED_BIT);
 
-            LOG_INFO(TAG_APP_TASKS, "WiFi Verbindung verloren (Status: %d). Reconnect zu SSID: %s", status, creds->ssid);
+            LOG_INFO(TAG_APP_TASKS, "WLAN attempt: SSID=%s status=%d (password hidden)", creds->ssid, status);
 
             // Only this task starts reconnect attempts; Arduino auto reconnect is disabled.
             WiFi.begin(creds->ssid, creds->password);
@@ -322,13 +323,7 @@ static void taskWiFi(void* pvParameters)
                 retry++;
             }
 
-            if (WiFi.status() == WL_CONNECTED)
-            {
-                LOG_INFO(TAG_APP_TASKS, "WiFi verbunden! IP: %s", WiFi.localIP().toString().c_str());
-                // 2. Signal auf "Grün" (Bit setzen) - Andere Tasks dürfen wieder senden
-                xEventGroupSetBits(wifi_event_group, WIFI_STA_CONNECTED_BIT);
-            }
-            else
+            if (WiFi.status() != WL_CONNECTED)
             {
                 LOG_ERROR(TAG_APP_TASKS, "WiFi Reconnect fehlgeschlagen. Neuer Versuch in 10s...");
                 // Scan only after a finished attempt, at most once per five
@@ -341,6 +336,33 @@ static void taskWiFi(void* pvParameters)
                 }
                 vTaskDelay(pdMS_TO_TICKS(10000));
                 continue; // Sofort zum nächsten Schleifendurchlauf
+            }
+        }
+
+        // The initial 15-second timeout may have started a setup AP. A later
+        // STA connection must retire that AP and replace its displayed IP.
+        const bool wasStaReady = (xEventGroupGetBits(wifi_event_group) & WIFI_STA_CONNECTED_BIT) != 0;
+        if (xEventGroupGetBits(wifi_event_group) & WIFI_AP_ACTIVE_BIT)
+        {
+            if (www_stopSetupAP() && WiFi.status() == WL_CONNECTED)
+                appTask_setupWifoMode();
+        }
+        if (WiFi.status() == WL_CONNECTED && !wasStaReady)
+        {
+            wifi_logConnection("reconnect");
+            xEventGroupSetBits(wifi_event_group, WIFI_STA_CONNECTED_BIT);
+        }
+        if (WiFi.status() == WL_CONNECTED)
+        {
+            const String staIp = WiFi.localIP().toString();
+            if (appLockConfig(100)) {
+                strlcpy(g_app.webSockData.setupData.currentIP, staIp.c_str(),
+                        sizeof(g_app.webSockData.setupData.currentIP));
+                appUnlockConfig();
+            }
+            if (appLockData(100)) {
+                g_app.webSockData.states.networkOK = true;
+                appUnlockData();
             }
         }
 

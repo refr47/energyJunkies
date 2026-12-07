@@ -15,6 +15,7 @@ void mqtt_publish_modbus_wrong_production_val(double readVal);
 
 bool mqtt_loop();
 uint32_t mqtt_appliedRevision();
+uint32_t mqtt_connectionCount();
 bool mqtt_publish_retained(const char *topic, const char *payload);
 bool mqtt_publish(const char *topic, const char *payload);
 using MqttMessageHandler = void (*)(void *context, const char *topic, const uint8_t *payload, unsigned length);
