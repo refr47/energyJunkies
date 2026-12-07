@@ -64,3 +64,7 @@ be recovered and the quarter limit cannot be guaranteed in that case.
 No new grid measurements are requested. The inverter's unknown measurement
 latency and uncontrollable household loads remain limitations. Energy is not
 persisted across reboot; the first interval is marked incomplete instead.
+
+The external-load model and its MQTT integration for EVU inhibit signals,
+priorities and minimum block times are documented in
+[external-loads.md](external-loads.md).

@@ -16,8 +16,12 @@
     </div>
     <div v-if="loads?.length" class="mt-2 pt-2 border-t border-slate-200 text-xs text-slate-600">
       <div v-for="load in loads" :key="load.id" class="flex justify-between gap-3">
-        <span>{{ load.name }} <span v-if="load.pending">· schaltet</span><span v-else-if="load.shedByUs">· reduziert</span></span>
-        <span>{{ load.fresh ? `${load.on ? 'Ein' : 'Aus'} · ${load.actualW} W${load.available ? '' : ' · nicht schaltbar'}` : 'Status unbekannt' }}</span>
+        <span>{{ load.name }} <span v-if="load.control === 'evuBlock' && load.commandPending">· Signal ausstehend</span><span v-else-if="load.pending">· schaltet</span><span v-else-if="load.shedByUs">· reduziert</span></span>
+        <span v-if="load.control === 'evuBlock'">
+          {{ load.blockRequested ? `EVU-Sperre angefordert${load.blockRemainingSeconds ? ` · noch ${Math.ceil(load.blockRemainingSeconds / 60)} min` : ''}` : 'keine EVU-Sperre angefordert' }}
+          · WP {{ load.fresh ? (load.on ? 'läuft' : 'steht') : 'Status unbekannt' }}
+        </span>
+        <span v-else>{{ load.fresh ? `${load.on ? 'Ein' : 'Aus'} · ${load.actualW} W${load.available ? '' : ' · nicht schaltbar'}` : 'Status unbekannt' }}</span>
       </div>
     </div>
   </div>

@@ -227,6 +227,18 @@ bool mqtt_loop()
             loadSubscribed = false;
             return false;
         }
+        // EVU commands are snapshots, sent by the MQTT owner directly. They
+        // never sit in the general queue and cannot replay after reconnect.
+        char evuTopic[64];
+        char evuPayload[2];
+        unsigned evuIndex = 0;
+        uint32_t evuRevision = 0;
+        if (gridLoadsNextEvuCommand(evuTopic, sizeof(evuTopic), evuPayload,
+                                    sizeof(evuPayload), evuIndex, evuRevision) &&
+            client.publish(evuTopic, evuPayload, false)) {
+            mqttActivity_record(false, evuTopic, evuPayload);
+            gridLoadsEvuPublished(evuIndex, evuRevision, evuPayload[0] == '1');
+        }
         MqttMessage message;
 #ifdef LOXONE_API
         const bool nightRest = heatingPublisher_isNightRest();

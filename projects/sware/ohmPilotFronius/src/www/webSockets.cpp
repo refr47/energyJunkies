@@ -23,6 +23,7 @@
 #endif
 #include <ArduinoJson.h>
 #include <atomic>
+#include <algorithm>
 
 // ──────────────────────────────────────────────────────────────────────────
 // Defines
@@ -159,7 +160,9 @@ static void buildGridLoads(JsonObject live, const GridLoadsState &state)
         row["name"] = config[i].name;
         row["nominalW"] = config[i].nominalW;
         row["priority"] = config[i].priority;
-        row["control"] = config[i].control == GridLoadControl::Switch ? "switch" : "adjustable";
+        row["control"] = config[i].control == GridLoadControl::Switch ? "switch" :
+                         config[i].control == GridLoadControl::EvuBlock ? "evuBlock" : "adjustable";
+        row["minBlockSeconds"] = config[i].minBlockSeconds;
         const auto &s = state.loads[i];
         row["fresh"] = s.fresh;
         row["on"] = s.on;
@@ -167,6 +170,14 @@ static void buildGridLoads(JsonObject live, const GridLoadsState &state)
         row["actualW"] = s.fresh ? s.actualW : 0;
         row["pending"] = s.pending;
         row["shedByUs"] = s.shedByUs;
+        if (config[i].control == GridLoadControl::EvuBlock) {
+            row["blockRequested"] = s.evu.blockRequested;
+            row["blockPublished"] = s.evu.blockPublished;
+            row["commandPending"] = s.evu.revision != s.evu.publishedRevision;
+            row["blockRemainingSeconds"] = s.evu.blockPublished && s.evu.blockRequested ?
+                std::max<int32_t>(0, static_cast<int32_t>(config[i].minBlockSeconds) -
+                    static_cast<int32_t>((millis() - s.evu.blockedSinceMs) / 1000U)) : 0;
+        }
     }
 }
 

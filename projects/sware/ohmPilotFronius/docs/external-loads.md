@@ -1,45 +1,85 @@
-# External loads for the grid demand controller
+# Externe Verbraucher und EVU-Sperren
 
-The initial table is compiled into `src/pid/gridLoads.cpp`: `load1` through
-`load4`, with priorities 1 through 4. Rename the IDs and labels there for the
-installation. A nominal rating can be recorded, but decisions use only the
-currently reported `powerW`. The boiler is controlled first and is not in the
-table. The table has fixed-size fields and a separate runtime state so a later
-GUI/NVS loader can replace the compiled defaults.
+## Zuständigkeiten
 
-For each ID the ESP subscribes to `energy/loads/<id>/state`. Loxone or the
-device publishes JSON on every change and at least every 30 seconds:
+Der ESP berechnet das verbleibende Viertelstundenbudget aus dem gemessenen
+Gesamtnetzbezug. Er begrenzt zuerst die Heizpatrone. Reicht das nicht, soll er
+einzelne externe Verbraucher in Prioritätsreihenfolge für eine EVU-Sperre
+auswählen. Die Entscheidung hängt vom Budget und vom Netzbezug ab, nicht allein
+davon, ob ein Verbraucher gerade einschaltet.
 
-```json
-{"on":true,"available":true,"powerW":1800,"ts":1795000000,"commandId":0}
+Loxone ist für EVU-Verbraucher der Signalweg zum jeweiligen EVU-Eingang. Die
+Wärmepumpe behält ihren eigenen Regler; ein EVU-Signal sperrt oder gibt ihn
+frei und ist kein direkter Ein-/Aus-Befehl für den Verdichter. Loxone soll die
+physische Mindest-Sperrdauer auch über einen ESP-Neustart hinweg durchsetzen.
+Der ESP soll eine Freigabe zusätzlich erst bei ausreichend stabilem Budget
+anfordern. Eine angeforderte Freigabe ist noch keine bestätigte Freigabe und
+keine Aussage darüber, ob der Verbraucher danach tatsächlich läuft.
+
+## Händische Konfiguration
+
+Die feste Tabelle steht in `src/pid/gridLoads.cpp`. Ein Eintrag hat die Form:
+
+```cpp
+{"wp", "Wärmepumpe", 3600, 1, GridLoadControl::EvuBlock, 900,
+ "wp/on", "wp/off", "evu/on", "evu/off"},
 ```
 
-`powerW` is the actual current consumption in whole watts; report zero when
-off. `available` means the device can currently be switched. `ts` is Unix
-epoch seconds from a synchronized clock. Status older than 90 seconds is
-ignored, including retained MQTT status after reconnect. The ESP does not
-infer availability from a nominal rating. The device must keep publishing
-heartbeats even when off.
+| Feld | Bedeutung |
+| --- | --- |
+| `id` | Eindeutiger technischer Schlüssel mit höchstens 9 Zeichen; dient später zur Zuordnung von Signal und Rückmeldung. |
+| `name` | Anzeigename im GUI. |
+| `nominalW` | Geschätzte entlastbare Leistung in Watt. Ein Einzelmesswert ist für das EVU-Modell nicht zwingend; der Gesamtnetzbezug bleibt maßgeblich. |
+| `priority` | Kleinere Zahl wird zuerst gesperrt; Wiederfreigabe in umgekehrter Reihenfolge. |
+| `control` | `EvuBlock` für einen EVU-Sperreingang; `Switch` und `Adjustable` gehören zum bisherigen Modell. |
+| `minBlockSeconds` | Früheste Freigabe nach erfolgreicher Veröffentlichung der Sperre am MQTT-Broker; bei der Wärmepumpe 900 Sekunden. Die physische Verriegelung muss Loxone unabhängig absichern. |
+| vier MQTT-Themen | Meldungen für laufend/stehend und Befehle für Sperre/Freigabe in dieser Reihenfolge. |
 
-The ESP sends a non-retained command on `energy/loads/<id>/set`:
+`load2` bis `load4` sind noch Platzhalter. Vor ihrer Verwendung müssen ID,
+Name, Priorität, Steuerart und eine passende Mindestdauer festgelegt werden.
+Die Tabelle hat derzeit vier Plätze; zusätzliche Plätze erfordern eine
+Anpassung von `GRID_LOAD_COUNT` und der Tabelle. Im GUI werden die Einträge
+angezeigt, aber nicht bearbeitet.
 
-```json
-{"on":false,"commandId":42,"validUntil":1795000015}
-```
+## Zustand eines EVU-Verbrauchers
 
-The receiver must ignore expired commands, apply the desired state, then
-publish `state` with the same `commandId`. A duplicate command with the same
-ID must be safe. The ESP retries an unconfirmed command after 10 seconds;
-queued commands older than 10 seconds are discarded before MQTT publication.
-The measured grid import, rather than the acknowledgement alone, determines
-whether further shedding is needed. Restoration uses reverse priority and
-requires spare import capacity for at least 60 seconds after a shed.
+`GridLoadEvuRuntime` trennt die vom ESP gewünschte Sperre (`blockRequested`)
+von der tatsächlich bestätigten Stellung des EVU-Eingangs (`feedback`). Für
+letztere gibt es derzeit kein Rückmeldethema; sie bleibt `Unknown`. Der
+erfolgreiche MQTT-Publish setzt `blockPublished` und startet `blockedSinceMs`
+für die Mindestdauer. Das beweist nur die Annahme durch den Broker, nicht die
+Wirkung am EVU-Eingang. Loxone muss die physische Mindest-Sperrdauer auch bei
+ESP-Neustart und MQTT-Ausfall gewährleisten. Der Laufzustand der Wärmepumpe
+kommt separat von `wp/on` und `wp/off`; eine freigegebene WP kann wegen ihres
+eigenen Reglers weiterhin stillstehen.
 
-The quarter controller starts only after SNTP has synchronized. It uses fixed
-UTC 900-second boundaries, which coincide with local quarter hours in Vienna.
-A boot within a quarter leaves that interval incomplete; the first complete
-interval begins at the next boundary. The dashboard marks its projection as
-unavailable until then. If the configured night rest is active, the quarter
-controller pauses and releases loads it switched off; future cheap-night
-charging is outside this controller. Adjustable loads are represented by a
-control type in the table but are not commanded by this first version.
+Für mehrere Verbraucher ist eine Rückmeldung über die tatsächlich wirksame
+Sperre sinnvoll. Der ESP kann danach den neuen Gesamtnetzbezug abwarten und
+entscheiden, ob ein weiterer Verbraucher gesperrt werden muss. Einzelne
+Leistungsmessungen verbessern die Schätzung, sind für dieses Vorgehen aber
+keine Voraussetzung.
+
+## MQTT-Verhalten
+
+Loxone meldet `wp/on` mit Payload `1` und `wp/off` mit Payload `0`.
+Der ESP sendet `evu/on` mit `1` zum Sperren und `evu/off` mit `0` zur
+Freigabe. Die EVU-Befehle sind nicht retained. Nach einem Broker-Reconnect
+wird der aktuelle Sollzustand erneut gesendet; alte Befehle bleiben nicht in
+der allgemeinen MQTT-Warteschlange. Beim ESP-Neustart wird kein blindes
+`evu/off` gesendet. Loxone sollte den aktuellen WP-Zustand nach jedem
+Reconnect erneut melden, da der ESP sonst den Laufzustand nicht kennt und
+keine neue Sperre auswählen kann.
+
+Der ESP berücksichtigt eine laufende WP anhand ihrer `nominalW` als geschätzte
+Entlastung. Nach einer Sperranforderung wartet er eine neue Gesamtnetzmessung
+ab, bevor er weitere Verbraucher auswählt. Nach mindestens 900 Sekunden und
+einer stabilen Wartezeit von 60 Sekunden wird die WP nur dann freigegeben,
+wenn das Viertelstundenbudget ausreichend Reserve auch für ihre geschätzte
+Leistung lässt. Bleibt die Messung ungültig, bleibt die Sperranforderung
+bestehen. Bei deaktivierter Begrenzung oder Nachtruhe wird nach Ablauf der
+Mindestdauer freigegeben. Ein Loxone-Eingang für die physische EVU-Sperre und
+dessen eigene Mindestzeit sind für den realen Schutz weiterhin erforderlich.
+
+Für `Switch`-Einträge gilt weiterhin das bisherige JSON-Protokoll auf
+`energy/loads/<id>/state` und `energy/loads/<id>/set`. Zusätzliche
+EVU-Verbraucher brauchen je eigene MQTT-Themen und passende Tabelleneinträge.
