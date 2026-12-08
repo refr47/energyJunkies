@@ -287,61 +287,73 @@ void appTask_setupSystemConfigMode()
     LOG_INFO(TAG_APP_TASKS, "appTask_setupSystemConfigMode: System-Config Mode aktiv, Warte auf Setup-Daten");
 }
 
-static void taskWiFi(void* pvParameters)
+class WiFiConnectionManager
 {
-    // int wdId = watchdogRegister("WiFi", 10000);
-
-    WifiCredentials* creds = (WifiCredentials*)pvParameters;
-    LOG_INFO(TAG_APP_TASKS, "WiFi-Manager gestartet auf Core 0");
-
-    while (1)
+  public:
+    explicit WiFiConnectionManager(WifiCredentials *credentials)
+        : creds(credentials)
     {
-        // In configuration mode WiFi.begin() would switch the radio away from
-        // the AP and repeatedly reset the driver's connection state.
-        if (!creds->hasStaCredentials)
+    }
+
+    void run()
+    {
+        // int wdId = watchdogRegister("WiFi", 10000);
+
+        LOG_INFO(TAG_APP_TASKS, "WiFi-Manager gestartet auf Core 0");
+
+        while (1)
         {
-            vTaskDelay(pdMS_TO_TICKS(5000));
-            continue;
-        }
-        uint8_t status = WiFi.status();
-
-        if (status != WL_CONNECTED)
-        {
-            // 1. Signal auf "Rot" (Bit löschen), damit andere Tasks wissen: Funkstille
-            xEventGroupClearBits(wifi_event_group, WIFI_STA_CONNECTED_BIT);
-
-            LOG_INFO(TAG_APP_TASKS, "WLAN attempt: SSID=%s status=%d (password hidden)", creds->ssid, status);
-
-            // Only this task starts reconnect attempts; Arduino auto reconnect is disabled.
-            WiFi.begin(creds->ssid, creds->password);
-
-            int retry = 0;
-            // Max 15 Sekunden (30 * 500ms) warten
-            while (WiFi.status() != WL_CONNECTED && retry < 30)
+            // In configuration mode WiFi.begin() would switch the radio away
+            // from the AP and repeatedly reset the driver's connection state.
+            if (!creds->hasStaCredentials)
             {
-                vTaskDelay(pdMS_TO_TICKS(500));
-                retry++;
+                vTaskDelay(pdMS_TO_TICKS(5000));
+                continue;
             }
-
-            if (WiFi.status() != WL_CONNECTED)
+            if (WiFi.status() != WL_CONNECTED && !connect())
             {
-                LOG_ERROR(TAG_APP_TASKS, "WiFi Reconnect fehlgeschlagen. Neuer Versuch in 10s...");
-                // Scan only after a finished attempt, at most once per five
-                // minutes, so diagnostics cannot keep resetting reconnection.
-                static uint32_t lastScanMs = 0;
-                const uint32_t nowMs = millis();
-                if (!lastScanMs || uint32_t(nowMs - lastScanMs) >= 300000) {
-                    wifi_scan_network(creds->ssid);
-                    lastScanMs = millis();
-                }
                 vTaskDelay(pdMS_TO_TICKS(10000));
-                continue; // Sofort zum nächsten Schleifendurchlauf
+                continue;
             }
-        }
+            publishConnectedState();
 
-        // The initial 15-second timeout may have started a setup AP. A later
-        // STA connection must retire that AP and replace its displayed IP.
-        const bool wasStaReady = (xEventGroupGetBits(wifi_event_group) & WIFI_STA_CONNECTED_BIT) != 0;
+            // Alle 5 Sekunden prüfen, wenn alles ok ist
+            vTaskDelay(pdMS_TO_TICKS(5000));
+        }
+    }
+
+  private:
+    bool connect()
+    {
+        xEventGroupClearBits(wifi_event_group, WIFI_STA_CONNECTED_BIT);
+        LOG_INFO(TAG_APP_TASKS,
+                 "WLAN attempt: SSID=%s status=%d (password hidden)",
+                 creds->ssid, WiFi.status());
+        // Only this task starts reconnect attempts; Arduino auto reconnect is
+        // disabled.
+        WiFi.begin(creds->ssid, creds->password);
+        for (int retry = 0; WiFi.status() != WL_CONNECTED && retry < 30;
+             ++retry)
+            vTaskDelay(pdMS_TO_TICKS(500));
+        if (WiFi.status() == WL_CONNECTED) return true;
+
+        LOG_ERROR(TAG_APP_TASKS,
+                  "WiFi Reconnect fehlgeschlagen. Neuer Versuch in 10s...");
+        // Scan only after a finished attempt, at most once per five minutes.
+        const uint32_t nowMs = millis();
+        if (!lastScanMs || uint32_t(nowMs - lastScanMs) >= 300000)
+        {
+            wifi_scan_network(creds->ssid);
+            lastScanMs = millis();
+        }
+        return false;
+    }
+
+    void publishConnectedState()
+    {
+        // Retire the setup AP when the station eventually connects.
+        const bool wasStaReady = (xEventGroupGetBits(wifi_event_group) &
+                                  WIFI_STA_CONNECTED_BIT) != 0;
         if (xEventGroupGetBits(wifi_event_group) & WIFI_AP_ACTIVE_BIT)
         {
             if (www_stopSetupAP() && WiFi.status() == WL_CONNECTED)
@@ -352,23 +364,30 @@ static void taskWiFi(void* pvParameters)
             wifi_logConnection("reconnect");
             xEventGroupSetBits(wifi_event_group, WIFI_STA_CONNECTED_BIT);
         }
-        if (WiFi.status() == WL_CONNECTED)
+        if (WiFi.status() != WL_CONNECTED) return;
+        const String staIp = WiFi.localIP().toString();
+        if (appLockConfig(100))
         {
-            const String staIp = WiFi.localIP().toString();
-            if (appLockConfig(100)) {
-                strlcpy(g_app.webSockData.setupData.currentIP, staIp.c_str(),
-                        sizeof(g_app.webSockData.setupData.currentIP));
-                appUnlockConfig();
-            }
-            if (appLockData(100)) {
-                g_app.webSockData.states.networkOK = true;
-                appUnlockData();
-            }
+            strlcpy(g_app.webSockData.setupData.currentIP, staIp.c_str(),
+                    sizeof(g_app.webSockData.setupData.currentIP));
+            appUnlockConfig();
         }
-
-        // Alle 5 Sekunden prüfen, wenn alles ok ist
-        vTaskDelay(pdMS_TO_TICKS(5000));
+        if (appLockData(100))
+        {
+            g_app.webSockData.states.networkOK = true;
+            appUnlockData();
+        }
     }
+
+    WifiCredentials *creds;
+    uint32_t lastScanMs = 0;
+};
+
+static void taskWiFi(void *pvParameters)
+{
+    WiFiConnectionManager connection(
+        static_cast<WifiCredentials *>(pvParameters));
+    connection.run();
 }
 /*
             MONITORING-TASK: Zeigt alle 2 Sekunden die Task-Liste und den freien Heap an. Hilfreich für Debugging und Performance-Überwachung.

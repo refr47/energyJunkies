@@ -390,138 +390,140 @@ static bool checkTempSensorAndReset()
     return true;
 }
 
-// Only the Energy task calls this helper and adapter init/read. Once published,
-// the adapter stays alive; read failures are recovered by the adapter itself.
-
-
-/*
-
-
-1. Bereits aktive Quelle prüfen
-
-   if (g_activeSource.load()) return true;
-
-   Existiert bereits ein Adapter, passiert nichts weiter. Auch nach einem Lesefehler wird er dadurch nicht erneut initialisiert.
-2. Konfiguration kopieren
-   Ohne aktive Quelle wird die Konfiguration kurz unter dem Config-Mutex kopiert. Scheitert der Lock, liefert die Funktion false. Während der anschließenden Gerätekommunikation bleibt der Mutex frei.
-3. Aktivierte Adapter ausprobieren
-   In dieser Reihenfolge: Fronius → Amis → Huawei → Loxone. Nur einkompilierte Adapter werden berücksichtigt. Sobald init() erfolgreich ist, werden die weiteren übersprungen. Erfolglose Adapter werden automatisch gelöscht.
-4. Erfolgreichen Adapter zwischenspeichern
-
-   static std::unique_ptr<EnergySource> pending;
-
-   pending hält den erfolgreich initialisierten Adapter fest. Falls anschließend ein Lock scheitert, bleibt er bis zum nächsten Aufruf erhalten – ohne nochmaliges init().
-5. Adapter veröffentlichen
-   Unter Data- und Config-Lock werden Batterieverfügbarkeit, Gerätestatus und Quellentyp gesetzt. Dann:
-
-   EnergySource* source = pending.release();
-g_activeSource.store(source);
-
-   release() übergibt den Zeiger, ohne das Objekt zu löschen. store() macht ihn für andere Tasks atomar verfügbar. Der Adapter bleibt bis zum Neustart bestehen.
-
-Rückgabewert: true bedeutet „Adapter bereit“, false bedeutet „Initialisierung oder Veröffentlichung noch nicht erfolgreich“. Die eigentlichen Messwerte liest danach fetchEnergy().
-
-*/
-static bool ensureEnergySource()
+// The Energy task owns adapter initialization and reads. Published adapters live
+// for the lifetime of the firmware; other tasks access them via g_activeSource.
+class EnergySourceManager
 {
-    if (g_activeSource.load()) return true;
-
-    // Keep a successfully initialized adapter if publishing metadata must wait
-    // for a lock. Do not repeat network initialization in that case.
-    static std::unique_ptr<EnergySource> pending;
-    if (!pending)
+  public:
+    bool ensure()
     {
-        Setup setup;
-        if (!appLockConfig(LOCK_TIMEOUT_CONFIG_MS)) return false;
-        setup = g_app.webSockData.setupData;
-        appUnlockConfig();
+        if (g_activeSource.load()) return true;
 
-        auto attempt = [&](EnergySource* candidate) {
-            std::unique_ptr<EnergySource> source(candidate);
-            LOG_INFO(TAG_APP_SERVICES, "Energy task: initializing %s", source->name());
-            if (source->init(setup, g_app.webSockData)) pending = std::move(source);
-        };
+        // Keep a successfully initialized adapter if publishing metadata must
+        // wait for a lock. Do not repeat network initialization in that case.
+        if (!pending)
+        {
+            Setup setup;
+            if (!appLockConfig(LOCK_TIMEOUT_CONFIG_MS)) return false;
+            setup = g_app.webSockData.setupData;
+            appUnlockConfig();
+
+            auto attempt = [&](EnergySource *candidate)
+            {
+                std::unique_ptr<EnergySource> source(candidate);
+                LOG_INFO(TAG_APP_SERVICES, "Energy task: initializing %s",
+                         source->name());
+                if (source->init(setup, g_app.webSockData))
+                    pending = std::move(source);
+            };
 #ifdef FRONIUS_IV
-        attempt(new FroniusHTTP());
+            attempt(new FroniusHTTP());
 #endif
 #ifdef AMIS_READER_DEV
-        if (!pending) attempt(new AmisREST());
+            if (!pending) attempt(new AmisREST());
 #endif
 #ifdef HUAWEI_MODBUS
-        if (!pending) attempt(new HuaweiModbus());
+            if (!pending) attempt(new HuaweiModbus());
 #endif
 #ifdef LOXONE_API
-        if (!pending) attempt(new LoxoneAsProvider());
+            if (!pending) attempt(new LoxoneAsProvider());
 #endif
-        if (!pending) return false;
-    }
+            if (!pending) return false;
+        }
 
-    if (!appLockData(LOCK_TIMEOUT_DATA_MS)) return false;
-    if (!appLockConfig(LOCK_TIMEOUT_CONFIG_MS))
-    {
+        if (!appLockData(LOCK_TIMEOUT_DATA_MS)) return false;
+        if (!appLockConfig(LOCK_TIMEOUT_CONFIG_MS))
+        {
+            appUnlockData();
+            return false;
+        }
+        g_app.webSockData.setupData.akku = pending->hasBattery();
+        g_app.webSockData.states.device = true;
+        g_sourceType = pending->type();
+        active = std::move(pending);
+        EnergySource *source = active.get();
+        g_activeSource.store(source);
+        appUnlockConfig();
         appUnlockData();
-        return false;
-    }
-    g_app.webSockData.setupData.akku = pending->hasBattery();
-    g_app.webSockData.states.device = true;
-    g_sourceType = pending->type();
-    EnergySource* source = pending.release();
-    g_activeSource.store(source);
-    appUnlockConfig();
-    appUnlockData();
-    LOG_INFO(TAG_APP_SERVICES, "Energy source initialized: %s", source->name());
-    return true;
-}
-
-static void markEnergyUnavailable(const char* reason)
-{
-    // Only PV surplus control depends on this measurement. The PID task must
-    // still run minimum-temperature/legionella control; GridDemandAspect
-    // enforces a zero cap if the enabled demand limit lacks fresh grid data.
-    bool demandLimitEnabled = false;
-    if (appLockData(LOCK_TIMEOUT_DATA_MS))
-    {
-        g_app.webSockData.energyState.valid = false;
-        demandLimitEnabled = g_app.webSockData.setupData.gridDemand.enabled &&
-            g_app.webSockData.setupData.gridDemand.enforceLimit;
-        appUnlockData();
-    }
-    // An enforced quarter-hour cap cannot be calculated without a grid
-    // measurement. Shut down immediately; the PID task keeps it at zero.
-    if (demandLimitEnabled) stopHeating(reason);
-    LOG_ERROR(TAG_APP_SERVICES, "Energy measurement unavailable: %s", reason);
-}
-
-// -----------------------------------------------------------------------------
-// fetchEnergy — unified: g_activeSource->read() -> energyState -> influx
-//   g_activeSource ist eine EnergySource*-Pointer (energySource.h),
-//   initialized and read exclusively by the Energy task.
-// -----------------------------------------------------------------------------
-static bool fetchEnergy()
-{
-    EnergySource* source = g_activeSource.load();
-    if (!source)
-    {
-        LOG_ERROR(TAG_APP_SERVICES, "No active energy source");
-        return false;
-    } 
-
-    LOG_DEBUG(TAG_APP_SERVICES, "Fetching energy data from %s...", source->name());
-
-    if (!source->read(g_app.webSockData))
-    {
-        markEnergyUnavailable((String(source->name()) + " read failed").c_str());
-        return false;
+        LOG_INFO(TAG_APP_SERVICES, "Energy source initialized: %s",
+                 source->name());
+        return true;
     }
 
-    // energyState wird schon vom Adapter geloggt
+    void markUnavailable(const char *reason)
+    {
+        // Only PV surplus control depends on this measurement. The PID task
+        // must still run minimum-temperature/legionella control;
+        // GridDemandAspect enforces a zero cap if the enabled demand limit
+        // lacks fresh grid data.
+        bool demandLimitEnabled = false;
+        if (appLockData(LOCK_TIMEOUT_DATA_MS))
+        {
+            g_app.webSockData.energyState.valid = false;
+            demandLimitEnabled =
+                g_app.webSockData.setupData.gridDemand.enabled &&
+                g_app.webSockData.setupData.gridDemand.enforceLimit;
+            appUnlockData();
+        }
+        // An enforced quarter-hour cap cannot be calculated without a grid
+        // measurement. Shut down immediately; the PID task keeps it at zero.
+        if (demandLimitEnabled) stopHeating(reason);
+        LOG_ERROR(TAG_APP_SERVICES, "Energy measurement unavailable: %s",
+                  reason);
+    }
+
+    // -----------------------------------------------------------------------------
+    // EnergySourceManager::fetch — read the active source and update telemetry
+    //   g_activeSource ist eine EnergySource*-Pointer (energySource.h),
+    //   initialized and read exclusively by the Energy task.
+    // -----------------------------------------------------------------------------
+    bool fetch()
+    {
+        EnergySource *source = g_activeSource.load();
+        if (!source)
+        {
+            LOG_ERROR(TAG_APP_SERVICES, "No active energy source");
+            return false;
+        }
+
+        LOG_DEBUG(TAG_APP_SERVICES, "Fetching energy data from %s...",
+                  source->name());
+
+        if (!source->read(g_app.webSockData))
+        {
+            markUnavailable((String(source->name()) + " read failed").c_str());
+            return false;
+        }
+
+        // energyState wird schon vom Adapter geloggt
 
 #ifdef FEATURE_INFLUX
-    influx_write(g_app.webSockData);
+        influx_write(g_app.webSockData);
 #endif
 
-    return true;
-}
+        return true;
+    }
+
+    void registerEarly()
+    {
+#ifdef LOXONE_API
+        if (g_activeSource.load() || WiFi.status() != WL_CONNECTED) return;
+        const uint32_t now = millis();
+        if (attempted && uint32_t(now - lastAttempt) < 5000) return;
+        attempted = true;
+        lastAttempt = now;
+        ensure();
+#endif
+    }
+
+  private:
+    std::unique_ptr<EnergySource> pending;
+    std::unique_ptr<EnergySource> active;
+    bool attempted = false;
+    uint32_t lastAttempt = 0;
+};
+
+static EnergySourceManager energySources;
 
 // -----------------------------------------------------------------------------
 // refreshEnergyDisplay – TFT refresh (TFT mutex + DATA domain)
@@ -587,18 +589,7 @@ static PROGNOSE weatherSnapshot() { return PROGNOSE{}; }
 // =============================================================================
 void serviceEnergySourceRegistration()
 {
-#ifdef LOXONE_API
-    // MQTT messages may arrive while energy polling is paused for the night.
-    // Register the source so the clock task can subscribe before they arrive.
-    if (g_activeSource.load() || WiFi.status() != WL_CONNECTED) return;
-    static bool attempted = false;
-    static uint32_t lastAttempt = 0;
-    const uint32_t now = millis();
-    if (attempted && uint32_t(now - lastAttempt) < 5000) return;
-    attempted = true;
-    lastAttempt = now;
-    ensureEnergySource();
-#endif
+    energySources.registerEarly();
 }
 
 void serviceEnergy()
@@ -625,12 +616,12 @@ void serviceEnergy()
         return;
     }
 
-    if (!ensureEnergySource())
+    if (!energySources.ensure())
     {
-        markEnergyUnavailable("Energy source initialization pending");
+        energySources.markUnavailable("Energy source initialization pending");
         return;
     }
-    fetchEnergy();
+    energySources.fetch();
 
     refreshEnergyDisplay();
 } 

@@ -3,7 +3,6 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <freertos/semphr.h>
-#include <atomic>
 #include "app_tasks.h"
 #include "app_state.h"
 
@@ -37,13 +36,6 @@ static CALLBACK_SET_SETUP_CHANGED g_setSetupChangedCallback = nullptr;
 // extern SemaphoreHandle_t g_ajaxMutex;
 // extern SemaphoreHandle_t g_shellyMutex;
 
-static TaskHandle_t g_shellyTaskHandle = nullptr;
-bool g_shellyScanRunning{false};
-static std::atomic<bool> g_shellyScanDone{false};
-
-/* letzter Snapshot des Shelly-Scans */
-static char g_shellyJsonCache[SHELLY_JSON_BUFFER_LEN] = {0};
-
 /* ---------- private helpers ---------- */
 
 static bool ajaxCalls_lock(SemaphoreHandle_t mutex, TickType_t timeoutTicks);
@@ -56,10 +48,27 @@ static void returnFromStoreSetup(bool inputCorrect,
 
 static void safeCopy(char *dest, size_t destSize, const char *src);
 
-static void shellyScanTask(void *parameter);
-
 static void fillShellyJsonObj(const ALL_SHELLY_DEVICES &result, JsonArray &array);
 static void fillShellyJsonObjWithErrorMsg(const ALL_SHELLY_DEVICES &result, JsonArray &array);
+
+class ShellyScanner {
+public:
+    bool trigger();
+    void respond(AsyncWebServerRequest *request);
+
+private:
+    void finish(const String &json);
+    void scan();
+    static void scanTask(void *parameter) {
+        static_cast<ShellyScanner*>(parameter)->scan();
+    }
+
+    TaskHandle_t taskHandle = nullptr;
+    bool running = false; // Protected by g_shellyMutex.
+    char jsonCache[SHELLY_JSON_BUFFER_LEN]{};
+};
+
+static ShellyScanner shellyScanner;
 
 /* ---------- init ---------- */
 
@@ -112,12 +121,11 @@ static void ajaxCalls_unlock(SemaphoreHandle_t mutex)
     dest[destSize - 1] = '\0';
 }
 
-static void shellyScanFinish(const String &json)
+void ShellyScanner::finish(const String &json)
 {
-    safeCopy(g_shellyJsonCache, sizeof(g_shellyJsonCache), json.c_str());
-    g_shellyScanRunning = false;
-    g_shellyScanDone = true;
-    g_shellyTaskHandle = nullptr;
+    safeCopy(jsonCache, sizeof(jsonCache), json.c_str());
+    running = false;
+    taskHandle = nullptr;
 }
 
 static void fillShellyJsonObj(const ALL_SHELLY_DEVICES &result, JsonArray &array)
@@ -148,7 +156,7 @@ static void fillShellyJsonObjWithErrorMsg(const ALL_SHELLY_DEVICES &result, Json
 
 /* ---------- shelly scan ---------- */
 
-bool ajaxCalls_triggerShellyScan(void)
+bool ShellyScanner::trigger()
 {
     if (!ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
     {
@@ -156,33 +164,32 @@ bool ajaxCalls_triggerShellyScan(void)
         return false; 
     }
 
-    if (g_shellyScanRunning)
+    if (running)
     {
         ajaxCalls_unlock(g_shellyMutex);
         LOG_INFO(TAG_AJAX, "ajaxCalls_triggerShellyScan - scan already running");
         return false;
     }
 
-    g_shellyScanRunning = true;
-    g_shellyScanDone = false;
+    running = true;
 
     bool created =
         xTaskCreatePinnedToCore(
-            shellyScanTask,
+            &ShellyScanner::scanTask,
             "shellyScanTask",
             8192,
-            nullptr,
+            this,
             1,
-            &g_shellyTaskHandle,
+            &taskHandle,
             tskNO_AFFINITY) == pdPASS;
 
     if (!created)
     {
-        g_shellyScanRunning = false;
-        strncpy(g_shellyJsonCache,
+        running = false;
+        strncpy(jsonCache,
                 "{\"done\":0,\"error\":\"cannot create shelly task\",\"DATA\":[]}",
-                sizeof(g_shellyJsonCache) - 1);
-        g_shellyJsonCache[sizeof(g_shellyJsonCache) - 1] = '\0';
+                sizeof(jsonCache) - 1);
+        jsonCache[sizeof(jsonCache) - 1] = '\0';
         LOG_ERROR(TAG_AJAX, "ajaxCalls_triggerShellyScan - task creation failed");
     }
 
@@ -190,9 +197,8 @@ bool ajaxCalls_triggerShellyScan(void)
     return created;
 }
 
-static void shellyScanTask(void *parameter)
+void ShellyScanner::scan()
 {
-    (void)parameter;
 
     JsonDocument doc;
     JsonArray array = doc["DATA"].to<JsonArray>();
@@ -212,7 +218,7 @@ static void shellyScanTask(void *parameter)
 
         if (ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
         {
-            shellyScanFinish(response);
+            finish(response);
             ajaxCalls_unlock(g_shellyMutex);
         }
 
@@ -237,7 +243,7 @@ static void shellyScanTask(void *parameter)
 
         if (ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
         {
-            shellyScanFinish(response);
+            finish(response);
             ajaxCalls_unlock(g_shellyMutex);
         }
 
@@ -287,7 +293,7 @@ static void shellyScanTask(void *parameter)
 
     if (ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
     {
-        shellyScanFinish(response);
+        finish(response);
         ajaxCalls_unlock(g_shellyMutex);
     }
 
@@ -295,7 +301,7 @@ static void shellyScanTask(void *parameter)
     vTaskDelete(nullptr);
 }
 
-void ajaxCalls_handleBuildAndGetShelly(AsyncWebServerRequest *request)
+void ShellyScanner::respond(AsyncWebServerRequest *request)
 {
     char response[SHELLY_JSON_BUFFER_LEN];
 
@@ -305,9 +311,9 @@ void ajaxCalls_handleBuildAndGetShelly(AsyncWebServerRequest *request)
         return;
     }
 
-    safeCopy(response, sizeof(response), g_shellyJsonCache);
+    safeCopy(response, sizeof(response), jsonCache);
 
-    if (g_shellyScanRunning)
+    if (running)
     {
         ajaxCalls_unlock(g_shellyMutex);
         request->send(200, "application/json",
@@ -317,6 +323,12 @@ void ajaxCalls_handleBuildAndGetShelly(AsyncWebServerRequest *request)
 
     ajaxCalls_unlock(g_shellyMutex);
     request->send(200, "application/json", response);
+}
+
+bool ajaxCalls_triggerShellyScan(void) { return shellyScanner.trigger(); }
+void ajaxCalls_handleBuildAndGetShelly(AsyncWebServerRequest *request)
+{
+    shellyScanner.respond(request);
 }
 
 void ajaxCalls_handleGetFullSetup(AsyncWebServerRequest *request)

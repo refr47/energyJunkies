@@ -26,27 +26,41 @@
 http://10.0.0.31/rpc/Switch.Set?id=0&on=false
 
 */
-static WiFiUDP udp;
+class ShellyRpcClient {
+public:
+    void init(SHELLY_OBJ *shellyObj);
+    bool reset(unsigned int sIndex);
+    bool switchOnOff(bool on, unsigned int ind);
+    bool getStatus(unsigned int sIndex);
+    bool listAllDevices(ALL_SHELLY_DEVICES *allDevices, char *ipRange, unsigned upperLimit);
 
-static char packetBuffer[RECEIVE_BUFFER_LEN]; // Buffer for incoming packets
-static DynamicJsonDocument doc(RECEIVE_BUFFER_LEN);
-static unsigned int shellyIndex = 0;
-static bool doListen = false;
-static unsigned int counter = 0;
-static int packetSize = 0;
-static SemaphoreHandle_t package_received_semaphore = NULL;
-static SemaphoreHandle_t doListenSemaphore = NULL;
-static SHELLY_OBJ *pShellyObjArray = NULL;
-static ERROR_CONTAINER errorContainer;
-static unsigned int MAX_COUNTER = MAX_UDP_TASKS;
+private:
+    bool sendWithParm(const char *method, JsonObject &params);
+    bool sendWithoutParm(const char *method);
+    bool setListenFlag();
+    bool clearListenFlag();
+    void listen();
+    static void listenTask(void *parameter) {
+        static_cast<ShellyRpcClient*>(parameter)->listen();
+    }
 
-static bool sendShellyCommandWithParm(const char *method, JsonObject &params);
-static bool sendShellyCommandWithOutParm(const char *method);
-static void taskListenForShellyCommand(void *pvParameters);
-static bool setListenFlag();
-static bool clearListenFlag();
+    WiFiUDP udp;
+    char packetBuffer[RECEIVE_BUFFER_LEN]{};
+    DynamicJsonDocument doc{RECEIVE_BUFFER_LEN};
+    unsigned int shellyIndex = 0;
+    bool doListen = false;
+    unsigned int counter = 0;
+    int packetSize = 0;
+    SemaphoreHandle_t package_received_semaphore = nullptr;
+    SemaphoreHandle_t doListenSemaphore = nullptr;
+    SHELLY_OBJ *pShellyObjArray = nullptr;
+    ERROR_CONTAINER errorContainer{};
+    unsigned int MAX_COUNTER = MAX_UDP_TASKS;
+};
 
-void shelly_init(SHELLY_OBJ *shellyObj)
+static ShellyRpcClient shellyClient;
+
+void ShellyRpcClient::init(SHELLY_OBJ *shellyObj)
 {
     pShellyObjArray = shellyObj;
     shellyObj[TROCKNER_shellyIndex].id = TROCKNER_SHELLY_ID;
@@ -74,8 +88,8 @@ void shelly_init(SHELLY_OBJ *shellyObj)
     udp.begin(UDP_SHELLY_DEFAULT_PORT);
     vTaskDelay(pdMS_TO_TICKS(2000));
 
-    if (xTaskCreatePinnedToCore(&taskListenForShellyCommand, "UDPResponseHandler",
-                                     STACK_SIZE_FOR_UDP_TASK, NULL, 1, NULL, USE_CORE_FOR_UDP_TASK) != pdPASS)
+    if (xTaskCreatePinnedToCore(&ShellyRpcClient::listenTask, "UDPResponseHandler",
+                                     STACK_SIZE_FOR_UDP_TASK, this, 1, NULL, USE_CORE_FOR_UDP_TASK) != pdPASS)
     {
         LOG_ERROR(TAG_SHELLY, "Failed to create UDPResponseHandler task — retry not possible in init");
     }
@@ -85,12 +99,12 @@ void shelly_init(SHELLY_OBJ *shellyObj)
     }
 }
 
-bool shelly_resetShelly(unsigned int sIndex)
+bool ShellyRpcClient::reset(unsigned int sIndex)
 {
     shellyIndex = sIndex;
     LOG_INFO(TAG_SHELLY, "shelly::resetShelly::\n");
     pShellyObjArray[shellyIndex].received == false;
-    sendShellyCommandWithOutParm(SHELLY_RESET_METHOD);
+    sendWithoutParm(SHELLY_RESET_METHOD);
     LOG_INFO(TAG_SHELLY, "shelly::resetShelly - after sending, index: %d, retVal: %x\n", shellyIndex, pShellyObjArray[shellyIndex].received);
     if (!pShellyObjArray[shellyIndex].received)
     {
@@ -99,7 +113,7 @@ bool shelly_resetShelly(unsigned int sIndex)
     return pShellyObjArray[shellyIndex].received == true;
 }
 
-bool shelly_switchOnOff(bool on, unsigned int ind)
+bool ShellyRpcClient::switchOnOff(bool on, unsigned int ind)
 {
 
     shellyIndex = ind;
@@ -122,7 +136,7 @@ bool shelly_switchOnOff(bool on, unsigned int ind)
     }
 
     pShellyObjArray[shellyIndex].received == false;
-    sendShellyCommandWithParm(SHELLY_SWITCH_METHOD, params);
+    sendWithParm(SHELLY_SWITCH_METHOD, params);
     LOG_INFO(TAG_SHELLY, "shelly::switchOnOff - after sending, index: %d, retVal: %x, doListen: %x\n", shellyIndex, pShellyObjArray[shellyIndex].received, doListen);
 
     // delay(TIME_TO_WAIT_FOR_UDP_RESPONSE);
@@ -133,7 +147,7 @@ bool shelly_switchOnOff(bool on, unsigned int ind)
     return pShellyObjArray[shellyIndex].received == true;
 }
 
-bool shelly_getStatus(unsigned int sIndex)
+bool ShellyRpcClient::getStatus(unsigned int sIndex)
 {
     shellyIndex = sIndex;
     if (pShellyObjArray[shellyIndex].sent && pShellyObjArray[shellyIndex].received == false)
@@ -143,7 +157,7 @@ bool shelly_getStatus(unsigned int sIndex)
     }
 
     pShellyObjArray[shellyIndex].received == false;
-    sendShellyCommandWithOutParm(SHELLY_STATUS_METHOD);
+    sendWithoutParm(SHELLY_STATUS_METHOD);
     LOG_INFO(TAG_SHELLY, "shelly::getStatus - after sending, index: %d, retVal: %x\n", shellyIndex, pShellyObjArray[shellyIndex].received);
     if (!pShellyObjArray[shellyIndex].received)
     {
@@ -153,7 +167,7 @@ bool shelly_getStatus(unsigned int sIndex)
 }
 
 /* private methodes*/
-static bool setListenFlag()
+bool ShellyRpcClient::setListenFlag()
 {
 
     if (xSemaphoreTake(doListenSemaphore, (TickType_t)100) == pdTRUE)
@@ -167,7 +181,7 @@ static bool setListenFlag()
     return false;
 }
 
-static bool clearListenFlag()
+bool ShellyRpcClient::clearListenFlag()
 {
     if (xSemaphoreTake(doListenSemaphore, (TickType_t)100) == pdTRUE)
     {
@@ -179,7 +193,7 @@ static bool clearListenFlag()
     return false;
 }
 
-static bool sendShellyCommandWithParm(const char *method, JsonObject &params)
+bool ShellyRpcClient::sendWithParm(const char *method, JsonObject &params)
 {
     // Prepare the JSON payload
     DynamicJsonDocument doc(256);
@@ -211,7 +225,7 @@ static bool sendShellyCommandWithParm(const char *method, JsonObject &params)
     pShellyObjArray[shellyIndex].sent = false;
     return true;
 }
-static bool sendShellyCommandWithOutParm(const char *method)
+bool ShellyRpcClient::sendWithoutParm(const char *method)
 {
     // Prepare the JSON payload
     DynamicJsonDocument doc(256);
@@ -242,7 +256,7 @@ static bool sendShellyCommandWithOutParm(const char *method)
     return true;
 }
 
-static void taskListenForShellyCommand(void *pvParameters)
+void ShellyRpcClient::listen()
 {
     while (1)
     {
@@ -360,7 +374,7 @@ static void taskListenForShellyCommand(void *pvParameters)
     }
 }
 
-bool shelly_listAllDevices(ALL_SHELLY_DEVICES *allDevices, char *ipRange, unsigned upperLimit)
+bool ShellyRpcClient::listAllDevices(ALL_SHELLY_DEVICES *allDevices, char *ipRange, unsigned upperLimit)
 {
     shellyIndex = 0;
     LOG_INFO(TAG_SHELLY, "shelly::listAllDevices\n");
@@ -377,7 +391,7 @@ bool shelly_listAllDevices(ALL_SHELLY_DEVICES *allDevices, char *ipRange, unsign
         pShellyObjArray[shellyIndex].errorContainer = NULL;
 
         pShellyObjArray[shellyIndex].id = i;
-        sendShellyCommandWithOutParm(SHELLY_GET_CONFIG);
+        sendWithoutParm(SHELLY_GET_CONFIG);
         allDevices[i].errorContainer = NULL;
         allDevices[i].shellyDevice = NULL;
         allDevices[i].valid = true;
@@ -456,4 +470,12 @@ else
 }
 
 */
+void shelly_init(SHELLY_OBJ *devices) { shellyClient.init(devices); }
+bool shelly_resetShelly(unsigned int index) { return shellyClient.reset(index); }
+bool shelly_switchOnOff(bool on, unsigned int index) { return shellyClient.switchOnOff(on, index); }
+bool shelly_getStatus(unsigned int index) { return shellyClient.getStatus(index); }
+bool shelly_listAllDevices(ALL_SHELLY_DEVICES *devices, char *range, unsigned limit)
+{
+    return shellyClient.listAllDevices(devices, range, limit);
+}
 #endif

@@ -72,36 +72,44 @@
 // Prototypes
 // ──────────────────────────────────────────────────────────────────────────
 
-void onEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventType type,
-             void *arg, uint8_t *data, size_t len);
-void handleWebSocketMessage(void *arg, uint8_t *data, size_t len);
+class WebSocketPublisher {
+public:
+    AsyncWebSocket *init(CALLBACK_GET_DATA getData);
+    void notify();
+    void cleanup() { ws.cleanupClients(); }
 
-// ──────────────────────────────────────────────────────────────────────────
-// Statische Shared Resources — alle mit Mutex-geschütztem Zugriff
-// ──────────────────────────────────────────────────────────────────────────
+private:
+    AsyncWebSocket::SendStatus sendPacket(const char *name, const String &packet);
+    void handleMessage(void *arg, uint8_t *data, size_t len);
+    void onEvent(AsyncWebSocketClient *client, AwsEventType type,
+                 void *arg, uint8_t *data, size_t len);
+    static void eventCallback(AsyncWebSocket *server, AsyncWebSocketClient *client,
+                              AwsEventType type, void *arg, uint8_t *data, size_t len);
 
-static AsyncWebSocket ws("/ws");
+    AsyncWebSocket ws{"/ws"};
 #ifdef FEATURE_MQTT
-static std::atomic<bool> s_mqttSnapshotNeeded{true};
-static uint32_t s_lastMqttSequence = 0;
-static unsigned s_lastMqttCount = 0;
+    std::atomic<bool> mqttSnapshotNeeded{true};
+    uint32_t lastMqttSequence = 0;
+    unsigned lastMqttCount = 0;
 #endif
+    CALLBACK_GET_DATA webSockData = nullptr;
+};
 
-// Callback — nur in Init-Phase gesetzt, danach nur gelesen.
-// Zugriff über lokale Variable zum Schutz gegen Write-races.
-static WEBSOCK_DATA &(*s_webSockData)(void) = nullptr;
+static WebSocketPublisher publisher;
 
 // g_jsonMutex wird zentral in appSyncInit() erstellt.
-AsyncWebSocket *webSockets_init(CALLBACK_GET_DATA getData)
+AsyncWebSocket *WebSocketPublisher::init(CALLBACK_GET_DATA getData)
 {
     // (Mutexes werden zentral in appSyncInit() erstellt → kein lokaler Aufruf mehr)
 
-    // Callback-Pointer atomar setzen (nach Mutex-Init)
-    s_webSockData = getData;
+    // Registered during initialization, before WebSocket events are handled.
+    webSockData = getData;
 
-    ws.onEvent(onEvent);
+    ws.onEvent(eventCallback);
     return &ws;
 }
+
+AsyncWebSocket *webSockets_init(CALLBACK_GET_DATA getData) { return publisher.init(getData); }
 
 // ──────────────────────────────────────────────────────────────────────────
 // JSON Builder Helpers (isolated per data domain)
@@ -403,7 +411,7 @@ static bool serializePacket(JsonDocument &doc, String &packet, const char *name)
     return true;
 }
 
-static AsyncWebSocket::SendStatus sendPacket(const char *name, const String &packet)
+AsyncWebSocket::SendStatus WebSocketPublisher::sendPacket(const char *name, const String &packet)
 {
     const auto status = ws.textAll(packet);
     LOG_INFO(TAG_WEB_SOCKETS, "WebSocket %s: status=%d bytes=%u clients=%u heap=%u",
@@ -418,7 +426,7 @@ static AsyncWebSocket::SendStatus sendPacket(const char *name, const String &pac
 
 void cleanupClients()
 {
-    ws.cleanupClients();
+    publisher.cleanup();
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -427,7 +435,7 @@ void cleanupClients()
 // ──────────────────────────────────────────────────────────────────────────
 
 
-void notifyClients()
+void WebSocketPublisher::notify()
 {
     if (ws.count() == 0) return;
 
@@ -436,11 +444,11 @@ void notifyClients()
         LOG_ERROR(TAG_WEB_SOCKETS, "Failed to acquire data lock for websock data");
         return;
     }
-    if (!s_webSockData) {
+    if (!webSockData) {
         appUnlockData();
         return;
     }
-    data = s_webSockData();
+    data = webSockData();
     appUnlockData();
 
     if (!xSemaphoreTake(g_jsonMutex, pdMS_TO_TICKS(100))) {
@@ -479,17 +487,17 @@ void notifyClients()
         MqttActivitySnapshot snapshot{};
         mqttActivity_snapshot(snapshot);
         const uint32_t sequence = snapshot.count ? snapshot.events[0].sequence : 0;
-        const bool changed = sequence != s_lastMqttSequence || snapshot.count != s_lastMqttCount;
-        const bool snapshotNeeded = s_mqttSnapshotNeeded.exchange(false);
+        const bool changed = sequence != lastMqttSequence || snapshot.count != lastMqttCount;
+        const bool snapshotNeeded = mqttSnapshotNeeded.exchange(false);
         if (changed || snapshotNeeded) {
             JsonDocument mqttDoc;
             buildMqttActivity(mqttDoc["live"].to<JsonObject>(), data, snapshot);
             packet = "";
             if (serializePacket(mqttDoc, packet, "mqtt") &&
                 sendPacket("mqtt", packet) != AsyncWebSocket::DISCARDED) {
-                s_lastMqttSequence = sequence;
-                s_lastMqttCount = snapshot.count;
-            } else s_mqttSnapshotNeeded.store(true);
+                lastMqttSequence = sequence;
+                lastMqttCount = snapshot.count;
+            } else mqttSnapshotNeeded.store(true);
         }
     }
 #endif
@@ -506,11 +514,13 @@ void notifyClients()
     xSemaphoreGive(g_jsonMutex);
 }
 
+void notifyClients() { publisher.notify(); }
+
 // ──────────────────────────────────────────────────────────────────────────
 // handleWebSocketMessage() — vom AsyncWebSocket-Event-Thread angerufen
 // ──────────────────────────────────────────────────────────────────────────
 
-void handleWebSocketMessage(void *arg, uint8_t *data, size_t len)
+void WebSocketPublisher::handleMessage(void *arg, uint8_t *data, size_t len)
 {
     AwsFrameInfo *info = (AwsFrameInfo *)arg;
 
@@ -522,7 +532,7 @@ void handleWebSocketMessage(void *arg, uint8_t *data, size_t len)
 
         // Antwort an ALLE Clients senden (broadcast) — thread-sicher durch
         // notifyClients() Implementation
-        notifyClients();
+        notify();
     }
 }
 
@@ -533,14 +543,21 @@ void handleWebSocketMessage(void *arg, uint8_t *data, size_t len)
 // WS_EVT_DATA triggert notifyClients(), was thread-safe ist.
 // ──────────────────────────────────────────────────────────────────────────
 
-void onEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventType type,
+void WebSocketPublisher::eventCallback(AsyncWebSocket *server, AsyncWebSocketClient *client,
+             AwsEventType type, void *arg, uint8_t *data, size_t len)
+{
+    (void)server;
+    publisher.onEvent(client, type, arg, data, len);
+}
+
+void WebSocketPublisher::onEvent(AsyncWebSocketClient *client, AwsEventType type,
              void *arg, uint8_t *data, size_t len)
 {
     switch (type)
     {
     case WS_EVT_CONNECT:
 #ifdef FEATURE_MQTT
-        s_mqttSnapshotNeeded.store(true);
+        mqttSnapshotNeeded.store(true);
 #endif
         LOG_INFO(TAG_WEB_SOCKETS,"WebSocket client #%u connected from %s (heap=%u)",
                  client->id(), client->remoteIP().toString().c_str(),
@@ -554,7 +571,7 @@ void onEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventType 
 
     case WS_EVT_DATA:
         // Daten verarbeiten — thread-safe durch notifyClients Mutex
-        handleWebSocketMessage(arg, data, len);
+        handleMessage(arg, data, len);
         break;
 
     case WS_EVT_ERROR:

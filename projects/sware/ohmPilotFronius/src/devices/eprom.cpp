@@ -25,54 +25,69 @@
 
 // https://randomnerdtutorials.com/esp32-save-data-permanently-preferences/#example2
 
-static Preferences preferences;
+// Preferences is shared by the namespaces below, so all NVS access uses one lock.
+class NvsStore {
+public:
+    bool stammDataUpdate();
+    void stammDataUpdateReset();
+    uint32_t setupRevision() const;
+    int64_t legionellaSuccess();
+    bool storeLegionellaSuccess(int64_t epochSeconds);
+    bool storeSetup(Setup &setup, uint32_t *savedRevision);
+    bool getSetup(Setup &setup, uint32_t *revision);
+    void isInit();
+    void storeShelly(ALL_SHELLY_DEVICES *allDevices, unsigned upperLimit);
+    void clearLifeData();
+    void getLifeData(LIFE_DATA &data);
 
-// -------------------------------------------------------------------
-// THREAD-SAFETY: atomic statt freiem bool (ESP32 dual-core Data-Race!)
-// -------------------------------------------------------------------
-static std::mutex s_epromMutex;
-static std::atomic<bool> s_stammDataUpdateWatch{false};
+private:
+    Preferences preferences;
+    std::mutex mutex;
+    std::atomic<bool> updateWatch{false};
+    std::atomic<uint32_t> revision{0};
+};
 
-bool eprom_stammDataUpdate()
+static NvsStore nvs;
+
+bool NvsStore::stammDataUpdate()
 {
-    return s_stammDataUpdateWatch.load();
+    return updateWatch.load();
 }
-void eprom_stammDataUpdateReset()
+void NvsStore::stammDataUpdateReset()
 {
-    s_stammDataUpdateWatch.store(false);
+    updateWatch.store(false);
 }
 
-static std::atomic<uint32_t> setupRevision{0};
-uint32_t eprom_setupRevision() { return setupRevision.load(); }
+uint32_t NvsStore::setupRevision() const { return revision.load(); }
 
-int64_t eprom_legionellaSuccess()
+int64_t NvsStore::legionellaSuccess()
 {
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
     if (!preferences.begin(SETUP_CREDENTIALS, true)) return 0;
     const int64_t value = preferences.getLong64("legio_ok", 0);
     preferences.end();
     return value;
 }
 
-bool eprom_storeLegionellaSuccess(int64_t epochSeconds)
+bool NvsStore::storeLegionellaSuccess(int64_t epochSeconds)
 {
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
     if (!preferences.begin(SETUP_CREDENTIALS, false)) return false;
     const bool ok = preferences.putLong64("legio_ok", epochSeconds) == sizeof(int64_t);
     preferences.end();
     return ok;
 }
 
-bool eprom_storeSetup(Setup &setup, uint32_t *savedRevision)
+bool NvsStore::storeSetup(Setup &setup, uint32_t *savedRevision)
 {
     JsonDocument doc;
     if (!validateSetup(setup, doc.to<JsonArray>()) || doc.overflowed()) return false;
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
     doc.clear();
     doc["schema"] = 2;
-    uint32_t revision = setupRevision.load() + 1;
-    if (!revision) revision = 1;
-    doc["revision"] = revision;
+    uint32_t nextRevision = revision.load() + 1;
+    if (!nextRevision) nextRevision = 1;
+    doc["revision"] = nextRevision;
     JsonObject fields = doc["settings"].to<JsonObject>();
     for (size_t i = 0; i < setupFieldsCount; ++i) setupFields[i]->serialize(setup, fields);
     if (doc.overflowed()) return false;
@@ -88,24 +103,24 @@ bool eprom_storeSetup(Setup &setup, uint32_t *savedRevision)
         && memcmp(payload.c_str(), verify.get(), bytes) == 0;
     preferences.end();
     if (ok) {
-        setupRevision.store(revision);
-        if (savedRevision) *savedRevision = revision;
-        s_stammDataUpdateWatch.store(true);
+        revision.store(nextRevision);
+        if (savedRevision) *savedRevision = nextRevision;
+        updateWatch.store(true);
     }
     return ok;
 }
 
-void eprom_isInit()
+void NvsStore::isInit()
 {
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
     if (preferences.begin(SETUP_CREDENTIALS, true)) preferences.end();
 }
 
-bool eprom_getSetup(Setup &setup, uint32_t *revision)
+bool NvsStore::getSetup(Setup &setup, uint32_t *savedRevision)
 {
     setupDefaults(setup);
-    if (revision) *revision = 0;
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    if (savedRevision) *savedRevision = 0;
+    std::lock_guard<std::mutex> lock(mutex);
     if (!preferences.begin(SETUP_CREDENTIALS, true)) return false;
     const size_t size = preferences.getBytesLength("setup_v2");
     if (size) {
@@ -148,8 +163,8 @@ bool eprom_getSetup(Setup &setup, uint32_t *revision)
         if (!applySetupPatch(candidate, fields, errors.to<JsonArray>()) || errors.overflowed()) return false;
         setup = candidate;
         const uint32_t loadedRevision = doc["revision"];
-        setupRevision.store(loadedRevision);
-        if (revision) *revision = loadedRevision;
+        revision.store(loadedRevision);
+        if (savedRevision) *savedRevision = loadedRevision;
         return true;
     }
     LegacySetupV1 old{};
@@ -188,8 +203,8 @@ bool eprom_getSetup(Setup &setup, uint32_t *revision)
     JsonDocument errors;
     if (!validateSetup(candidate, errors.to<JsonArray>()) || errors.overflowed()) return false;
     setup = candidate;
-    setupRevision.store(1);
-    if (revision) *revision = 1;
+    revision.store(1);
+    if (savedRevision) *savedRevision = 1;
     // Migration is non-destructive; next successful save writes schema 2.
     return true;
 }
@@ -238,11 +253,11 @@ void eprom_initDefaults()
 
 /* *************************** SHELLY */
 
-void eprom_store_shelly(ALL_SHELLY_DEVICES *allDevices, unsigned upperLimit)
+void NvsStore::storeShelly(ALL_SHELLY_DEVICES *allDevices, unsigned upperLimit)
 {
     LOG_INFO(TAG_EPPROM,"eprom::eprom_store_shelly\n");
 
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
 
     preferences.begin(SHELLY_EPROM, false);
 
@@ -293,9 +308,9 @@ void eprom_store_shelly(ALL_SHELLY_DEVICES *allDevices, unsigned upperLimit)
 
 /* *********************************  life data*/
 
-void eprom_clearLifeData()
+void NvsStore::clearLifeData()
 {
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
 
     preferences.begin(_LIFE_DATA, false);
     preferences.clear();
@@ -305,12 +320,24 @@ void eprom_clearLifeData()
     preferences.end();
 }
 
-void eprom_getLifeData(LIFE_DATA &data)
+void NvsStore::getLifeData(LIFE_DATA &data)
 {
-    std::lock_guard<std::mutex> lock(s_epromMutex);
+    std::lock_guard<std::mutex> lock(mutex);
 
     preferences.begin(_LIFE_DATA, true); // READ-ONLY
     data.heatingLastTime = preferences.getULong64(_TEMP_LIMIT_REACHED);
     data.tempLimitReached = preferences.getULong64(_HEATING_SWITCHED_ON_LAST_TIME);
     preferences.end();
 }
+
+bool eprom_stammDataUpdate() { return nvs.stammDataUpdate(); }
+void eprom_stammDataUpdateReset() { nvs.stammDataUpdateReset(); }
+uint32_t eprom_setupRevision() { return nvs.setupRevision(); }
+int64_t eprom_legionellaSuccess() { return nvs.legionellaSuccess(); }
+bool eprom_storeLegionellaSuccess(int64_t epochSeconds) { return nvs.storeLegionellaSuccess(epochSeconds); }
+bool eprom_storeSetup(Setup &setup, uint32_t *savedRevision) { return nvs.storeSetup(setup, savedRevision); }
+bool eprom_getSetup(Setup &setup, uint32_t *revision) { return nvs.getSetup(setup, revision); }
+void eprom_isInit() { nvs.isInit(); }
+void eprom_store_shelly(ALL_SHELLY_DEVICES *devices, unsigned limit) { nvs.storeShelly(devices, limit); }
+void eprom_clearLifeData() { nvs.clearLifeData(); }
+void eprom_getLifeData(LIFE_DATA &data) { nvs.getLifeData(data); }
