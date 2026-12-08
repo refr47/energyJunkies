@@ -167,7 +167,10 @@ static void buildGridLoads(JsonObject live, const GridLoadsState &state)
         row["fresh"] = s.fresh;
         row["on"] = s.on;
         row["available"] = s.available;
-        row["actualW"] = s.fresh ? s.actualW : 0;
+        // EVU loads have no individual watt measurement. Keep the configured
+        // estimate separate instead of reporting a misleading measured 0 W.
+        if (config[i].control == GridLoadControl::EvuBlock) row["actualW"] = nullptr;
+        else row["actualW"] = s.fresh ? s.actualW : 0;
         row["pending"] = s.pending;
         row["shedByUs"] = s.shedByUs;
         if (config[i].control == GridLoadControl::EvuBlock) {

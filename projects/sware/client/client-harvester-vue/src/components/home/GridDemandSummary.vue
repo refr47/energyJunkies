@@ -19,7 +19,8 @@
         <span>{{ load.name }} <span v-if="load.control === 'evuBlock' && load.commandPending">· Signal ausstehend</span><span v-else-if="load.pending">· schaltet</span><span v-else-if="load.shedByUs">· reduziert</span></span>
         <span v-if="load.control === 'evuBlock'">
           {{ load.blockRequested ? `EVU-Sperre angefordert${load.blockRemainingSeconds ? ` · noch ${Math.ceil(load.blockRemainingSeconds / 60)} min` : ''}` : 'keine EVU-Sperre angefordert' }}
-          · WP {{ load.fresh ? (load.on ? 'läuft' : 'steht') : 'Status unbekannt' }}
+          · {{ load.fresh ? (load.on ? 'läuft' : 'steht') : 'Laufstatus unbekannt' }}
+          · Nennwert {{ watts(load.nominalW) }}
         </span>
         <span v-else>{{ load.fresh ? `${load.on ? 'Ein' : 'Aus'} · ${load.actualW} W${load.available ? '' : ' · nicht schaltbar'}` : 'Status unbekannt' }}</span>
       </div>
