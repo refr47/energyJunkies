@@ -1,6 +1,12 @@
 # Content
 
-Es soll ein Produkt (HW, SW) geschaffen werden, welches analog dem [Ohmpilot von Fronius](https://www.fronius.com/de/solarenergie/installateure-partner/technische-daten/alle-produkte/l%C3%B6sungen/fronius-w%C3%A4rmel%C3%B6sung/fronius-ohmpilot/fronius-ohmpilot) funktioniert. Damit soll überschüssiger PV-Strom hausintern verbraucht werden (z.B. Warmwasseraufbereitung). Als Steuerzentrale wird ein uController - [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) - herangezogen. Dieser ESP ist mit WLAN und Bluetooth ausgestattet. Als ReferenzWR werden Fronius-WR herangezogen, wobei hier der Modbuszugang freizuschalten ist. 
+Es soll ein Produkt (HW, SW) geschaffen werden, welches als Überstromregler einen Teil des Energiemangements übernimmt. Damit soll überschüssiger PV-Strom hausintern verbraucht werden (z.B. Warmwasseraufbereitung, Verbrauchsüberwachung (neue Netzentgeltregelung), Ab-/Einschalten von Großverbrauchern, Berücksichtigung der Wetterprognosen, Visualisierung, Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku) usw.  Als Steuerzentrale wird ein uController - [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) - herangezogen. Dieser ESP ist mit WLAN und Bluetooth ausgestattet. Als Energiequellen stehen einstellbar zur Verfüung:
+- AMIS-Reader
+- Fronius Solar WEB API
+- Huawei
+- MQTT (z.B. Loxone mit MQTT-Anbindung)
+
+  
 
 ## Installation /InBetriebnahme / Fehler
 Unter [https://github.com/htlWels/energyJunkies/blob/main/projects/sware/ohmPilotFronius/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
