@@ -1,0 +1,107 @@
+\doxysection{include/\+energy\+Polling.h File Reference}
+\hypertarget{energyPolling_8h}{}\label{energyPolling_8h}\index{include/energyPolling.h@{include/energyPolling.h}}
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+Include dependency graph for energy\+Polling.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=210pt]{energyPolling_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{energyPolling_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}}
+\item 
+class \doxymbox{\hyperlink{classEnergyPollingPolicy}{Energy\+Polling\+Policy}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{energyPolling_8h_a8ba21985c3a7aa73b8ee6990be0edb5c}{operator==}} (const \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \&a, const \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \&b)
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{energyPolling_8h_a24ea14ba5fc2b248342b2ff801e4c91e}{energy\+Max\+Age}} (const \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \&c, bool saving)
+\item 
+bool \doxymbox{\hyperlink{energyPolling_8h_ac7324c227753c49debaa94ea1524a88b}{energy\+Night\+Hour}} (int hour, int start=23, int end=5)
+\end{DoxyCompactItemize}
+
+
+\label{energyPolling_8h_doc-func-members}
+\Hypertarget{energyPolling_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{energyPolling_8h_a24ea14ba5fc2b248342b2ff801e4c91e}\index{energyPolling.h@{energyPolling.h}!energyMaxAge@{energyMaxAge}}
+\index{energyMaxAge@{energyMaxAge}!energyPolling.h@{energyPolling.h}}
+\doxysubsubsection{\texorpdfstring{energyMaxAge()}{energyMaxAge()}}
+{\footnotesize\ttfamily \label{energyPolling_8h_a24ea14ba5fc2b248342b2ff801e4c91e} 
+uint32\+\_\+t energy\+Max\+Age (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \&}]{c}{, }\item[{bool}]{saving}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=170pt]{energyPolling_8h_a24ea14ba5fc2b248342b2ff801e4c91e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{energyPolling_8h_a24ea14ba5fc2b248342b2ff801e4c91e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{energyPolling_8h_ac7324c227753c49debaa94ea1524a88b}\index{energyPolling.h@{energyPolling.h}!energyNightHour@{energyNightHour}}
+\index{energyNightHour@{energyNightHour}!energyPolling.h@{energyPolling.h}}
+\doxysubsubsection{\texorpdfstring{energyNightHour()}{energyNightHour()}}
+{\footnotesize\ttfamily \label{energyPolling_8h_ac7324c227753c49debaa94ea1524a88b} 
+bool energy\+Night\+Hour (\begin{DoxyParamCaption}\item[{int}]{hour}{, }\item[{int}]{start}{ = {\ttfamily 23}, }\item[{int}]{end}{ = {\ttfamily 5}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=179pt]{energyPolling_8h_ac7324c227753c49debaa94ea1524a88b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{energyPolling_8h_ac7324c227753c49debaa94ea1524a88b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{energyPolling_8h_a8ba21985c3a7aa73b8ee6990be0edb5c}\index{energyPolling.h@{energyPolling.h}!operator==@{operator==}}
+\index{operator==@{operator==}!energyPolling.h@{energyPolling.h}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{energyPolling_8h_a8ba21985c3a7aa73b8ee6990be0edb5c} 
+bool operator== (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \&}]{a}{, }\item[{const \doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \&}]{b}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{energyPolling_8h_a8ba21985c3a7aa73b8ee6990be0edb5c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{energyPolling_8h_a8ba21985c3a7aa73b8ee6990be0edb5c_icgraph}
+\end{center}
+\end{figure}

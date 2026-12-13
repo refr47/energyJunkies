@@ -1,0 +1,184 @@
+\doxysection{include/\+modbus/\+modbus\+Register.h File Reference}
+\hypertarget{modbusRegister_8h}{}\label{modbusRegister_8h}\index{include/modbus/modbusRegister.h@{include/modbus/modbusRegister.h}}
+{\ttfamily \+\#include $<$Arduino.\+h$>$}\newline
+Include dependency graph for modbus\+Register.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=265pt]{modbusRegister_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{modbusRegister_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+union \doxymbox{\hyperlink{unioninverterSumValue}{inverter\+Sum\+Value}}
+\item 
+struct \doxymbox{\hyperlink{structinverterSumValue_1_1inverterSumData}{inverter\+Sum\+Value::\+inverter\+Sum\+Data}}
+\item 
+union \doxymbox{\hyperlink{unionmeterValue}{meter\+Value}}
+\item 
+struct \doxymbox{\hyperlink{structmeterValue_1_1meterData}{meter\+Value::\+meter\+Data}}
+\item 
+union \doxymbox{\hyperlink{unionakkuStateValue}{akku\+State\+Value}}
+\item 
+struct \doxymbox{\hyperlink{structakkuStateValue_1_1inverterStateData}{akku\+State\+Value::\+inverter\+State\+Data}}
+\item 
+union \doxymbox{\hyperlink{unionakkuStrgValue}{akku\+Strg\+Value}}
+\item 
+struct \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData}{akku\+Strg\+Value::\+akku\+Strg\+Data}}
+\item 
+union \doxymbox{\hyperlink{unionregValue32}{reg\+Value32}}
+\item 
+union \doxymbox{\hyperlink{unionregValue64}{reg\+Value64}}
+\item 
+struct \doxymbox{\hyperlink{structscaleIndex}{scale\+Index}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{modbusRegister_8h_a73f1d45932c97771ad49f2de24b0d09c}{INVERTER\+\_\+\+SUM\+\_\+\+VALUE\+\_\+\+LEN}}~3
+\item 
+\+\#define \doxymbox{\hyperlink{modbusRegister_8h_a29e7db15226410e671e5aa9c294e4c4a}{INVERTER\+\_\+\+STATE\+\_\+\+VALUE\+\_\+\+LEN}}~4
+\item 
+\+\#define \doxymbox{\hyperlink{modbusRegister_8h_a7a2ad9b784feed408b649899887f5e7c}{INVERTER\+\_\+\+STRG\+\_\+\+VALUE\+\_\+\+LEN}}~7
+\item 
+\+\#define \doxymbox{\hyperlink{modbusRegister_8h_ad63a543777bdd9d1ddcab4526ee45deb}{METER\+\_\+\+VALUE\+\_\+\+LEN}}~3
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef union \doxymbox{\hyperlink{unioninverterSumValue}{inverter\+Sum\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_a1f79ac4e61055de41eb6bcb7903d5406}{INVERTER\+\_\+\+SUM\+\_\+\+VALUE\+\_\+t}}
+\item 
+typedef union \doxymbox{\hyperlink{unionmeterValue}{meter\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_abeec7b1a7d0f8f8f1149b7120d3daf51}{METER\+\_\+\+VALUE\+\_\+t}}
+\item 
+typedef union \doxymbox{\hyperlink{unionakkuStateValue}{akku\+State\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_ae8515e12ea778cfe2ae7551cbdd19757}{AKKU\+\_\+\+STATE\+\_\+\+VALUE\+\_\+t}}
+\item 
+typedef union \doxymbox{\hyperlink{unionakkuStrgValue}{akku\+Strg\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_a5ee9853245fc82c75921c6ea3d2b378d}{AKKU\+\_\+\+STRG\+\_\+\+VALUE\+\_\+t}}
+\item 
+typedef union \doxymbox{\hyperlink{unionregValue32}{reg\+Value32}} \doxymbox{\hyperlink{modbusRegister_8h_adc63e775ba4530b4d5f821f333197140}{REG\+\_\+\+VALUE32\+\_\+t}}
+\item 
+typedef union \doxymbox{\hyperlink{unionregValue64}{reg\+Value64}} \doxymbox{\hyperlink{modbusRegister_8h_a3ff5f72885e50d5511c0c28b373eeeb9}{REG\+\_\+\+VALUE64\+\_\+t}}
+\item 
+typedef struct \doxymbox{\hyperlink{structscaleIndex}{scale\+Index}} \doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\+\_\+\+INDEX\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{modbusRegister_8h_a5865ee4273ad77b632355aa435266d3b}{scale\+Values}} (double target\+[$\,$]\+, int16\+\_\+t source\+[$\,$]\+, \doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\+\_\+\+INDEX\+\_\+t}} relation\+[$\,$]\+, int count)
+\begin{DoxyCompactList}\small\item\em Kombiniert 16-\/Bit-\/\+Modbus-\/\+Registern zu 32/\+64-\/\+Bit integers, wendet optional Skalierungsfaktor an und schreibt nach double\+[]. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{modbusRegister_8h_doc-define-members}
+\Hypertarget{modbusRegister_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{modbusRegister_8h_a29e7db15226410e671e5aa9c294e4c4a}\index{modbusRegister.h@{modbusRegister.h}!INVERTER\_STATE\_VALUE\_LEN@{INVERTER\_STATE\_VALUE\_LEN}}
+\index{INVERTER\_STATE\_VALUE\_LEN@{INVERTER\_STATE\_VALUE\_LEN}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{INVERTER\_STATE\_VALUE\_LEN}{INVERTER\_STATE\_VALUE\_LEN}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a29e7db15226410e671e5aa9c294e4c4a} 
+\+\#define INVERTER\+\_\+\+STATE\+\_\+\+VALUE\+\_\+\+LEN~4}
+
+\Hypertarget{modbusRegister_8h_a7a2ad9b784feed408b649899887f5e7c}\index{modbusRegister.h@{modbusRegister.h}!INVERTER\_STRG\_VALUE\_LEN@{INVERTER\_STRG\_VALUE\_LEN}}
+\index{INVERTER\_STRG\_VALUE\_LEN@{INVERTER\_STRG\_VALUE\_LEN}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{INVERTER\_STRG\_VALUE\_LEN}{INVERTER\_STRG\_VALUE\_LEN}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a7a2ad9b784feed408b649899887f5e7c} 
+\+\#define INVERTER\+\_\+\+STRG\+\_\+\+VALUE\+\_\+\+LEN~7}
+
+\Hypertarget{modbusRegister_8h_a73f1d45932c97771ad49f2de24b0d09c}\index{modbusRegister.h@{modbusRegister.h}!INVERTER\_SUM\_VALUE\_LEN@{INVERTER\_SUM\_VALUE\_LEN}}
+\index{INVERTER\_SUM\_VALUE\_LEN@{INVERTER\_SUM\_VALUE\_LEN}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{INVERTER\_SUM\_VALUE\_LEN}{INVERTER\_SUM\_VALUE\_LEN}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a73f1d45932c97771ad49f2de24b0d09c} 
+\+\#define INVERTER\+\_\+\+SUM\+\_\+\+VALUE\+\_\+\+LEN~3}
+
+\Hypertarget{modbusRegister_8h_ad63a543777bdd9d1ddcab4526ee45deb}\index{modbusRegister.h@{modbusRegister.h}!METER\_VALUE\_LEN@{METER\_VALUE\_LEN}}
+\index{METER\_VALUE\_LEN@{METER\_VALUE\_LEN}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{METER\_VALUE\_LEN}{METER\_VALUE\_LEN}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_ad63a543777bdd9d1ddcab4526ee45deb} 
+\+\#define METER\+\_\+\+VALUE\+\_\+\+LEN~3}
+
+
+
+\label{modbusRegister_8h_doc-typedef-members}
+\Hypertarget{modbusRegister_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{modbusRegister_8h_ae8515e12ea778cfe2ae7551cbdd19757}\index{modbusRegister.h@{modbusRegister.h}!AKKU\_STATE\_VALUE\_t@{AKKU\_STATE\_VALUE\_t}}
+\index{AKKU\_STATE\_VALUE\_t@{AKKU\_STATE\_VALUE\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{AKKU\_STATE\_VALUE\_t}{AKKU\_STATE\_VALUE\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_ae8515e12ea778cfe2ae7551cbdd19757} 
+typedef union \doxymbox{\hyperlink{unionakkuStateValue}{akku\+State\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_ae8515e12ea778cfe2ae7551cbdd19757}{AKKU\+\_\+\+STATE\+\_\+\+VALUE\+\_\+t}}}
+
+\Hypertarget{modbusRegister_8h_a5ee9853245fc82c75921c6ea3d2b378d}\index{modbusRegister.h@{modbusRegister.h}!AKKU\_STRG\_VALUE\_t@{AKKU\_STRG\_VALUE\_t}}
+\index{AKKU\_STRG\_VALUE\_t@{AKKU\_STRG\_VALUE\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{AKKU\_STRG\_VALUE\_t}{AKKU\_STRG\_VALUE\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a5ee9853245fc82c75921c6ea3d2b378d} 
+typedef union \doxymbox{\hyperlink{unionakkuStrgValue}{akku\+Strg\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_a5ee9853245fc82c75921c6ea3d2b378d}{AKKU\+\_\+\+STRG\+\_\+\+VALUE\+\_\+t}}}
+
+\Hypertarget{modbusRegister_8h_a1f79ac4e61055de41eb6bcb7903d5406}\index{modbusRegister.h@{modbusRegister.h}!INVERTER\_SUM\_VALUE\_t@{INVERTER\_SUM\_VALUE\_t}}
+\index{INVERTER\_SUM\_VALUE\_t@{INVERTER\_SUM\_VALUE\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{INVERTER\_SUM\_VALUE\_t}{INVERTER\_SUM\_VALUE\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a1f79ac4e61055de41eb6bcb7903d5406} 
+typedef union \doxymbox{\hyperlink{unioninverterSumValue}{inverter\+Sum\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_a1f79ac4e61055de41eb6bcb7903d5406}{INVERTER\+\_\+\+SUM\+\_\+\+VALUE\+\_\+t}}}
+
+\Hypertarget{modbusRegister_8h_abeec7b1a7d0f8f8f1149b7120d3daf51}\index{modbusRegister.h@{modbusRegister.h}!METER\_VALUE\_t@{METER\_VALUE\_t}}
+\index{METER\_VALUE\_t@{METER\_VALUE\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{METER\_VALUE\_t}{METER\_VALUE\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_abeec7b1a7d0f8f8f1149b7120d3daf51} 
+typedef union \doxymbox{\hyperlink{unionmeterValue}{meter\+Value}} \doxymbox{\hyperlink{modbusRegister_8h_abeec7b1a7d0f8f8f1149b7120d3daf51}{METER\+\_\+\+VALUE\+\_\+t}}}
+
+\Hypertarget{modbusRegister_8h_adc63e775ba4530b4d5f821f333197140}\index{modbusRegister.h@{modbusRegister.h}!REG\_VALUE32\_t@{REG\_VALUE32\_t}}
+\index{REG\_VALUE32\_t@{REG\_VALUE32\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{REG\_VALUE32\_t}{REG\_VALUE32\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_adc63e775ba4530b4d5f821f333197140} 
+typedef union \doxymbox{\hyperlink{unionregValue32}{reg\+Value32}} \doxymbox{\hyperlink{modbusRegister_8h_adc63e775ba4530b4d5f821f333197140}{REG\+\_\+\+VALUE32\+\_\+t}}}
+
+\Hypertarget{modbusRegister_8h_a3ff5f72885e50d5511c0c28b373eeeb9}\index{modbusRegister.h@{modbusRegister.h}!REG\_VALUE64\_t@{REG\_VALUE64\_t}}
+\index{REG\_VALUE64\_t@{REG\_VALUE64\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{REG\_VALUE64\_t}{REG\_VALUE64\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a3ff5f72885e50d5511c0c28b373eeeb9} 
+typedef union \doxymbox{\hyperlink{unionregValue64}{reg\+Value64}} \doxymbox{\hyperlink{modbusRegister_8h_a3ff5f72885e50d5511c0c28b373eeeb9}{REG\+\_\+\+VALUE64\+\_\+t}}}
+
+\Hypertarget{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}\index{modbusRegister.h@{modbusRegister.h}!SCALE\_INDEX\_t@{SCALE\_INDEX\_t}}
+\index{SCALE\_INDEX\_t@{SCALE\_INDEX\_t}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{SCALE\_INDEX\_t}{SCALE\_INDEX\_t}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8} 
+typedef struct \doxymbox{\hyperlink{structscaleIndex}{scale\+Index}} \doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\+\_\+\+INDEX\+\_\+t}}}
+
+
+
+\label{modbusRegister_8h_doc-func-members}
+\Hypertarget{modbusRegister_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{modbusRegister_8h_a5865ee4273ad77b632355aa435266d3b}\index{modbusRegister.h@{modbusRegister.h}!scaleValues@{scaleValues}}
+\index{scaleValues@{scaleValues}!modbusRegister.h@{modbusRegister.h}}
+\doxysubsubsection{\texorpdfstring{scaleValues()}{scaleValues()}}
+{\footnotesize\ttfamily \label{modbusRegister_8h_a5865ee4273ad77b632355aa435266d3b} 
+int scale\+Values (\begin{DoxyParamCaption}\item[{double}]{target}{\+[$\,$], }\item[{int16\+\_\+t}]{source}{\+[$\,$], }\item[{\doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\+\_\+\+INDEX\+\_\+t}}}]{relation}{\+[$\,$], }\item[{int}]{count}{}\end{DoxyParamCaption})}
+
+
+
+Kombiniert 16-\/Bit-\/\+Modbus-\/\+Registern zu 32/\+64-\/\+Bit integers, wendet optional Skalierungsfaktor an und schreibt nach double\+[]. 
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=256pt]{modbusRegister_8h_a5865ee4273ad77b632355aa435266d3b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{modbusRegister_8h_a5865ee4273ad77b632355aa435266d3b_icgraph}
+\end{center}
+\end{figure}

@@ -1,0 +1,520 @@
+\doxysection{src/\+devices/\+eprom.cpp File Reference}
+\hypertarget{eprom_8cpp}{}\label{eprom_8cpp}\index{src/devices/eprom.cpp@{src/devices/eprom.cpp}}
+{\ttfamily \+\#include $<$Preferences.\+h$>$}\newline
+{\ttfamily \+\#include $<$atomic$>$}\newline
+{\ttfamily \+\#include $<$mutex$>$}\newline
+{\ttfamily \+\#include "{}utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}eprom.\+h"{}}\newline
+{\ttfamily \+\#include "{}setup\+Validation.\+h"{}}\newline
+{\ttfamily \+\#include "{}ajax\+Const.\+h"{}}\newline
+{\ttfamily \+\#include "{}setup\+Legacy.\+h"{}}\newline
+{\ttfamily \+\#include $<$memory$>$}\newline
+Include dependency graph for eprom.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classNvsStore}{Nvs\+Store}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_a01d46385544325d1ed315ef830a7c13b}{\+\_\+\+\_\+\+EEPROM\+\_\+\+CPP}}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_aeb444c259d254fc8af5b9a737d1b2db8}{SETUP\+\_\+\+CREDENTIALS}}~"{}setup"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_a74d1a44d09cfb7ae303ae2ecb2043c85}{NVS\+\_\+\+BLOCK\+\_\+\+MAGIC\+\_\+\+KEY}}~"{}blk\+\_\+magic"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_ac3a438be5903c9962f22171a4e532d30}{NVS\+\_\+\+BLOCK\+\_\+\+MAGIC\+\_\+\+VAL}}~0x\+DEADBEEF
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_a93a6e36e29e1f28ff2811458b1cf37ea}{SHELLY\+\_\+\+EPROM}}~"{}shelly"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_aca286ceed9c0fc7b53251472afe431c2}{SHELLY\+\_\+\+DEVICE\+\_\+\+NAME}}~"{}sdn"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_abfbf8f9fd22a6d316f05740200d8ebab}{SHELLY\+\_\+\+MAC}}~"{}smac"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_a6a5580a0f5e7b0a4de4841e829349749}{SHELLY\+\_\+\+IP}}~"{}sip"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_a4d70d1826b128c048d91fe0d05570b12}{SHELLY\+\_\+\+PORT}}~"{}spt"{}
+\item 
+\+\#define \doxymbox{\hyperlink{eprom_8cpp_a1d87d3ae0fe7744a35674fbbe76acfab}{SHELLY\+\_\+\+COUNT\+\_\+\+KEY}}~"{}scnt"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{eprom_8cpp_af05de908a50de9debef7966e4c6bc65a}{eprom\+\_\+test\+\_\+write\+\_\+\+Eprom}} (const char \texorpdfstring{$\ast$}{*}wlanE, const char \texorpdfstring{$\ast$}{*}passW)
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_af3c3a98efd6618e14729d152d25a2ecf}{print\+Eprom}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup)
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_a245bb86d10b353ee8a14aa56cb980ccb}{eprom\+\_\+test\+\_\+read\+\_\+\+Eprom}} ()
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_afe3aa890936ca0aed9bf52c36ac6b46b}{eprom\+\_\+show}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup)
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_a3665f32237dee1843725d0d2d90ead17}{eprom\+\_\+init\+Defaults}} ()
+\item 
+bool \doxymbox{\hyperlink{eprom_8cpp_a166064fe4d89f78c18041ed66f36d957}{eprom\+\_\+stamm\+Data\+Update}} ()
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_a8fd3da595015340f2711f32e58d2d04b}{eprom\+\_\+stamm\+Data\+Update\+Reset}} ()
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{eprom_8cpp_a7736e6b5952af97cb67db33ceaa9679f}{eprom\+\_\+setup\+Revision}} ()
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{eprom_8cpp_a75a188181614670ae0b516f619a0139a}{eprom\+\_\+legionella\+Success}} ()
+\item 
+bool \doxymbox{\hyperlink{eprom_8cpp_ab285624600aae0b1fbaa83a98595e50e}{eprom\+\_\+store\+Legionella\+Success}} (int64\+\_\+t epoch\+Seconds)
+\item 
+bool \doxymbox{\hyperlink{eprom_8cpp_a7f1b8c2bbd402e801e4f97be391757ce}{eprom\+\_\+store\+Setup}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup, uint32\+\_\+t \texorpdfstring{$\ast$}{*}saved\+Revision)
+\item 
+bool \doxymbox{\hyperlink{eprom_8cpp_a4e9105c251f32517f5b2611bf227d543}{eprom\+\_\+get\+Setup}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup, uint32\+\_\+t \texorpdfstring{$\ast$}{*}revision)
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_a38be186c7823aabaae4fc11b71645206}{eprom\+\_\+is\+Init}} ()
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_a5723e957c96e8d3abd14016fe627ac3c}{eprom\+\_\+store\+\_\+shelly}} (\doxymbox{\hyperlink{structALL__SHELLY__DEVICES}{ALL\+\_\+\+SHELLY\+\_\+\+DEVICES}} \texorpdfstring{$\ast$}{*}devices, unsigned limit)
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_ade589a81c063005e73d80c49f43c7404}{eprom\+\_\+clear\+Life\+Data}} ()
+\item 
+void \doxymbox{\hyperlink{eprom_8cpp_a8f582cb7a096c238b57e4efd6b50a301}{eprom\+\_\+get\+Life\+Data}} (\doxymbox{\hyperlink{defines_8h_a1dcaa884d89f0aa440b4f717d59f36f1}{LIFE\+\_\+\+DATA}} \&data)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classNvsStore}{Nvs\+Store}} \doxymbox{\hyperlink{eprom_8cpp_ad4b6923efe1be64d0200c8bd983a243d}{nvs}}
+\end{DoxyCompactItemize}
+
+
+\label{eprom_8cpp_doc-define-members}
+\Hypertarget{eprom_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{eprom_8cpp_a01d46385544325d1ed315ef830a7c13b}\index{eprom.cpp@{eprom.cpp}!\_\_EEPROM\_CPP@{\_\_EEPROM\_CPP}}
+\index{\_\_EEPROM\_CPP@{\_\_EEPROM\_CPP}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{\_\_EEPROM\_CPP}{\_\_EEPROM\_CPP}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a01d46385544325d1ed315ef830a7c13b} 
+\+\#define \+\_\+\+\_\+\+EEPROM\+\_\+\+CPP}
+
+\Hypertarget{eprom_8cpp_a74d1a44d09cfb7ae303ae2ecb2043c85}\index{eprom.cpp@{eprom.cpp}!NVS\_BLOCK\_MAGIC\_KEY@{NVS\_BLOCK\_MAGIC\_KEY}}
+\index{NVS\_BLOCK\_MAGIC\_KEY@{NVS\_BLOCK\_MAGIC\_KEY}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{NVS\_BLOCK\_MAGIC\_KEY}{NVS\_BLOCK\_MAGIC\_KEY}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a74d1a44d09cfb7ae303ae2ecb2043c85} 
+\+\#define NVS\+\_\+\+BLOCK\+\_\+\+MAGIC\+\_\+\+KEY~"{}blk\+\_\+magic"{}}
+
+\Hypertarget{eprom_8cpp_ac3a438be5903c9962f22171a4e532d30}\index{eprom.cpp@{eprom.cpp}!NVS\_BLOCK\_MAGIC\_VAL@{NVS\_BLOCK\_MAGIC\_VAL}}
+\index{NVS\_BLOCK\_MAGIC\_VAL@{NVS\_BLOCK\_MAGIC\_VAL}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{NVS\_BLOCK\_MAGIC\_VAL}{NVS\_BLOCK\_MAGIC\_VAL}}
+{\footnotesize\ttfamily \label{eprom_8cpp_ac3a438be5903c9962f22171a4e532d30} 
+\+\#define NVS\+\_\+\+BLOCK\+\_\+\+MAGIC\+\_\+\+VAL~0x\+DEADBEEF}
+
+\Hypertarget{eprom_8cpp_aeb444c259d254fc8af5b9a737d1b2db8}\index{eprom.cpp@{eprom.cpp}!SETUP\_CREDENTIALS@{SETUP\_CREDENTIALS}}
+\index{SETUP\_CREDENTIALS@{SETUP\_CREDENTIALS}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SETUP\_CREDENTIALS}{SETUP\_CREDENTIALS}}
+{\footnotesize\ttfamily \label{eprom_8cpp_aeb444c259d254fc8af5b9a737d1b2db8} 
+\+\#define SETUP\+\_\+\+CREDENTIALS~"{}setup"{}}
+
+\Hypertarget{eprom_8cpp_a1d87d3ae0fe7744a35674fbbe76acfab}\index{eprom.cpp@{eprom.cpp}!SHELLY\_COUNT\_KEY@{SHELLY\_COUNT\_KEY}}
+\index{SHELLY\_COUNT\_KEY@{SHELLY\_COUNT\_KEY}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SHELLY\_COUNT\_KEY}{SHELLY\_COUNT\_KEY}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a1d87d3ae0fe7744a35674fbbe76acfab} 
+\+\#define SHELLY\+\_\+\+COUNT\+\_\+\+KEY~"{}scnt"{}}
+
+\Hypertarget{eprom_8cpp_aca286ceed9c0fc7b53251472afe431c2}\index{eprom.cpp@{eprom.cpp}!SHELLY\_DEVICE\_NAME@{SHELLY\_DEVICE\_NAME}}
+\index{SHELLY\_DEVICE\_NAME@{SHELLY\_DEVICE\_NAME}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SHELLY\_DEVICE\_NAME}{SHELLY\_DEVICE\_NAME}}
+{\footnotesize\ttfamily \label{eprom_8cpp_aca286ceed9c0fc7b53251472afe431c2} 
+\+\#define SHELLY\+\_\+\+DEVICE\+\_\+\+NAME~"{}sdn"{}}
+
+\Hypertarget{eprom_8cpp_a93a6e36e29e1f28ff2811458b1cf37ea}\index{eprom.cpp@{eprom.cpp}!SHELLY\_EPROM@{SHELLY\_EPROM}}
+\index{SHELLY\_EPROM@{SHELLY\_EPROM}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SHELLY\_EPROM}{SHELLY\_EPROM}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a93a6e36e29e1f28ff2811458b1cf37ea} 
+\+\#define SHELLY\+\_\+\+EPROM~"{}shelly"{}}
+
+\Hypertarget{eprom_8cpp_a6a5580a0f5e7b0a4de4841e829349749}\index{eprom.cpp@{eprom.cpp}!SHELLY\_IP@{SHELLY\_IP}}
+\index{SHELLY\_IP@{SHELLY\_IP}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SHELLY\_IP}{SHELLY\_IP}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a6a5580a0f5e7b0a4de4841e829349749} 
+\+\#define SHELLY\+\_\+\+IP~"{}sip"{}}
+
+\Hypertarget{eprom_8cpp_abfbf8f9fd22a6d316f05740200d8ebab}\index{eprom.cpp@{eprom.cpp}!SHELLY\_MAC@{SHELLY\_MAC}}
+\index{SHELLY\_MAC@{SHELLY\_MAC}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SHELLY\_MAC}{SHELLY\_MAC}}
+{\footnotesize\ttfamily \label{eprom_8cpp_abfbf8f9fd22a6d316f05740200d8ebab} 
+\+\#define SHELLY\+\_\+\+MAC~"{}smac"{}}
+
+\Hypertarget{eprom_8cpp_a4d70d1826b128c048d91fe0d05570b12}\index{eprom.cpp@{eprom.cpp}!SHELLY\_PORT@{SHELLY\_PORT}}
+\index{SHELLY\_PORT@{SHELLY\_PORT}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{SHELLY\_PORT}{SHELLY\_PORT}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a4d70d1826b128c048d91fe0d05570b12} 
+\+\#define SHELLY\+\_\+\+PORT~"{}spt"{}}
+
+
+
+\label{eprom_8cpp_doc-func-members}
+\Hypertarget{eprom_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{eprom_8cpp_ade589a81c063005e73d80c49f43c7404}\index{eprom.cpp@{eprom.cpp}!eprom\_clearLifeData@{eprom\_clearLifeData}}
+\index{eprom\_clearLifeData@{eprom\_clearLifeData}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_clearLifeData()}{eprom\_clearLifeData()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_ade589a81c063005e73d80c49f43c7404} 
+void eprom\+\_\+clear\+Life\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_ade589a81c063005e73d80c49f43c7404_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{eprom_8cpp_ade589a81c063005e73d80c49f43c7404_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a8f582cb7a096c238b57e4efd6b50a301}\index{eprom.cpp@{eprom.cpp}!eprom\_getLifeData@{eprom\_getLifeData}}
+\index{eprom\_getLifeData@{eprom\_getLifeData}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_getLifeData()}{eprom\_getLifeData()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a8f582cb7a096c238b57e4efd6b50a301} 
+void eprom\+\_\+get\+Life\+Data (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a1dcaa884d89f0aa440b4f717d59f36f1}{LIFE\+\_\+\+DATA}} \&}]{data}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{eprom_8cpp_a8f582cb7a096c238b57e4efd6b50a301_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{eprom_8cpp_a8f582cb7a096c238b57e4efd6b50a301_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a4e9105c251f32517f5b2611bf227d543}\index{eprom.cpp@{eprom.cpp}!eprom\_getSetup@{eprom\_getSetup}}
+\index{eprom\_getSetup@{eprom\_getSetup}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_getSetup()}{eprom\_getSetup()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a4e9105c251f32517f5b2611bf227d543} 
+bool eprom\+\_\+get\+Setup (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{revision}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{eprom_8cpp_a4e9105c251f32517f5b2611bf227d543_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a4e9105c251f32517f5b2611bf227d543_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a3665f32237dee1843725d0d2d90ead17}\index{eprom.cpp@{eprom.cpp}!eprom\_initDefaults@{eprom\_initDefaults}}
+\index{eprom\_initDefaults@{eprom\_initDefaults}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_initDefaults()}{eprom\_initDefaults()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a3665f32237dee1843725d0d2d90ead17} 
+void eprom\+\_\+init\+Defaults (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a3665f32237dee1843725d0d2d90ead17_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{eprom_8cpp_a3665f32237dee1843725d0d2d90ead17_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a38be186c7823aabaae4fc11b71645206}\index{eprom.cpp@{eprom.cpp}!eprom\_isInit@{eprom\_isInit}}
+\index{eprom\_isInit@{eprom\_isInit}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_isInit()}{eprom\_isInit()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a38be186c7823aabaae4fc11b71645206} 
+void eprom\+\_\+is\+Init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=283pt]{eprom_8cpp_a38be186c7823aabaae4fc11b71645206_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=157pt]{eprom_8cpp_a38be186c7823aabaae4fc11b71645206_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a75a188181614670ae0b516f619a0139a}\index{eprom.cpp@{eprom.cpp}!eprom\_legionellaSuccess@{eprom\_legionellaSuccess}}
+\index{eprom\_legionellaSuccess@{eprom\_legionellaSuccess}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_legionellaSuccess()}{eprom\_legionellaSuccess()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a75a188181614670ae0b516f619a0139a} 
+int64\+\_\+t eprom\+\_\+legionella\+Success (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a75a188181614670ae0b516f619a0139a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a75a188181614670ae0b516f619a0139a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a7736e6b5952af97cb67db33ceaa9679f}\index{eprom.cpp@{eprom.cpp}!eprom\_setupRevision@{eprom\_setupRevision}}
+\index{eprom\_setupRevision@{eprom\_setupRevision}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_setupRevision()}{eprom\_setupRevision()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a7736e6b5952af97cb67db33ceaa9679f} 
+uint32\+\_\+t eprom\+\_\+setup\+Revision (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a7736e6b5952af97cb67db33ceaa9679f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a7736e6b5952af97cb67db33ceaa9679f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_afe3aa890936ca0aed9bf52c36ac6b46b}\index{eprom.cpp@{eprom.cpp}!eprom\_show@{eprom\_show}}
+\index{eprom\_show@{eprom\_show}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_show()}{eprom\_show()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_afe3aa890936ca0aed9bf52c36ac6b46b} 
+void eprom\+\_\+show (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{eprom_8cpp_afe3aa890936ca0aed9bf52c36ac6b46b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=158pt]{eprom_8cpp_afe3aa890936ca0aed9bf52c36ac6b46b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a166064fe4d89f78c18041ed66f36d957}\index{eprom.cpp@{eprom.cpp}!eprom\_stammDataUpdate@{eprom\_stammDataUpdate}}
+\index{eprom\_stammDataUpdate@{eprom\_stammDataUpdate}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_stammDataUpdate()}{eprom\_stammDataUpdate()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a166064fe4d89f78c18041ed66f36d957} 
+bool eprom\+\_\+stamm\+Data\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a166064fe4d89f78c18041ed66f36d957_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{eprom_8cpp_a166064fe4d89f78c18041ed66f36d957_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a8fd3da595015340f2711f32e58d2d04b}\index{eprom.cpp@{eprom.cpp}!eprom\_stammDataUpdateReset@{eprom\_stammDataUpdateReset}}
+\index{eprom\_stammDataUpdateReset@{eprom\_stammDataUpdateReset}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_stammDataUpdateReset()}{eprom\_stammDataUpdateReset()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a8fd3da595015340f2711f32e58d2d04b} 
+void eprom\+\_\+stamm\+Data\+Update\+Reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a8fd3da595015340f2711f32e58d2d04b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=254pt]{eprom_8cpp_a8fd3da595015340f2711f32e58d2d04b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a5723e957c96e8d3abd14016fe627ac3c}\index{eprom.cpp@{eprom.cpp}!eprom\_store\_shelly@{eprom\_store\_shelly}}
+\index{eprom\_store\_shelly@{eprom\_store\_shelly}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_store\_shelly()}{eprom\_store\_shelly()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a5723e957c96e8d3abd14016fe627ac3c} 
+void eprom\+\_\+store\+\_\+shelly (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structALL__SHELLY__DEVICES}{ALL\+\_\+\+SHELLY\+\_\+\+DEVICES}} \texorpdfstring{$\ast$}{*}}]{devices}{, }\item[{unsigned}]{limit}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=349pt]{eprom_8cpp_a5723e957c96e8d3abd14016fe627ac3c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=192pt]{eprom_8cpp_a5723e957c96e8d3abd14016fe627ac3c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_ab285624600aae0b1fbaa83a98595e50e}\index{eprom.cpp@{eprom.cpp}!eprom\_storeLegionellaSuccess@{eprom\_storeLegionellaSuccess}}
+\index{eprom\_storeLegionellaSuccess@{eprom\_storeLegionellaSuccess}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_storeLegionellaSuccess()}{eprom\_storeLegionellaSuccess()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_ab285624600aae0b1fbaa83a98595e50e} 
+bool eprom\+\_\+store\+Legionella\+Success (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{epoch\+Seconds}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_ab285624600aae0b1fbaa83a98595e50e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_ab285624600aae0b1fbaa83a98595e50e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a7f1b8c2bbd402e801e4f97be391757ce}\index{eprom.cpp@{eprom.cpp}!eprom\_storeSetup@{eprom\_storeSetup}}
+\index{eprom\_storeSetup@{eprom\_storeSetup}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_storeSetup()}{eprom\_storeSetup()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a7f1b8c2bbd402e801e4f97be391757ce} 
+bool eprom\+\_\+store\+Setup (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{saved\+Revision}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{eprom_8cpp_a7f1b8c2bbd402e801e4f97be391757ce_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_a7f1b8c2bbd402e801e4f97be391757ce_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_a245bb86d10b353ee8a14aa56cb980ccb}\index{eprom.cpp@{eprom.cpp}!eprom\_test\_read\_Eprom@{eprom\_test\_read\_Eprom}}
+\index{eprom\_test\_read\_Eprom@{eprom\_test\_read\_Eprom}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_test\_read\_Eprom()}{eprom\_test\_read\_Eprom()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_a245bb86d10b353ee8a14aa56cb980ccb} 
+void eprom\+\_\+test\+\_\+read\+\_\+\+Eprom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{eprom_8cpp_a245bb86d10b353ee8a14aa56cb980ccb_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{eprom_8cpp_a245bb86d10b353ee8a14aa56cb980ccb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_af05de908a50de9debef7966e4c6bc65a}\index{eprom.cpp@{eprom.cpp}!eprom\_test\_write\_Eprom@{eprom\_test\_write\_Eprom}}
+\index{eprom\_test\_write\_Eprom@{eprom\_test\_write\_Eprom}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{eprom\_test\_write\_Eprom()}{eprom\_test\_write\_Eprom()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_af05de908a50de9debef7966e4c6bc65a} 
+bool eprom\+\_\+test\+\_\+write\+\_\+\+Eprom (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{wlanE}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{passW}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{eprom_8cpp_af05de908a50de9debef7966e4c6bc65a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=218pt]{eprom_8cpp_af05de908a50de9debef7966e4c6bc65a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{eprom_8cpp_af3c3a98efd6618e14729d152d25a2ecf}\index{eprom.cpp@{eprom.cpp}!printEprom@{printEprom}}
+\index{printEprom@{printEprom}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{printEprom()}{printEprom()}}
+{\footnotesize\ttfamily \label{eprom_8cpp_af3c3a98efd6618e14729d152d25a2ecf} 
+void print\+Eprom (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{eprom_8cpp_af3c3a98efd6618e14729d152d25a2ecf_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{eprom_8cpp_af3c3a98efd6618e14729d152d25a2ecf_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{eprom_8cpp_doc-var-members}
+\Hypertarget{eprom_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{eprom_8cpp_ad4b6923efe1be64d0200c8bd983a243d}\index{eprom.cpp@{eprom.cpp}!nvs@{nvs}}
+\index{nvs@{nvs}!eprom.cpp@{eprom.cpp}}
+\doxysubsubsection{\texorpdfstring{nvs}{nvs}}
+{\footnotesize\ttfamily \label{eprom_8cpp_ad4b6923efe1be64d0200c8bd983a243d} 
+\doxymbox{\hyperlink{classNvsStore}{Nvs\+Store}} nvs\hspace{0.3cm}{\ttfamily [static]}}
+

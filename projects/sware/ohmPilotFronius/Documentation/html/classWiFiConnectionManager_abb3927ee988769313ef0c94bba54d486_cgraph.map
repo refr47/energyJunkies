@@ -1,0 +1,24 @@
+<map id="WiFiConnectionManager::publishConnectedState" name="WiFiConnectionManager::publishConnectedState">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,249,185,294"/>
+<area shape="rect" id="Node000002" href="$app__state_8cpp.html#a0ef7d001451370b09631dc3bfb29c38b" title=" " alt="" coords="266,29,383,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,248,121,209,149,160,186,110,231,68,253,57,250,61,234,72,190,114,153,163,126,211,108,250"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#abfe296959cf2c062859ed6e0ddbb8f77" title=" " alt="" coords="271,105,378,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="113,247,163,195,196,167,231,144,259,133,255,137,234,148,199,172,167,199,117,250"/>
+<area shape="rect" id="Node000004" href="$app__tasks_8cpp.html#a4a26ed2863482b33a107dfbeeb1afc53" title=" " alt="" coords="233,181,416,209"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="156,246,232,219,260,212,256,215,234,224,159,251"/>
+<area shape="rect" id="Node000005" href="$app__state_8cpp.html#ac6d2c5fd37ccf570e304538cce7d76ae" title=" " alt="" coords="258,257,390,285"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="184,269,245,270,240,273,186,274"/>
+<area shape="rect" id="Node000006" href="$app__state_8cpp.html#aec2032a129e290949c73df3472a861f0" title=" " alt="" coords="264,333,385,361"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="164,291,268,327,263,329,164,297"/>
+<area shape="rect" id="Node000007" href="$wlan_8cpp.html#ac2fd4a1fc6267e645e7e2e32190f6af6" title=" " alt="" coords="252,409,397,437"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="125,291,234,370,285,401,279,402,231,375,124,297"/>
+<area shape="rect" id="Node000008" href="$www_8cpp.html#a319a586c89b59d1eea8eab8e77800c08" title=" " alt="" coords="253,485,396,513"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="110,291,161,365,196,408,234,446,279,478,274,478,231,451,192,411,157,369,109,296"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="285,29,279,20,284,11,299,5,324,3,351,5,367,13,362,15,350,10,324,8,300,10,287,15,284,20,290,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="285,105,279,96,284,87,299,81,324,79,351,81,367,89,362,91,350,86,324,84,300,86,287,91,284,96,290,105"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="285,181,279,172,284,163,299,157,324,155,351,157,367,165,362,167,350,162,324,160,300,162,287,167,284,172,290,181"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="285,257,279,248,284,239,299,233,324,231,351,233,367,242,362,242,350,238,324,236,300,238,287,243,284,248,290,257"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="285,332,279,324,284,315,299,309,324,307,351,309,367,318,362,318,350,314,324,312,300,314,287,319,284,324,290,333"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="285,408,279,400,284,391,299,385,324,383,351,385,367,394,362,394,350,390,324,388,300,390,287,395,284,400,290,410"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="285,484,279,476,284,467,299,461,324,459,351,461,367,470,362,470,350,466,324,464,300,466,287,471,284,476,290,486"/>
+</map>

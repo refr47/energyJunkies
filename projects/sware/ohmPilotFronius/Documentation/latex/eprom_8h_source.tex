@@ -1,0 +1,74 @@
+\doxysection{eprom.\+h}
+\hypertarget{eprom_8h_source}{}\label{eprom_8h_source}\index{include/devices/eprom.h@{include/devices/eprom.h}}
+\doxymbox{\hyperlink{eprom_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ \_SSID\ "{}ssid"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ \_PASSWORD\ "{}pw"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ \_HEIZSTAB\_LEISTUNG\_IN\_WATT\ "{}hy"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ \_INVERTER\_IP\ "{}ip"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ \_TEMP\_MAX\_IN\_GRAD\ "{}ausT"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ \_TEMP\_MIN\_IN\_GRAD\ "{}einT"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ \_AKKU\ "{}eS"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ \_AKKU\_PRIORI\ "{}esP"{}}}
+\DoxyCodeLine{00014\ \textcolor{comment}{/*\ \#define\ \_PID\_P\ "{}pid\_p"{}}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\#define\ \_PID\_I\ "{}pid\_i"{}}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\#define\ \_PID\_D\ "{}pid\_d"{}\ */}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ \_LEGIONELLEN\_SCHWELLWERT\_DELTA\_TIME\ "{}legiTime"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ \_LEGIONELLEN\_SCHWELLWERT\_DELTA\_TEMP\ "{}legiTemp"{}}}
+\DoxyCodeLine{00020\ \textcolor{comment}{/*\ \#define\ \_PID\_DIG\_OUT\_OFF\_DELAY\_MS\ "{}ddms"{}\ //\ minimal\ time\ before\ pid\ controller\ turns\ off\ channel/pin}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\#define\ \_PID\_MIN\_ON\_TIME\_MS\ "{}dmin"{}\ \ \ \ \ \ \ //\ minimal\ on\ time\ for\ digital\ output\ (in\ ms)\ */}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\#define\ \_PID\_TARGET\_POWER\ "{}tpow"{}\ //\ target\ power\ -\/\ max\ available\ power}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{/*\ \#define\ \_PID\_TEST\ "{}pT"{}\ */}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ \_EN\_FORCE\_HEATING\ "{}eX"{}}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ \_EPSILON\_PIN\_MANAGER\ "{}enL"{}}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ \_AMIS\_READER\_HOST\ "{}arH"{}}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ AMIS\_READER\_HOST\_DEFAULT\ "{}AmisReader-\/Host"{}}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ \_AMIS\_READER\_KEY\ "{}arK"{}}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ \_MQTT\_HOST\ "{}mqH"{}}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ \_MQTT\_USER\ "{}mqU"{}}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ \_MQTT\_PASSWD\ "{}mqP"{}}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ \_INFLUX\_HOST\ "{}infH"{}}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ \_INFLUX\_TOKEN\ "{}infT"{}}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ \_INFLUX\_ORG\ "{}infO"{}}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ \_INFLUX\_BUCKET\ "{}infB"{}}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ EMPTY\_STRING\ "{}\(\backslash\)0"{}}}
+\DoxyCodeLine{00042\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{eprom_8h_a0dba659173dc4c2325538a8c0da8485d}{eprom\_storeSetup}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}},\ uint32\_t\ *revision\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00043\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{eprom_8h_a61ac8583d079cd2406e18cf337be79ae}{eprom\_getSetup}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}},\ uint32\_t\ *revision\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00044\ uint32\_t\ \doxymbox{\hyperlink{eprom_8h_a7736e6b5952af97cb67db33ceaa9679f}{eprom\_setupRevision}}();}
+\DoxyCodeLine{00045\ int64\_t\ \doxymbox{\hyperlink{eprom_8h_a75a188181614670ae0b516f619a0139a}{eprom\_legionellaSuccess}}();}
+\DoxyCodeLine{00046\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{eprom_8h_ab285624600aae0b1fbaa83a98595e50e}{eprom\_storeLegionellaSuccess}}(int64\_t\ epochSeconds);}
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_a38be186c7823aabaae4fc11b71645206}{eprom\_isInit}}();}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ String\&\ eprom\_getInverter(Setup\ \&setup,\ String\ \&inverter);}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ Explicit\ test\ helper:\ builds\ setupDefaults(),\ replaces\ WLAN\ credentials,}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ then\ persists\ the\ complete\ snapshot\ through\ eprom\_storeSetup().}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ Never\ call\ at\ boot:\ this\ overwrites\ the\ saved\ configuration.}}
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{eprom_8h_af62403708d5812de89ecaaa4ecd20f9e}{eprom\_test\_write\_Eprom}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *ssid,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *password);}
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_a3665f32237dee1843725d0d2d90ead17}{eprom\_initDefaults}}();\ \ \textcolor{comment}{//\ FIX\ A/C:\ Schreibe\ Defaults\ +\ Magic\ wenn\ NVS\ leer/kaputt}}
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_a245bb86d10b353ee8a14aa56cb980ccb}{eprom\_test\_read\_Eprom}}();}
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_afe3aa890936ca0aed9bf52c36ac6b46b}{eprom\_show}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}});}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_a10673387569ca866b4326e365e0591f8}{eprom\_store\_shelly}}(\doxymbox{\hyperlink{structALL__SHELLY__DEVICES}{ALL\_SHELLY\_DEVICES}}\ *allDevices,\ \textcolor{keywordtype}{unsigned}\ upperLimit);}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_ade589a81c063005e73d80c49f43c7404}{eprom\_clearLifeData}}();}
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_a8f582cb7a096c238b57e4efd6b50a301}{eprom\_getLifeData}}(\doxymbox{\hyperlink{defines_8h_a1dcaa884d89f0aa440b4f717d59f36f1}{LIFE\_DATA}}\ \&data);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{eprom_8h_a166064fe4d89f78c18041ed66f36d957}{eprom\_stammDataUpdate}}();}
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_a8fd3da595015340f2711f32e58d2d04b}{eprom\_stammDataUpdateReset}}();}
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{eprom_8h_af3c3a98efd6618e14729d152d25a2ecf}{printEprom}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}});}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ \_LIFE\_DATA\ "{}lifeD"{}}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ \_TEMP\_LIMIT\_REACHED\ "{}t"{}}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ \_HEATING\_SWITCHED\_ON\_LAST\_TIME\ "{}h"{}}}
+
+\end{DoxyCode}

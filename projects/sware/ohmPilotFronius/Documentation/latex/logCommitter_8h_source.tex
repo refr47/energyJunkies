@@ -1,0 +1,33 @@
+\doxysection{log\+Committer.\+h}
+\hypertarget{logCommitter_8h_source}{}\label{logCommitter_8h_source}\index{include/pid/logCommitter.h@{include/pid/logCommitter.h}}
+\doxymbox{\hyperlink{logCommitter_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ LogCommitter\ —\ LogEntry\ creation,\ filling\ \(\backslash\)\&\ log-\/buffer\ write}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ Encapsulates\ the\ 9×\ repeated\ boilerplate\ in\ PinManager::update():}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ \ \ 1.\ create\ LogEntry\ struct}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ 2.\ fill\ fields\ (ts,\ state,\ power,\ pwm,\ temp)}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ \ \ 3.\ write\ into\ RingBuffer\ via\ utils\_logWrite()}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ Pure\ utilities\ —\ no\ PinManager\ state\ required.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ pidLockWrite()\ (WebSocket\ push)\ stays\ in\ PinManager\ because\ it\ reads}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ PinManager's\ own\ members\ (phaseCtrl,\ weather,\ tinyNN).}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classLogCommitter}{LogCommitter}}}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classLogCommitter_ad67180d7e6fc18326f6679e732be296a}{fillEntry}}(LogEntry\ \&le,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ now,}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ state,\ \textcolor{keywordtype}{int}\ power,\ uint8\_t\ pwm,\ \textcolor{keywordtype}{int}\ temp);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classLogCommitter_ac3c18ab16b35f16e784b1f33d152eb38}{writeToLog}}(\textcolor{keyword}{const}\ LogEntry\ \&le,\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&webSockData);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classLogCommitter_a44e54e6c08daf2e8ff1e692e723e8112}{commit}}(\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ now,\ uint8\_t\ state,\ \textcolor{keywordtype}{int}\ power,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ pwm,\ \textcolor{keywordtype}{int}\ temp,\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&webSockData);}
+\DoxyCodeLine{00048\ \};}
+
+\end{DoxyCode}

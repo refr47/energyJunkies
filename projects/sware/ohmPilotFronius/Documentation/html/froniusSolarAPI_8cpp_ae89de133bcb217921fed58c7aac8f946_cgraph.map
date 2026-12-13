@@ -1,0 +1,7 @@
+<map id="soloar_init" name="soloar_init">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,95,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="22,29,17,20,21,11,32,5,50,3,69,5,81,14,76,14,67,10,50,8,34,10,25,15,23,20,27,28"/>
+<area shape="rect" id="Node000002" href="$utils_8cpp.html#ae9dfdf50a4ff2cf099c1c6c927f27716" title=" " alt="" coords="143,29,278,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="95,41,130,43,125,43,95,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="182,28,178,20,181,11,192,5,210,3,230,5,241,14,236,14,228,10,210,8,194,10,185,15,183,20,187,30"/>
+</map>

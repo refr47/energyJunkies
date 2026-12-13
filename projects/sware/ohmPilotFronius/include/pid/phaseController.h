@@ -29,31 +29,54 @@ const double OUTPUT_MAX = 255.0;
 // Designed to be testable without hardware: all GPIO calls are direct but
 // the logic is self-contained and independent of temperature / battery / PV.
 // =============================================================================
+/** @brief Steuert die zwei Relaisphasen und die PWM-Phase des Heizstabs.
+ *
+ * Relaiswechsel unterliegen einer Mindestverweildauer; apply() berücksichtigt
+ * außerdem Hysterese und eine Totzone um die angeforderte Leistung.
+ */
 class PhaseController
 {
     friend class PinManager;
 
 public:
+    /** @brief Erstellt die Steuerung mit noch nicht zugeordneten Pins. */
     PhaseController();
+    /** @brief Gibt die Steuerung frei. */
     ~PhaseController();
 
-    // ── Initialization ────────────────────────────────────────────────────
+    /** @brief Ordnet die GPIO-Pins zu und konfiguriert sie als Ausgänge.
+     * @param l1 Pin des ersten Relais.
+     * @param l2 Pin des zweiten Relais.
+     * @param pwm Pin des PWM-Ausgangs.
+     */
     void initPins(int l1, int l2, int pwm);
+    /** @brief Setzt die Nennleistung einer Phase.
+     * @param w Phasenleistung in W.
+     */
     void setOnePhase(int w) { onePhase = w; }
 
-    // ── Hardware apply ────────────────────────────────────────────────────
-    // Translate target power → relay + PWM outputs, fill log fields.
+    /** @brief Setzt eine Zielheizleistung über Relais und PWM um.
+     * @param targetPower Angeforderte Heizleistung in W.
+     * @param[in,out] logEntry Erhält Zustand, Zielwert und PWM-Wert.
+     */
     void apply(int targetPower, LogEntry& logEntry);
 
-    // ── State queries (read by caller, thread-safe after apply) ────────────
+    /** @brief Liefert die konfigurierte Leistung einer Phase in W. */
     int  getOnePhase()    const { return onePhase; }
+    /** @brief Liefert die Zahl der momentan eingeschalteten Relaisphasen. */
     int  getActivePhases() const { return currentPhases; }
+    /** @brief Liefert den letzten PWM-Wert von 0 bis 255. */
     int  getPwm()         const { return currentPWM; }
+    /** @brief Berechnet die momentan ausgegebene Heizleistung in W. */
     int  getHeaterPower() const;
 
-    // ── Test / Force helpers ──────────────────────────────────────────────
+    /** @brief Schaltet beide Relais und die PWM-Phase unmittelbar ein. */
     void allOn();
+    /** @brief Schaltet beide Relais und die PWM-Phase unmittelbar aus. */
     void allOff();
+    /** @brief Testet PWM und Relais nacheinander mit kurzen Impulsen.
+     * @param testDurationMs Gesamtdauer des Pin-Tests in Millisekunden.
+     */
     void testPins(int testDurationMs = 3000);
 
 private:
@@ -74,8 +97,20 @@ private:
     const unsigned long MIN_SWITCH_L2 = 10000; // 10s Hysterese Relay 2
     const unsigned long MIN_SWITCH_PWM = 2000;  // 2s PWM
 
-    // ── Pin read-back helper (static: no PinManager-state needed) ──────────
+    /** @brief Liest, ob ein gültiger GPIO-Pin auf HIGH steht.
+     * @param pin GPIO-Pinnummer.
+     * @return Wahr bei gültigem Pin mit HIGH-Pegel.
+     */
     bool isPinHigh(int pin);
+    /** @brief Schaltet ein Relais unter Berücksichtigung der Mindestverweildauer.
+     * @param pin GPIO-Pinnummer.
+     * @param wantOn Einschalten angefordert.
+     * @param keepOn Bestehenden Einschaltzustand in der Hysterese halten.
+     * @param[in,out] lastSwitch Zeit des letzten Wechsels in Millisekunden.
+     * @param minSwitch Mindestabstand zwischen Wechseln in Millisekunden.
+     * @param now Aktueller Zeitstempel in Millisekunden.
+     * @return Tatsächlicher Einschaltzustand nach der Prüfung.
+     */
     bool toggleRelay(int pin, bool wantOn, bool keepOn,
         unsigned long& lastSwitch, unsigned long minSwitch,
         unsigned long now);

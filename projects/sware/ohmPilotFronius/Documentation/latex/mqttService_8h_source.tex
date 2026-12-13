@@ -1,0 +1,81 @@
+\doxysection{mqtt\+Service.\+h}
+\hypertarget{mqttService_8h_source}{}\label{mqttService_8h_source}\index{include/devices/mqttService.h@{include/devices/mqttService.h}}
+\doxymbox{\hyperlink{mqttService_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifdef\ FEATURE\_MQTT}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{mqtt_8h}{mqtt.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{gridLoads_8h}{gridLoads.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <PubSubClient.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <WiFi.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <freertos/queue.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ PubSubClient\ is\ owned\ by\ the\ clock\ task.\ Other\ tasks\ may\ only\ enqueue}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ publications\ or\ register\ a\ receiver\ during\ startup.}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }MqttService\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ MqttService();}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ init();}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{bool}\ tick();}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ enqueue(\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *payload,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *instance);}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{bool}\ registerReceiver(\textcolor{keyword}{const}\ MqttTopicRef\ *topics,\ \textcolor{keywordtype}{unsigned}\ count,\ \textcolor{keywordtype}{void}\ *context,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MqttMessageHandler\ onMessage,\ MqttConnectionHandler\ onConnection);}
+\DoxyCodeLine{00047\ \ \ \ \ uint32\_t\ appliedRevision()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ applied\_.load();\ \}}
+\DoxyCodeLine{00049\ \ \ \ \ uint32\_t\ connectionCount()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{struct\ }Message\ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ id;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ topic[64];}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ instance[16];}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ payload[192];}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ uint32\_t\ queuedAt;}
+\DoxyCodeLine{00059\ \ \ \ \ \};}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{struct\ }Receiver\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Grid\ loads\ can\ contribute\ two\ status\ topics\ each;\ energy\ has\ five.}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ MAX\_TOPICS\ =\ \doxymbox{\hyperlink{gridLoads_8h_a28b6eed7c77e3130c19a21470f871926}{GRID\_LOAD\_COUNT}}\ *\ 2\ >\ 5\ ?\ \doxymbox{\hyperlink{gridLoads_8h_a28b6eed7c77e3130c19a21470f871926}{GRID\_LOAD\_COUNT}}\ *\ 2\ :\ 5;}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ MqttTopicRef\ topics[MAX\_TOPICS]\{\};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ paths[MAX\_TOPICS][64]\{\};}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ topicCount\ =\ 0;}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ *context\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ MqttMessageHandler\ onMessage\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ MqttConnectionHandler\ onConnection\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ subscribed\ =\ \textcolor{keyword}{false};\ \textcolor{comment}{//\ clock\ task\ only}}
+\DoxyCodeLine{00071\ \ \ \ \ \};}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ MAX\_RECEIVERS\ =\ 4;}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ onMessage(\textcolor{keywordtype}{char}\ *topic,\ uint8\_t\ *payload,\ \textcolor{keywordtype}{unsigned}\ length);}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{bool}\ applyConfiguration();}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{bool}\ connectIfDue();}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ notifyDisconnected(\textcolor{keywordtype}{bool}\ brokerChanged);}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ subscribeMissing();}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ publishEvu();}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{void}\ drainQueue(\textcolor{keywordtype}{unsigned}\ limit,\ \textcolor{keywordtype}{bool}\ skipHeatingOnConnect,\ \textcolor{keywordtype}{bool}\ nightRest);}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ publishQueued(\textcolor{keyword}{const}\ Message\ \&message,\ \textcolor{keywordtype}{bool}\ skipHeatingOnConnect,\ \textcolor{keywordtype}{bool}\ nightRest);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ QueueHandle\_t\ messages\_\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00092\ \ \ \ \ WiFiClient\ transport\_;}
+\DoxyCodeLine{00093\ \ \ \ \ PubSubClient\ client\_;}
+\DoxyCodeLine{00094\ \ \ \ \ MQTT\_SETUP\ config\_\{\};}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{bool}\ enabled\_\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ port\_\ =\ 0;}
+\DoxyCodeLine{00097\ \ \ \ \ uint32\_t\ lastAttempt\_\ =\ 0;}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{bool}\ attempted\_\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{int}\ lastFailureState\_\ =\ 127;}
+\DoxyCodeLine{00100\ \ \ \ \ uint32\_t\ lastFailureLog\_\ =\ 0;}
+\DoxyCodeLine{00101\ \ \ \ \ Receiver\ receivers\_[MAX\_RECEIVERS];}
+\DoxyCodeLine{00102\ \ \ \ \ std::atomic<unsigned>\ receiverCount\_\{0\};}
+\DoxyCodeLine{00103\ \ \ \ \ std::atomic<uint32\_t>\ applied\_\{0\};}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#ifdef\ LOXONE\_API}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{bool}\ heatingSnapshotPending\_\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00107\ \};}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00112\ MqttService\ \&mqttService();}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

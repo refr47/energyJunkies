@@ -1,0 +1,205 @@
+\doxysection{src/\+main\+Loop/\+app\+\_\+monitor.cpp File Reference}
+\hypertarget{app__monitor_8cpp}{}\label{app__monitor_8cpp}\index{src/mainLoop/app\_monitor.cpp@{src/mainLoop/app\_monitor.cpp}}
+{\ttfamily \+\#include "{}freertos/\+\+Free\+RTOS.\+h"{}}\newline
+{\ttfamily \+\#include "{}freertos/\+task.\+h"{}}\newline
+{\ttfamily \+\#include "{}app\+\_\+monitor.\+h"{}}\newline
+Include dependency graph for app\+\_\+monitor.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{app__monitor_8cpp_ab14729bd0969ec87b3149387f6965adf}{watchdog\+Register}} (const char \texorpdfstring{$\ast$}{*}name, uint32\+\_\+t timeout\+Ms)
+\item 
+void \doxymbox{\hyperlink{app__monitor_8cpp_a48346c18d9c142f2050b51b4c69fe110}{watchdog\+Kick}} (int id)
+\item 
+void \doxymbox{\hyperlink{app__monitor_8cpp_abf5d483f83e2ec450e86d2824d475955}{task\+Watchdog}} (void \texorpdfstring{$\ast$}{*}pv)
+\item 
+void \doxymbox{\hyperlink{app__monitor_8cpp_a15d111a7c7293fa715cd173ce8d4e36f}{register\+Task}} (const char \texorpdfstring{$\ast$}{*}name, Task\+Handle\+\_\+t handle)
+\item 
+\doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}} \& \doxymbox{\hyperlink{app__monitor_8cpp_ac794b35ec82473f1d74f5a98e8ac72d9}{get\+Task\+Handle}} (unsigned index)
+\item 
+int \doxymbox{\hyperlink{app__monitor_8cpp_a2d864b9cdf5ad71e33b308c9b38b11b3}{get\+Registered\+Task\+Count}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{structTaskWatchdogEntry}{Task\+Watchdog\+Entry}} \doxymbox{\hyperlink{app__monitor_8cpp_a8b713617eb2dbffb08c1d96c4b13c8e2}{wd}} \+[\doxymbox{\hyperlink{app__monitor_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}]
+\item 
+static int \doxymbox{\hyperlink{app__monitor_8cpp_a52e153a51c4940449edde713a37b5779}{wd\+Count}} = 0
+\item 
+static \doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}} \doxymbox{\hyperlink{app__monitor_8cpp_a463ada68cee81604552abc7e0a4dc547}{task\+Handler}} \+[\doxymbox{\hyperlink{app__monitor_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}]
+\item 
+static int \doxymbox{\hyperlink{app__monitor_8cpp_ac6d4171cc1da13abe29a4455877e4d4b}{task\+Count}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{app__monitor_8cpp_doc-func-members}
+\Hypertarget{app__monitor_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{app__monitor_8cpp_a2d864b9cdf5ad71e33b308c9b38b11b3}\index{app\_monitor.cpp@{app\_monitor.cpp}!getRegisteredTaskCount@{getRegisteredTaskCount}}
+\index{getRegisteredTaskCount@{getRegisteredTaskCount}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{getRegisteredTaskCount()}{getRegisteredTaskCount()}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_a2d864b9cdf5ad71e33b308c9b38b11b3} 
+int get\+Registered\+Task\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{app__monitor_8cpp_a2d864b9cdf5ad71e33b308c9b38b11b3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{app__monitor_8cpp_a2d864b9cdf5ad71e33b308c9b38b11b3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8cpp_ac794b35ec82473f1d74f5a98e8ac72d9}\index{app\_monitor.cpp@{app\_monitor.cpp}!getTaskHandle@{getTaskHandle}}
+\index{getTaskHandle@{getTaskHandle}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{getTaskHandle()}{getTaskHandle()}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_ac794b35ec82473f1d74f5a98e8ac72d9} 
+\doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}} \& get\+Task\+Handle (\begin{DoxyParamCaption}\item[{unsigned}]{index}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{app__monitor_8cpp_ac794b35ec82473f1d74f5a98e8ac72d9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{app__monitor_8cpp_ac794b35ec82473f1d74f5a98e8ac72d9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8cpp_a15d111a7c7293fa715cd173ce8d4e36f}\index{app\_monitor.cpp@{app\_monitor.cpp}!registerTask@{registerTask}}
+\index{registerTask@{registerTask}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{registerTask()}{registerTask()}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_a15d111a7c7293fa715cd173ce8d4e36f} 
+void register\+Task (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{Task\+Handle\+\_\+t}]{handle}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{app__monitor_8cpp_a15d111a7c7293fa715cd173ce8d4e36f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8cpp_a15d111a7c7293fa715cd173ce8d4e36f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8cpp_abf5d483f83e2ec450e86d2824d475955}\index{app\_monitor.cpp@{app\_monitor.cpp}!taskWatchdog@{taskWatchdog}}
+\index{taskWatchdog@{taskWatchdog}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{taskWatchdog()}{taskWatchdog()}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_abf5d483f83e2ec450e86d2824d475955} 
+void task\+Watchdog (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{pv}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=166pt]{app__monitor_8cpp_abf5d483f83e2ec450e86d2824d475955_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8cpp_abf5d483f83e2ec450e86d2824d475955_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8cpp_a48346c18d9c142f2050b51b4c69fe110}\index{app\_monitor.cpp@{app\_monitor.cpp}!watchdogKick@{watchdogKick}}
+\index{watchdogKick@{watchdogKick}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{watchdogKick()}{watchdogKick()}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_a48346c18d9c142f2050b51b4c69fe110} 
+void watchdog\+Kick (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{app__monitor_8cpp_a48346c18d9c142f2050b51b4c69fe110_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8cpp_a48346c18d9c142f2050b51b4c69fe110_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8cpp_ab14729bd0969ec87b3149387f6965adf}\index{app\_monitor.cpp@{app\_monitor.cpp}!watchdogRegister@{watchdogRegister}}
+\index{watchdogRegister@{watchdogRegister}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{watchdogRegister()}{watchdogRegister()}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_ab14729bd0969ec87b3149387f6965adf} 
+int watchdog\+Register (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{uint32\+\_\+t}]{timeout\+Ms}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{app__monitor_8cpp_ab14729bd0969ec87b3149387f6965adf_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8cpp_ab14729bd0969ec87b3149387f6965adf_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{app__monitor_8cpp_doc-var-members}
+\Hypertarget{app__monitor_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{app__monitor_8cpp_ac6d4171cc1da13abe29a4455877e4d4b}\index{app\_monitor.cpp@{app\_monitor.cpp}!taskCount@{taskCount}}
+\index{taskCount@{taskCount}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{taskCount}{taskCount}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_ac6d4171cc1da13abe29a4455877e4d4b} 
+int task\+Count = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app__monitor_8cpp_a463ada68cee81604552abc7e0a4dc547}\index{app\_monitor.cpp@{app\_monitor.cpp}!taskHandler@{taskHandler}}
+\index{taskHandler@{taskHandler}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{taskHandler}{taskHandler}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_a463ada68cee81604552abc7e0a4dc547} 
+\doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}} task\+Handler\+[\doxymbox{\hyperlink{app__monitor_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app__monitor_8cpp_a8b713617eb2dbffb08c1d96c4b13c8e2}\index{app\_monitor.cpp@{app\_monitor.cpp}!wd@{wd}}
+\index{wd@{wd}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{wd}{wd}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_a8b713617eb2dbffb08c1d96c4b13c8e2} 
+\doxymbox{\hyperlink{structTaskWatchdogEntry}{Task\+Watchdog\+Entry}} wd\+[\doxymbox{\hyperlink{app__monitor_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app__monitor_8cpp_a52e153a51c4940449edde713a37b5779}\index{app\_monitor.cpp@{app\_monitor.cpp}!wdCount@{wdCount}}
+\index{wdCount@{wdCount}!app\_monitor.cpp@{app\_monitor.cpp}}
+\doxysubsubsection{\texorpdfstring{wdCount}{wdCount}}
+{\footnotesize\ttfamily \label{app__monitor_8cpp_a52e153a51c4940449edde713a37b5779} 
+int wd\+Count = 0\hspace{0.3cm}{\ttfamily [static]}}
+

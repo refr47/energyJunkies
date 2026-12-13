@@ -1,0 +1,23 @@
+\doxysection{card\+RW.\+h}
+\hypertarget{cardRW_8h_source}{}\label{cardRW_8h_source}\index{include/devices/cardRW.h@{include/devices/cardRW.h}}
+\doxymbox{\hyperlink{cardRW_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifdef\ CARD\_READER}}
+\DoxyCodeLine{00003\ \textcolor{keywordtype}{bool}\ cardRW\_setup(\textcolor{keywordtype}{bool},\ \textcolor{keywordtype}{bool});}
+\DoxyCodeLine{00004\ \textcolor{keywordtype}{bool}\ cardRW\_createLoggingFile();}
+\DoxyCodeLine{00005\ \textcolor{keywordtype}{bool}\ cardRW\_closeLoggingFile();}
+\DoxyCodeLine{00006\ \textcolor{keywordtype}{bool}\ cardRW\_flushLoggingFile();}
+\DoxyCodeLine{00007\ \textcolor{keywordtype}{int}\ cardRW\_LogOutput(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *format,\ va\_list\ args);}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keywordtype}{void}\ cardRW\_listDir(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *dirname,\ uint8\_t\ levels\ =\ 4);}
+\DoxyCodeLine{00010\ \textcolor{keywordtype}{bool}\ cardRW\_appendFile(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *message);}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keywordtype}{bool}\ cardRW\_createDir(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path);}
+\DoxyCodeLine{00013\ \textcolor{keywordtype}{bool}\ cardRW\_removeDir(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path);}
+\DoxyCodeLine{00014\ \textcolor{keywordtype}{bool}\ cardRW\_renameFile(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path1,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path2);}
+\DoxyCodeLine{00015\ \textcolor{keywordtype}{bool}\ cardRW\_deleteFile(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path);}
+\DoxyCodeLine{00016\ \textcolor{keywordtype}{void}\ cardRW\_testFileIO(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *path);}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

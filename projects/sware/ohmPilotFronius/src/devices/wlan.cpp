@@ -78,9 +78,6 @@ void WiFiStationDisconnected(WiFiEvent_t event, WiFiEventInfo_t info)
     case WIFI_REASON_AUTH_LEAVE:
         LOG_ERROR("TAG_WLAN", "Station left the authentication.");
         break;
-    case WIFI_REASON_ASSOC_EXPIRE:
-        LOG_ERROR("TAG_WLAN", "Association expired.");
-        break;
     case WIFI_REASON_ASSOC_LEAVE:
         LOG_ERROR("TAG_WLAN", "ESP32 left the association with the AP. Attempting to reconnect...");
         break;

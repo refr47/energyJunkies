@@ -1,0 +1,203 @@
+\doxysection{src/\+www/\+log\+Reader.cpp File Reference}
+\hypertarget{logReader_8cpp}{}\label{logReader_8cpp}\index{src/www/logReader.cpp@{src/www/logReader.cpp}}
+{\ttfamily \+\#include "{}log\+Reader.\+h"{}}\newline
+Include dependency graph for log\+Reader.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{logReader_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{logReader_8cpp_ae4e432d94bde10492e4efa7823060f1b}{BUFFER\+\_\+\+SIZE\+\_\+\+READER}}~1024
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{logReader_8cpp_a90ea0ec27fb547448f48e055babc25b2}{add\+To\+Buffer}} (const char data)
+\item 
+void \doxymbox{\hyperlink{logReader_8cpp_a69f16bdb5825bd3701c0e3ee8d56afed}{log\+Reader\+\_\+init}} ()
+\item 
+void \doxymbox{\hyperlink{logReader_8cpp_a03c3ad06e3d8943539da8a1d353f1b54}{log\+Reader\+\_\+en\+Disable\+Redirect}} (bool en\+Dis)
+\item 
+String \doxymbox{\hyperlink{logReader_8cpp_af9649b2e791484d06671ddf8c0ac3bf1}{log\+Reader\+\_\+get\+Buffer\+As\+String}} ()
+\item 
+void \doxymbox{\hyperlink{logReader_8cpp_a8dbbdf1d6973dac3ec2187ea44aba147}{log\+Reader\+\_\+capture\+Serial\+Output}} (const char \texorpdfstring{$\ast$}{*}logM)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static char \doxymbox{\hyperlink{logReader_8cpp_a5cfc979299d0302f3f855df64cdda77a}{ring\+Buffer}} \+[\doxymbox{\hyperlink{logReader_8cpp_ae4e432d94bde10492e4efa7823060f1b}{BUFFER\+\_\+\+SIZE\+\_\+\+READER}}]
+\item 
+static size\+\_\+t \doxymbox{\hyperlink{logReader_8cpp_ac5eadd630a3688d343a500929422a731}{write\+Index}} = 0
+\item 
+static size\+\_\+t \doxymbox{\hyperlink{logReader_8cpp_a196fc6511d79b6777165e08fad0dd953}{read\+Index}} = 0
+\item 
+static size\+\_\+t \doxymbox{\hyperlink{logReader_8cpp_a3930a860f2ab6b333a98f75aac99e0d1}{data\+Length}} = 0
+\item 
+static bool \doxymbox{\hyperlink{logReader_8cpp_a21ac5286cc6815e6e11eeb6629b78cac}{redirect}} = false
+\end{DoxyCompactItemize}
+
+
+\label{logReader_8cpp_doc-define-members}
+\Hypertarget{logReader_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{logReader_8cpp_ae4e432d94bde10492e4efa7823060f1b}\index{logReader.cpp@{logReader.cpp}!BUFFER\_SIZE\_READER@{BUFFER\_SIZE\_READER}}
+\index{BUFFER\_SIZE\_READER@{BUFFER\_SIZE\_READER}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{BUFFER\_SIZE\_READER}{BUFFER\_SIZE\_READER}}
+{\footnotesize\ttfamily \label{logReader_8cpp_ae4e432d94bde10492e4efa7823060f1b} 
+\+\#define BUFFER\+\_\+\+SIZE\+\_\+\+READER~1024}
+
+
+
+\label{logReader_8cpp_doc-func-members}
+\Hypertarget{logReader_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{logReader_8cpp_a90ea0ec27fb547448f48e055babc25b2}\index{logReader.cpp@{logReader.cpp}!addToBuffer@{addToBuffer}}
+\index{addToBuffer@{addToBuffer}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{addToBuffer()}{addToBuffer()}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a90ea0ec27fb547448f48e055babc25b2} 
+void add\+To\+Buffer (\begin{DoxyParamCaption}\item[{const char}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{logReader_8cpp_a90ea0ec27fb547448f48e055babc25b2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{logReader_8cpp_a90ea0ec27fb547448f48e055babc25b2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{logReader_8cpp_a8dbbdf1d6973dac3ec2187ea44aba147}\index{logReader.cpp@{logReader.cpp}!logReader\_captureSerialOutput@{logReader\_captureSerialOutput}}
+\index{logReader\_captureSerialOutput@{logReader\_captureSerialOutput}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{logReader\_captureSerialOutput()}{logReader\_captureSerialOutput()}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a8dbbdf1d6973dac3ec2187ea44aba147} 
+void log\+Reader\+\_\+capture\+Serial\+Output (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{logM}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{logReader_8cpp_a8dbbdf1d6973dac3ec2187ea44aba147_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=248pt]{logReader_8cpp_a8dbbdf1d6973dac3ec2187ea44aba147_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{logReader_8cpp_a03c3ad06e3d8943539da8a1d353f1b54}\index{logReader.cpp@{logReader.cpp}!logReader\_enDisableRedirect@{logReader\_enDisableRedirect}}
+\index{logReader\_enDisableRedirect@{logReader\_enDisableRedirect}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{logReader\_enDisableRedirect()}{logReader\_enDisableRedirect()}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a03c3ad06e3d8943539da8a1d353f1b54} 
+void log\+Reader\+\_\+en\+Disable\+Redirect (\begin{DoxyParamCaption}\item[{bool}]{en\+Dis}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=240pt]{logReader_8cpp_a03c3ad06e3d8943539da8a1d353f1b54_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=240pt]{logReader_8cpp_a03c3ad06e3d8943539da8a1d353f1b54_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{logReader_8cpp_af9649b2e791484d06671ddf8c0ac3bf1}\index{logReader.cpp@{logReader.cpp}!logReader\_getBufferAsString@{logReader\_getBufferAsString}}
+\index{logReader\_getBufferAsString@{logReader\_getBufferAsString}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{logReader\_getBufferAsString()}{logReader\_getBufferAsString()}}
+{\footnotesize\ttfamily \label{logReader_8cpp_af9649b2e791484d06671ddf8c0ac3bf1} 
+String log\+Reader\+\_\+get\+Buffer\+As\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{logReader_8cpp_af9649b2e791484d06671ddf8c0ac3bf1_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{logReader_8cpp_af9649b2e791484d06671ddf8c0ac3bf1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{logReader_8cpp_a69f16bdb5825bd3701c0e3ee8d56afed}\index{logReader.cpp@{logReader.cpp}!logReader\_init@{logReader\_init}}
+\index{logReader\_init@{logReader\_init}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{logReader\_init()}{logReader\_init()}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a69f16bdb5825bd3701c0e3ee8d56afed} 
+void log\+Reader\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{logReader_8cpp_a69f16bdb5825bd3701c0e3ee8d56afed_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{logReader_8cpp_a69f16bdb5825bd3701c0e3ee8d56afed_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{logReader_8cpp_doc-var-members}
+\Hypertarget{logReader_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{logReader_8cpp_a3930a860f2ab6b333a98f75aac99e0d1}\index{logReader.cpp@{logReader.cpp}!dataLength@{dataLength}}
+\index{dataLength@{dataLength}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{dataLength}{dataLength}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a3930a860f2ab6b333a98f75aac99e0d1} 
+size\+\_\+t data\+Length = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{logReader_8cpp_a196fc6511d79b6777165e08fad0dd953}\index{logReader.cpp@{logReader.cpp}!readIndex@{readIndex}}
+\index{readIndex@{readIndex}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{readIndex}{readIndex}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a196fc6511d79b6777165e08fad0dd953} 
+size\+\_\+t read\+Index = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{logReader_8cpp_a21ac5286cc6815e6e11eeb6629b78cac}\index{logReader.cpp@{logReader.cpp}!redirect@{redirect}}
+\index{redirect@{redirect}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{redirect}{redirect}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a21ac5286cc6815e6e11eeb6629b78cac} 
+bool redirect = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{logReader_8cpp_a5cfc979299d0302f3f855df64cdda77a}\index{logReader.cpp@{logReader.cpp}!ringBuffer@{ringBuffer}}
+\index{ringBuffer@{ringBuffer}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{ringBuffer}{ringBuffer}}
+{\footnotesize\ttfamily \label{logReader_8cpp_a5cfc979299d0302f3f855df64cdda77a} 
+char ring\+Buffer\+[\doxymbox{\hyperlink{logReader_8cpp_ae4e432d94bde10492e4efa7823060f1b}{BUFFER\+\_\+\+SIZE\+\_\+\+READER}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{logReader_8cpp_ac5eadd630a3688d343a500929422a731}\index{logReader.cpp@{logReader.cpp}!writeIndex@{writeIndex}}
+\index{writeIndex@{writeIndex}!logReader.cpp@{logReader.cpp}}
+\doxysubsubsection{\texorpdfstring{writeIndex}{writeIndex}}
+{\footnotesize\ttfamily \label{logReader_8cpp_ac5eadd630a3688d343a500929422a731} 
+size\+\_\+t write\+Index = 0\hspace{0.3cm}{\ttfamily [static]}}
+

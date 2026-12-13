@@ -1,0 +1,11 @@
+<map id="mapJsonValuesFronius" name="mapJsonValuesFronius">
+<area shape="rect" id="Node000001" title=" " alt="" coords="647,29,816,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="766,14,755,10,731,8,710,10,698,15,695,20,700,30,695,28,689,20,694,11,708,5,732,3,756,5,771,15"/>
+<area shape="rect" id="Node000002" href="$froniusSolarAPI_8cpp.html#abda10c8e66140e0a0e95555812518918" title=" " alt="" coords="443,29,599,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="629,43,600,46,600,41,634,43"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="553,14,543,10,521,8,501,10,490,15,487,20,492,30,487,28,482,20,486,11,500,5,521,3,544,5,558,15"/>
+<area shape="rect" id="Node000003" href="$classFroniusHTTP.html#a441be6d97630c65e6755f9edad41e7e2" title=" " alt="" coords="256,29,395,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="425,43,395,46,395,41,430,43"/>
+<area shape="rect" id="Node000004" href="$classFroniusHTTP.html#a2d4caef4c348ddc9946437dde100103d" title=" " alt="" coords="5,29,208,57"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="237,43,208,46,208,41,243,43"/>
+</map>

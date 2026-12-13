@@ -1,0 +1,59 @@
+\doxysection{energy\+Source.\+h}
+\hypertarget{energySource_8h_source}{}\label{energySource_8h_source}\index{include/provider/energySource.h@{include/provider/energySource.h}}
+\doxymbox{\hyperlink{energySource_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ EnergySource\ —\ Abstrakte\ Schnittstelle\ für\ Inverter/Smart-\/Meter}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ Jede\ physikalische\ Datenquelle\ (Fronius\ HTTP,\ AmisReader\ HTTP,\ Huawei\ Modbus)}}
+\DoxyCodeLine{00011\ \ \textcolor{comment}{//\ implementiert\ diese\ Klasse.\ Nur\ eine\ Instanz\ ist\ aktiv\ →}}
+\DoxyCodeLine{00012\ \ \textcolor{comment}{//\ 0\ \#ifdef\ im\ Hot-\/Path\ (PID,\ Influx,\ WebSockets,\ TFT).}}
+\DoxyCodeLine{00013\ \ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{EnergySourceType}}\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba80be390cb5482ea7cc27e8b6a332c729}{SOURCE\_NONE}}\ =\ 0,}
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba4c0c5ebd0c54c4c2f4deac8566bd90bb}{SOURCE\_FRONIUS}},}
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba9c880a88b86023cdc41f9ea65b194a57}{SOURCE\_AMIS}},}
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba451b8493c116e970fe220c18aa3e21ee}{SOURCE\_HUAWEI}},}
+\DoxyCodeLine{00020\ \ \ \ \ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba47b6bd4c4d476573b3dd5488af61d43a}{SOURCE\_LOXONE}}}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classEnergySource}{EnergySource}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{classEnergySource_a328572c1a8db45b6e67ee53fff165e48}{\string~EnergySource}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ ──\ Setup\ (einmalig\ bei\ Boot\ /\ nach\ Reconnect)\ ────────────────────────}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ Gibt\ true\ zurück,\ wenn\ die\ Quelle\ erreichbar\ ist.}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ Dürfte\ blockierende\ Netzwerkanfragen\ stellen.}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8}{init}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&setupData,\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&webSockData)\ =\ 0;}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ ──\ Datenaktualisierung\ (alle\ \string~40s)\ ──────────────────────────────────}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ Schreibt\ in\ webSockData.energyState\ \ (vereinheitlicht)}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ Gibt\ true\ zurück\ bei\ erfolgreichem\ Read.}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b}{read}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&webSockData)\ =\ 0;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ ──\ Quelle-\/Identifikation\ ────────────────────────────────────────────}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \ \ \doxymbox{\hyperlink{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94}{name}}()\ \ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{EnergySourceType}}\ \doxymbox{\hyperlink{classEnergySource_aeed8be15492d132f2149aa12dfa3368b}{type}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c}{hasBattery}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Publish\ a\ complete\ measurement\ and\ its\ heater\ reference\ atomically.}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ Network\ I/O\ must\ finish\ before\ this\ short\ critical\ section.}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classEnergySource_aabb33aaaf7967be47981dcd17bab3920}{publishSample}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&data,\ \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\_STATE}}\ sample);}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ ──\ Globale\ Pointer\ —\ auf\ exakt\ eine\ aktive\ Instanz\ zeigen\ ──────────────}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ In\ app\_services.cpp\ gesetzt,\ von\ niemandem\ mehr\ mit\ \#ifdef\ gelesen.}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{inline}\ std::atomic<EnergySource*>\ \doxymbox{\hyperlink{energySource_8h_ae9db7c5810a4242d52f8d24f1b755c35}{g\_activeSource}}\{\textcolor{keyword}{nullptr}\};}
+\DoxyCodeLine{00053\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{EnergySourceType}}\ \doxymbox{\hyperlink{energySource_8h_a3d2ca31f1d4ed586de2f01978850f8e0}{g\_sourceType}}\ =\ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba80be390cb5482ea7cc27e8b6a332c729}{EnergySourceType::SOURCE\_NONE}};}
+
+\end{DoxyCode}

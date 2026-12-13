@@ -1,0 +1,7 @@
+<map id="evaluateHeatingPlan" name="evaluateHeatingPlan">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,163,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="51,29,46,20,50,11,63,5,84,3,106,5,120,14,114,14,105,10,84,8,65,10,54,15,51,20,56,29"/>
+<area shape="rect" id="Node000002" href="$heatingPlan_8h.html#accacf8347ace27edaeca5b1df48e3d49" title=" " alt="" coords="211,29,333,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="163,41,198,43,192,43,163,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="239,28,234,20,238,11,251,5,272,3,294,5,308,14,302,14,293,10,272,8,252,10,242,15,239,20,244,30"/>
+</map>

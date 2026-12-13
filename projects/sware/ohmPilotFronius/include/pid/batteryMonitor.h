@@ -20,26 +20,46 @@
 //   - AmisReader (no battery): battPower=0, soc=0 → guards disabled
 //   - Fronius (with battery): full battery monitoring active
 // =============================================================================
+/** @brief Ermittelt das Heizleistungsbudget aus Netz- und Batteriemesswerten.
+ *
+ * Ein negativer Netz- bzw. Batteriewert bedeutet Einspeisung bzw. Ladung.
+ * Die Glättung wird nur bei neuen Messproben fortgeschrieben.
+ */
 class BatteryMonitor
 {
     friend class PinManager;
 
 public:
+    /** @brief Initialisiert den Monitor ohne gültige Messprobe. */
     BatteryMonitor();
 
-    // ── Update data from shared state (called under pidLockRead) ───────────
+    /** @brief Übernimmt eine Messprobe und die aktuelle Batteriekonfiguration.
+     * @param gridPower Netzleistung in W; negativ bei Einspeisung.
+     * @param battPower Batterieleistung in W; negativ beim Laden.
+     * @param soc Ladezustand in Prozent; 0 bedeutet keine Batterie.
+     * @param akkuPriori 0 für Heizvorrang, sonst Batterievorrang.
+     * @param wattSetupForTest Testvorgabe in W; 0 deaktiviert sie.
+     * @param sampleSequence Kennung der Messprobe; 0 bedeutet noch keine Probe.
+     * @param heaterPowerAtSample Heizleistung in W zum Messzeitpunkt.
+     */
     void update(float gridPower, float battPower, float soc, 
                 int akkuPriori, int wattSetupForTest,
                 uint32_t sampleSequence, int heaterPowerAtSample);
 
-    // ── Core: Calculate available power for heating ───────────────────────
-    // Returns available power in watts, considering battery state and
-    // grid surplus. Uses only the heater reference captured with the sample.
-    // Repeated calls hold the budget until a new sample or setup change.
+    /** @brief Berechnet die verfügbare Zielheizleistung aus der letzten Messprobe.
+     * @param[out] outWattBiasForTest Wahr, wenn eine Testvorgabe angewendet wird.
+     * @return Verfügbare Heizleistung in W, 0 bei fehlendem Überschuss oder Sperre.
+     * @note Wiederholte Aufrufe mit derselben Messprobe verwenden das gespeicherte Budget.
+     */
     int getAvailablePower(bool &outWattBiasForTest);
 
-    // ── State queries ────────────────────────────────────────────────────
+    /** @brief Prüft das Vorzeichen der letzten Batterieleistung.
+     * @return Wahr, wenn die Batterie geladen wird.
+     */
     bool isBatteryCharging() const { return m_battPower < 0; }
+    /** @brief Prüft, ob keine unzulässige Batterieentladung vorliegt.
+     * @return Wahr bei fehlender Batterie oder Entladung bis zur Toleranzgrenze.
+     */
     bool isBatteryOK() const;
 
 private:

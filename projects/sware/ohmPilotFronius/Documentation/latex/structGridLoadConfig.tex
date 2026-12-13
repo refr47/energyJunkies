@@ -1,0 +1,117 @@
+\doxysection{Grid\+Load\+Config Struct Reference}
+\hypertarget{structGridLoadConfig}{}\label{structGridLoadConfig}\index{GridLoadConfig@{GridLoadConfig}}
+
+
+Feste MQTT-\/\+Themen, Leistung und Abwurfpriorität einer externen Last.  
+
+
+
+
+{\ttfamily \+\#include $<$grid\+Loads.\+h$>$}
+
+
+
+Collaboration diagram for Grid\+Load\+Config:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=187pt]{structGridLoadConfig__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \doxymbox{\hyperlink{structGridLoadConfig_aa45bd0a3330d163adf48722f9e7088a5}{id}} \+[10]
+\item 
+char \doxymbox{\hyperlink{structGridLoadConfig_ad82ab65e22319a3f0f5b4b018c19927b}{name}} \+[40]
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadConfig_a469267dc4252b6ff650722757fb96d73}{nominalW}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{structGridLoadConfig_a3a723c1a0b7e0edff8bc157b76c18d64}{priority}}
+\item 
+\doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0}{Grid\+Load\+Control}} \doxymbox{\hyperlink{structGridLoadConfig_aefed2857f00d57b508a47c2b0dafe31d}{control}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadConfig_ab92784f5e7ea5938a35c49c769ae3a4d}{min\+Block\+Seconds}}
+\item 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} \doxymbox{\hyperlink{structGridLoadConfig_acdaf9a2c888653d124cea5745359c179}{running\+On\+Topic}} = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}
+\item 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} \doxymbox{\hyperlink{structGridLoadConfig_abb9ccbda7dabb21918e8d9c77a9c2807}{running\+Off\+Topic}} = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}
+\item 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} \doxymbox{\hyperlink{structGridLoadConfig_aafe9bf539ce045a7a80cec9dbc7ca2bf}{block\+On\+Topic}} = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}
+\item 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} \doxymbox{\hyperlink{structGridLoadConfig_ae32d3f2957ae8b97df757aab95b13741}{block\+Off\+Topic}} = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Feste MQTT-\/\+Themen, Leistung und Abwurfpriorität einer externen Last. 
+
+\label{structGridLoadConfig_doc-variable-members}
+\Hypertarget{structGridLoadConfig_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structGridLoadConfig_ae32d3f2957ae8b97df757aab95b13741}\index{GridLoadConfig@{GridLoadConfig}!blockOffTopic@{blockOffTopic}}
+\index{blockOffTopic@{blockOffTopic}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{blockOffTopic}{blockOffTopic}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_ae32d3f2957ae8b97df757aab95b13741} 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} Grid\+Load\+Config::\+block\+Off\+Topic = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}}
+
+\Hypertarget{structGridLoadConfig_aafe9bf539ce045a7a80cec9dbc7ca2bf}\index{GridLoadConfig@{GridLoadConfig}!blockOnTopic@{blockOnTopic}}
+\index{blockOnTopic@{blockOnTopic}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{blockOnTopic}{blockOnTopic}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_aafe9bf539ce045a7a80cec9dbc7ca2bf} 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} Grid\+Load\+Config::\+block\+On\+Topic = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}}
+
+\Hypertarget{structGridLoadConfig_aefed2857f00d57b508a47c2b0dafe31d}\index{GridLoadConfig@{GridLoadConfig}!control@{control}}
+\index{control@{control}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{control}{control}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_aefed2857f00d57b508a47c2b0dafe31d} 
+\doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0}{Grid\+Load\+Control}} Grid\+Load\+Config::\+control}
+
+\Hypertarget{structGridLoadConfig_aa45bd0a3330d163adf48722f9e7088a5}\index{GridLoadConfig@{GridLoadConfig}!id@{id}}
+\index{id@{id}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_aa45bd0a3330d163adf48722f9e7088a5} 
+char Grid\+Load\+Config::\+id\+[10]}
+
+\Hypertarget{structGridLoadConfig_ab92784f5e7ea5938a35c49c769ae3a4d}\index{GridLoadConfig@{GridLoadConfig}!minBlockSeconds@{minBlockSeconds}}
+\index{minBlockSeconds@{minBlockSeconds}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{minBlockSeconds}{minBlockSeconds}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_ab92784f5e7ea5938a35c49c769ae3a4d} 
+uint32\+\_\+t Grid\+Load\+Config::\+min\+Block\+Seconds}
+
+\Hypertarget{structGridLoadConfig_ad82ab65e22319a3f0f5b4b018c19927b}\index{GridLoadConfig@{GridLoadConfig}!name@{name}}
+\index{name@{name}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_ad82ab65e22319a3f0f5b4b018c19927b} 
+char Grid\+Load\+Config::\+name\+[40]}
+
+\Hypertarget{structGridLoadConfig_a469267dc4252b6ff650722757fb96d73}\index{GridLoadConfig@{GridLoadConfig}!nominalW@{nominalW}}
+\index{nominalW@{nominalW}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{nominalW}{nominalW}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_a469267dc4252b6ff650722757fb96d73} 
+uint32\+\_\+t Grid\+Load\+Config::\+nominalW}
+
+\Hypertarget{structGridLoadConfig_a3a723c1a0b7e0edff8bc157b76c18d64}\index{GridLoadConfig@{GridLoadConfig}!priority@{priority}}
+\index{priority@{priority}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{priority}{priority}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_a3a723c1a0b7e0edff8bc157b76c18d64} 
+uint8\+\_\+t Grid\+Load\+Config::\+priority}
+
+\Hypertarget{structGridLoadConfig_abb9ccbda7dabb21918e8d9c77a9c2807}\index{GridLoadConfig@{GridLoadConfig}!runningOffTopic@{runningOffTopic}}
+\index{runningOffTopic@{runningOffTopic}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{runningOffTopic}{runningOffTopic}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_abb9ccbda7dabb21918e8d9c77a9c2807} 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} Grid\+Load\+Config::\+running\+Off\+Topic = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}}
+
+\Hypertarget{structGridLoadConfig_acdaf9a2c888653d124cea5745359c179}\index{GridLoadConfig@{GridLoadConfig}!runningOnTopic@{runningOnTopic}}
+\index{runningOnTopic@{runningOnTopic}!GridLoadConfig@{GridLoadConfig}}
+\doxysubsubsection{\texorpdfstring{runningOnTopic}{runningOnTopic}}
+{\footnotesize\ttfamily \label{structGridLoadConfig_acdaf9a2c888653d124cea5745359c179} 
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} Grid\+Load\+Config::\+running\+On\+Topic = \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{Mqtt\+Topic\+Id::\+\+None}}}
+
+
+
+The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{gridLoads_8h}{grid\+Loads.\+h}}\end{DoxyCompactItemize}

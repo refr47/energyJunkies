@@ -1,0 +1,66 @@
+\doxysection{mqtt\+Topics.\+h}
+\hypertarget{mqttTopics_8h_source}{}\label{mqttTopics_8h_source}\index{include/devices/mqttTopics.h@{include/devices/mqttTopics.h}}
+\doxymbox{\hyperlink{mqttTopics_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ Every\ MQTT\ path\ and\ its\ transport\ policy\ is\ defined\ in\ mqttTopics.cpp.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ LoadState\ and\ LoadSet\ contain\ one\ \%s\ placeholder\ for\ GridLoadConfig::id.}}
+\DoxyCodeLine{00009\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3af8afe4c935b1f3ff3552658f94c976}{FroniusGridW}},}
+\DoxyCodeLine{00011\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aa02c50186774b43d214617b9f4298ba1}{FroniusLoadW}},}
+\DoxyCodeLine{00012\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076adbf10dfb440ac9a62b86515e7ceadd1c}{FroniusPvW}},}
+\DoxyCodeLine{00013\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac12a7dd00438e3ec550f4f90086f706a}{FroniusBatteryW}},}
+\DoxyCodeLine{00014\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac7b902ded60b67a0d285b2cbf08bc893}{FroniusSoc}},}
+\DoxyCodeLine{00015\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a0bc39b39289909520c0f62d4af0a4e82}{HeatPumpOn}},}
+\DoxyCodeLine{00016\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076acdf731212a6e4c29f859186ecc0a3cd0}{HeatPumpOff}},}
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ada8726685af1e6f61bf4aafeeb102970}{EvuOn}},}
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aeba257d7dc4249fedf3d711f03a41014}{EvuOff}},}
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7928002d4b632a7f77264559299356af}{BoilerPower}},}
+\DoxyCodeLine{00020\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076af1426d14277565b94e9a9efae640f7fc}{BoilerTemperature}},}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3670a782cac5801852f90987b8ac3cf9}{EnergyPwm}},}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a31ff70351628dd98fc0c4d5686baf975}{EnergyAvailable}},}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d58c384155841a270b0861485a36906}{AlarmSensor1}},}
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae467c4e76c7b22c193e8177b53322c08}{AlarmSensor2}},}
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076abd00a78151114867169ebaf98d289792}{AlarmSensor3}},}
+\DoxyCodeLine{00026\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a43a89e33f3f1f787b1daeb4162fbb8f6}{ModbusReconnect}},}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a110dcbf2d1c2ab13f2b24d63aa73a7e0}{ModbusWrongProduction}},}
+\DoxyCodeLine{00028\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a548023aa5b920873607ed4fdec67324a}{LogWarning}},}
+\DoxyCodeLine{00029\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d186bf803c930900ba9b55d8b51803e}{LogError}},}
+\DoxyCodeLine{00030\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a214c4405f21e8ee843d5c79c77ae4e7d}{LogDebug}},}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a427c413f396e14dd10c8938376b26c7b}{LogInfo}},}
+\DoxyCodeLine{00032\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac102d3feca0abb0bdbef2a7e3e39c769}{LoadState}},}
+\DoxyCodeLine{00033\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a8690a61625d483c966c62cefe7abd4cc}{LoadSet}},}
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae93f994f01c537c4e2f7d8528c3eb5e9}{Count}},}
+\DoxyCodeLine{00035\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{None}}\ =\ 255}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9}{MqttDirection}}\ :\ uint8\_t\ \{\ \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9ab26917587d98330d93f87808fc9d7267}{Subscribe}},\ \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9a110a4b01beabd53b661a47d4b44bd7a8}{Publish}}\ \};}
+\DoxyCodeLine{00041\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123}{MqttOwner}}\ :\ uint8\_t\ \{\ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a5cc28f31113ec7cd7e546b836ccae2b9}{Energy}},\ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a25e2d7ebc9ae5f70642526db3c4747d2}{GridLoads}},\ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a01d11928a45f3e22db70831a6e36ca52}{Heating}},\ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a36b64aad8a26246fe3ad4116a2b6f289}{Diagnostics}}\ \};}
+\DoxyCodeLine{00043\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09}{MqttPayload}}\ :\ uint8\_t\ \{\ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09ab2ee912b91d69b435159c7c3f6df7f5f}{Number}},\ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a5e2719b1acab5c3addb347d3acb52609}{BooleanDigit}},\ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09aeed8d85b888a6c015834240885ee6333}{Json}},\ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a9dffbf69ffba8bc38bc4e01abf4b1675}{Text}}\ \};}
+\DoxyCodeLine{00045\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183f}{MqttDelivery}}\ :\ uint8\_t\ \{\ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa722ad2d05ecf4868b00c5484b82fd808}{Queue}},\ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa984b7f048bcd9add83b24281cac5991e}{HeatingSnapshot}},\ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa50c15b4e95ad0526d843fa2f21aaf1fb}{LoadCommand}},\ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa922aa22a627b16205e24a8c024d815a7}{EvuSnapshot}}\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structMqttTopicSpec}{MqttTopicSpec}}\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \doxymbox{\hyperlink{structMqttTopicSpec_a8c1e75eb08c117fa24f56fa77a75a831}{id}};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{structMqttTopicSpec_a3a3e8e384d399820cd44467d602d74c3}{path}};}
+\DoxyCodeLine{00051\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9}{MqttDirection}}\ \doxymbox{\hyperlink{structMqttTopicSpec_aa66ce1b6e9aa2b5d3e89350055ad7abb}{direction}};}
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123}{MqttOwner}}\ \doxymbox{\hyperlink{structMqttTopicSpec_ac3d94910e9ec72a90d51996f9537c0ea}{owner}};}
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09}{MqttPayload}}\ \doxymbox{\hyperlink{structMqttTopicSpec_a1f0a8fe8ea809bd02ae98bfbbc6727ab}{payload}};}
+\DoxyCodeLine{00054\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183f}{MqttDelivery}}\ \doxymbox{\hyperlink{structMqttTopicSpec_ada054b69ce533976dfa4f618cd7f9779}{delivery}};}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structMqttTopicSpec_a21c29eaf3c71cdf15ba97912af3c2e2f}{retained}};}
+\DoxyCodeLine{00056\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structMqttTopicSpec_a22428150d70daeaa3410c8dfa6458e04}{maxQueueAgeMs}};\ \textcolor{comment}{//\ 0\ means\ no\ age\ limit.}}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structMqttTopicRef}{MqttTopicRef}}\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \doxymbox{\hyperlink{structMqttTopicRef_a8386ec10ca757dac18b51660455b0532}{id}};}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{structMqttTopicRef_abaf07135bc6d3e5583c8257c581fcbac}{instance}}\ =\ \textcolor{keyword}{nullptr};\ \textcolor{comment}{//\ Load\ ID;\ required\ by\ templates,\ optional\ routing\ metadata\ otherwise.}}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structMqttTopicSpec}{MqttTopicSpec}}\ *\doxymbox{\hyperlink{mqttTopics_8h_ac2ce1d2cbc47f8659ff5ae563fd86263}{mqttTopicSpec}}(\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00078\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{mqttTopics_8h_a7f30b438d1b155c2375676ff72e9450d}{mqttTopicFormat}}(\doxymbox{\hyperlink{structMqttTopicRef}{MqttTopicRef}}\ ref,\ \textcolor{keywordtype}{char}\ *out,\ \textcolor{keywordtype}{size\_t}\ outSize);}
+\DoxyCodeLine{00083\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{mqttTopics_8h_adf888cd11e5bbd47cb55d99da9b6f991}{mqttTopicPath}}(\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \textcolor{keywordtype}{id});\ \textcolor{comment}{//\ Fixed\ paths\ only;\ null\ for\ templates.}}
+
+\end{DoxyCode}

@@ -1,0 +1,8 @@
+<map id="soloar_init" name="soloar_init">
+<area shape="rect" id="Node000001" title=" " alt="" coords="435,29,524,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="505,13,497,10,480,8,464,10,455,14,453,20,456,30,452,28,447,20,451,11,462,5,480,3,499,5,510,15"/>
+<area shape="rect" id="Node000002" href="$classFroniusHTTP.html#af8a30ca9774282208764e238ad9e67a5" title=" " alt="" coords="256,29,387,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="417,43,388,46,388,41,422,43"/>
+<area shape="rect" id="Node000003" href="$classFroniusHTTP.html#a2d4caef4c348ddc9946437dde100103d" title=" " alt="" coords="5,29,208,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="238,43,208,46,208,41,243,43"/>
+</map>

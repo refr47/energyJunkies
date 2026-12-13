@@ -48,14 +48,20 @@ bool MqttService::init()
     return false; // tick() establishes the connection in the clock task.
 }
 
-bool MqttService::registerReceiver(const char *const *topics, unsigned count, void *context,
+bool MqttService::registerReceiver(const MqttTopicRef *topics, unsigned count, void *context,
                                    MqttMessageHandler onMessage, MqttConnectionHandler onConnection)
 {
     const unsigned index = receiverCount_.load(std::memory_order_relaxed);
-    if (!topics || !count || !context || !onMessage || !onConnection || index >= MAX_RECEIVERS)
+    if (!topics || !count || count > Receiver::MAX_TOPICS || !context || !onMessage ||
+        !onConnection || index >= MAX_RECEIVERS)
         return false;
     auto &receiver = receivers_[index];
-    receiver.topics = topics;
+    for (unsigned i = 0; i < count; ++i) {
+        const auto *spec = mqttTopicSpec(topics[i].id);
+        if (!spec || spec->direction != MqttDirection::Subscribe ||
+            !mqttTopicFormat(topics[i], receiver.paths[i], sizeof(receiver.paths[i]))) return false;
+        receiver.topics[i] = topics[i];
+    }
     receiver.topicCount = count;
     receiver.context = context;
     receiver.onMessage = onMessage;
@@ -73,8 +79,8 @@ void MqttService::onMessage(char *topic, uint8_t *payload, unsigned length)
     for (unsigned r = 0; r < count; ++r) {
         const auto &receiver = receivers_[r];
         for (unsigned i = 0; i < receiver.topicCount; ++i) {
-            if (!strcmp(topic, receiver.topics[i])) {
-                receiver.onMessage(receiver.context, topic, payload, length);
+            if (!strcmp(topic, receiver.paths[i])) {
+                receiver.onMessage(receiver.context, receiver.topics[i], payload, length);
                 break;
             }
         }
@@ -164,10 +170,10 @@ void MqttService::subscribeMissing()
         if (receiver.subscribed) continue;
         bool subscribed = true;
         for (unsigned i = 0; i < receiver.topicCount; ++i) {
-            if (!client_.subscribe(receiver.topics[i])) {
-                LOG_ERROR(TAG_MQTT, "MQTT subscribe failed: %s", receiver.topics[i]);
+            if (!client_.subscribe(receiver.paths[i])) {
+                LOG_ERROR(TAG_MQTT, "MQTT subscribe failed: %s", receiver.paths[i]);
                 subscribed = false;
-            } else LOG_INFO(TAG_MQTT, "MQTT subscribed: %s", receiver.topics[i]);
+            } else LOG_INFO(TAG_MQTT, "MQTT subscribed: %s", receiver.paths[i]);
         }
         if (subscribed) {
             receiver.subscribed = true;
@@ -179,29 +185,35 @@ void MqttService::subscribeMissing()
 void MqttService::publishEvu()
 {
     // EVU commands are current snapshots, never queued for later replay.
-    char topic[64];
+    MqttTopicId id = MqttTopicId::None;
     char payload[2];
     unsigned index = 0;
     uint32_t revision = 0;
-    if (gridLoadsNextEvuCommand(topic, sizeof(topic), payload, sizeof(payload), index, revision) &&
-        client_.publish(topic, payload, false)) {
-        mqttActivity_record(false, topic, payload);
+    if (gridLoadsNextEvuCommand(id, payload, sizeof(payload), index, revision)) {
+        const auto *spec = mqttTopicSpec(id);
+        const char *path = mqttTopicPath(id);
+        if (!spec || spec->delivery != MqttDelivery::EvuSnapshot || !path ||
+            !client_.publish(path, payload, spec->retained)) return;
+        mqttActivity_record(false, path, payload);
         gridLoadsEvuPublished(index, revision, payload[0] == '1');
     }
 }
 
 void MqttService::publishQueued(const Message &message, bool skipHeatingOnConnect, bool nightRest)
 {
-    if (!strncmp(message.topic, "energy/loads/", 13) &&
-        (uint32_t(millis() - message.queuedAt) > 10000 ||
-         !gridLoadsCommandCurrent(message.topic, message.payload))) return;
+    const auto *spec = mqttTopicSpec(message.id);
+    if (!spec) return;
+    if (spec->delivery == MqttDelivery::LoadCommand &&
+        ((spec->maxQueueAgeMs && uint32_t(millis() - message.queuedAt) > spec->maxQueueAgeMs) ||
+         !gridLoadsCommandCurrent(message.id, message.instance, message.payload))) return;
 #ifdef LOXONE_API
-    if (heatingPublisher_isTopic(message.topic) && (skipHeatingOnConnect || nightRest)) return;
+    if (spec->delivery == MqttDelivery::HeatingSnapshot &&
+        (skipHeatingOnConnect || nightRest)) return;
 #else
     (void)skipHeatingOnConnect;
     (void)nightRest;
 #endif
-    if (!client_.publish(message.topic, message.payload, message.retained)) return;
+    if (!client_.publish(message.topic, message.payload, spec->retained)) return;
     mqttActivity_record(false, message.topic, message.payload);
 }
 
@@ -248,13 +260,19 @@ bool MqttService::tick()
     return client_.connected();
 }
 
-bool MqttService::enqueue(const char *topic, const char *payload, bool retained)
+bool MqttService::enqueue(MqttTopicId id, const char *payload, const char *instance)
 {
-    if (!messages_ || !topic || !payload) return false;
+    const auto *spec = mqttTopicSpec(id);
+    if (!messages_ || !payload || !spec || spec->direction != MqttDirection::Publish ||
+        spec->delivery == MqttDelivery::EvuSnapshot ||
+        (instance && id != MqttTopicId::LoadSet)) return false;
     Message message{};
-    strlcpy(message.topic, topic, sizeof(message.topic));
+    message.id = id;
+    if (!mqttTopicFormat({id, instance}, message.topic, sizeof(message.topic)) ||
+        strlen(payload) >= sizeof(message.payload) ||
+        (instance && strlen(instance) >= sizeof(message.instance))) return false;
+    if (instance) strlcpy(message.instance, instance, sizeof(message.instance));
     strlcpy(message.payload, payload, sizeof(message.payload));
-    message.retained = retained;
     message.queuedAt = millis();
     return xQueueSend(messages_, &message, 0) == pdTRUE;
 }

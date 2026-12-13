@@ -35,43 +35,65 @@ constexpr uint32_t STATUS_MAX_AGE_MS = 90000;
 constexpr uint32_t COMMAND_RETRY_MS = 10000;
 constexpr uint32_t RESTORE_HOLD_MS = 60000;
 
+/** @brief Verwaltet MQTT-Lasten, EVU-Sperren und die Lastabwurf-Reihenfolge. */
 class GridLoadController {
 public:
+    /** @brief Erstellt die feste Konfiguration der externen Lasten. */
     GridLoadController() : loads_{
         {"wp", "Wärmepumpe", 3600, 1, GridLoadControl::EvuBlock, 900,
-         "wp/on", "wp/off", "evu/on", "evu/off"},
+         MqttTopicId::HeatPumpOn, MqttTopicId::HeatPumpOff,
+         MqttTopicId::EvuOn, MqttTopicId::EvuOff},
         {"load2", "Verbraucher 2", 0, 2, GridLoadControl::Switch, 0},
         {"load3", "Verbraucher 3", 0, 3, GridLoadControl::Switch, 0},
         {"load4", "Verbraucher 4", 0, 4, GridLoadControl::Switch, 0},
     } {}
+    /** @brief Liefert die Konfiguration aller externen Lasten. */
     const GridLoadConfig *configs() const { return loads_; }
+    /** @brief Registriert Status- und Verbindungsrückmeldungen bei MQTT. */
     bool init();
+    /** @brief Wertet Messwerte aus und aktualisiert Lastanforderungen.
+     * @pre Der Aufrufer hält die Anwendungssperre für DATA.
+     */
     void evaluate(); // caller holds the application DATA lock
-    bool commandCurrent(const char *topic, const char *payload);
-    bool nextEvuCommand(char *topic, size_t topicSize, char *payload,
-                        size_t payloadSize, unsigned &index, uint32_t &revision);
+    /** @brief Prüft die Gültigkeit eines ausstehenden Schaltbefehls. */
+    bool commandCurrent(MqttTopicId topic, const char *instance, const char *payload);
+    /** @brief Liefert den nächsten ausstehenden EVU-Befehl an die MQTT-Task. */
+    bool nextEvuCommand(MqttTopicId &topic, char *payload, size_t payloadSize,
+                        unsigned &index, uint32_t &revision);
+    /** @brief Vermerkt die Annahme einer EVU-Publikation durch den Broker. */
     void evuPublished(unsigned index, uint32_t revision, bool blocked);
 
 private:
     const GridLoadConfig loads_[GRID_LOAD_COUNT];
-    static void statusCallback(void *context, const char *topic,
+    /** @brief Leitet eine MQTT-Statusmeldung an die Instanz weiter. */
+    static void statusCallback(void *context, MqttTopicRef topic,
                                const uint8_t *payload, unsigned length);
+    /** @brief Leitet einen MQTT-Verbindungswechsel an die Instanz weiter. */
     static void connectionCallback(void *context, bool connected, bool brokerChanged);
-    void onStatus(const char *topic, const uint8_t *payload, unsigned length);
+    /** @brief Aktualisiert den Laufzustand einer Last aus ihrer MQTT-Meldung. */
+    void onStatus(MqttTopicRef topic, const uint8_t *payload, unsigned length);
+    /** @brief Markiert Statuswerte nach Verbindungsverlust als veraltet. */
     void onConnection(bool connected);
+    /** @brief Ändert die angeforderte EVU-Sperre und erhöht ihre Revision. */
     void requestEvu(GridLoadRuntime &state, bool block);
+    /** @brief Sendet oder wiederholt einen Schaltbefehl für eine Last. */
     bool sendCommand(unsigned i, GridLoadRuntime &state, bool on, bool retry = false);
+    /** @brief Lässt alte Statusmeldungen gewöhnlicher Lasten verfallen. */
     void expireFreshness(WEBSOCK_DATA &data, uint32_t now);
+    /** @brief Gibt eigene Lastsperren bei inaktiver Begrenzung wieder frei. */
     void restoreWhenInactive(WEBSOCK_DATA &data, uint32_t now);
+    /** @brief Wiederholt ausstehende Schaltbefehle nach Ablauf der Wartezeit. */
     void retryPending(WEBSOCK_DATA &data, uint32_t now);
+    /** @brief Berechnet den verbleibenden Bedarf nach schon angeforderten Abwürfen. */
     int remainingReduction(const WEBSOCK_DATA &data);
+    /** @brief Zieht eine noch nicht publizierte EVU-Freigabe zurück. */
     bool cancelQueuedRelease(WEBSOCK_DATA &data);
+    /** @brief Wirft verfügbare Lasten nach Priorität ab. */
     void shed(WEBSOCK_DATA &data, int needed, uint32_t now);
+    /** @brief Gibt Lasten bei ausreichender Reserve schrittweise frei. */
     void restore(WEBSOCK_DATA &data, uint32_t now);
 
-    char statusTopicStorage_[GRID_LOAD_COUNT][64]{};
-    char commandTopics_[GRID_LOAD_COUNT][64]{};
-    const char *statusTopics_[GRID_LOAD_COUNT * 2]{};
+    MqttTopicRef statusTopics_[GRID_LOAD_COUNT * 2]{};
     unsigned statusTopicCount_ = 0;
     uint32_t nextCommandId_ = 1;
     uint32_t lastShedAt_ = 0;
@@ -91,6 +113,12 @@ void GridLoadController::requestEvu(GridLoadRuntime &state, bool block)
     state.lastCommandMs = millis();
 }
 
+/** @brief Prüft die Mindestdauer einer vom Broker angenommenen EVU-Sperre.
+ * @param cfg Konfiguration der Last.
+ * @param e Laufzustand ihrer EVU-Sperre.
+ * @param now Aktueller Zeitstempel in Millisekunden.
+ * @return Wahr, wenn die Sperre publiziert wurde und die Mindestdauer abgelaufen ist.
+ */
 bool evuMinimumElapsed(const GridLoadConfig &cfg, const GridLoadEvuRuntime &e, uint32_t now)
 {
     return e.blockPublished && uint32_t(now - e.blockedSinceMs) >= cfg.minBlockSeconds * 1000UL;
@@ -103,14 +131,14 @@ bool GridLoadController::sendCommand(unsigned i, GridLoadRuntime &state, bool on
     char payload[96];
     snprintf(payload, sizeof(payload), "{\"on\":%s,\"commandId\":%u,\"validUntil\":%lld}",
              on ? "true" : "false", state.commandId, static_cast<long long>(now + 15));
-    if (!mqtt_publish(commandTopics_[i], payload)) return false;
+    if (!mqtt_publish(MqttTopicId::LoadSet, payload, loads_[i].id)) return false;
     state.desiredOn = on;
     state.pending = true;
     state.lastCommandMs = millis();
     return true;
 }
 
-void GridLoadController::statusCallback(void *context, const char *topic,
+void GridLoadController::statusCallback(void *context, MqttTopicRef topic,
                                         const uint8_t *payload, unsigned length)
 {
     static_cast<GridLoadController *>(context)->onStatus(topic, payload, length);
@@ -121,12 +149,16 @@ void GridLoadController::connectionCallback(void *context, bool connected, bool)
     static_cast<GridLoadController *>(context)->onConnection(connected);
 }
 
-void GridLoadController::onStatus(const char *topic, const uint8_t *payload, unsigned length)
+void GridLoadController::onStatus(MqttTopicRef topic, const uint8_t *payload, unsigned length)
 {
     for (unsigned i = 0; i < GRID_LOAD_COUNT; ++i) {
         if (loads_[i].control != GridLoadControl::EvuBlock) continue;
-        const bool on = loads_[i].runningOnTopic && !strcmp(topic, loads_[i].runningOnTopic);
-        const bool off = loads_[i].runningOffTopic && !strcmp(topic, loads_[i].runningOffTopic);
+        const bool on = topic.id == loads_[i].runningOnTopic &&
+                        topic.id != MqttTopicId::None && topic.instance &&
+                        !strcmp(topic.instance, loads_[i].id);
+        const bool off = topic.id == loads_[i].runningOffTopic &&
+                         topic.id != MqttTopicId::None && topic.instance &&
+                         !strcmp(topic.instance, loads_[i].id);
         if (!on && !off) continue;
         if (!payload || length != 1 || payload[0] != (on ? '1' : '0')) return;
         if (!appLockData(50)) return;
@@ -139,7 +171,8 @@ void GridLoadController::onStatus(const char *topic, const uint8_t *payload, uns
         return;
     }
     unsigned i = 0;
-    for (; i < GRID_LOAD_COUNT && strcmp(topic, statusTopicStorage_[i]); ++i) {}
+    for (; i < GRID_LOAD_COUNT && !(topic.id == MqttTopicId::LoadState &&
+          topic.instance && !strcmp(topic.instance, loads_[i].id)); ++i) {}
     if (i == GRID_LOAD_COUNT || !time_isSynchronized() || !payload || length > 192) return;
     JsonDocument doc;
     if (deserializeJson(doc, payload, length) || !doc["on"].is<bool>() ||
@@ -183,23 +216,21 @@ bool GridLoadController::init()
 {
     statusTopicCount_ = 0;
     for (unsigned i = 0; i < GRID_LOAD_COUNT; ++i) {
-        snprintf(statusTopicStorage_[i], sizeof(statusTopicStorage_[i]),
-                 "energy/loads/%s/state", loads_[i].id);
-        snprintf(commandTopics_[i], sizeof(commandTopics_[i]),
-                 "energy/loads/%s/set", loads_[i].id);
         if (loads_[i].control == GridLoadControl::EvuBlock) {
-            if (loads_[i].runningOnTopic) statusTopics_[statusTopicCount_++] = loads_[i].runningOnTopic;
-            if (loads_[i].runningOffTopic) statusTopics_[statusTopicCount_++] = loads_[i].runningOffTopic;
-        } else statusTopics_[statusTopicCount_++] = statusTopicStorage_[i];
+            if (loads_[i].runningOnTopic != MqttTopicId::None)
+                statusTopics_[statusTopicCount_++] = {loads_[i].runningOnTopic, loads_[i].id};
+            if (loads_[i].runningOffTopic != MqttTopicId::None)
+                statusTopics_[statusTopicCount_++] = {loads_[i].runningOffTopic, loads_[i].id};
+        } else statusTopics_[statusTopicCount_++] = {MqttTopicId::LoadState, loads_[i].id};
     }
     return mqtt_register_load_receiver(statusTopics_, statusTopicCount_,
                                        this, statusCallback, connectionCallback);
 }
 
-bool GridLoadController::nextEvuCommand(char *topic, size_t topicSize, char *payload,
+bool GridLoadController::nextEvuCommand(MqttTopicId &topic, char *payload,
                                         size_t payloadSize, unsigned &index, uint32_t &revision)
 {
-    if (!topic || !payload || !topicSize || payloadSize < 2 || !appLockData(50)) return false;
+    if (!payload || payloadSize < 2 || !appLockData(50)) return false;
     bool found = false;
     auto &data = g_app.webSockData;
     for (unsigned i = 0; i < GRID_LOAD_COUNT; ++i) {
@@ -207,9 +238,9 @@ bool GridLoadController::nextEvuCommand(char *topic, size_t topicSize, char *pay
         const auto &e = data.gridLoads.loads[i].evu;
         if (cfg.control != GridLoadControl::EvuBlock || !e.revision ||
             e.revision == e.publishedRevision) continue;
-        const char *selected = e.blockRequested ? cfg.blockOnTopic : cfg.blockOffTopic;
-        if (!selected || strlen(selected) >= topicSize) continue;
-        strlcpy(topic, selected, topicSize);
+        const MqttTopicId selected = e.blockRequested ? cfg.blockOnTopic : cfg.blockOffTopic;
+        if (selected == MqttTopicId::None) continue;
+        topic = selected;
         payload[0] = e.blockRequested ? '1' : '0';
         payload[1] = '\0';
         index = i;
@@ -238,10 +269,11 @@ void GridLoadController::evuPublished(unsigned index, uint32_t revision, bool bl
     appUnlockData();
 }
 
-bool GridLoadController::commandCurrent(const char *topic, const char *payload)
+bool GridLoadController::commandCurrent(MqttTopicId topic, const char *instance, const char *payload)
 {
     unsigned i = 0;
-    for (; i < GRID_LOAD_COUNT && strcmp(topic, commandTopics_[i]); ++i) {}
+    for (; i < GRID_LOAD_COUNT && !(topic == MqttTopicId::LoadSet &&
+          instance && !strcmp(instance, loads_[i].id)); ++i) {}
     if (i == GRID_LOAD_COUNT || !time_isSynchronized()) return false;
     JsonDocument doc;
     if (deserializeJson(doc, payload) || !doc["on"].is<bool>() ||
@@ -443,14 +475,14 @@ void GridLoadController::evaluate()
 const GridLoadConfig *gridLoadConfigs() { return controller.configs(); }
 bool gridLoadsInit() { return controller.init(); }
 void gridLoadsEvaluate() { controller.evaluate(); }
-bool gridLoadsCommandCurrent(const char *topic, const char *payload)
+bool gridLoadsCommandCurrent(MqttTopicId topic, const char *instance, const char *payload)
 {
-    return controller.commandCurrent(topic, payload);
+    return controller.commandCurrent(topic, instance, payload);
 }
-bool gridLoadsNextEvuCommand(char *topic, size_t topicSize, char *payload,
-                             size_t payloadSize, unsigned &index, uint32_t &revision)
+bool gridLoadsNextEvuCommand(MqttTopicId &topic, char *payload, size_t payloadSize,
+                             unsigned &index, uint32_t &revision)
 {
-    return controller.nextEvuCommand(topic, topicSize, payload, payloadSize, index, revision);
+    return controller.nextEvuCommand(topic, payload, payloadSize, index, revision);
 }
 void gridLoadsEvuPublished(unsigned index, uint32_t revision, bool blocked)
 {
@@ -461,7 +493,7 @@ void gridLoadsEvuPublished(unsigned index, uint32_t revision, bool blocked)
 const GridLoadConfig *gridLoadConfigs() { return nullptr; }
 bool gridLoadsInit() { return false; }
 void gridLoadsEvaluate() {}
-bool gridLoadsCommandCurrent(const char *, const char *) { return false; }
-bool gridLoadsNextEvuCommand(char *, size_t, char *, size_t, unsigned &, uint32_t &) { return false; }
+bool gridLoadsCommandCurrent(MqttTopicId, const char *, const char *) { return false; }
+bool gridLoadsNextEvuCommand(MqttTopicId &, char *, size_t, unsigned &, uint32_t &) { return false; }
 void gridLoadsEvuPublished(unsigned, uint32_t, bool) {}
 #endif

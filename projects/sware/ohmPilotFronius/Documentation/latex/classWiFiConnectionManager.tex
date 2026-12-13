@@ -1,0 +1,137 @@
+\doxysection{Wi\+Fi\+Connection\+Manager Class Reference}
+\hypertarget{classWiFiConnectionManager}{}\label{classWiFiConnectionManager}\index{WiFiConnectionManager@{WiFiConnectionManager}}
+
+
+Collaboration diagram for Wi\+Fi\+Connection\+Manager:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{classWiFiConnectionManager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classWiFiConnectionManager_a57e94ae804b7bc6991ed95e16014b448}{Wi\+Fi\+Connection\+Manager}} (\doxymbox{\hyperlink{app__tasks_8h_a7b5f5d83649495b844dba07a3d88e812}{Wifi\+Credentials}} \texorpdfstring{$\ast$}{*}credentials)
+\item 
+void \doxymbox{\hyperlink{classWiFiConnectionManager_a706b3372385aad0060b0ec8940fecfa7}{run}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classWiFiConnectionManager_a02291fcae81b672d5c6777ba85133a76}{connect}} ()
+\item 
+void \doxymbox{\hyperlink{classWiFiConnectionManager_abb3927ee988769313ef0c94bba54d486}{publish\+Connected\+State}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{app__tasks_8h_a7b5f5d83649495b844dba07a3d88e812}{Wifi\+Credentials}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classWiFiConnectionManager_a54c5ea7cba74af781c8cb15044f943fa}{creds}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{classWiFiConnectionManager_a701932e8f324cc9f1adcbcc01ced8768}{last\+Scan\+Ms}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{classWiFiConnectionManager_doc-constructors}
+\Hypertarget{classWiFiConnectionManager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classWiFiConnectionManager_a57e94ae804b7bc6991ed95e16014b448}\index{WiFiConnectionManager@{WiFiConnectionManager}!WiFiConnectionManager@{WiFiConnectionManager}}
+\index{WiFiConnectionManager@{WiFiConnectionManager}!WiFiConnectionManager@{WiFiConnectionManager}}
+\doxysubsubsection{\texorpdfstring{WiFiConnectionManager()}{WiFiConnectionManager()}}
+{\footnotesize\ttfamily \label{classWiFiConnectionManager_a57e94ae804b7bc6991ed95e16014b448} 
+Wi\+Fi\+Connection\+Manager::\+\+Wi\+Fi\+Connection\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{app__tasks_8h_a7b5f5d83649495b844dba07a3d88e812}{Wifi\+Credentials}} \texorpdfstring{$\ast$}{*}}]{credentials}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+\label{classWiFiConnectionManager_doc-func-members}
+\Hypertarget{classWiFiConnectionManager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classWiFiConnectionManager_a02291fcae81b672d5c6777ba85133a76}\index{WiFiConnectionManager@{WiFiConnectionManager}!connect@{connect}}
+\index{connect@{connect}!WiFiConnectionManager@{WiFiConnectionManager}}
+\doxysubsubsection{\texorpdfstring{connect()}{connect()}}
+{\footnotesize\ttfamily \label{classWiFiConnectionManager_a02291fcae81b672d5c6777ba85133a76} 
+bool Wi\+Fi\+Connection\+Manager::\+connect (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classWiFiConnectionManager_a02291fcae81b672d5c6777ba85133a76_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classWiFiConnectionManager_a02291fcae81b672d5c6777ba85133a76_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classWiFiConnectionManager_abb3927ee988769313ef0c94bba54d486}\index{WiFiConnectionManager@{WiFiConnectionManager}!publishConnectedState@{publishConnectedState}}
+\index{publishConnectedState@{publishConnectedState}!WiFiConnectionManager@{WiFiConnectionManager}}
+\doxysubsubsection{\texorpdfstring{publishConnectedState()}{publishConnectedState()}}
+{\footnotesize\ttfamily \label{classWiFiConnectionManager_abb3927ee988769313ef0c94bba54d486} 
+void Wi\+Fi\+Connection\+Manager::\+publish\+Connected\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classWiFiConnectionManager_abb3927ee988769313ef0c94bba54d486_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classWiFiConnectionManager_abb3927ee988769313ef0c94bba54d486_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classWiFiConnectionManager_a706b3372385aad0060b0ec8940fecfa7}\index{WiFiConnectionManager@{WiFiConnectionManager}!run@{run}}
+\index{run@{run}!WiFiConnectionManager@{WiFiConnectionManager}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily \label{classWiFiConnectionManager_a706b3372385aad0060b0ec8940fecfa7} 
+void Wi\+Fi\+Connection\+Manager::\+run (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classWiFiConnectionManager_a706b3372385aad0060b0ec8940fecfa7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classWiFiConnectionManager_a706b3372385aad0060b0ec8940fecfa7_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classWiFiConnectionManager_doc-variable-members}
+\Hypertarget{classWiFiConnectionManager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classWiFiConnectionManager_a54c5ea7cba74af781c8cb15044f943fa}\index{WiFiConnectionManager@{WiFiConnectionManager}!creds@{creds}}
+\index{creds@{creds}!WiFiConnectionManager@{WiFiConnectionManager}}
+\doxysubsubsection{\texorpdfstring{creds}{creds}}
+{\footnotesize\ttfamily \label{classWiFiConnectionManager_a54c5ea7cba74af781c8cb15044f943fa} 
+\doxymbox{\hyperlink{app__tasks_8h_a7b5f5d83649495b844dba07a3d88e812}{Wifi\+Credentials}}\texorpdfstring{$\ast$}{*} Wi\+Fi\+Connection\+Manager::\+creds\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classWiFiConnectionManager_a701932e8f324cc9f1adcbcc01ced8768}\index{WiFiConnectionManager@{WiFiConnectionManager}!lastScanMs@{lastScanMs}}
+\index{lastScanMs@{lastScanMs}!WiFiConnectionManager@{WiFiConnectionManager}}
+\doxysubsubsection{\texorpdfstring{lastScanMs}{lastScanMs}}
+{\footnotesize\ttfamily \label{classWiFiConnectionManager_a701932e8f324cc9f1adcbcc01ced8768} 
+uint32\+\_\+t Wi\+Fi\+Connection\+Manager::\+last\+Scan\+Ms = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+src/\+main\+Loop/\doxymbox{\hyperlink{app__tasks_8cpp}{app\+\_\+tasks.\+cpp}}\end{DoxyCompactItemize}

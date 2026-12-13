@@ -1,0 +1,204 @@
+\doxysection{src/\+www/\+setup\+Validation.cpp File Reference}
+\hypertarget{setupValidation_8cpp}{}\label{setupValidation_8cpp}\index{src/www/setupValidation.cpp@{src/www/setupValidation.cpp}}
+{\ttfamily \+\#include "{}setup\+Validation.\+h"{}}\newline
+{\ttfamily \+\#include "{}ajax\+Const.\+h"{}}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+{\ttfamily \+\#include $<$cctype$>$}\newline
+{\ttfamily \+\#include $<$climits$>$}\newline
+Include dependency graph for setup\+Validation.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{setupValidation_8cpp_ad9de7c624552d98b1dbf7c2115be572c}{CHECK}}(member,  key)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{setupValidation_8cpp_a746ae9362dfb0619d8a0eaccf6181fd7}{error}} (Json\+Array errors, const char \texorpdfstring{$\ast$}{*}field, const char \texorpdfstring{$\ast$}{*}message)
+\item 
+void \doxymbox{\hyperlink{setupValidation_8cpp_af2dae41745c49f74d0539f2b1079f7a3}{setup\+Defaults}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&s)
+\item 
+static bool \doxymbox{\hyperlink{setupValidation_8cpp_a1fa4ce8a571b83ddd81584500da3d1fe}{optional}} (const char \texorpdfstring{$\ast$}{*}key)
+\item 
+static bool \doxymbox{\hyperlink{setupValidation_8cpp_ac93bb2d00acd17e6ec1046338949b5ee}{host\+Valid}} (const char \texorpdfstring{$\ast$}{*}host, size\+\_\+t n)
+\item 
+static bool \doxymbox{\hyperlink{setupValidation_8cpp_a9e62834383b04c0d9f0f5753e2dbd69d}{url\+Valid}} (const char \texorpdfstring{$\ast$}{*}url)
+\item 
+bool \doxymbox{\hyperlink{setupValidation_8cpp_a53c05c39deac42a6d28bfe1383ef7830}{validate\+Setup}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&s, Json\+Array errors)
+\item 
+bool \doxymbox{\hyperlink{setupValidation_8cpp_a7bbcde60ed0b29c46284fdebe9e5170d}{apply\+Setup\+Patch}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&s, Json\+Object patch, Json\+Array errors)
+\end{DoxyCompactItemize}
+
+
+\label{setupValidation_8cpp_doc-define-members}
+\Hypertarget{setupValidation_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{setupValidation_8cpp_ad9de7c624552d98b1dbf7c2115be572c}\index{setupValidation.cpp@{setupValidation.cpp}!CHECK@{CHECK}}
+\index{CHECK@{CHECK}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{CHECK}{CHECK}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_ad9de7c624552d98b1dbf7c2115be572c} 
+\+\#define CHECK(\begin{DoxyParamCaption}\item[{}]{member}{, }\item[{}]{key}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (!memchr(s.member,\ 0,\ \textcolor{keyword}{sizeof}(s.member)))\ \doxymbox{\hyperlink{setupValidation_8cpp_a746ae9362dfb0619d8a0eaccf6181fd7}{error}}(errors,\ key,\ \textcolor{stringliteral}{"{}Text\ ist\ nicht\ nullterminiert"{}})}
+
+\end{DoxyCode}
+
+
+\label{setupValidation_8cpp_doc-func-members}
+\Hypertarget{setupValidation_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{setupValidation_8cpp_a7bbcde60ed0b29c46284fdebe9e5170d}\index{setupValidation.cpp@{setupValidation.cpp}!applySetupPatch@{applySetupPatch}}
+\index{applySetupPatch@{applySetupPatch}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{applySetupPatch()}{applySetupPatch()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_a7bbcde60ed0b29c46284fdebe9e5170d} 
+bool apply\+Setup\+Patch (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{s}{, }\item[{Json\+Object}]{patch}{, }\item[{Json\+Array}]{errors}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a7bbcde60ed0b29c46284fdebe9e5170d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a7bbcde60ed0b29c46284fdebe9e5170d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{setupValidation_8cpp_a746ae9362dfb0619d8a0eaccf6181fd7}\index{setupValidation.cpp@{setupValidation.cpp}!error@{error}}
+\index{error@{error}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{error()}{error()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_a746ae9362dfb0619d8a0eaccf6181fd7} 
+void error (\begin{DoxyParamCaption}\item[{Json\+Array}]{errors}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{field}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a746ae9362dfb0619d8a0eaccf6181fd7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{setupValidation_8cpp_ac93bb2d00acd17e6ec1046338949b5ee}\index{setupValidation.cpp@{setupValidation.cpp}!hostValid@{hostValid}}
+\index{hostValid@{hostValid}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{hostValid()}{hostValid()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_ac93bb2d00acd17e6ec1046338949b5ee} 
+bool host\+Valid (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{host}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=142pt]{setupValidation_8cpp_ac93bb2d00acd17e6ec1046338949b5ee_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_ac93bb2d00acd17e6ec1046338949b5ee_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{setupValidation_8cpp_a1fa4ce8a571b83ddd81584500da3d1fe}\index{setupValidation.cpp@{setupValidation.cpp}!optional@{optional}}
+\index{optional@{optional}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{optional()}{optional()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_a1fa4ce8a571b83ddd81584500da3d1fe} 
+bool optional (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=136pt]{setupValidation_8cpp_a1fa4ce8a571b83ddd81584500da3d1fe_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a1fa4ce8a571b83ddd81584500da3d1fe_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{setupValidation_8cpp_af2dae41745c49f74d0539f2b1079f7a3}\index{setupValidation.cpp@{setupValidation.cpp}!setupDefaults@{setupDefaults}}
+\index{setupDefaults@{setupDefaults}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{setupDefaults()}{setupDefaults()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_af2dae41745c49f74d0539f2b1079f7a3} 
+void setup\+Defaults (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{s}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{setupValidation_8cpp_af2dae41745c49f74d0539f2b1079f7a3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_af2dae41745c49f74d0539f2b1079f7a3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{setupValidation_8cpp_a9e62834383b04c0d9f0f5753e2dbd69d}\index{setupValidation.cpp@{setupValidation.cpp}!urlValid@{urlValid}}
+\index{urlValid@{urlValid}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{urlValid()}{urlValid()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_a9e62834383b04c0d9f0f5753e2dbd69d} 
+bool url\+Valid (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{url}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=231pt]{setupValidation_8cpp_a9e62834383b04c0d9f0f5753e2dbd69d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a9e62834383b04c0d9f0f5753e2dbd69d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{setupValidation_8cpp_a53c05c39deac42a6d28bfe1383ef7830}\index{setupValidation.cpp@{setupValidation.cpp}!validateSetup@{validateSetup}}
+\index{validateSetup@{validateSetup}!setupValidation.cpp@{setupValidation.cpp}}
+\doxysubsubsection{\texorpdfstring{validateSetup()}{validateSetup()}}
+{\footnotesize\ttfamily \label{setupValidation_8cpp_a53c05c39deac42a6d28bfe1383ef7830} 
+bool validate\+Setup (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{s}{, }\item[{Json\+Array}]{errors}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a53c05c39deac42a6d28bfe1383ef7830_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{setupValidation_8cpp_a53c05c39deac42a6d28bfe1383ef7830_icgraph}
+\end{center}
+\end{figure}

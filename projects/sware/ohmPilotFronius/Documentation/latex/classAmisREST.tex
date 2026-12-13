@@ -1,0 +1,172 @@
+\doxysection{Amis\+REST Class Reference}
+\hypertarget{classAmisREST}{}\label{classAmisREST}\index{AmisREST@{AmisREST}}
+
+
+{\ttfamily \+\#include $<$amis\+REST.\+h$>$}
+
+
+
+Inheritance diagram for Amis\+REST:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classAmisREST__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Amis\+REST:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classAmisREST__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classAmisREST_aecf05fb07638eea8c09e921956576a2c}{Amis\+REST}} ()=default
+\item 
+\doxymbox{\hyperlink{classAmisREST_a9c7212ea42547414ab6da50ff39cd2c3}{\texorpdfstring{$\sim$}{\string~}\+Amis\+REST}} () override=default
+\item 
+bool \doxymbox{\hyperlink{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93}{init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup\+Data, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data) override
+\item 
+bool \doxymbox{\hyperlink{classAmisREST_a12d75fac0fed215d00b595ebc181e567}{read}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data) override
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classAmisREST_ab531ac34bd736f4757c9d34ea3a8bc83}{name}} () const override
+\item 
+\doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} \doxymbox{\hyperlink{classAmisREST_a4d5bdc991f9c53ca8ae1cb1c1de87172}{type}} () const override
+\item 
+bool \doxymbox{\hyperlink{classAmisREST_a3c1c76eef95c897a55b193c77abf09e7}{has\+Battery}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{classEnergySource}{Energy\+Source}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classEnergySource_a328572c1a8db45b6e67ee53fff165e48}{\texorpdfstring{$\sim$}{\string~}\+Energy\+Source}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Protected Member Functions inherited from \doxymbox{\hyperlink{classEnergySource}{Energy\+Source}}}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{classEnergySource_aabb33aaaf7967be47981dcd17bab3920}{publish\+Sample}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&data, \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}} sample)
+\end{DoxyCompactItemize}
+
+
+\label{classAmisREST_doc-constructors}
+\Hypertarget{classAmisREST_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAmisREST_aecf05fb07638eea8c09e921956576a2c}\index{AmisREST@{AmisREST}!AmisREST@{AmisREST}}
+\index{AmisREST@{AmisREST}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{AmisREST()}{AmisREST()}}
+{\footnotesize\ttfamily \label{classAmisREST_aecf05fb07638eea8c09e921956576a2c} 
+Amis\+REST::\+\+Amis\+REST (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classAmisREST_a9c7212ea42547414ab6da50ff39cd2c3}\index{AmisREST@{AmisREST}!````~AmisREST@{\texorpdfstring{$\sim$}{\string~}AmisREST}}
+\index{````~AmisREST@{\texorpdfstring{$\sim$}{\string~}AmisREST}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}AmisREST()}{\string~AmisREST()}}
+{\footnotesize\ttfamily \label{classAmisREST_a9c7212ea42547414ab6da50ff39cd2c3} 
+Amis\+REST::\+\texorpdfstring{$\sim$}{\string~}\+Amis\+REST (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [default]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAmisREST_a9c7212ea42547414ab6da50ff39cd2c3_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classAmisREST_doc-func-members}
+\Hypertarget{classAmisREST_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAmisREST_a3c1c76eef95c897a55b193c77abf09e7}\index{AmisREST@{AmisREST}!hasBattery@{hasBattery}}
+\index{hasBattery@{hasBattery}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{hasBattery()}{hasBattery()}}
+{\footnotesize\ttfamily \label{classAmisREST_a3c1c76eef95c897a55b193c77abf09e7} 
+bool Amis\+REST::\+has\+Battery (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c}{Energy\+Source}}.
+
+\Hypertarget{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93}\index{AmisREST@{AmisREST}!init@{init}}
+\index{init@{init}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93} 
+bool Amis\+REST::\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup\+Data}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8}{Energy\+Source}}.
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classAmisREST_ab531ac34bd736f4757c9d34ea3a8bc83}\index{AmisREST@{AmisREST}!name@{name}}
+\index{name@{name}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classAmisREST_ab531ac34bd736f4757c9d34ea3a8bc83} 
+const char \texorpdfstring{$\ast$}{*} Amis\+REST::\+name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94}{Energy\+Source}}.
+
+\Hypertarget{classAmisREST_a12d75fac0fed215d00b595ebc181e567}\index{AmisREST@{AmisREST}!read@{read}}
+\index{read@{read}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{read()}{read()}}
+{\footnotesize\ttfamily \label{classAmisREST_a12d75fac0fed215d00b595ebc181e567} 
+bool Amis\+REST::\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b}{Energy\+Source}}.
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAmisREST_a12d75fac0fed215d00b595ebc181e567_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=337pt]{classAmisREST_a12d75fac0fed215d00b595ebc181e567_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classAmisREST_a4d5bdc991f9c53ca8ae1cb1c1de87172}\index{AmisREST@{AmisREST}!type@{type}}
+\index{type@{type}!AmisREST@{AmisREST}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classAmisREST_a4d5bdc991f9c53ca8ae1cb1c1de87172} 
+\doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} Amis\+REST::\+type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_aeed8be15492d132f2149aa12dfa3368b}{Energy\+Source}}.
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+provider/\doxymbox{\hyperlink{amisREST_8h}{amis\+REST.\+h}}\item 
+src/\+provider/\doxymbox{\hyperlink{amisREST_8cpp}{amis\+REST.\+cpp}}\end{DoxyCompactItemize}

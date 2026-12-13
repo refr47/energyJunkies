@@ -1,0 +1,245 @@
+\doxysection{Setup Struct Reference}
+\hypertarget{structSetup}{}\label{structSetup}\index{Setup@{Setup}}
+
+
+{\ttfamily \+\#include $<$defines.\+h$>$}
+
+
+
+Collaboration diagram for Setup:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{structSetup__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \doxymbox{\hyperlink{structSetup_a14ff365fcff4661a93190dae7d265035}{ssid}} \+[\doxymbox{\hyperlink{defines_8h_a4c32931a18a19fa3eea8c27c5db1a868}{LEN\+\_\+\+WLAN}}+1]
+\item 
+char \doxymbox{\hyperlink{structSetup_a9fa30cf355c255096eb801d794ed86ba}{passwd}} \+[\doxymbox{\hyperlink{defines_8h_a4c32931a18a19fa3eea8c27c5db1a868}{LEN\+\_\+\+WLAN}}+1]
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_aabcd32a41448725534d0f33f53917e2f}{heizstab\+\_\+leistung\+\_\+in\+\_\+watt}}
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_ae54d738b5d4b42648dd6550af28fa96e}{phasen\+\_\+leistung\+\_\+in\+\_\+watt}}
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_a6e3338c806d0818d99a68fb6b7b9ad4c}{temp\+Max\+Allowed\+In\+Grad}}
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_a028c158007b33a698ca92c75c694731f}{temp\+Min\+In\+Grad}}
+\item 
+char \doxymbox{\hyperlink{structSetup_a34d28684b88e2b6165e69b7f09e61e54}{inverter}} \+[INET\+\_\+\+ADDRSTRLEN+1]
+\item 
+char \doxymbox{\hyperlink{structSetup_a86cb2676b750f1b145c59dc5079a34e8}{current\+IP}} \+[INET\+\_\+\+ADDRSTRLEN+1]
+\item 
+bool \doxymbox{\hyperlink{structSetup_ac5504367bee59726cdb51571389073f8}{akku}}
+\item 
+short \doxymbox{\hyperlink{structSetup_ae69b9ee4fd4b77ecf9c3a17fba12022e}{akku\+Priori}}
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_a7de9bafd4394fa0ae4f7fd174243c2fd}{legionellen\+Delta}}
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_abf4e7d340135893f888a782ff0631c4e}{legionellen\+Max\+Temp}}
+\item 
+\doxymbox{\hyperlink{structINFLUX__SETUP}{INFLUX\+\_\+\+SETUP}} \doxymbox{\hyperlink{structSetup_a74039a33fcb65a42ade2a9febe9df9f8}{influx\+Setup}}
+\item 
+\doxymbox{\hyperlink{structMQTT__SETUP}{MQTT\+\_\+\+SETUP}} \doxymbox{\hyperlink{structSetup_ac444cace1e9a6f1511bc330c5823645e}{mqtt\+Setup}}
+\item 
+char \doxymbox{\hyperlink{structSetup_aec211dd98f7630b0d0185e91fe1e962c}{amis\+Key}} \+[\doxymbox{\hyperlink{defines_8h_a8d1c470d89287e8ee630b6880aea3367}{AMIS\+\_\+\+KEY\+\_\+\+LEN}}+1]
+\item 
+char \doxymbox{\hyperlink{structSetup_a91236f1b62ef0eee4528a6de0a068717}{amis\+Reader\+Host}} \+[INET\+\_\+\+ADDRSTRLEN+1]
+\item 
+double \doxymbox{\hyperlink{structSetup_a85a9bb75b760d6e98a6e4d0c1668f59b}{epsilon\+ML\+\_\+\+Pin\+Manager}}
+\item 
+int \doxymbox{\hyperlink{structSetup_a4ed62d96dc294084eef1653b3c217828}{force\+Heating}}
+\item 
+short \doxymbox{\hyperlink{structSetup_ae515597bf3a8836da438af2a5052264b}{force\+Heating\+Stop}}
+\item 
+unsigned int \doxymbox{\hyperlink{structSetup_a3403745fb2f972b5d8466719c1422522}{watt\+Setup\+For\+Test}}
+\item 
+bool \doxymbox{\hyperlink{structSetup_abc4437af74244e8dcb35c04db4d52021}{setup\+Changed}}
+\item 
+bool \doxymbox{\hyperlink{structSetup_a518ef6fb665a5a9df02ed88693f9539b}{mqtt\+Enabled}}
+\item 
+unsigned short \doxymbox{\hyperlink{structSetup_aacdd1e26cf204967c59594e2e7759e6d}{mqtt\+Port}}
+\item 
+bool \doxymbox{\hyperlink{structSetup_a5d5c48051aa187886759e4755dcdaa6d}{influx\+Enabled}}
+\item 
+\doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} \doxymbox{\hyperlink{structSetup_a14e23359b308e1c0d1caf29165902cbd}{energy\+Polling}}
+\item 
+\doxymbox{\hyperlink{structGridDemandConfig}{Grid\+Demand\+Config}} \doxymbox{\hyperlink{structSetup_ad3a81de83da0a8ee8e37ffc4f8ebf49d}{grid\+Demand}}
+\item 
+\doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \doxymbox{\hyperlink{structSetup_a8c115fbbba5e43070fdf7fad8a9089c9}{heating\+Plan}}
+\end{DoxyCompactItemize}
+
+
+\label{structSetup_doc-variable-members}
+\Hypertarget{structSetup_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structSetup_ac5504367bee59726cdb51571389073f8}\index{Setup@{Setup}!akku@{akku}}
+\index{akku@{akku}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{akku}{akku}}
+{\footnotesize\ttfamily \label{structSetup_ac5504367bee59726cdb51571389073f8} 
+bool Setup::\+akku}
+
+\Hypertarget{structSetup_ae69b9ee4fd4b77ecf9c3a17fba12022e}\index{Setup@{Setup}!akkuPriori@{akkuPriori}}
+\index{akkuPriori@{akkuPriori}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{akkuPriori}{akkuPriori}}
+{\footnotesize\ttfamily \label{structSetup_ae69b9ee4fd4b77ecf9c3a17fba12022e} 
+short Setup::\+akku\+Priori}
+
+\Hypertarget{structSetup_aec211dd98f7630b0d0185e91fe1e962c}\index{Setup@{Setup}!amisKey@{amisKey}}
+\index{amisKey@{amisKey}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{amisKey}{amisKey}}
+{\footnotesize\ttfamily \label{structSetup_aec211dd98f7630b0d0185e91fe1e962c} 
+char Setup::\+amis\+Key\+[\doxymbox{\hyperlink{defines_8h_a8d1c470d89287e8ee630b6880aea3367}{AMIS\+\_\+\+KEY\+\_\+\+LEN}}+1]}
+
+\Hypertarget{structSetup_a91236f1b62ef0eee4528a6de0a068717}\index{Setup@{Setup}!amisReaderHost@{amisReaderHost}}
+\index{amisReaderHost@{amisReaderHost}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{amisReaderHost}{amisReaderHost}}
+{\footnotesize\ttfamily \label{structSetup_a91236f1b62ef0eee4528a6de0a068717} 
+char Setup::\+amis\+Reader\+Host\+[INET\+\_\+\+ADDRSTRLEN+1]}
+
+\Hypertarget{structSetup_a86cb2676b750f1b145c59dc5079a34e8}\index{Setup@{Setup}!currentIP@{currentIP}}
+\index{currentIP@{currentIP}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{currentIP}{currentIP}}
+{\footnotesize\ttfamily \label{structSetup_a86cb2676b750f1b145c59dc5079a34e8} 
+char Setup::\+current\+IP\+[INET\+\_\+\+ADDRSTRLEN+1]}
+
+\Hypertarget{structSetup_a14e23359b308e1c0d1caf29165902cbd}\index{Setup@{Setup}!energyPolling@{energyPolling}}
+\index{energyPolling@{energyPolling}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{energyPolling}{energyPolling}}
+{\footnotesize\ttfamily \label{structSetup_a14e23359b308e1c0d1caf29165902cbd} 
+\doxymbox{\hyperlink{structEnergyPollingConfig}{Energy\+Polling\+Config}} Setup::\+energy\+Polling}
+
+\Hypertarget{structSetup_a85a9bb75b760d6e98a6e4d0c1668f59b}\index{Setup@{Setup}!epsilonML\_PinManager@{epsilonML\_PinManager}}
+\index{epsilonML\_PinManager@{epsilonML\_PinManager}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{epsilonML\_PinManager}{epsilonML\_PinManager}}
+{\footnotesize\ttfamily \label{structSetup_a85a9bb75b760d6e98a6e4d0c1668f59b} 
+double Setup::\+epsilon\+ML\+\_\+\+Pin\+Manager}
+
+\Hypertarget{structSetup_a4ed62d96dc294084eef1653b3c217828}\index{Setup@{Setup}!forceHeating@{forceHeating}}
+\index{forceHeating@{forceHeating}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{forceHeating}{forceHeating}}
+{\footnotesize\ttfamily \label{structSetup_a4ed62d96dc294084eef1653b3c217828} 
+int Setup::\+force\+Heating}
+
+\Hypertarget{structSetup_ae515597bf3a8836da438af2a5052264b}\index{Setup@{Setup}!forceHeatingStop@{forceHeatingStop}}
+\index{forceHeatingStop@{forceHeatingStop}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{forceHeatingStop}{forceHeatingStop}}
+{\footnotesize\ttfamily \label{structSetup_ae515597bf3a8836da438af2a5052264b} 
+short Setup::\+force\+Heating\+Stop}
+
+\Hypertarget{structSetup_ad3a81de83da0a8ee8e37ffc4f8ebf49d}\index{Setup@{Setup}!gridDemand@{gridDemand}}
+\index{gridDemand@{gridDemand}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{gridDemand}{gridDemand}}
+{\footnotesize\ttfamily \label{structSetup_ad3a81de83da0a8ee8e37ffc4f8ebf49d} 
+\doxymbox{\hyperlink{structGridDemandConfig}{Grid\+Demand\+Config}} Setup::\+grid\+Demand}
+
+\Hypertarget{structSetup_a8c115fbbba5e43070fdf7fad8a9089c9}\index{Setup@{Setup}!heatingPlan@{heatingPlan}}
+\index{heatingPlan@{heatingPlan}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{heatingPlan}{heatingPlan}}
+{\footnotesize\ttfamily \label{structSetup_a8c115fbbba5e43070fdf7fad8a9089c9} 
+\doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} Setup::\+heating\+Plan}
+
+\Hypertarget{structSetup_aabcd32a41448725534d0f33f53917e2f}\index{Setup@{Setup}!heizstab\_leistung\_in\_watt@{heizstab\_leistung\_in\_watt}}
+\index{heizstab\_leistung\_in\_watt@{heizstab\_leistung\_in\_watt}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{heizstab\_leistung\_in\_watt}{heizstab\_leistung\_in\_watt}}
+{\footnotesize\ttfamily \label{structSetup_aabcd32a41448725534d0f33f53917e2f} 
+unsigned int Setup::\+heizstab\+\_\+leistung\+\_\+in\+\_\+watt}
+
+\Hypertarget{structSetup_a5d5c48051aa187886759e4755dcdaa6d}\index{Setup@{Setup}!influxEnabled@{influxEnabled}}
+\index{influxEnabled@{influxEnabled}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{influxEnabled}{influxEnabled}}
+{\footnotesize\ttfamily \label{structSetup_a5d5c48051aa187886759e4755dcdaa6d} 
+bool Setup::\+influx\+Enabled}
+
+\Hypertarget{structSetup_a74039a33fcb65a42ade2a9febe9df9f8}\index{Setup@{Setup}!influxSetup@{influxSetup}}
+\index{influxSetup@{influxSetup}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{influxSetup}{influxSetup}}
+{\footnotesize\ttfamily \label{structSetup_a74039a33fcb65a42ade2a9febe9df9f8} 
+\doxymbox{\hyperlink{structINFLUX__SETUP}{INFLUX\+\_\+\+SETUP}} Setup::\+influx\+Setup}
+
+\Hypertarget{structSetup_a34d28684b88e2b6165e69b7f09e61e54}\index{Setup@{Setup}!inverter@{inverter}}
+\index{inverter@{inverter}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{inverter}{inverter}}
+{\footnotesize\ttfamily \label{structSetup_a34d28684b88e2b6165e69b7f09e61e54} 
+char Setup::\+inverter\+[INET\+\_\+\+ADDRSTRLEN+1]}
+
+\Hypertarget{structSetup_a7de9bafd4394fa0ae4f7fd174243c2fd}\index{Setup@{Setup}!legionellenDelta@{legionellenDelta}}
+\index{legionellenDelta@{legionellenDelta}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{legionellenDelta}{legionellenDelta}}
+{\footnotesize\ttfamily \label{structSetup_a7de9bafd4394fa0ae4f7fd174243c2fd} 
+unsigned int Setup::\+legionellen\+Delta}
+
+\Hypertarget{structSetup_abf4e7d340135893f888a782ff0631c4e}\index{Setup@{Setup}!legionellenMaxTemp@{legionellenMaxTemp}}
+\index{legionellenMaxTemp@{legionellenMaxTemp}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{legionellenMaxTemp}{legionellenMaxTemp}}
+{\footnotesize\ttfamily \label{structSetup_abf4e7d340135893f888a782ff0631c4e} 
+unsigned int Setup::\+legionellen\+Max\+Temp}
+
+\Hypertarget{structSetup_a518ef6fb665a5a9df02ed88693f9539b}\index{Setup@{Setup}!mqttEnabled@{mqttEnabled}}
+\index{mqttEnabled@{mqttEnabled}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{mqttEnabled}{mqttEnabled}}
+{\footnotesize\ttfamily \label{structSetup_a518ef6fb665a5a9df02ed88693f9539b} 
+bool Setup::\+mqtt\+Enabled}
+
+\Hypertarget{structSetup_aacdd1e26cf204967c59594e2e7759e6d}\index{Setup@{Setup}!mqttPort@{mqttPort}}
+\index{mqttPort@{mqttPort}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{mqttPort}{mqttPort}}
+{\footnotesize\ttfamily \label{structSetup_aacdd1e26cf204967c59594e2e7759e6d} 
+unsigned short Setup::\+mqtt\+Port}
+
+\Hypertarget{structSetup_ac444cace1e9a6f1511bc330c5823645e}\index{Setup@{Setup}!mqttSetup@{mqttSetup}}
+\index{mqttSetup@{mqttSetup}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{mqttSetup}{mqttSetup}}
+{\footnotesize\ttfamily \label{structSetup_ac444cace1e9a6f1511bc330c5823645e} 
+\doxymbox{\hyperlink{structMQTT__SETUP}{MQTT\+\_\+\+SETUP}} Setup::\+mqtt\+Setup}
+
+\Hypertarget{structSetup_a9fa30cf355c255096eb801d794ed86ba}\index{Setup@{Setup}!passwd@{passwd}}
+\index{passwd@{passwd}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{passwd}{passwd}}
+{\footnotesize\ttfamily \label{structSetup_a9fa30cf355c255096eb801d794ed86ba} 
+char Setup::\+passwd\+[\doxymbox{\hyperlink{defines_8h_a4c32931a18a19fa3eea8c27c5db1a868}{LEN\+\_\+\+WLAN}}+1]}
+
+\Hypertarget{structSetup_ae54d738b5d4b42648dd6550af28fa96e}\index{Setup@{Setup}!phasen\_leistung\_in\_watt@{phasen\_leistung\_in\_watt}}
+\index{phasen\_leistung\_in\_watt@{phasen\_leistung\_in\_watt}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{phasen\_leistung\_in\_watt}{phasen\_leistung\_in\_watt}}
+{\footnotesize\ttfamily \label{structSetup_ae54d738b5d4b42648dd6550af28fa96e} 
+unsigned int Setup::\+phasen\+\_\+leistung\+\_\+in\+\_\+watt}
+
+\Hypertarget{structSetup_abc4437af74244e8dcb35c04db4d52021}\index{Setup@{Setup}!setupChanged@{setupChanged}}
+\index{setupChanged@{setupChanged}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{setupChanged}{setupChanged}}
+{\footnotesize\ttfamily \label{structSetup_abc4437af74244e8dcb35c04db4d52021} 
+bool Setup::\+setup\+Changed}
+
+\Hypertarget{structSetup_a14ff365fcff4661a93190dae7d265035}\index{Setup@{Setup}!ssid@{ssid}}
+\index{ssid@{ssid}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{ssid}{ssid}}
+{\footnotesize\ttfamily \label{structSetup_a14ff365fcff4661a93190dae7d265035} 
+char Setup::\+ssid\+[\doxymbox{\hyperlink{defines_8h_a4c32931a18a19fa3eea8c27c5db1a868}{LEN\+\_\+\+WLAN}}+1]}
+
+\Hypertarget{structSetup_a6e3338c806d0818d99a68fb6b7b9ad4c}\index{Setup@{Setup}!tempMaxAllowedInGrad@{tempMaxAllowedInGrad}}
+\index{tempMaxAllowedInGrad@{tempMaxAllowedInGrad}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{tempMaxAllowedInGrad}{tempMaxAllowedInGrad}}
+{\footnotesize\ttfamily \label{structSetup_a6e3338c806d0818d99a68fb6b7b9ad4c} 
+unsigned int Setup::\+temp\+Max\+Allowed\+In\+Grad}
+
+\Hypertarget{structSetup_a028c158007b33a698ca92c75c694731f}\index{Setup@{Setup}!tempMinInGrad@{tempMinInGrad}}
+\index{tempMinInGrad@{tempMinInGrad}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{tempMinInGrad}{tempMinInGrad}}
+{\footnotesize\ttfamily \label{structSetup_a028c158007b33a698ca92c75c694731f} 
+unsigned int Setup::\+temp\+Min\+In\+Grad}
+
+\Hypertarget{structSetup_a3403745fb2f972b5d8466719c1422522}\index{Setup@{Setup}!wattSetupForTest@{wattSetupForTest}}
+\index{wattSetupForTest@{wattSetupForTest}!Setup@{Setup}}
+\doxysubsubsection{\texorpdfstring{wattSetupForTest}{wattSetupForTest}}
+{\footnotesize\ttfamily \label{structSetup_a3403745fb2f972b5d8466719c1422522} 
+unsigned int Setup::\+watt\+Setup\+For\+Test}
+
+
+
+The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{defines_8h}{defines.\+h}}\end{DoxyCompactItemize}

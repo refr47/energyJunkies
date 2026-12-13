@@ -1,0 +1,188 @@
+\doxysection{Fronius\+HTTP Class Reference}
+\hypertarget{classFroniusHTTP}{}\label{classFroniusHTTP}\index{FroniusHTTP@{FroniusHTTP}}
+
+
+{\ttfamily \+\#include $<$fronius\+HTTP.\+h$>$}
+
+
+
+Inheritance diagram for Fronius\+HTTP:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=185pt]{classFroniusHTTP__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Fronius\+HTTP:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=185pt]{classFroniusHTTP__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classFroniusHTTP_aafa452ac373829b784782a892fe8b51d}{Fronius\+HTTP}} ()=default
+\item 
+\doxymbox{\hyperlink{classFroniusHTTP_a2d4caef4c348ddc9946437dde100103d}{\texorpdfstring{$\sim$}{\string~}\+Fronius\+HTTP}} () override=default
+\item 
+bool \doxymbox{\hyperlink{classFroniusHTTP_af8a30ca9774282208764e238ad9e67a5}{init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup\+Data, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data) override
+\item 
+bool \doxymbox{\hyperlink{classFroniusHTTP_a441be6d97630c65e6755f9edad41e7e2}{read}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data) override
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classFroniusHTTP_aeeca3ab554e2c8915da14016b73cfec4}{name}} () const override
+\item 
+\doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} \doxymbox{\hyperlink{classFroniusHTTP_a136adad3f086d032845484bc687ab8bb}{type}} () const override
+\item 
+bool \doxymbox{\hyperlink{classFroniusHTTP_ae3bdc63269f5f3d0f535aee1e14a12c5}{has\+Battery}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{classEnergySource}{Energy\+Source}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classEnergySource_a328572c1a8db45b6e67ee53fff165e48}{\texorpdfstring{$\sim$}{\string~}\+Energy\+Source}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classFroniusHTTP_a64c74a9f5cd813e49dccfebf014bbe89}{m\+\_\+akku\+Available}} = false
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Protected Member Functions inherited from \doxymbox{\hyperlink{classEnergySource}{Energy\+Source}}}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{classEnergySource_aabb33aaaf7967be47981dcd17bab3920}{publish\+Sample}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&data, \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}} sample)
+\end{DoxyCompactItemize}
+
+
+\label{classFroniusHTTP_doc-constructors}
+\Hypertarget{classFroniusHTTP_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classFroniusHTTP_aafa452ac373829b784782a892fe8b51d}\index{FroniusHTTP@{FroniusHTTP}!FroniusHTTP@{FroniusHTTP}}
+\index{FroniusHTTP@{FroniusHTTP}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{FroniusHTTP()}{FroniusHTTP()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_aafa452ac373829b784782a892fe8b51d} 
+Fronius\+HTTP::\+\+Fronius\+HTTP (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+\Hypertarget{classFroniusHTTP_a2d4caef4c348ddc9946437dde100103d}\index{FroniusHTTP@{FroniusHTTP}!````~FroniusHTTP@{\texorpdfstring{$\sim$}{\string~}FroniusHTTP}}
+\index{````~FroniusHTTP@{\texorpdfstring{$\sim$}{\string~}FroniusHTTP}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}FroniusHTTP()}{\string~FroniusHTTP()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_a2d4caef4c348ddc9946437dde100103d} 
+Fronius\+HTTP::\+\texorpdfstring{$\sim$}{\string~}\+Fronius\+HTTP (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [default]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFroniusHTTP_a2d4caef4c348ddc9946437dde100103d_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classFroniusHTTP_doc-func-members}
+\Hypertarget{classFroniusHTTP_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classFroniusHTTP_ae3bdc63269f5f3d0f535aee1e14a12c5}\index{FroniusHTTP@{FroniusHTTP}!hasBattery@{hasBattery}}
+\index{hasBattery@{hasBattery}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{hasBattery()}{hasBattery()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_ae3bdc63269f5f3d0f535aee1e14a12c5} 
+bool Fronius\+HTTP::\+has\+Battery (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c}{Energy\+Source}}.
+
+\Hypertarget{classFroniusHTTP_af8a30ca9774282208764e238ad9e67a5}\index{FroniusHTTP@{FroniusHTTP}!init@{init}}
+\index{init@{init}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_af8a30ca9774282208764e238ad9e67a5} 
+bool Fronius\+HTTP::\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup\+Data}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8}{Energy\+Source}}.
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFroniusHTTP_af8a30ca9774282208764e238ad9e67a5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFroniusHTTP_af8a30ca9774282208764e238ad9e67a5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classFroniusHTTP_aeeca3ab554e2c8915da14016b73cfec4}\index{FroniusHTTP@{FroniusHTTP}!name@{name}}
+\index{name@{name}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_aeeca3ab554e2c8915da14016b73cfec4} 
+const char \texorpdfstring{$\ast$}{*} Fronius\+HTTP::\+name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94}{Energy\+Source}}.
+
+\Hypertarget{classFroniusHTTP_a441be6d97630c65e6755f9edad41e7e2}\index{FroniusHTTP@{FroniusHTTP}!read@{read}}
+\index{read@{read}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{read()}{read()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_a441be6d97630c65e6755f9edad41e7e2} 
+bool Fronius\+HTTP::\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b}{Energy\+Source}}.
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFroniusHTTP_a441be6d97630c65e6755f9edad41e7e2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classFroniusHTTP_a441be6d97630c65e6755f9edad41e7e2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classFroniusHTTP_a136adad3f086d032845484bc687ab8bb}\index{FroniusHTTP@{FroniusHTTP}!type@{type}}
+\index{type@{type}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_a136adad3f086d032845484bc687ab8bb} 
+\doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} Fronius\+HTTP::\+type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_aeed8be15492d132f2149aa12dfa3368b}{Energy\+Source}}.
+
+
+
+\label{classFroniusHTTP_doc-variable-members}
+\Hypertarget{classFroniusHTTP_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classFroniusHTTP_a64c74a9f5cd813e49dccfebf014bbe89}\index{FroniusHTTP@{FroniusHTTP}!m\_akkuAvailable@{m\_akkuAvailable}}
+\index{m\_akkuAvailable@{m\_akkuAvailable}!FroniusHTTP@{FroniusHTTP}}
+\doxysubsubsection{\texorpdfstring{m\_akkuAvailable}{m\_akkuAvailable}}
+{\footnotesize\ttfamily \label{classFroniusHTTP_a64c74a9f5cd813e49dccfebf014bbe89} 
+bool Fronius\+HTTP::\+m\+\_\+akku\+Available = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+provider/\doxymbox{\hyperlink{froniusHTTP_8h}{fronius\+HTTP.\+h}}\item 
+src/\+provider/\doxymbox{\hyperlink{froniusHTTP_8cpp}{fronius\+HTTP.\+cpp}}\end{DoxyCompactItemize}

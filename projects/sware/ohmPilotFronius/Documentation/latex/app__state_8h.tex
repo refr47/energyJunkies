@@ -1,0 +1,366 @@
+\doxysection{include/\+main\+Loop/\+app\+\_\+state.h File Reference}
+\hypertarget{app__state_8h}{}\label{app__state_8h}\index{include/mainLoop/app\_state.h@{include/mainLoop/app\_state.h}}
+{\ttfamily \+\#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \+\#include "{}app\+\_\+sync.\+h"{}}\newline
+{\ttfamily \+\#include "{}pin\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}pin\+Manager.\+h"{}}\newline
+{\ttfamily \+\#include "{}web\+Sockets.\+h"{}}\newline
+{\ttfamily \+\#include "{}temp.\+h"{}}\newline
+{\ttfamily \+\#include "{}system.\+h"{}}\newline
+Include dependency graph for app\+\_\+state.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct__ALARM__TEMPERATURE}{\+\_\+\+ALARM\+\_\+\+TEMPERATURE}}
+\item 
+struct \doxymbox{\hyperlink{struct__ALARM__MODBUS}{\+\_\+\+ALARM\+\_\+\+MODBUS}}
+\item 
+struct \doxymbox{\hyperlink{struct__ALARM}{\+\_\+\+ALARM}}
+\item 
+struct \doxymbox{\hyperlink{struct__HEAP__SIZE}{\+\_\+\+HEAP\+\_\+\+SIZE}}
+\item 
+struct \doxymbox{\hyperlink{struct__APP__RUNTIME}{\+\_\+\+APP\+\_\+\+RUNTIME}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{app__state_8h_aa5693ed5e451e4dd0ae1a1329c75f30b}{GLOBAL\+\_\+\+STRING\+\_\+\+BUFFER\+\_\+\+LEN}}~150
+\item 
+\+\#define \doxymbox{\hyperlink{app__state_8h_a42bac859aeed9e7e97c6f4539544a809}{FORMAT\+\_\+\+CHAR\+\_\+\+BUFFER\+\_\+\+LEN}}~50
+\item 
+\+\#define \doxymbox{\hyperlink{app__state_8h_a427ffe4394306d962b8972b3bc952e1c}{SECONDS\+\_\+\+PER\+\_\+\+DAY}}~86400
+\item 
+\+\#define \doxymbox{\hyperlink{app__state_8h_a9c1f2d507695fb5bae541c60d9157aea}{NUM\+\_\+\+RECORDS}}~100
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \doxymbox{\hyperlink{struct__ALARM__TEMPERATURE}{\+\_\+\+ALARM\+\_\+\+TEMPERATURE}} \doxymbox{\hyperlink{app__state_8h_a285e8e0ad5738846053184942592a91e}{ALARM\+\_\+\+TEMPERATURE}}
+\item 
+typedef struct \+\_\+\+ALARM\+\_\+\+MODBUS \doxymbox{\hyperlink{app__state_8h_a6a1d655bbac4955276e1c2ddd2e41e84}{\+\_\+\+ALARM\+\_\+\+MODBUS}}
+\item 
+typedef struct \doxymbox{\hyperlink{struct__ALARM}{\+\_\+\+ALARM}} \doxymbox{\hyperlink{app__state_8h_a96d12639807755b37e6ff6579195d510}{ALARM\+\_\+\+CONTAINER}}
+\item 
+typedef struct \doxymbox{\hyperlink{struct__HEAP__SIZE}{\+\_\+\+HEAP\+\_\+\+SIZE}} \doxymbox{\hyperlink{app__state_8h_a412cbf217fa7d7fc8ae14083ee56ae44}{HEAP\+\_\+\+SIZE}}
+\item 
+typedef struct \doxymbox{\hyperlink{struct__APP__RUNTIME}{\+\_\+\+APP\+\_\+\+RUNTIME}} \doxymbox{\hyperlink{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}{APP\+\_\+\+RUNTIME}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{app__state_8h_a5ccc2dc82f1e83762822865b7a8fe79b}{app\+State\+Init}} ()
+\item 
+bool \doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{app\+Lock}} (uint32\+\_\+t timeout\+\_\+ms=100)
+\item 
+void \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{app\+Unlock}} ()
+\item 
+bool \doxymbox{\hyperlink{app__state_8h_a5e79c18f9d1496c02d6a85e67aea1c1d}{app\+Lock\+Data}} (uint32\+\_\+t timeout\+\_\+ms=100)
+\item 
+void \doxymbox{\hyperlink{app__state_8h_aec2032a129e290949c73df3472a861f0}{app\+Unlock\+Data}} ()
+\item 
+bool \doxymbox{\hyperlink{app__state_8h_aeb084703b8187eacf3b327f19fe4ea5f}{app\+Lock\+Config}} (uint32\+\_\+t timeout\+\_\+ms=100)
+\item 
+void \doxymbox{\hyperlink{app__state_8h_ac6d2c5fd37ccf570e304538cce7d76ae}{app\+Unlock\+Config}} ()
+\item 
+bool \doxymbox{\hyperlink{app__state_8h_ab1645cc1faf0576c4e481068b2b399d5}{app\+Lock\+Pid\+Out}} (uint32\+\_\+t timeout\+\_\+ms=100)
+\item 
+void \doxymbox{\hyperlink{app__state_8h_a8287520c38764e71f8393da1ad954d3b}{app\+Unlock\+Pid\+Out}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}{APP\+\_\+\+RUNTIME}} \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\+\_\+app}}
+\end{DoxyCompactItemize}
+
+
+\label{app__state_8h_doc-define-members}
+\Hypertarget{app__state_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{app__state_8h_a42bac859aeed9e7e97c6f4539544a809}\index{app\_state.h@{app\_state.h}!FORMAT\_CHAR\_BUFFER\_LEN@{FORMAT\_CHAR\_BUFFER\_LEN}}
+\index{FORMAT\_CHAR\_BUFFER\_LEN@{FORMAT\_CHAR\_BUFFER\_LEN}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{FORMAT\_CHAR\_BUFFER\_LEN}{FORMAT\_CHAR\_BUFFER\_LEN}}
+{\footnotesize\ttfamily \label{app__state_8h_a42bac859aeed9e7e97c6f4539544a809} 
+\+\#define FORMAT\+\_\+\+CHAR\+\_\+\+BUFFER\+\_\+\+LEN~50}
+
+\Hypertarget{app__state_8h_aa5693ed5e451e4dd0ae1a1329c75f30b}\index{app\_state.h@{app\_state.h}!GLOBAL\_STRING\_BUFFER\_LEN@{GLOBAL\_STRING\_BUFFER\_LEN}}
+\index{GLOBAL\_STRING\_BUFFER\_LEN@{GLOBAL\_STRING\_BUFFER\_LEN}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{GLOBAL\_STRING\_BUFFER\_LEN}{GLOBAL\_STRING\_BUFFER\_LEN}}
+{\footnotesize\ttfamily \label{app__state_8h_aa5693ed5e451e4dd0ae1a1329c75f30b} 
+\+\#define GLOBAL\+\_\+\+STRING\+\_\+\+BUFFER\+\_\+\+LEN~150}
+
+\Hypertarget{app__state_8h_a9c1f2d507695fb5bae541c60d9157aea}\index{app\_state.h@{app\_state.h}!NUM\_RECORDS@{NUM\_RECORDS}}
+\index{NUM\_RECORDS@{NUM\_RECORDS}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{NUM\_RECORDS}{NUM\_RECORDS}}
+{\footnotesize\ttfamily \label{app__state_8h_a9c1f2d507695fb5bae541c60d9157aea} 
+\+\#define NUM\+\_\+\+RECORDS~100}
+
+\Hypertarget{app__state_8h_a427ffe4394306d962b8972b3bc952e1c}\index{app\_state.h@{app\_state.h}!SECONDS\_PER\_DAY@{SECONDS\_PER\_DAY}}
+\index{SECONDS\_PER\_DAY@{SECONDS\_PER\_DAY}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{SECONDS\_PER\_DAY}{SECONDS\_PER\_DAY}}
+{\footnotesize\ttfamily \label{app__state_8h_a427ffe4394306d962b8972b3bc952e1c} 
+\+\#define SECONDS\+\_\+\+PER\+\_\+\+DAY~86400}
+
+
+
+\label{app__state_8h_doc-typedef-members}
+\Hypertarget{app__state_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{app__state_8h_a6a1d655bbac4955276e1c2ddd2e41e84}\index{app\_state.h@{app\_state.h}!\_ALARM\_MODBUS@{\_ALARM\_MODBUS}}
+\index{\_ALARM\_MODBUS@{\_ALARM\_MODBUS}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{\_ALARM\_MODBUS}{\_ALARM\_MODBUS}}
+{\footnotesize\ttfamily \label{app__state_8h_a6a1d655bbac4955276e1c2ddd2e41e84} 
+typedef struct \+\_\+\+ALARM\+\_\+\+MODBUS \+\_\+\+ALARM\+\_\+\+MODBUS}
+
+\Hypertarget{app__state_8h_a96d12639807755b37e6ff6579195d510}\index{app\_state.h@{app\_state.h}!ALARM\_CONTAINER@{ALARM\_CONTAINER}}
+\index{ALARM\_CONTAINER@{ALARM\_CONTAINER}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{ALARM\_CONTAINER}{ALARM\_CONTAINER}}
+{\footnotesize\ttfamily \label{app__state_8h_a96d12639807755b37e6ff6579195d510} 
+typedef struct \doxymbox{\hyperlink{struct__ALARM}{\+\_\+\+ALARM}} \doxymbox{\hyperlink{app__state_8h_a96d12639807755b37e6ff6579195d510}{ALARM\+\_\+\+CONTAINER}}}
+
+\Hypertarget{app__state_8h_a285e8e0ad5738846053184942592a91e}\index{app\_state.h@{app\_state.h}!ALARM\_TEMPERATURE@{ALARM\_TEMPERATURE}}
+\index{ALARM\_TEMPERATURE@{ALARM\_TEMPERATURE}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{ALARM\_TEMPERATURE}{ALARM\_TEMPERATURE}}
+{\footnotesize\ttfamily \label{app__state_8h_a285e8e0ad5738846053184942592a91e} 
+typedef struct \doxymbox{\hyperlink{struct__ALARM__TEMPERATURE}{\+\_\+\+ALARM\+\_\+\+TEMPERATURE}} \doxymbox{\hyperlink{app__state_8h_a285e8e0ad5738846053184942592a91e}{ALARM\+\_\+\+TEMPERATURE}}}
+
+\Hypertarget{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}\index{app\_state.h@{app\_state.h}!APP\_RUNTIME@{APP\_RUNTIME}}
+\index{APP\_RUNTIME@{APP\_RUNTIME}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{APP\_RUNTIME}{APP\_RUNTIME}}
+{\footnotesize\ttfamily \label{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f} 
+typedef struct \doxymbox{\hyperlink{struct__APP__RUNTIME}{\+\_\+\+APP\+\_\+\+RUNTIME}} \doxymbox{\hyperlink{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}{APP\+\_\+\+RUNTIME}}}
+
+\Hypertarget{app__state_8h_a412cbf217fa7d7fc8ae14083ee56ae44}\index{app\_state.h@{app\_state.h}!HEAP\_SIZE@{HEAP\_SIZE}}
+\index{HEAP\_SIZE@{HEAP\_SIZE}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{HEAP\_SIZE}{HEAP\_SIZE}}
+{\footnotesize\ttfamily \label{app__state_8h_a412cbf217fa7d7fc8ae14083ee56ae44} 
+typedef struct \doxymbox{\hyperlink{struct__HEAP__SIZE}{\+\_\+\+HEAP\+\_\+\+SIZE}} \doxymbox{\hyperlink{app__state_8h_a412cbf217fa7d7fc8ae14083ee56ae44}{HEAP\+\_\+\+SIZE}}}
+
+
+
+\label{app__state_8h_doc-func-members}
+\Hypertarget{app__state_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{app__state_8h_aeeee907d252dcfea3321a13fcab03517}\index{app\_state.h@{app\_state.h}!appLock@{appLock}}
+\index{appLock@{appLock}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appLock()}{appLock()}}
+{\footnotesize\ttfamily \label{app__state_8h_aeeee907d252dcfea3321a13fcab03517} 
+bool app\+Lock (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{timeout\+\_\+ms}{ = {\ttfamily 100}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=137pt]{app__state_8h_aeeee907d252dcfea3321a13fcab03517_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{app__state_8h_aeeee907d252dcfea3321a13fcab03517_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_aeb084703b8187eacf3b327f19fe4ea5f}\index{app\_state.h@{app\_state.h}!appLockConfig@{appLockConfig}}
+\index{appLockConfig@{appLockConfig}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appLockConfig()}{appLockConfig()}}
+{\footnotesize\ttfamily \label{app__state_8h_aeb084703b8187eacf3b327f19fe4ea5f} 
+bool app\+Lock\+Config (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{timeout\+\_\+ms}{ = {\ttfamily 100}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{app__state_8h_aeb084703b8187eacf3b327f19fe4ea5f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_aeb084703b8187eacf3b327f19fe4ea5f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_a5e79c18f9d1496c02d6a85e67aea1c1d}\index{app\_state.h@{app\_state.h}!appLockData@{appLockData}}
+\index{appLockData@{appLockData}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appLockData()}{appLockData()}}
+{\footnotesize\ttfamily \label{app__state_8h_a5e79c18f9d1496c02d6a85e67aea1c1d} 
+bool app\+Lock\+Data (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{timeout\+\_\+ms}{ = {\ttfamily 100}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=160pt]{app__state_8h_a5e79c18f9d1496c02d6a85e67aea1c1d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_a5e79c18f9d1496c02d6a85e67aea1c1d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_ab1645cc1faf0576c4e481068b2b399d5}\index{app\_state.h@{app\_state.h}!appLockPidOut@{appLockPidOut}}
+\index{appLockPidOut@{appLockPidOut}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appLockPidOut()}{appLockPidOut()}}
+{\footnotesize\ttfamily \label{app__state_8h_ab1645cc1faf0576c4e481068b2b399d5} 
+bool app\+Lock\+Pid\+Out (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{timeout\+\_\+ms}{ = {\ttfamily 100}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=169pt]{app__state_8h_ab1645cc1faf0576c4e481068b2b399d5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_ab1645cc1faf0576c4e481068b2b399d5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_a5ccc2dc82f1e83762822865b7a8fe79b}\index{app\_state.h@{app\_state.h}!appStateInit@{appStateInit}}
+\index{appStateInit@{appStateInit}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appStateInit()}{appStateInit()}}
+{\footnotesize\ttfamily \label{app__state_8h_a5ccc2dc82f1e83762822865b7a8fe79b} 
+bool app\+State\+Init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=264pt]{app__state_8h_a5ccc2dc82f1e83762822865b7a8fe79b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_a5ccc2dc82f1e83762822865b7a8fe79b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_af0181af9b844885c9f7914b0c688c033}\index{app\_state.h@{app\_state.h}!appUnlock@{appUnlock}}
+\index{appUnlock@{appUnlock}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appUnlock()}{appUnlock()}}
+{\footnotesize\ttfamily \label{app__state_8h_af0181af9b844885c9f7914b0c688c033} 
+void app\+Unlock (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=148pt]{app__state_8h_af0181af9b844885c9f7914b0c688c033_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{app__state_8h_af0181af9b844885c9f7914b0c688c033_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_ac6d2c5fd37ccf570e304538cce7d76ae}\index{app\_state.h@{app\_state.h}!appUnlockConfig@{appUnlockConfig}}
+\index{appUnlockConfig@{appUnlockConfig}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appUnlockConfig()}{appUnlockConfig()}}
+{\footnotesize\ttfamily \label{app__state_8h_ac6d2c5fd37ccf570e304538cce7d76ae} 
+void app\+Unlock\+Config (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=179pt]{app__state_8h_ac6d2c5fd37ccf570e304538cce7d76ae_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_ac6d2c5fd37ccf570e304538cce7d76ae_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_aec2032a129e290949c73df3472a861f0}\index{app\_state.h@{app\_state.h}!appUnlockData@{appUnlockData}}
+\index{appUnlockData@{appUnlockData}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appUnlockData()}{appUnlockData()}}
+{\footnotesize\ttfamily \label{app__state_8h_aec2032a129e290949c73df3472a861f0} 
+void app\+Unlock\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=171pt]{app__state_8h_aec2032a129e290949c73df3472a861f0_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_aec2032a129e290949c73df3472a861f0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__state_8h_a8287520c38764e71f8393da1ad954d3b}\index{app\_state.h@{app\_state.h}!appUnlockPidOut@{appUnlockPidOut}}
+\index{appUnlockPidOut@{appUnlockPidOut}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{appUnlockPidOut()}{appUnlockPidOut()}}
+{\footnotesize\ttfamily \label{app__state_8h_a8287520c38764e71f8393da1ad954d3b} 
+void app\+Unlock\+Pid\+Out (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=180pt]{app__state_8h_a8287520c38764e71f8393da1ad954d3b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__state_8h_a8287520c38764e71f8393da1ad954d3b_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{app__state_8h_doc-var-members}
+\Hypertarget{app__state_8h_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{app__state_8h_a20f8e450557f9f63c672390c609fe959}\index{app\_state.h@{app\_state.h}!g\_app@{g\_app}}
+\index{g\_app@{g\_app}!app\_state.h@{app\_state.h}}
+\doxysubsubsection{\texorpdfstring{g\_app}{g\_app}}
+{\footnotesize\ttfamily \label{app__state_8h_a20f8e450557f9f63c672390c609fe959} 
+\doxymbox{\hyperlink{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}{APP\+\_\+\+RUNTIME}} g\+\_\+app\hspace{0.3cm}{\ttfamily [extern]}}
+

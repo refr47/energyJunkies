@@ -1,0 +1,210 @@
+\doxysection{src/\+modbus/\+modbus\+Reader.cpp File Reference}
+\hypertarget{modbusReader_8cpp}{}\label{modbusReader_8cpp}\index{src/modbus/modbusReader.cpp@{src/modbus/modbusReader.cpp}}
+{\ttfamily \+\#include $<$Wi\+Fi.\+h$>$}\newline
+{\ttfamily \+\#include $<$Modbus\+IP\+\_\+\+ESP8266.\+h$>$}\newline
+{\ttfamily \+\#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \+\#include $<$freertos/\+\+Free\+RTOS.\+h$>$}\newline
+{\ttfamily \+\#include $<$freertos/\+task.\+h$>$}\newline
+{\ttfamily \+\#include "{}defines.\+h"{}}\newline
+{\ttfamily \+\#include "{}modbus\+Reader.\+h"{}}\newline
+{\ttfamily \+\#include "{}modbus\+Register.\+h"{}}\newline
+Include dependency graph for modbus\+Reader.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{modbusReader_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{modbusReader_8cpp_abbea65b01624761933fc70354b814258}{MB\+\_\+\+DEVICE\+\_\+\+ID}}~1
+\item 
+\+\#define \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\+\_\+\+REG\+\_\+\+START}}~40083
+\item 
+\+\#define \doxymbox{\hyperlink{modbusReader_8cpp_ac0fc8738750d66ea14ac3824dc4e9e16}{MB\+\_\+\+REG\+\_\+\+COUNT}}~19
+\item 
+\+\#define \doxymbox{\hyperlink{modbusReader_8cpp_a1ea08f4ccc991c74cd76c90fedc350c8}{MB\+\_\+\+WAIT\+\_\+\+MS}}~500
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{modbusReader_8cpp_addd38ea455470057d8fc62d151e50e97}{mb\+\_\+connect}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup)
+\item 
+bool \doxymbox{\hyperlink{modbusReader_8cpp_a93c069a2a6cc73875c79f6dfdbcbdb10}{mb\+\_\+init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup)
+\begin{DoxyCompactList}\small\item\em Initialisiert die Modbus/\+\+TCP-\/\+Verbindung zum Fronius-\/\+Inverter. Liest die Inverter-\/\+IP aus \texorpdfstring{$<$}{<}\doxylink{structSetup}{Setup}\texorpdfstring{$>$}{>} und verbindet. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{modbusReader_8cpp_acd6f6f95daeea5a073dcb3842665ea43}{mb\+\_\+read\+Inverter}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup, \doxymbox{\hyperlink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\+\_\+\+CONTAINER}} \&container)
+\begin{DoxyCompactList}\small\item\em Liest die Inverter-\/\+Summary-\/\+Werte per Modbus/\+\+TCP: \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\+\_\+\+INDEX\+\_\+t}} \doxymbox{\hyperlink{modbusReader_8cpp_a1e26e40b13c3ef2a725017e5d4981147}{scale\+Inverter\+Sum}} \+[\doxymbox{\hyperlink{modbusRegister_8h_a73f1d45932c97771ad49f2de24b0d09c}{INVERTER\+\_\+\+SUM\+\_\+\+VALUE\+\_\+\+LEN}}]
+\item 
+static IPAddress \doxymbox{\hyperlink{modbusReader_8cpp_a29b904e36552bad6d6f04a152d2dc635}{remote}}
+\item 
+static Modbus\+IP \doxymbox{\hyperlink{modbusReader_8cpp_a1709bbda5d1cc1505ebb530cc2277fbd}{mb}}
+\end{DoxyCompactItemize}
+
+
+\label{modbusReader_8cpp_doc-define-members}
+\Hypertarget{modbusReader_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{modbusReader_8cpp_abbea65b01624761933fc70354b814258}\index{modbusReader.cpp@{modbusReader.cpp}!MB\_DEVICE\_ID@{MB\_DEVICE\_ID}}
+\index{MB\_DEVICE\_ID@{MB\_DEVICE\_ID}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{MB\_DEVICE\_ID}{MB\_DEVICE\_ID}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_abbea65b01624761933fc70354b814258} 
+\+\#define MB\+\_\+\+DEVICE\+\_\+\+ID~1}
+
+\Hypertarget{modbusReader_8cpp_ac0fc8738750d66ea14ac3824dc4e9e16}\index{modbusReader.cpp@{modbusReader.cpp}!MB\_REG\_COUNT@{MB\_REG\_COUNT}}
+\index{MB\_REG\_COUNT@{MB\_REG\_COUNT}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{MB\_REG\_COUNT}{MB\_REG\_COUNT}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_ac0fc8738750d66ea14ac3824dc4e9e16} 
+\+\#define MB\+\_\+\+REG\+\_\+\+COUNT~19}
+
+\Hypertarget{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}\index{modbusReader.cpp@{modbusReader.cpp}!MB\_REG\_START@{MB\_REG\_START}}
+\index{MB\_REG\_START@{MB\_REG\_START}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{MB\_REG\_START}{MB\_REG\_START}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783} 
+\+\#define MB\+\_\+\+REG\+\_\+\+START~40083}
+
+\Hypertarget{modbusReader_8cpp_a1ea08f4ccc991c74cd76c90fedc350c8}\index{modbusReader.cpp@{modbusReader.cpp}!MB\_WAIT\_MS@{MB\_WAIT\_MS}}
+\index{MB\_WAIT\_MS@{MB\_WAIT\_MS}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{MB\_WAIT\_MS}{MB\_WAIT\_MS}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_a1ea08f4ccc991c74cd76c90fedc350c8} 
+\+\#define MB\+\_\+\+WAIT\+\_\+\+MS~500}
+
+
+
+\label{modbusReader_8cpp_doc-func-members}
+\Hypertarget{modbusReader_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{modbusReader_8cpp_addd38ea455470057d8fc62d151e50e97}\index{modbusReader.cpp@{modbusReader.cpp}!mb\_connect@{mb\_connect}}
+\index{mb\_connect@{mb\_connect}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{mb\_connect()}{mb\_connect()}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_addd38ea455470057d8fc62d151e50e97} 
+bool mb\+\_\+connect (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{modbusReader_8cpp_addd38ea455470057d8fc62d151e50e97_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{modbusReader_8cpp_addd38ea455470057d8fc62d151e50e97_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{modbusReader_8cpp_a93c069a2a6cc73875c79f6dfdbcbdb10}\index{modbusReader.cpp@{modbusReader.cpp}!mb\_init@{mb\_init}}
+\index{mb\_init@{mb\_init}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{mb\_init()}{mb\_init()}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_a93c069a2a6cc73875c79f6dfdbcbdb10} 
+bool mb\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{}\end{DoxyParamCaption})}
+
+
+
+Initialisiert die Modbus/\+\+TCP-\/\+Verbindung zum Fronius-\/\+Inverter. Liest die Inverter-\/\+IP aus \texorpdfstring{$<$}{<}\doxylink{structSetup}{Setup}\texorpdfstring{$>$}{>} und verbindet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em setup} & Setup-\/\+Struktur mit Inverter-\/\+IP-\/\+Adresse \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true bei erfolgreicher Verbindung 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{modbusReader_8cpp_a93c069a2a6cc73875c79f6dfdbcbdb10_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=133pt]{modbusReader_8cpp_a93c069a2a6cc73875c79f6dfdbcbdb10_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{modbusReader_8cpp_acd6f6f95daeea5a073dcb3842665ea43}\index{modbusReader.cpp@{modbusReader.cpp}!mb\_readInverter@{mb\_readInverter}}
+\index{mb\_readInverter@{mb\_readInverter}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{mb\_readInverter()}{mb\_readInverter()}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_acd6f6f95daeea5a073dcb3842665ea43} 
+bool mb\+\_\+read\+Inverter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{, }\item[{\doxymbox{\hyperlink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\+\_\+\+CONTAINER}} \&}]{container}{}\end{DoxyParamCaption})}
+
+
+
+Liest die Inverter-\/\+Summary-\/\+Werte per Modbus/\+\+TCP: 
+
+
+\begin{DoxyItemize}
+\item AC current power (kW)
+\item AC total energy
+\item DC current power 
+\begin{DoxyParams}{Parameters}
+{\em setup} & Setup-\/\+Struktur mit Inverter-\/\+IP \\
+\hline
+{\em container} & \doxylink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\+\_\+\+CONTAINER}, in den die Resultate geschrieben werden \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true bei erfolgreichem Read + Scale 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{modbusReader_8cpp_acd6f6f95daeea5a073dcb3842665ea43_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=177pt]{modbusReader_8cpp_acd6f6f95daeea5a073dcb3842665ea43_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{modbusReader_8cpp_doc-var-members}
+\Hypertarget{modbusReader_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{modbusReader_8cpp_a1709bbda5d1cc1505ebb530cc2277fbd}\index{modbusReader.cpp@{modbusReader.cpp}!mb@{mb}}
+\index{mb@{mb}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{mb}{mb}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_a1709bbda5d1cc1505ebb530cc2277fbd} 
+Modbus\+IP mb\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{modbusReader_8cpp_a29b904e36552bad6d6f04a152d2dc635}\index{modbusReader.cpp@{modbusReader.cpp}!remote@{remote}}
+\index{remote@{remote}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{remote}{remote}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_a29b904e36552bad6d6f04a152d2dc635} 
+IPAddress remote\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{modbusReader_8cpp_a1e26e40b13c3ef2a725017e5d4981147}\index{modbusReader.cpp@{modbusReader.cpp}!scaleInverterSum@{scaleInverterSum}}
+\index{scaleInverterSum@{scaleInverterSum}!modbusReader.cpp@{modbusReader.cpp}}
+\doxysubsubsection{\texorpdfstring{scaleInverterSum}{scaleInverterSum}}
+{\footnotesize\ttfamily \label{modbusReader_8cpp_a1e26e40b13c3ef2a725017e5d4981147} 
+\doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\+\_\+\+INDEX\+\_\+t}} scale\+Inverter\+Sum\+[\doxymbox{\hyperlink{modbusRegister_8h_a73f1d45932c97771ad49f2de24b0d09c}{INVERTER\+\_\+\+SUM\+\_\+\+VALUE\+\_\+\+LEN}}]\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \{}
+\DoxyCodeLine{\ \ \ \ \{0,\ 40083\ -\/\ \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\_REG\_START}},\ 40084\ -\/\ \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\_REG\_START}},\ 1\},}
+\DoxyCodeLine{\ \ \ \ \{1,\ 40093\ -\/\ \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\_REG\_START}},\ 40095\ -\/\ \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\_REG\_START}},\ 2\},}
+\DoxyCodeLine{\ \ \ \ \{2,\ 40100\ -\/\ \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\_REG\_START}},\ 40101\ -\/\ \doxymbox{\hyperlink{modbusReader_8cpp_a65b4930b46ba772db2eb5538963dd783}{MB\_REG\_START}},\ 1\}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}

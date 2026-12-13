@@ -1,0 +1,71 @@
+\doxysection{battery\+Monitor.\+h}
+\hypertarget{batteryMonitor_8h_source}{}\label{batteryMonitor_8h_source}\index{include/pid/batteryMonitor.h@{include/pid/batteryMonitor.h}}
+\doxymbox{\hyperlink{batteryMonitor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{debugConsole_8h}{debugConsole.h}}"{}}\ \textcolor{comment}{//\ LOG\_*\ macros\ +\ TAG\_*}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ BAT\_PRIORITY\_OFF\ 0}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BAT\_PRIORITY\_ON\ \ 1}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ BAT\_POWER\_TRESHOLD\ 30\ \ }\textcolor{comment}{//\ Discharge\ tolerance\ in\ watts}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ BatteryMonitor\ —\ Battery\ \&\ Grid\ Surplus\ Monitoring}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ Encapsulates:}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ \ \ -\/\ Battery\ discharge\ guard\ (prevent\ heating\ when\ battery\ is\ discharging)}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ \ \ -\/\ Grid\ surplus\ calculation\ with\ battery\ awareness}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ \ \ -\/\ EMA\ smoothing\ of\ surplus\ values}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ \ \ -\/\ SOC\ threshold\ checks\ (battery\ priority\ mode)}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ \ \ -\/\ Test\ bias\ support\ (override\ available\ power\ for\ testing)}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ Universal\ compatibility:}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ \ \ -\/\ AmisReader\ (no\ battery):\ battPower=0,\ soc=0\ →\ guards\ disabled}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ \ \ -\/\ Fronius\ (with\ battery):\ full\ battery\ monitoring\ active}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classBatteryMonitor_a18d0b41efbbd1f94668666d3a7bd246e}{BatteryMonitor}}}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classBatteryMonitor_a0c027575a41235b02c08cf0b1f3876d9}{PinManager}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{classBatteryMonitor_a18d0b41efbbd1f94668666d3a7bd246e}{BatteryMonitor}}();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classBatteryMonitor_af03a3148eb62743a292c68a38bc2f2c2}{update}}(\textcolor{keywordtype}{float}\ gridPower,\ \textcolor{keywordtype}{float}\ battPower,\ \textcolor{keywordtype}{float}\ soc,\ }
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ akkuPriori,\ \textcolor{keywordtype}{int}\ wattSetupForTest,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ sampleSequence,\ \textcolor{keywordtype}{int}\ heaterPowerAtSample);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classBatteryMonitor_aa21377df9445266f11a84f01d98b1bc1}{getAvailablePower}}(\textcolor{keywordtype}{bool}\ \&outWattBiasForTest);}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classBatteryMonitor_a82cc28aa002854efdee485d22879fba4}{isBatteryCharging}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classBatteryMonitor_ae6aaaebdf6e57274b04a9437e147d5f6}{m\_battPower}}\ <\ 0;\ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classBatteryMonitor_a4df39875f65c0ac8ff4c9e2bad079522}{isBatteryOK}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//\ ──\ Configuration\ ────────────────────────────────────────────────────}}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classBatteryMonitor_ab7b81f6c527cb0da932a47c58c2ddf6a}{m\_akkuPriori}}\ =\ 0;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ 0=heater\ first,\ 1=battery\ first;\ both\ prevent\ discharge}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ ──\ Live\ data\ (updated\ via\ update())\ ─────────────────────────────────}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{classBatteryMonitor_a6353653578271f7eeeb5349eef4d7f0d}{m\_gridPower}}\ =\ 0;\ \ \ \ \ \ \ \textcolor{comment}{//\ Grid\ power\ (W),\ negative\ =\ feeding}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{classBatteryMonitor_ae6aaaebdf6e57274b04a9437e147d5f6}{m\_battPower}}\ =\ 0;\ \ \ \ \ \ \ \textcolor{comment}{//\ Battery\ power\ (W),\ negative\ =\ charging,\ positive\ =\ discharging}}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{classBatteryMonitor_a5d5b3b09e4fbc1f67055066cf0310ad7}{m\_soc}}\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ State\ of\ charge\ (\%)}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \ \doxymbox{\hyperlink{classBatteryMonitor_a1be07895a1de43afc05b43364564ac89}{m\_wattSetupForTest}}\ =\ 0;\ \textcolor{comment}{//\ Test\ override\ power}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{classBatteryMonitor_ac807fa7f37450fd8b76d2932908a1240}{m\_sampleSequence}}\ =\ 0;}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classBatteryMonitor_a0c9f085b5767bded664fa3f2dd8a01de}{m\_heaterPowerAtSample}}\ =\ 0;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classBatteryMonitor_a9cbd8d5ad2dbf426ef2379bb92425316}{m\_budgetDirty}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classBatteryMonitor_a3743f1ae7e1df9bd375732371ff5a91f}{m\_availablePower}}\ =\ 0;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//\ ──\ EMA\ state\ ────────────────────────────────────────────────────────}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{classBatteryMonitor_a36d30474cba6f0579001f41e16fc7b69}{m\_emaSurplus}}\ =\ 0;}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \doxymbox{\hyperlink{classBatteryMonitor_a004cb83b2d0bc9808b3a547720ed2db5}{m\_emaInitialized}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{classBatteryMonitor_a3d8b1c7a827b95a46b538128c7aa3f27}{EMA\_ALPHA}}\ =\ 0.15f;}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classBatteryMonitor_aff25e39a5e2354e1385fdd1592f81606}{m\_socReleased}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classBatteryMonitor_a16bd0785068b361e2694fae7254b1db1}{m\_dischargeBlocked}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{classBatteryMonitor_a3a773ded9b154936665988de981da084}{m\_clearDischargeSamples}}\ =\ 0;}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classBatteryMonitor_a16a65625d617bfaaa0df276640364975}{SOC\_RELEASE}}\ =\ 90;}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classBatteryMonitor_a7dd51412ddb1124197e3de0eeeb94015}{SOC\_BLOCK}}\ =\ 88;}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{classBatteryMonitor_a145d9c4efa6d9304c58a0cc62c409429}{DISCHARGE\_RELEASE\_SAMPLES}}\ =\ 3;}
+\DoxyCodeLine{00091\ \};}
+
+\end{DoxyCode}

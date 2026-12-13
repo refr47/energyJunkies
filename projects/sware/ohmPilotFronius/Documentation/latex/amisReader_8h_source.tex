@@ -1,0 +1,31 @@
+\doxysection{amis\+Reader.\+h}
+\hypertarget{amisReader_8h_source}{}\label{amisReader_8h_source}\index{include/provider/amisReader.h@{include/provider/amisReader.h}}
+\doxymbox{\hyperlink{amisReader_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifdef\ AMIS\_READER\_DEV}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{amisREST_8h_a19eb90b502a28156b0b21380296a7d4b}{amisReader\_initRestTargets}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}});}
+\DoxyCodeLine{00010\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{amisREST_8h_ae1c43b91b533826f1a9dba7fc7ad5f5a}{amisReader\_readRestTarget}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&);\ }
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00015\ \textcolor{comment}{Feld-\/Nr.\ \ \ \ Bezeichnung\ Bedeutung\ /\ Einheit\ Entsprechender\ OBIS-\/Code}}
+\DoxyCodeLine{00016\ \textcolor{comment}{Field\ 1\ Energie\ A+\ \ Gesamter\ Strombezug\ (Zählerstand)\ in\ kWh\ \ \ \ 1.8.0}}
+\DoxyCodeLine{00017\ \textcolor{comment}{Field\ 2\ Energie\ A-\/\ \ Gesamte\ Einspeisung\ (z.\ B.\ PV-\/Anlage)\ in\ kWh\ \ \ \ 2.8.0}}
+\DoxyCodeLine{00018\ \textcolor{comment}{Field\ 3\ Energie\ R+\ \ Positive\ Blindenergie\ in\ kvarh\ \ 3.8.x}}
+\DoxyCodeLine{00019\ \textcolor{comment}{Field\ 4\ Energie\ R-\/\ \ Negative\ Blindenergie\ in\ kvarh\ \ 4.8.x}}
+\DoxyCodeLine{00020\ \textcolor{comment}{Field\ 5\ Mom.\ Wirk.\ P+\ \ \ Aktueller\ Verbrauch\ (Bezug)\ in\ Watt\ (W)\ 1.7.0}}
+\DoxyCodeLine{00021\ \textcolor{comment}{Field\ 6\ Mom.\ Wirk.\ P-\/\ \ \ Aktuelle\ Erzeugung\ (Einspeisung)\ in\ Watt\ (W)\ \ \ \ 2.7.0}}
+\DoxyCodeLine{00022\ \textcolor{comment}{Field\ 7\ Blind.\ Q+\ \ \ Aktuelle\ positive\ Blindleistung\ in\ var\ \ -\/}}
+\DoxyCodeLine{00023\ \textcolor{comment}{Field\ 8\ Blind.\ Q-\/\ \ \ Aktuelle\ negative\ Blindleistung\ in\ var}}
+\DoxyCodeLine{00024\ \textcolor{comment}{}}
+\DoxyCodeLine{00025\ \textcolor{comment}{*/}}
+
+\end{DoxyCode}

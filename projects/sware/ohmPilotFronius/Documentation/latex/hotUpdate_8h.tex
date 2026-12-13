@@ -1,0 +1,145 @@
+\doxysection{include/\+utils/\+hot\+Update.h File Reference}
+\hypertarget{hotUpdate_8h}{}\label{hotUpdate_8h}\index{include/utils/hotUpdate.h@{include/utils/hotUpdate.h}}
+{\ttfamily \+\#include "{}defines.\+h"{}}\newline
+Include dependency graph for hot\+Update.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}{Setup\+Apply\+Result}} \{ \doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a5ff3c6978f87d96febfdc8ed3899a97e}{Unchanged}}
+, \doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a733d43480c8589b1368e5def6b480415}{Applied}}
+, \doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a6327b4e59f58137083214a1fec358855}{Retry}}
+, \doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a2aa71ece7529f33e0c26f2b4a707f7b0}{Restart\+Required}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}{Setup\+Apply\+Result}} \doxymbox{\hyperlink{hotUpdate_8h_af15f9fed9b360c367705c86dba3a335e}{hot\+Update}} ()
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{hotUpdate_8h_a643a5ff3c04d34921eaa7b4510fc2562}{setup\+Applied\+Revision}} ()
+\item 
+bool \doxymbox{\hyperlink{hotUpdate_8h_ad8574ac41b59037e6e05b638a82fdb11}{setup\+Needs\+Restart}} (const \doxymbox{\hyperlink{structSetup}{Setup}} \&current, const \doxymbox{\hyperlink{structSetup}{Setup}} \&next)
+\end{DoxyCompactItemize}
+
+
+\label{hotUpdate_8h_doc-enum-members}
+\Hypertarget{hotUpdate_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}\index{hotUpdate.h@{hotUpdate.h}!SetupApplyResult@{SetupApplyResult}}
+\index{SetupApplyResult@{SetupApplyResult}!hotUpdate.h@{hotUpdate.h}}
+\doxysubsubsection{\texorpdfstring{SetupApplyResult}{SetupApplyResult}}
+{\footnotesize\ttfamily \label{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1} 
+enum class \doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}{Setup\+Apply\+Result}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Unchanged@{Unchanged}!hotUpdate.h@{hotUpdate.h}}
+\index{hotUpdate.h@{hotUpdate.h}!Unchanged@{Unchanged}}
+}\Hypertarget{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a5ff3c6978f87d96febfdc8ed3899a97e}\label{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a5ff3c6978f87d96febfdc8ed3899a97e} 
+Unchanged&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Applied@{Applied}!hotUpdate.h@{hotUpdate.h}}
+\index{hotUpdate.h@{hotUpdate.h}!Applied@{Applied}}
+}\Hypertarget{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a733d43480c8589b1368e5def6b480415}\label{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a733d43480c8589b1368e5def6b480415} 
+Applied&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Retry@{Retry}!hotUpdate.h@{hotUpdate.h}}
+\index{hotUpdate.h@{hotUpdate.h}!Retry@{Retry}}
+}\Hypertarget{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a6327b4e59f58137083214a1fec358855}\label{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a6327b4e59f58137083214a1fec358855} 
+Retry&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RestartRequired@{RestartRequired}!hotUpdate.h@{hotUpdate.h}}
+\index{hotUpdate.h@{hotUpdate.h}!RestartRequired@{RestartRequired}}
+}\Hypertarget{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a2aa71ece7529f33e0c26f2b4a707f7b0}\label{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1a2aa71ece7529f33e0c26f2b4a707f7b0} 
+Restart\+Required&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{hotUpdate_8h_doc-func-members}
+\Hypertarget{hotUpdate_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{hotUpdate_8h_af15f9fed9b360c367705c86dba3a335e}\index{hotUpdate.h@{hotUpdate.h}!hotUpdate@{hotUpdate}}
+\index{hotUpdate@{hotUpdate}!hotUpdate.h@{hotUpdate.h}}
+\doxysubsubsection{\texorpdfstring{hotUpdate()}{hotUpdate()}}
+{\footnotesize\ttfamily \label{hotUpdate_8h_af15f9fed9b360c367705c86dba3a335e} 
+\doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}{Setup\+Apply\+Result}} hot\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{hotUpdate_8h_af15f9fed9b360c367705c86dba3a335e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8h_af15f9fed9b360c367705c86dba3a335e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hotUpdate_8h_a643a5ff3c04d34921eaa7b4510fc2562}\index{hotUpdate.h@{hotUpdate.h}!setupAppliedRevision@{setupAppliedRevision}}
+\index{setupAppliedRevision@{setupAppliedRevision}!hotUpdate.h@{hotUpdate.h}}
+\doxysubsubsection{\texorpdfstring{setupAppliedRevision()}{setupAppliedRevision()}}
+{\footnotesize\ttfamily \label{hotUpdate_8h_a643a5ff3c04d34921eaa7b4510fc2562} 
+uint32\+\_\+t setup\+Applied\+Revision (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=202pt]{hotUpdate_8h_a643a5ff3c04d34921eaa7b4510fc2562_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8h_a643a5ff3c04d34921eaa7b4510fc2562_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hotUpdate_8h_ad8574ac41b59037e6e05b638a82fdb11}\index{hotUpdate.h@{hotUpdate.h}!setupNeedsRestart@{setupNeedsRestart}}
+\index{setupNeedsRestart@{setupNeedsRestart}!hotUpdate.h@{hotUpdate.h}}
+\doxysubsubsection{\texorpdfstring{setupNeedsRestart()}{setupNeedsRestart()}}
+{\footnotesize\ttfamily \label{hotUpdate_8h_ad8574ac41b59037e6e05b638a82fdb11} 
+bool setup\+Needs\+Restart (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structSetup}{Setup}} \&}]{current}{, }\item[{const \doxymbox{\hyperlink{structSetup}{Setup}} \&}]{next}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=189pt]{hotUpdate_8h_ad8574ac41b59037e6e05b638a82fdb11_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8h_ad8574ac41b59037e6e05b638a82fdb11_icgraph}
+\end{center}
+\end{figure}

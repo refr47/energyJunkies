@@ -1,0 +1,109 @@
+\doxysection{heating\+Plan.\+h}
+\hypertarget{heatingPlan_8h_source}{}\label{heatingPlan_8h_source}\index{include/heatingPlan.h@{include/heatingPlan.h}}
+\doxymbox{\hyperlink{heatingPlan_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structHeatingPlanConfig}{HeatingPlanConfig}}\ \{}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanConfig_a463fa7da2c11a06228f9690307742a2c}{enabled}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00010\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}}\ =\ 10\ *\ 60;}
+\DoxyCodeLine{00011\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}}\ =\ 16\ *\ 60;}
+\DoxyCodeLine{00012\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structHeatingPlanConfig_a3ba3e7ee206daefd62b358c51a2644e0}{emergencyC}}\ =\ 2;}
+\DoxyCodeLine{00013\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structHeatingPlanConfig_a5397e3402b35194d1452bb8fc34664d3}{boilerLiters}}\ =\ 200;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanConfig_a82e6d4024b1a29a0bbd804bfc8b02045}{evenDistribution}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00015\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structHeatingPlanConfig_ac360d54513f137310712453c243d9f31}{maxPowerW}}\ =\ 0;\ \textcolor{comment}{//\ 0\ uses\ the\ configured\ heater\ rating}}
+\DoxyCodeLine{00016\ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structHeatingPlanState}{HeatingPlanState}}\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ \textcolor{stringliteral}{"{}disabled"{}};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}{windowActive}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}{emergency}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanState_a474b8ac492b36204d2a38694bc48a1f2}{pollingOverride}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00024\ \ \ \ \ int64\_t\ \doxymbox{\hyperlink{structHeatingPlanState_a4e6fc722f2ae5a618f44a677fb443152}{windowEnd}}\ =\ 0;}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3}{requiredWh}}\ =\ 0;}
+\DoxyCodeLine{00026\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structHeatingPlanState_a77aae83269f2fceb75be4509907790a6}{estimatedSeconds}}\ =\ 0;}
+\DoxyCodeLine{00027\ \ \ \ \ int64\_t\ \doxymbox{\hyperlink{structHeatingPlanState_a64e3d09b6efd8f32928eee04a882d183}{latestStart}}\ =\ 0;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structHeatingPlanState_a1b0bee9f3441178e4821a980961c67ef}{loadHeadroomW}}\ =\ -\/1;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba}{plannedPowerW}}\ =\ 0;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanState_ae0a09f43a5a30182a4724848fbc932ea}{legionellaDue}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structHeatingPlanState_a6b95eb63029b420d7771976987fde2fb}{legionellaActive}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00032\ \ \ \ \ int64\_t\ \doxymbox{\hyperlink{structHeatingPlanState_ae1aeb99a5949c568b4f367f2fcfff297}{legionellaLastSuccess}}\ =\ 0;}
+\DoxyCodeLine{00033\ \ \ \ \ int64\_t\ \doxymbox{\hyperlink{structHeatingPlanState_aae6f369b682aefcec18217fca596c5a1}{legionellaNextDue}}\ =\ 0;}
+\DoxyCodeLine{00034\ \ \ \ \ int64\_t\ \doxymbox{\hyperlink{structHeatingPlanState_ac889504b6012952ea7b6f8791a4cc02c}{legionellaPlannedStart}}\ =\ 0;}
+\DoxyCodeLine{00035\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structHeatingPlanState_a28f40724b0e15439f1d063a48faf5e72}{legionellaEstimatedSeconds}}\ =\ 0;}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structHeatingPlanState_a7095c23040386504388b3339970e9e65}{legionellaTargetC}}\ =\ 0;}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structHeatingPlanState_a9093f5d38ac1be45c9d0ce9559bfad77}{legionellaCurrentC}}\ =\ -\/1;}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{structHeatingPlanState_aefb70c13aab6d44945cb0a09b4edd41a}{legionellaStatus}}\ =\ \textcolor{stringliteral}{"{}disabled"{}};}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49}{heatingWindow}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structHeatingPlanConfig}{HeatingPlanConfig}}\ \&c,\ time\_t\ now,\ time\_t\ *endAt\ =\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordflow}{if}\ (!c.\doxymbox{\hyperlink{structHeatingPlanConfig_a463fa7da2c11a06228f9690307742a2c}{enabled}}\ ||\ now\ <\ 1704067200\ ||\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}}\ ==\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}})\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{struct\ }tm\ local;}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{if}\ (!localtime\_r(\&now,\ \&local))\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\ minute\ =\ local.tm\_hour\ *\ 60U\ +\ local.tm\_min;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ active\ =\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}}\ <\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ ?\ minute\ >=\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}}\ \&\&\ minute\ <\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ :\ minute\ >=\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}}\ ||\ minute\ <\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}};}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordflow}{if}\ (active\ \&\&\ endAt)\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }tm\ end\ =\ local;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ end.tm\_hour\ =\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}}\ /\ 60;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ end.tm\_min\ =\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}}\ \%\ 60;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ end.tm\_sec\ =\ 0;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (c.\doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}}\ >\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a1ad4312f407c6e20d6b4cd21b54a3430}{endMinute}}\ \&\&\ minute\ >=\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_afa7c21ba793a229f59afda6ef984bba6}{startMinute}})\ ++end.tm\_mday;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ end.tm\_isdst\ =\ -\/1;}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ *endAt\ =\ mktime(\&end);}
+\DoxyCodeLine{00057\ \ \ \ \ \}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{return}\ active;}
+\DoxyCodeLine{00059\ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{heatingPlan_8h_a050289dd40d05b9b202c613609d9eefc}{heatingPlanNeedsPolling}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structHeatingPlanConfig}{HeatingPlanConfig}}\ \&c,\ time\_t\ now,}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{int}\ tempC,\ \textcolor{keywordtype}{bool}\ demandEnforced,\ \textcolor{keywordtype}{int}\ immediateMinC\ =\ -\/1)\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ safetyMin\ =\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a463fa7da2c11a06228f9690307742a2c}{enabled}}\ ?\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a3ba3e7ee206daefd62b358c51a2644e0}{emergencyC}}\ :\ immediateMinC;}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49}{heatingWindow}}(c,\ now)\ ||\ (demandEnforced\ \&\&}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ tempC\ >=\ 0\ \&\&\ tempC\ <\ safetyMin);}
+\DoxyCodeLine{00066\ \}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{structHeatingPlanState}{HeatingPlanState}}\ \doxymbox{\hyperlink{heatingPlan_8h_a47ceb8d45c00e9b6373cb5ac883e5fb3}{evaluateHeatingPlan}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structHeatingPlanConfig}{HeatingPlanConfig}}\ \&c,\ time\_t\ now,}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{int}\ tempC,\ \textcolor{keywordtype}{int}\ targetC,\ \textcolor{keywordtype}{int}\ heaterW,\ \textcolor{keywordtype}{int}\ availableW,\ \textcolor{keywordtype}{bool}\ measurementValid)\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \doxymbox{\hyperlink{structHeatingPlanState}{HeatingPlanState}}\ s;}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{if}\ (!c.\doxymbox{\hyperlink{structHeatingPlanConfig_a463fa7da2c11a06228f9690307742a2c}{enabled}})\ \textcolor{keywordflow}{return}\ s;}
+\DoxyCodeLine{00072\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}{emergency}}\ =\ tempC\ >=\ 0\ \&\&\ tempC\ <\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_a3ba3e7ee206daefd62b358c51a2644e0}{emergencyC}};}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{if}\ (tempC\ <\ 0)\ \{\ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ \textcolor{stringliteral}{"{}sensorInvalid"{}};\ \textcolor{keywordflow}{return}\ s;\ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordflow}{if}\ (now\ <\ 1704067200)\ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}{emergency}}\ ?\ \textcolor{stringliteral}{"{}emergency"{}}\ :\ \textcolor{stringliteral}{"{}timeInvalid"{}};}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}{emergency}};}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ s;}
+\DoxyCodeLine{00078\ \ \ \ \ \}}
+\DoxyCodeLine{00079\ \ \ \ \ time\_t\ end\ =\ 0;}
+\DoxyCodeLine{00080\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}{windowActive}}\ =\ \doxymbox{\hyperlink{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49}{heatingWindow}}(c,\ now,\ \&end);}
+\DoxyCodeLine{00081\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a4e6fc722f2ae5a618f44a677fb443152}{windowEnd}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}{windowActive}}\ ?\ end\ :\ 0;}
+\DoxyCodeLine{00082\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3}{requiredWh}}\ =\ std::max(0,\ targetC\ -\/\ tempC)\ *\ double(c.\doxymbox{\hyperlink{structHeatingPlanConfig_a5397e3402b35194d1452bb8fc34664d3}{boilerLiters}})\ *\ 1.163;}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ usableW\ =\ std::max(1,\ std::min<int>(heaterW,\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_ac360d54513f137310712453c243d9f31}{maxPowerW}}\ ?\ c.\doxymbox{\hyperlink{structHeatingPlanConfig_ac360d54513f137310712453c243d9f31}{maxPowerW}}\ :\ heaterW));}
+\DoxyCodeLine{00084\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a77aae83269f2fceb75be4509907790a6}{estimatedSeconds}}\ =\ \textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(std::ceil(s.\doxymbox{\hyperlink{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3}{requiredWh}}\ *\ 3600.0\ /\ usableW\ *\ 1.2));}
+\DoxyCodeLine{00085\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a64e3d09b6efd8f32928eee04a882d183}{latestStart}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}{windowActive}}\ ?\ std::max<int64\_t>(now,\ int64\_t(end)\ -\/\ s.\doxymbox{\hyperlink{structHeatingPlanState_a77aae83269f2fceb75be4509907790a6}{estimatedSeconds}})\ :\ 0;}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{if}\ (s.\doxymbox{\hyperlink{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}{emergency}})\ \{\ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ \textcolor{stringliteral}{"{}emergency"{}};\ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ =\ \textcolor{keyword}{true};\ \textcolor{keywordflow}{return}\ s;\ \}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordflow}{if}\ (!s.\doxymbox{\hyperlink{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}{windowActive}})\ \{\ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ \textcolor{stringliteral}{"{}outsideWindow"{}};\ \textcolor{keywordflow}{return}\ s;\ \}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{if}\ (tempC\ >=\ targetC)\ \{\ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ \textcolor{stringliteral}{"{}atTarget"{}};\ \textcolor{keywordflow}{return}\ s;\ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordflow}{if}\ (c.\doxymbox{\hyperlink{structHeatingPlanConfig_a82e6d4024b1a29a0bbd804bfc8b02045}{evenDistribution}})\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ secondsLeft\ =\ std::max<double>(1,\ \textcolor{keywordtype}{double}(end\ -\/\ now));}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba}{plannedPowerW}}\ =\ std::min(usableW,\ std::max(0,}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}(std::ceil(s.\doxymbox{\hyperlink{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3}{requiredWh}}\ *\ 3600.0\ *\ 1.2\ /\ secondsLeft))));}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba}{plannedPowerW}}\ >\ 0;}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ ?\ \textcolor{stringliteral}{"{}heating"{}}\ :\ \textcolor{stringliteral}{"{}atTarget"{}};}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ s;}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ deadline\ =\ now\ >=\ s.\doxymbox{\hyperlink{structHeatingPlanState_a64e3d09b6efd8f32928eee04a882d183}{latestStart}};}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ highLoad\ =\ measurementValid\ \&\&\ availableW\ <\ heaterW;}
+\DoxyCodeLine{00099\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ =\ deadline\ ||\ !highLoad;}
+\DoxyCodeLine{00100\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba}{plannedPowerW}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ ?\ usableW\ :\ 0;}
+\DoxyCodeLine{00101\ \ \ \ \ s.\doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}}\ =\ s.\doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{requestHeat}}\ ?\ (deadline\ ?\ \textcolor{stringliteral}{"{}deadline"{}}\ :\ \textcolor{stringliteral}{"{}heating"{}})\ :\ \textcolor{stringliteral}{"{}waitingLoad"{}};}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{return}\ s;}
+\DoxyCodeLine{00103\ \}}
+
+\end{DoxyCode}

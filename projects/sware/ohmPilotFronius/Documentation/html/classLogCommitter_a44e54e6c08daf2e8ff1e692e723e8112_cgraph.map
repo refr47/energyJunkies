@@ -1,0 +1,10 @@
+<map id="LogCommitter::commit" name="LogCommitter::commit">
+<area shape="rect" id="Node000001" title="Erstellt und schreibt einen vollständigen Logeintrag." alt="" coords="5,32,178,60"/>
+<area shape="rect" id="Node000002" href="$classLogCommitter.html#ad67180d7e6fc18326f6679e732be296a" title="Belegt die Felder eines Logeintrags." alt="" coords="235,5,408,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,33,222,30,217,32,179,38"/>
+<area shape="rect" id="Node000003" href="$classLogCommitter.html#ac3c18ab16b35f16e784b1f33d152eb38" title="Schreibt einen Eintrag in den Log&#45;Ringpuffer." alt="" coords="226,57,418,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,53,213,59,207,59,178,58"/>
+<area shape="rect" id="Node000004" href="$utils_8cpp.html#a0c2a6805cb4dcd7439469352ac47c027" title=" " alt="" coords="466,57,577,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="418,69,453,71,447,71,418,74"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="487,56,482,48,486,39,500,33,522,31,545,33,559,43,554,42,544,38,522,36,501,38,490,43,487,48,492,58"/>
+</map>

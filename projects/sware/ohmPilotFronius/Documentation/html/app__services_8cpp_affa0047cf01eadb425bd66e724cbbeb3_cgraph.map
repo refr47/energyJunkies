@@ -1,0 +1,13 @@
+<map id="networkIsAvailable" name="networkIsAvailable">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,152,96"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="45,68,40,59,44,50,57,43,79,41,101,44,115,52,110,53,100,49,78,47,59,49,48,53,45,59,50,67"/>
+<area shape="rect" id="Node000002" href="$WebSockDataAccess_8h.html#a92b231bc45a1fc1ae1491c3cb644d76d" title=" " alt="" coords="200,68,341,96"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="152,79,187,81,181,82,152,84"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="241,66,237,59,241,50,252,43,270,41,290,44,302,53,297,52,288,49,270,47,254,49,245,53,242,59,246,68"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#ac755bd34d4a149f1007e75a527b456fa" title=" " alt="" coords="396,29,472,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="331,65,379,56,384,55,332,70"/>
+<area shape="rect" id="Node000004" href="$app__state_8cpp.html#af0181af9b844885c9f7914b0c688c033" title=" " alt="" coords="389,105,479,133"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="334,94,377,106,371,105,334,99"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="405,28,401,20,404,11,416,5,434,3,454,5,466,14,460,14,452,10,434,8,417,10,408,15,406,20,410,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="405,104,401,96,404,87,416,81,434,79,454,81,466,91,460,89,452,86,434,84,417,86,408,91,406,96,410,106"/>
+</map>

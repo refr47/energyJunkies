@@ -1,0 +1,41 @@
+\doxysection{thermal\+Controller.\+h}
+\hypertarget{thermalController_8h_source}{}\label{thermalController_8h_source}\index{include/pid/thermalController.h@{include/pid/thermalController.h}}
+\doxymbox{\hyperlink{thermalController_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}\ \ \ \ \ \ \ \ \textcolor{comment}{//\ LOG\_*\ macros,\ TAG\_*,\ enum\ ControlMode}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{phaseController_8h}{phaseController.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ ThermalController\ —\ Temperature\ resolution\ \(\backslash\)\&\ control\ mode\ evaluation}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ Encapsulates:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ \ \ -\/\ Dual-\/sensor\ temperature\ resolution\ (fallback\ on\ sensor\ failure)}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ \ \ -\/\ Control\ mode\ evaluation\ (Legionella,\ OFF,\ MIN\_TEMP,\ AUTO)}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ \ \ -\/\ Legionella\ cycle\ state\ management}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Stateless\ helpers\ +\ mutable\ Legionella\ state\ (passed\ by\ ref)}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classThermalController}{ThermalController}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classThermalController_aaa3a1e0c7a4b7784a4c5d453c84f81c7}{resolveInputTemp}}(\textcolor{keywordtype}{int}\ sensor1,\ \textcolor{keywordtype}{int}\ sensor2,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ tempMaxAllowed,\ \textcolor{keywordtype}{int}\ tempMin);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classThermalController_a382d0b5e8aa99eea19fea101bc03028c}{evaluateMode}}(}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ temp,\ \textcolor{keywordtype}{int}\ effectiveMax,\ \textcolor{keywordtype}{int}\ tempMin,}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ legionellenMaxTemp,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ legionellenDelta,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ nowMS,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mutable\ legionella\ state\ (passed\ by\ ref)}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \&legionellaCycleActive,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \&lastLegionellaMs,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Output}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcb}{ControlMode}}\ \&mode,\ \textcolor{keywordtype}{bool}\ \&doML);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classThermalController_ab247440c9560c0c378909228cc35a07b}{mustStopHeating}}(\textcolor{keywordtype}{int}\ sensor1,\ \textcolor{keywordtype}{int}\ sensor2);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classThermalController_a4307c795cabc9bd70976b322d59523b0}{isTempAboveMax}}(\textcolor{keywordtype}{int}\ temp,\ \textcolor{keywordtype}{int}\ effectiveMax);}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classThermalController_a1c4eaa764a95cf7428f9e83f828b0435}{isTempBelowMin}}(\textcolor{keywordtype}{int}\ temp,\ \textcolor{keywordtype}{int}\ tempMin);}
+\DoxyCodeLine{00070\ \};}
+
+\end{DoxyCode}

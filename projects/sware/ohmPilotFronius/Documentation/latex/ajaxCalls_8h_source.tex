@@ -1,0 +1,42 @@
+\doxysection{ajax\+Calls.\+h}
+\hypertarget{ajaxCalls_8h_source}{}\label{ajaxCalls_8h_source}\index{include/www/ajaxCalls.h@{include/www/ajaxCalls.h}}
+\doxymbox{\hyperlink{ajaxCalls_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <freertos/FreeRTOS.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <freertos/semphr.h>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{comment}{/*\ Reihenfolge\ ist\ wichtig\ */}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <ESPAsyncWebServer.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AsyncTCP.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <AsyncJson.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{debugConsole_8h}{debugConsole.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{/*\ Globale\ Mutex-\/Handles\ (zentral\ durch\ appSyncInit()\ erstellt)\ */}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_aebe26846ad706fc7a91cebd3862a3387}{g\_ajaxMutex}};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_ab2187f22e7666702b4f8f0687d926bf9}{g\_shellyMutex}};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{/*\ Callback\ zum\ Lesen\ der\ aktuellen\ Live-\/Daten\ */}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{extern}\ \doxymbox{\hyperlink{defines_8h_abafe364fe0b65ef9f21af17bfc7833e3}{CALLBACK\_GET\_DATA}}\ \doxymbox{\hyperlink{ajaxCalls_8h_aa681aab8b30acc40e2333a10d36d8921}{g\_getDataCallback}};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_a022680729c5d2a7dae90f98432202d7d}{ajaxCalls\_init}}(\doxymbox{\hyperlink{defines_8h_abafe364fe0b65ef9f21af17bfc7833e3}{CALLBACK\_GET\_DATA}}\ getData,\ \doxymbox{\hyperlink{defines_8h_a8168cb53bb1f1ceab7da7f3dbc78798f}{CALLBACK\_SET\_SETUP\_CHANGED}}\ setupCh);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_a2cd2b9a9337506761e26cf968c727e3d}{ajaxCalls\_handleGetSetup}}(AsyncWebServerRequest\ *request);}
+\DoxyCodeLine{00024\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_a37055b78943f056b7baf2d54d2022195}{ajaxCalls\_handleGetOverview}}(AsyncWebServerRequest\ *request);}
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_ac91a3a77994a960b8a01c2df93fcaab6}{ajaxCalls\_handleLoxone}}(AsyncWebServerRequest\ *request);}
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_af781b326c165619e7cfe478998d5785a}{ajaxCalls\_handleStoreSetup}}(JsonDocument\ \&json,\ AsyncWebServerRequest\ *request,\ \textcolor{keywordtype}{bool}\ isAPModus);}
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_afecfab280ad41a7d66299053be52ec27}{ajaxCalls\_handleGetFullSetup}}(AsyncWebServerRequest\ *request);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{comment}{/*\ Shelly:}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ 1)\ ajaxCalls\_triggerShellyScan()\ startet\ RTOS-\/Task}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ 2)\ ajaxCalls\_handleBuildAndGetShelly()\ liefert\ letzten\ Snapshot\ zurück}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{ajaxCalls_8h_a9282c830c7bf63aea470e5191520be26}{ajaxCalls\_triggerShellyScan}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_ab0ad7c7430b86d34cb19bfbc53bc8910}{ajaxCalls\_handleBuildAndGetShelly}}(AsyncWebServerRequest\ *request);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{ajaxCalls_8h_a6e0a02205d765d4c521a05a86de4d18c}{ajaxCalls\_handleClearLogs}}(AsyncWebServerRequest\ *request);}
+
+\end{DoxyCode}

@@ -1,0 +1,512 @@
+\doxysection{include/\+devices/\+mqtt\+Topics.h File Reference}
+\hypertarget{mqttTopics_8h}{}\label{mqttTopics_8h}\index{include/devices/mqttTopics.h@{include/devices/mqttTopics.h}}
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+Include dependency graph for mqtt\+Topics.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=237pt]{mqttTopics_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{mqttTopics_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structMqttTopicSpec}{Mqtt\+Topic\+Spec}}
+\begin{DoxyCompactList}\small\item\em Pfad und Transportregeln eines MQTT-\/\+Themas. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}}
+\begin{DoxyCompactList}\small\item\em Verweis auf ein MQTT-\/\+Thema mit optionaler Lastkennung. Bei Load\+State und Load\+Set ersetzt instance den Platzhalter im Pfad. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} : uint8\+\_\+t \{ \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3af8afe4c935b1f3ff3552658f94c976}{Fronius\+GridW}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aa02c50186774b43d214617b9f4298ba1}{Fronius\+LoadW}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076adbf10dfb440ac9a62b86515e7ceadd1c}{Fronius\+PvW}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac12a7dd00438e3ec550f4f90086f706a}{Fronius\+BatteryW}}
+, \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac7b902ded60b67a0d285b2cbf08bc893}{Fronius\+Soc}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a0bc39b39289909520c0f62d4af0a4e82}{Heat\+Pump\+On}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076acdf731212a6e4c29f859186ecc0a3cd0}{Heat\+Pump\+Off}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ada8726685af1e6f61bf4aafeeb102970}{Evu\+On}}
+, \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aeba257d7dc4249fedf3d711f03a41014}{Evu\+Off}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7928002d4b632a7f77264559299356af}{Boiler\+Power}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076af1426d14277565b94e9a9efae640f7fc}{Boiler\+Temperature}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3670a782cac5801852f90987b8ac3cf9}{Energy\+Pwm}}
+, \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a31ff70351628dd98fc0c4d5686baf975}{Energy\+Available}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d58c384155841a270b0861485a36906}{Alarm\+Sensor1}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae467c4e76c7b22c193e8177b53322c08}{Alarm\+Sensor2}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076abd00a78151114867169ebaf98d289792}{Alarm\+Sensor3}}
+, \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a43a89e33f3f1f787b1daeb4162fbb8f6}{Modbus\+Reconnect}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a110dcbf2d1c2ab13f2b24d63aa73a7e0}{Modbus\+Wrong\+Production}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a548023aa5b920873607ed4fdec67324a}{Log\+Warning}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d186bf803c930900ba9b55d8b51803e}{Log\+Error}}
+, \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a214c4405f21e8ee843d5c79c77ae4e7d}{Log\+Debug}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a427c413f396e14dd10c8938376b26c7b}{Log\+Info}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac102d3feca0abb0bdbef2a7e3e39c769}{Load\+State}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a8690a61625d483c966c62cefe7abd4cc}{Load\+Set}}
+, \newline
+\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae93f994f01c537c4e2f7d8528c3eb5e9}{Count}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{None}} = 255
+ \}
+\begin{DoxyCompactList}\small\item\em Stabile Kennungen aller MQTT-\/\+Themen der Anwendung. \end{DoxyCompactList}\item 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9}{Mqtt\+Direction}} : uint8\+\_\+t \{ \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9ab26917587d98330d93f87808fc9d7267}{Subscribe}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9a110a4b01beabd53b661a47d4b44bd7a8}{Publish}}
+ \}
+\begin{DoxyCompactList}\small\item\em Richtung eines MQTT-\/\+Themas aus Sicht des Geräts. \end{DoxyCompactList}\item 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123}{Mqtt\+Owner}} : uint8\+\_\+t \{ \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a5cc28f31113ec7cd7e546b836ccae2b9}{Energy}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a25e2d7ebc9ae5f70642526db3c4747d2}{Grid\+Loads}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a01d11928a45f3e22db70831a6e36ca52}{Heating}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a36b64aad8a26246fe3ad4116a2b6f289}{Diagnostics}}
+ \}
+\begin{DoxyCompactList}\small\item\em Fachlicher Besitzer eines MQTT-\/\+Themas. \end{DoxyCompactList}\item 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09}{Mqtt\+Payload}} : uint8\+\_\+t \{ \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09ab2ee912b91d69b435159c7c3f6df7f5f}{Number}}
+, \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a5e2719b1acab5c3addb347d3acb52609}{Boolean\+Digit}}
+, \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09aeed8d85b888a6c015834240885ee6333}{Json}}
+, \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a9dffbf69ffba8bc38bc4e01abf4b1675}{Text}}
+ \}
+\begin{DoxyCompactList}\small\item\em Erwartetes Format einer MQTT-\/\+Payload. \end{DoxyCompactList}\item 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183f}{Mqtt\+Delivery}} : uint8\+\_\+t \{ \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa722ad2d05ecf4868b00c5484b82fd808}{Queue}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa984b7f048bcd9add83b24281cac5991e}{Heating\+Snapshot}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa50c15b4e95ad0526d843fa2f21aaf1fb}{Load\+Command}}
+, \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa922aa22a627b16205e24a8c024d815a7}{Evu\+Snapshot}}
+ \}
+\begin{DoxyCompactList}\small\item\em Versandart eines ausgehenden MQTT-\/\+Themas. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const \doxymbox{\hyperlink{structMqttTopicSpec}{Mqtt\+Topic\+Spec}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{mqttTopics_8h_ac2ce1d2cbc47f8659ff5ae563fd86263}{mqtt\+Topic\+Spec}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} id)
+\begin{DoxyCompactList}\small\item\em Sucht die Spezifikation einer Themenkennung. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{mqttTopics_8h_a7f30b438d1b155c2375676ff72e9450d}{mqtt\+Topic\+Format}} (\doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}} ref, char \texorpdfstring{$\ast$}{*}out, size\+\_\+t out\+Size)
+\begin{DoxyCompactList}\small\item\em Formatiert einen festen oder lastbezogenen MQTT-\/\+Pfad. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{mqttTopics_8h_adf888cd11e5bbd47cb55d99da9b6f991}{mqtt\+Topic\+Path}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} id)
+\begin{DoxyCompactList}\small\item\em Liefert den Pfad eines Themas ohne Platzhalter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{mqttTopics_8h_doc-enum-members}
+\Hypertarget{mqttTopics_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183f}\index{mqttTopics.h@{mqttTopics.h}!MqttDelivery@{MqttDelivery}}
+\index{MqttDelivery@{MqttDelivery}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{MqttDelivery}{MqttDelivery}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183f} 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183f}{Mqtt\+Delivery}} :\+ uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Versandart eines ausgehenden MQTT-\/\+Themas. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Queue@{Queue}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Queue@{Queue}}
+}\Hypertarget{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa722ad2d05ecf4868b00c5484b82fd808}\label{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa722ad2d05ecf4868b00c5484b82fd808} 
+Queue&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HeatingSnapshot@{HeatingSnapshot}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!HeatingSnapshot@{HeatingSnapshot}}
+}\Hypertarget{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa984b7f048bcd9add83b24281cac5991e}\label{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa984b7f048bcd9add83b24281cac5991e} 
+Heating\+Snapshot&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LoadCommand@{LoadCommand}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LoadCommand@{LoadCommand}}
+}\Hypertarget{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa50c15b4e95ad0526d843fa2f21aaf1fb}\label{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa50c15b4e95ad0526d843fa2f21aaf1fb} 
+Load\+Command&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EvuSnapshot@{EvuSnapshot}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!EvuSnapshot@{EvuSnapshot}}
+}\Hypertarget{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa922aa22a627b16205e24a8c024d815a7}\label{mqttTopics_8h_a5576131a52f61d5c1a67d374463c183fa922aa22a627b16205e24a8c024d815a7} 
+Evu\+Snapshot&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9}\index{mqttTopics.h@{mqttTopics.h}!MqttDirection@{MqttDirection}}
+\index{MqttDirection@{MqttDirection}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{MqttDirection}{MqttDirection}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9} 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9}{Mqtt\+Direction}} :\+ uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Richtung eines MQTT-\/\+Themas aus Sicht des Geräts. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Subscribe@{Subscribe}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Subscribe@{Subscribe}}
+}\Hypertarget{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9ab26917587d98330d93f87808fc9d7267}\label{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9ab26917587d98330d93f87808fc9d7267} 
+Subscribe&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Publish@{Publish}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Publish@{Publish}}
+}\Hypertarget{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9a110a4b01beabd53b661a47d4b44bd7a8}\label{mqttTopics_8h_a1374744f7cf312648ed2c57f53fa73c9a110a4b01beabd53b661a47d4b44bd7a8} 
+Publish&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123}\index{mqttTopics.h@{mqttTopics.h}!MqttOwner@{MqttOwner}}
+\index{MqttOwner@{MqttOwner}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{MqttOwner}{MqttOwner}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123} 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123}{Mqtt\+Owner}} :\+ uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Fachlicher Besitzer eines MQTT-\/\+Themas. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Energy@{Energy}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Energy@{Energy}}
+}\Hypertarget{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a5cc28f31113ec7cd7e546b836ccae2b9}\label{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a5cc28f31113ec7cd7e546b836ccae2b9} 
+Energy&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GridLoads@{GridLoads}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!GridLoads@{GridLoads}}
+}\Hypertarget{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a25e2d7ebc9ae5f70642526db3c4747d2}\label{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a25e2d7ebc9ae5f70642526db3c4747d2} 
+Grid\+Loads&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Heating@{Heating}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Heating@{Heating}}
+}\Hypertarget{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a01d11928a45f3e22db70831a6e36ca52}\label{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a01d11928a45f3e22db70831a6e36ca52} 
+Heating&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Diagnostics@{Diagnostics}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Diagnostics@{Diagnostics}}
+}\Hypertarget{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a36b64aad8a26246fe3ad4116a2b6f289}\label{mqttTopics_8h_a2eacd89ac79fab0b5874698f6e608123a36b64aad8a26246fe3ad4116a2b6f289} 
+Diagnostics&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09}\index{mqttTopics.h@{mqttTopics.h}!MqttPayload@{MqttPayload}}
+\index{MqttPayload@{MqttPayload}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{MqttPayload}{MqttPayload}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09} 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09}{Mqtt\+Payload}} :\+ uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Erwartetes Format einer MQTT-\/\+Payload. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Number@{Number}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Number@{Number}}
+}\Hypertarget{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09ab2ee912b91d69b435159c7c3f6df7f5f}\label{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09ab2ee912b91d69b435159c7c3f6df7f5f} 
+Number&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BooleanDigit@{BooleanDigit}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!BooleanDigit@{BooleanDigit}}
+}\Hypertarget{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a5e2719b1acab5c3addb347d3acb52609}\label{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a5e2719b1acab5c3addb347d3acb52609} 
+Boolean\+Digit&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Json@{Json}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Json@{Json}}
+}\Hypertarget{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09aeed8d85b888a6c015834240885ee6333}\label{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09aeed8d85b888a6c015834240885ee6333} 
+Json&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Text@{Text}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Text@{Text}}
+}\Hypertarget{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a9dffbf69ffba8bc38bc4e01abf4b1675}\label{mqttTopics_8h_abc42dce7ebd9e4bcd1227ad6db5a7b09a9dffbf69ffba8bc38bc4e01abf4b1675} 
+Text&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}\index{mqttTopics.h@{mqttTopics.h}!MqttTopicId@{MqttTopicId}}
+\index{MqttTopicId@{MqttTopicId}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{MqttTopicId}{MqttTopicId}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076} 
+enum class \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} :\+ uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Stabile Kennungen aller MQTT-\/\+Themen der Anwendung. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FroniusGridW@{FroniusGridW}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!FroniusGridW@{FroniusGridW}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3af8afe4c935b1f3ff3552658f94c976}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3af8afe4c935b1f3ff3552658f94c976} 
+Fronius\+GridW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FroniusLoadW@{FroniusLoadW}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!FroniusLoadW@{FroniusLoadW}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aa02c50186774b43d214617b9f4298ba1}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aa02c50186774b43d214617b9f4298ba1} 
+Fronius\+LoadW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FroniusPvW@{FroniusPvW}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!FroniusPvW@{FroniusPvW}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076adbf10dfb440ac9a62b86515e7ceadd1c}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076adbf10dfb440ac9a62b86515e7ceadd1c} 
+Fronius\+PvW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FroniusBatteryW@{FroniusBatteryW}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!FroniusBatteryW@{FroniusBatteryW}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac12a7dd00438e3ec550f4f90086f706a}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac12a7dd00438e3ec550f4f90086f706a} 
+Fronius\+BatteryW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FroniusSoc@{FroniusSoc}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!FroniusSoc@{FroniusSoc}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac7b902ded60b67a0d285b2cbf08bc893}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac7b902ded60b67a0d285b2cbf08bc893} 
+Fronius\+Soc&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HeatPumpOn@{HeatPumpOn}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!HeatPumpOn@{HeatPumpOn}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a0bc39b39289909520c0f62d4af0a4e82}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a0bc39b39289909520c0f62d4af0a4e82} 
+Heat\+Pump\+On&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HeatPumpOff@{HeatPumpOff}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!HeatPumpOff@{HeatPumpOff}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076acdf731212a6e4c29f859186ecc0a3cd0}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076acdf731212a6e4c29f859186ecc0a3cd0} 
+Heat\+Pump\+Off&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EvuOn@{EvuOn}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!EvuOn@{EvuOn}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ada8726685af1e6f61bf4aafeeb102970}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ada8726685af1e6f61bf4aafeeb102970} 
+Evu\+On&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EvuOff@{EvuOff}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!EvuOff@{EvuOff}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aeba257d7dc4249fedf3d711f03a41014}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076aeba257d7dc4249fedf3d711f03a41014} 
+Evu\+Off&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BoilerPower@{BoilerPower}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!BoilerPower@{BoilerPower}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7928002d4b632a7f77264559299356af}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7928002d4b632a7f77264559299356af} 
+Boiler\+Power&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BoilerTemperature@{BoilerTemperature}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!BoilerTemperature@{BoilerTemperature}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076af1426d14277565b94e9a9efae640f7fc}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076af1426d14277565b94e9a9efae640f7fc} 
+Boiler\+Temperature&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EnergyPwm@{EnergyPwm}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!EnergyPwm@{EnergyPwm}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3670a782cac5801852f90987b8ac3cf9}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a3670a782cac5801852f90987b8ac3cf9} 
+Energy\+Pwm&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EnergyAvailable@{EnergyAvailable}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!EnergyAvailable@{EnergyAvailable}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a31ff70351628dd98fc0c4d5686baf975}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a31ff70351628dd98fc0c4d5686baf975} 
+Energy\+Available&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AlarmSensor1@{AlarmSensor1}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!AlarmSensor1@{AlarmSensor1}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d58c384155841a270b0861485a36906}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d58c384155841a270b0861485a36906} 
+Alarm\+Sensor1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AlarmSensor2@{AlarmSensor2}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!AlarmSensor2@{AlarmSensor2}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae467c4e76c7b22c193e8177b53322c08}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae467c4e76c7b22c193e8177b53322c08} 
+Alarm\+Sensor2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AlarmSensor3@{AlarmSensor3}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!AlarmSensor3@{AlarmSensor3}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076abd00a78151114867169ebaf98d289792}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076abd00a78151114867169ebaf98d289792} 
+Alarm\+Sensor3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ModbusReconnect@{ModbusReconnect}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!ModbusReconnect@{ModbusReconnect}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a43a89e33f3f1f787b1daeb4162fbb8f6}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a43a89e33f3f1f787b1daeb4162fbb8f6} 
+Modbus\+Reconnect&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ModbusWrongProduction@{ModbusWrongProduction}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!ModbusWrongProduction@{ModbusWrongProduction}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a110dcbf2d1c2ab13f2b24d63aa73a7e0}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a110dcbf2d1c2ab13f2b24d63aa73a7e0} 
+Modbus\+Wrong\+Production&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LogWarning@{LogWarning}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LogWarning@{LogWarning}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a548023aa5b920873607ed4fdec67324a}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a548023aa5b920873607ed4fdec67324a} 
+Log\+Warning&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LogError@{LogError}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LogError@{LogError}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d186bf803c930900ba9b55d8b51803e}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a7d186bf803c930900ba9b55d8b51803e} 
+Log\+Error&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LogDebug@{LogDebug}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LogDebug@{LogDebug}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a214c4405f21e8ee843d5c79c77ae4e7d}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a214c4405f21e8ee843d5c79c77ae4e7d} 
+Log\+Debug&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LogInfo@{LogInfo}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LogInfo@{LogInfo}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a427c413f396e14dd10c8938376b26c7b}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a427c413f396e14dd10c8938376b26c7b} 
+Log\+Info&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LoadState@{LoadState}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LoadState@{LoadState}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac102d3feca0abb0bdbef2a7e3e39c769}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ac102d3feca0abb0bdbef2a7e3e39c769} 
+Load\+State&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LoadSet@{LoadSet}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!LoadSet@{LoadSet}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a8690a61625d483c966c62cefe7abd4cc}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a8690a61625d483c966c62cefe7abd4cc} 
+Load\+Set&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Count@{Count}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!Count@{Count}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae93f994f01c537c4e2f7d8528c3eb5e9}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076ae93f994f01c537c4e2f7d8528c3eb5e9} 
+Count&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{None@{None}!mqttTopics.h@{mqttTopics.h}}
+\index{mqttTopics.h@{mqttTopics.h}!None@{None}}
+}\Hypertarget{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}\label{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754} 
+None&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{mqttTopics_8h_doc-func-members}
+\Hypertarget{mqttTopics_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{mqttTopics_8h_a7f30b438d1b155c2375676ff72e9450d}\index{mqttTopics.h@{mqttTopics.h}!mqttTopicFormat@{mqttTopicFormat}}
+\index{mqttTopicFormat@{mqttTopicFormat}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{mqttTopicFormat()}{mqttTopicFormat()}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_a7f30b438d1b155c2375676ff72e9450d} 
+bool mqtt\+Topic\+Format (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}}}]{ref}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{out\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Formatiert einen festen oder lastbezogenen MQTT-\/\+Pfad. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em ref} & Themenkennung und gegebenenfalls Lastkennung. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em out} & Zielpuffer für den nullterminierten Pfad. \\
+\hline
+ & {\em out\+Size} & Größe des Zielpuffers in Byte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei gültigem Verweis und ausreichend großem Puffer. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=302pt]{mqttTopics_8h_a7f30b438d1b155c2375676ff72e9450d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=179pt]{mqttTopics_8h_a7f30b438d1b155c2375676ff72e9450d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{mqttTopics_8h_adf888cd11e5bbd47cb55d99da9b6f991}\index{mqttTopics.h@{mqttTopics.h}!mqttTopicPath@{mqttTopicPath}}
+\index{mqttTopicPath@{mqttTopicPath}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{mqttTopicPath()}{mqttTopicPath()}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_adf888cd11e5bbd47cb55d99da9b6f991} 
+const char \texorpdfstring{$\ast$}{*} mqtt\+Topic\+Path (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Liefert den Pfad eines Themas ohne Platzhalter. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Themenkennung. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Fester Pfad oder nullptr bei unbekanntem oder parametrisiertem Thema. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=289pt]{mqttTopics_8h_adf888cd11e5bbd47cb55d99da9b6f991_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=166pt]{mqttTopics_8h_adf888cd11e5bbd47cb55d99da9b6f991_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{mqttTopics_8h_ac2ce1d2cbc47f8659ff5ae563fd86263}\index{mqttTopics.h@{mqttTopics.h}!mqttTopicSpec@{mqttTopicSpec}}
+\index{mqttTopicSpec@{mqttTopicSpec}!mqttTopics.h@{mqttTopics.h}}
+\doxysubsubsection{\texorpdfstring{mqttTopicSpec()}{mqttTopicSpec()}}
+{\footnotesize\ttfamily \label{mqttTopics_8h_ac2ce1d2cbc47f8659ff5ae563fd86263} 
+const \doxymbox{\hyperlink{structMqttTopicSpec}{Mqtt\+Topic\+Spec}} \texorpdfstring{$\ast$}{*} mqtt\+Topic\+Spec (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Sucht die Spezifikation einer Themenkennung. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Themenkennung. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Zeiger auf die Spezifikation oder nullptr bei unbekannter Kennung. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{mqttTopics_8h_ac2ce1d2cbc47f8659ff5ae563fd86263_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=302pt]{mqttTopics_8h_ac2ce1d2cbc47f8659ff5ae563fd86263_icgraph}
+\end{center}
+\end{figure}

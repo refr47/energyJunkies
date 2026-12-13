@@ -42,26 +42,74 @@ Der Config-File **_User_Setup_Select.h_** befindet sich im TFT*eSPI-Verzeichnis 
 Es werden 2 Temperaturfühler eingesetzt, die beim/am Boiler anzubringen sind. Es wird der Mittelwert der zwei Fühler genommen. Normalerweise stehen extra Einführungslöcher bereit. Die eingesetzten Fühler arbeiten relativ genau und die gemessene Temperatur hängt natürlich vom Standort der Messung ab. Die gemessene Temperatur als Mittelwert wird im WebInterface angezeigt und ist abzugleichen mit der Temperaturanzeige des Boilers. Die Ausschaltwerte sind entsprechend anzupassen. Als "Hardware-Sicherung" wirkt der Temperaturregler am Boiler, der bei Erreichen der Temperatur ausschaltet.
 Der eingesetzte Regler bzw. die Steuerung hat keine Informationen über diesen Temperaturregler und wenn dieser ausschaltet, wird - wenn die eingestellte Temperatur noch nicht erreicht wird - der Boiler trotzdem angesteuert. Im WebInterface werden dann die Phasen dann gegebenfalls als aktiv gekennzeichnet, obwohl die Heizung nicht mehr wirksam ist.
 
+## Energiequellen (wer stellt die aktuellen Energiedaten zur Verfügung)
+Dzt. werden 4 unterschiedliche Datenquellen zur Verfügung gestellt, die dann via platform.ini und setup im Client GUI einstell-und kofigurierbar sind. Es kan naturgemäß immer nur eine Energiequelle definiert werden.
+mqttTopcis](./
+- Amis Reader
+- Fronius Solar Web API
+- Huawei Modbus
+- MQTT (z.B. Loxone stellt diese via MQTT zur Verfügung); die verwendeten Topics sind unter [mqttTopics.cpp][def] zu finden.ste
+
+Die Auswertung hängt eng mit der gewählten Energiequelle zusammen, denn je mehr Daten zur Verfügung stehen, desto besser kann der Regler dann das System steuern.
+Amis Reader stellt nur die aktuelle Einspeisung/Bezug vom öffentlichen Netzwerk zur Verfügung. Alle restlichen Energiequellen liefern zusätzliche Informationen über einen optionalen Akku (Laden/Entladen, Ladezustand), aktueller Verbrauch, Aufteilung zwischen Akku und öffentliches Netz usw. Damit wird auch das GUI relativ umfangreich, da es dann zusätzliche Aufgaben wie Miteinbeziehung der Wetterprognose, eine kleine KI zur Verbesserung der Prognose, Legionellenüberwachung, Verteilung der Heizperioden über eine einstellbare Periode, Überwachung des Leistungsbezuges (für künftige Netzgeldabrechnung), usw. 
+
+## Flashen
+
+Prinzipiell gibt es 2 unterschiedliche Wege, den ESP32 zu flashen bzw. dann die Log-Meldungen via serielle Kommunikaiton (UART) auszuwerten:
+
+- via USB - ESP ist via USB mit Device verbunden
+- via OTA (Over The Air) Flashen und Ausertung via WLAN
+
+OTA wird vom ESP32 unterstützt und die serielle Schnittstelle muss im Falle eines OTA über ein TCP-Socket umgelenkt werden. Dies ist schon berücksichtigt und wird - wenn OTA gewählt wird - automatisch gestartet.
+Dazu wird in Platform.io eine eigene Section eingeführt, die dann im Terminalbetrieb auch verwendet werden kann:
+
+```bash
+[env:lilygo-t-display-s3-ota]
+extends = env:lilygo-t-display-s3
+upload_protocol = espota
+upload_port = 10.0.0.214
+upload_flags = --host_port=3233
+monitor_port = socket://10.0.0.214:4444
+```
+**Upload_port** und **Socket** muss entsprechend eingestellt werden
+
+
+
 ## Verschiedene Flash-Bereiche
 
-Der ESP32 stellt intern ein FlashFilesystem (SPIFF) zur Verfügung, welche vom FlashSpeicher für das Programmimage getrennt ist und von diesem quasi "gemounted" werden kann. Das SPIFF-System wird in diesem Projekt für die Speicherung des WebClients (also der html-files und allen dazugehörigen Ressourcen) verwendet. Diese liegen im Projekt im Ordner "data".
 
-Dementsprechend gibt es 2 verschiedene Flashvorgänge.
 
-- a) Flashen des L-Bereichs
+Der ESP32 stellt intern ein FlashFilesystem (LittleFS) zur Verfügung, welche vom FlashSpeicher für das Programmimage getrennt ist und von diesem quasi "gemounted" werden kann. Das LittleFS-System wird in diesem Projekt für die Speicherung des WebClients (also der html-files und allen dazugehörigen Ressourcen) verwendet. Diese liegen im Projekt im Ordner "data".
+
+
+
+##### Dementsprechend gibt es 2 verschiedene Flashvorgänge.
+
+- a) Flashen des Filessystem-Bereichs
 - b) Flashen des Programm Images
 
 Beides sind separate Vorgänge. Wenn am Client keine Änderungen sind, braucht dieser Bereich auch nicht reflasht werden, sondern es genügt ein einmaliger Flashvorgang.
 
-ad a) Vorgehensweise
+ad a) Flashen Filesystem (im Projekt das  **data** - Directory
 
-- In der linken Menüzeile Symbol für PlatformIO suchen
-- Anklicken und im oberen Bereichh (Project Task) den lilygo suchen und anklicken
-- Es wird eine Liste angezeigt und hier den Build Filesystem Image und Upload Filesystem Image" anklicken
-  **Hinweis** Sowohl bei "Erase Flash" als auch beim Flashen des SPIFF-Bereichs darf keine Monitor/serielle Verbindung zum ESP offen sein, da sich beide sperren. Die offenen Tasks werden rechts unten in einem kleinen Kasten angezeigt und die serielle Verbindung wird als "Monitor" bezeichnet. Hier einfach mit der Maus darüber fahren und den dann angezeigten Mülleimer anklicken.
+- (UART) pio run --target buildfs --target uploadfs
+- (OTA)  PLATFORMIO_UPLOAD_FLAGS='--auth=pwd' pio run -e lilygo-t-display-s3-ota -t uploadfs
+   pwd: Password WLAN
 
 ad b) Flashen des Programm-Images
-Das Programm muss fehlerfrei übersetzen (kleines Häckchen) und kann dann ohne weitere Maßnahmen mit dem Transfersymbol (kleiner Pfeil nach rechts) geflasht werden. Dies kann beliebig oft wiederholt werden, das SPIFF-System ist davon nicht betroffen.
+- (UART) pio run -e lilygo-t-display-s3  -t upload
+- (OTA)  PLATFORMIO_UPLOAD_FLAGS='--auth=pwd' pio run -e lilygo-t-display-s3-ota -t upload
+   pwd: Password WLAN
+
+Falls aus irgendwelchen Gründen der ESP32 in einer Bootloop hängt, muss alles gelöscht werden mit
+
+
+pio run --target erase
+
+
+Dazu den Reset-Button drücken und dann unmittelbar darauf das Erase-KOmmando absetzen.
+
+**HINWEIS:** Falls ein schwerwiegender Fehler den ESP32 in einen undefinierten Zustand versetzt, wird dies in einem Stacktrace angezeigt und der ESP32 bootet neu. Dieser Stacktrace kann im OTA-Modus naturgemäß nicht angezeigt werden.
 
 ## Einstellen diversers Flags (z.B. Log-Level) in ***platformio.ini***
 
@@ -89,6 +137,9 @@ Diese Initialisierung-/Configdatei ist zentraler Bestandteil für das Laden von 
   time
   log2file) gesteuert werden, wobei beispielsweise auch das Datum automatisch hinzugefügt wird. Der Logfile ist im Order "log" zu finden und es wird bei jedem Restart ein neuer Logfile angelegt. Die Formatierung der Logzeilen erfolgt per Makro im File ``debugConsole.h``.
 
+## Dokumentation
+Die [Dokumentation](../Documentation/html/index.html) wurde mittels doxygen & graphviz erstellt 
+
 ## Herunterladen per GIT
 
 Das VSCode-Plugin ist relativ genau und funktioniert ohne Probleme. Für das erstmalige Herunterladen empfiehlt sich die console-basierte Methode per ``git clone https://github.com/htlWels/energyJunkies.git``
@@ -103,7 +154,7 @@ Nach dem Übersetzen kann nun mit dem Flash begonnen werden. Dazu ist folgendes 
 - Der Energie-Harvester ist mit einer REST-Schnittstelle ausgestattet, wobei der Client im "data"-Ordner liegt. Dieser Ordner enthält alle notwendigen Ressourcen für die WWW-Anbindung und wird vom Client (Browser) geladen. Die REST-Schnittstelle steht immer zur Verfügung und MUSS extra geflasht werden.
 - Dazu muss auf der linken Seite im VS-Code Editor das PlattformIO Symbol ausgewählt werden und dann in den "Project Tasks" das Projekt "lilygo-t-display-s3" ausgewählt werden. Unter "Plattform" sieht man dann die Menüpunkte "Build Filesystem Image" und "Upload Filesystem Image".
 - Zuerst ist das FilesystemImage zu erstellen und dann zu flashen.
-- Für die Ablage dieser Ressourcen wird das vom ESP-IF zur Verfügung gestellte Filesystem (SPIFFs) verwendet. Daher auch die Aufspaltung in 2 Flash-Vorgänge.
+- Für die Ablage dieser Ressourcen wird das vom ESP-IF zur Verfügung gestellte Filesystem (LittlEfs) verwendet. Daher auch die Aufspaltung in 2 Flash-Vorgänge.
 - Sodann kann das compilierte Image geflasht werden und der esp32 startet.
 
 ## Inbetriebnahme
@@ -128,10 +179,9 @@ Es gibt da Stammdaten und Mobilitätsdaten und die Logfiles
 
 - Wenn die hinterlegten Daten stimmen, kann sich der ESP32 in das WLAN einwählen und läuft einen Initialisierungsprozess durch, indem sämtliche Komponenten geprüft werden, ob diese vorhanden sind und funktionieren. Dies sind
   - Netzwerk
-  - SPIFF-Filesystem
+  - LittleFS-Filesystem
   - WebServer
   - NTP (Zeitserver)
-  - CARD-Reader
   - Logging-Ressourcen (bedingt gültigen CARD-Reader)
   - Temperatur-Sensorik
   - Modbus
@@ -140,7 +190,7 @@ Es gibt da Stammdaten und Mobilitätsdaten und die Logfiles
 
 ## WebInterface
 
-Die Kommunikation des Clients mit dem Server wird per
+Das WebInterface ist mit VUE realisiert und die Kommunikation des Clients mit dem Server wird per
 
 - Ajax (Stammdaten) und
 - WebSockets (Aktuelle Daten)
@@ -159,3 +209,6 @@ Je nach verfügbarem DatenInterface (Fronius oder AMIS-Reader, Akku) werden unte
 Da relativ viel Kommunikation anfällt, wird immer überprüft, ob eine WLAN-Verbindung noch valide ist und es wird gegebenenfalls ein Reconnect veranlasst. Sobald eine fehlerhafte Netzwerkverbindung auftritt, wird der Regler ausgeschaltet, da ja keine vernünftigen Daten mehr vorliegen.
 
 - Bei der Erst-Inbetriebnahme wird das Flash mit Standard-Werten beschrieben. Das Programm überprüft zu diesem Zweck, ob es gültige Einträge findet. Falls keine vorhanden sind, werden die Default-Werte herangezogen. Diese können natürlich überschrieben werden.
+
+
+[def]: ../src/devices/mqttTopics.cpp

@@ -1,0 +1,266 @@
+\doxysection{Loxone\+As\+Provider Class Reference}
+\hypertarget{classLoxoneAsProvider}{}\label{classLoxoneAsProvider}\index{LoxoneAsProvider@{LoxoneAsProvider}}
+
+
+Liest Fronius-\/kompatible Energiewerte aus Loxone-\/\+MQTT-\/\+Themen. MQTT-\/\+Rückrufe schreiben geschützte Werte; die Energy-\/\+Task liest eine Kopie.  
+
+
+
+
+{\ttfamily \+\#include $<$loxone\+As\+Provider.\+h$>$}
+
+
+
+Inheritance diagram for Loxone\+As\+Provider:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=201pt]{classLoxoneAsProvider__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Loxone\+As\+Provider:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classLoxoneAsProvider__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classLoxoneAsProvider_a857b248dbafa39c8bc69ef7beabd19d1}{init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup\+Data, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data) override
+\begin{DoxyCompactList}\small\item\em Registriert MQTT-\/\+Themen und initialisiert den Messwertschutz. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classLoxoneAsProvider_aeed7ff9193f67351621c5a694cdd17d9}{read}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data) override
+\begin{DoxyCompactList}\small\item\em Übernimmt zuletzt empfangene MQTT-\/\+Werte in den Energiezustand. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classLoxoneAsProvider_ace214a9a423aa54f24e0c6c451fb1721}{has\+Pending\+Sample}} () const
+\begin{DoxyCompactList}\small\item\em Prüft, ob seit dem letzten Lesen ein Wert empfangen wurde. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classLoxoneAsProvider_a0ba6e7ab5c4e3d20b377bdf44e28da21}{name}} () const override
+\begin{DoxyCompactList}\small\item\em Liefert den Providernamen "{}loxone"{}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} \doxymbox{\hyperlink{classLoxoneAsProvider_a6e780703975a6c9d057e0e55e8473894}{type}} () const override
+\begin{DoxyCompactList}\small\item\em Liefert den \doxylink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type} für Loxone. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classLoxoneAsProvider_adc7974168dfc377b7a8a3d2fec4cca10}{has\+Battery}} () const override
+\begin{DoxyCompactList}\small\item\em Meldet, dass Batteriewerte verfügbar sein können. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{classEnergySource}{Energy\+Source}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classEnergySource_a328572c1a8db45b6e67ee53fff165e48}{\texorpdfstring{$\sim$}{\string~}\+Energy\+Source}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classLoxoneAsProvider_a7e10f9fe3e8955fb31e305a65cd412b5}{receive}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} topic, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}payload, unsigned length)
+\begin{DoxyCompactList}\small\item\em Prüft und speichert einen numerischen MQTT-\/\+Messwert. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classLoxoneAsProvider_a6172078d17eda2722e68af941afaa2b9}{mqtt\+Message}} (void \texorpdfstring{$\ast$}{*}context, \doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}} topic, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}payload, unsigned length)
+\begin{DoxyCompactList}\small\item\em Leitet eine MQTT-\/\+Nachricht an die Providerinstanz weiter. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classLoxoneAsProvider_a11c56dc65dbc2700d212563787f1db86}{mqtt\+Connection}} (void \texorpdfstring{$\ast$}{*}context, bool connected, bool broker\+Changed)
+\begin{DoxyCompactList}\small\item\em Aktualisiert die Verbindung und verwirft Werte bei Brokerwechsel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Semaphore\+Handle\+\_\+t \doxymbox{\hyperlink{classLoxoneAsProvider_a49ff8e13ad01c6b7c1f3f4cb2204f3fa}{values\+Mutex\_}} = nullptr
+\item 
+\doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}} \doxymbox{\hyperlink{classLoxoneAsProvider_af0049cba5d92cdf8839d57060c20164f}{values\_}} \{\}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{classLoxoneAsProvider_a735862866ce6d174fb05686d54ada910}{received\+Mask\_}} = 0
+\item 
+std::\+atomic$<$ uint32\+\_\+t $>$ \doxymbox{\hyperlink{classLoxoneAsProvider_aa59f520139c235c08ac2d06d8535a8a2}{received\+Revision\_}} \{0\}
+\item 
+std::\+atomic$<$ uint32\+\_\+t $>$ \doxymbox{\hyperlink{classLoxoneAsProvider_ad60b83aebdf1453b003d72110be1a72c}{published\+Revision\_}} \{0\}
+\item 
+std::\+atomic$<$ bool $>$ \doxymbox{\hyperlink{classLoxoneAsProvider_ac4f84a3e28a0d93c5c5833fe8dd86dcf}{connected\_}} \{false\}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Static Protected Member Functions inherited from \doxymbox{\hyperlink{classEnergySource}{Energy\+Source}}}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{classEnergySource_aabb33aaaf7967be47981dcd17bab3920}{publish\+Sample}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&data, \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}} sample)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Liest Fronius-\/kompatible Energiewerte aus Loxone-\/\+MQTT-\/\+Themen. MQTT-\/\+Rückrufe schreiben geschützte Werte; die Energy-\/\+Task liest eine Kopie. 
+
+\label{classLoxoneAsProvider_doc-func-members}
+\Hypertarget{classLoxoneAsProvider_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLoxoneAsProvider_adc7974168dfc377b7a8a3d2fec4cca10}\index{LoxoneAsProvider@{LoxoneAsProvider}!hasBattery@{hasBattery}}
+\index{hasBattery@{hasBattery}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{hasBattery()}{hasBattery()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_adc7974168dfc377b7a8a3d2fec4cca10} 
+bool Loxone\+As\+Provider::\+has\+Battery (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Meldet, dass Batteriewerte verfügbar sein können. 
+
+
+
+Reimplemented from \doxymbox{\hyperlink{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c}{Energy\+Source}}.
+
+\Hypertarget{classLoxoneAsProvider_ace214a9a423aa54f24e0c6c451fb1721}\index{LoxoneAsProvider@{LoxoneAsProvider}!hasPendingSample@{hasPendingSample}}
+\index{hasPendingSample@{hasPendingSample}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{hasPendingSample()}{hasPendingSample()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_ace214a9a423aa54f24e0c6c451fb1721} 
+bool Loxone\+As\+Provider::\+has\+Pending\+Sample (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Prüft, ob seit dem letzten Lesen ein Wert empfangen wurde. 
+
+\Hypertarget{classLoxoneAsProvider_a857b248dbafa39c8bc69ef7beabd19d1}\index{LoxoneAsProvider@{LoxoneAsProvider}!init@{init}}
+\index{init@{init}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a857b248dbafa39c8bc69ef7beabd19d1} 
+bool Loxone\+As\+Provider::\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup\+Data}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Registriert MQTT-\/\+Themen und initialisiert den Messwertschutz. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em setup\+Data} & Broker-\/\+Einstellungen. \\
+\hline
+{\em web\+Sock\+Data} & Gemeinsamer Zustand; derzeit ungenutzt. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei erfolgreicher Initialisierung. 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8}{Energy\+Source}}.
+
+\Hypertarget{classLoxoneAsProvider_a11c56dc65dbc2700d212563787f1db86}\index{LoxoneAsProvider@{LoxoneAsProvider}!mqttConnection@{mqttConnection}}
+\index{mqttConnection@{mqttConnection}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{mqttConnection()}{mqttConnection()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a11c56dc65dbc2700d212563787f1db86} 
+void Loxone\+As\+Provider::\+mqtt\+Connection (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{context}{, }\item[{bool}]{connected}{, }\item[{bool}]{broker\+Changed}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Aktualisiert die Verbindung und verwirft Werte bei Brokerwechsel. 
+
+\Hypertarget{classLoxoneAsProvider_a6172078d17eda2722e68af941afaa2b9}\index{LoxoneAsProvider@{LoxoneAsProvider}!mqttMessage@{mqttMessage}}
+\index{mqttMessage@{mqttMessage}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{mqttMessage()}{mqttMessage()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a6172078d17eda2722e68af941afaa2b9} 
+void Loxone\+As\+Provider::\+mqtt\+Message (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{context}{, }\item[{\doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}}}]{topic}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{unsigned}]{length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Leitet eine MQTT-\/\+Nachricht an die Providerinstanz weiter. 
+
+\Hypertarget{classLoxoneAsProvider_a0ba6e7ab5c4e3d20b377bdf44e28da21}\index{LoxoneAsProvider@{LoxoneAsProvider}!name@{name}}
+\index{name@{name}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a0ba6e7ab5c4e3d20b377bdf44e28da21} 
+const char \texorpdfstring{$\ast$}{*} Loxone\+As\+Provider::\+name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Liefert den Providernamen "{}loxone"{}. 
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94}{Energy\+Source}}.
+
+\Hypertarget{classLoxoneAsProvider_aeed7ff9193f67351621c5a694cdd17d9}\index{LoxoneAsProvider@{LoxoneAsProvider}!read@{read}}
+\index{read@{read}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{read()}{read()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_aeed7ff9193f67351621c5a694cdd17d9} 
+bool Loxone\+As\+Provider::\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Übernimmt zuletzt empfangene MQTT-\/\+Werte in den Energiezustand. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in,out}}  & {\em web\+Sock\+Data} & Ziel für die veröffentlichte Messprobe. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr, wenn verbundene und verwertbare Messwerte vorliegen. 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b}{Energy\+Source}}.
+
+\Hypertarget{classLoxoneAsProvider_a7e10f9fe3e8955fb31e305a65cd412b5}\index{LoxoneAsProvider@{LoxoneAsProvider}!receive@{receive}}
+\index{receive@{receive}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{receive()}{receive()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a7e10f9fe3e8955fb31e305a65cd412b5} 
+void Loxone\+As\+Provider::\+receive (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}}]{topic}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{unsigned}]{length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Prüft und speichert einen numerischen MQTT-\/\+Messwert. 
+
+\Hypertarget{classLoxoneAsProvider_a6e780703975a6c9d057e0e55e8473894}\index{LoxoneAsProvider@{LoxoneAsProvider}!type@{type}}
+\index{type@{type}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a6e780703975a6c9d057e0e55e8473894} 
+\doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} Loxone\+As\+Provider::\+type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Liefert den \doxylink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type} für Loxone. 
+
+
+
+Implements \doxymbox{\hyperlink{classEnergySource_aeed8be15492d132f2149aa12dfa3368b}{Energy\+Source}}.
+
+
+
+\label{classLoxoneAsProvider_doc-variable-members}
+\Hypertarget{classLoxoneAsProvider_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classLoxoneAsProvider_ac4f84a3e28a0d93c5c5833fe8dd86dcf}\index{LoxoneAsProvider@{LoxoneAsProvider}!connected\_@{connected\_}}
+\index{connected\_@{connected\_}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{connected\_}{connected\_}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_ac4f84a3e28a0d93c5c5833fe8dd86dcf} 
+std::\+atomic$<$bool$>$ Loxone\+As\+Provider::\+connected\_ \{false\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classLoxoneAsProvider_ad60b83aebdf1453b003d72110be1a72c}\index{LoxoneAsProvider@{LoxoneAsProvider}!publishedRevision\_@{publishedRevision\_}}
+\index{publishedRevision\_@{publishedRevision\_}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{publishedRevision\_}{publishedRevision\_}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_ad60b83aebdf1453b003d72110be1a72c} 
+std::\+atomic$<$uint32\+\_\+t$>$ Loxone\+As\+Provider::\+published\+Revision\_ \{0\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classLoxoneAsProvider_a735862866ce6d174fb05686d54ada910}\index{LoxoneAsProvider@{LoxoneAsProvider}!receivedMask\_@{receivedMask\_}}
+\index{receivedMask\_@{receivedMask\_}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{receivedMask\_}{receivedMask\_}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a735862866ce6d174fb05686d54ada910} 
+uint8\+\_\+t Loxone\+As\+Provider::\+received\+Mask\_ = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classLoxoneAsProvider_aa59f520139c235c08ac2d06d8535a8a2}\index{LoxoneAsProvider@{LoxoneAsProvider}!receivedRevision\_@{receivedRevision\_}}
+\index{receivedRevision\_@{receivedRevision\_}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{receivedRevision\_}{receivedRevision\_}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_aa59f520139c235c08ac2d06d8535a8a2} 
+std::\+atomic$<$uint32\+\_\+t$>$ Loxone\+As\+Provider::\+received\+Revision\_ \{0\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classLoxoneAsProvider_af0049cba5d92cdf8839d57060c20164f}\index{LoxoneAsProvider@{LoxoneAsProvider}!values\_@{values\_}}
+\index{values\_@{values\_}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{values\_}{values\_}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_af0049cba5d92cdf8839d57060c20164f} 
+\doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}} Loxone\+As\+Provider::\+values\_ \{\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classLoxoneAsProvider_a49ff8e13ad01c6b7c1f3f4cb2204f3fa}\index{LoxoneAsProvider@{LoxoneAsProvider}!valuesMutex\_@{valuesMutex\_}}
+\index{valuesMutex\_@{valuesMutex\_}!LoxoneAsProvider@{LoxoneAsProvider}}
+\doxysubsubsection{\texorpdfstring{valuesMutex\_}{valuesMutex\_}}
+{\footnotesize\ttfamily \label{classLoxoneAsProvider_a49ff8e13ad01c6b7c1f3f4cb2204f3fa} 
+Semaphore\+Handle\+\_\+t Loxone\+As\+Provider::\+values\+Mutex\_ = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\+provider/\doxymbox{\hyperlink{loxoneAsProvider_8h}{loxone\+As\+Provider.\+h}}\end{DoxyCompactItemize}

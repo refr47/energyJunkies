@@ -1,0 +1,10 @@
+<map id="PhaseController::apply" name="PhaseController::apply">
+<area shape="rect" id="Node000001" title="Setzt eine Zielheizleistung über Relais und PWM um." alt="" coords="5,74,174,102"/>
+<area shape="rect" id="Node000002" href="$classPhaseController.html#a321e932d3698ed277b9485a8040bdd7d" title="Berechnet die momentan ausgegebene Heizleistung in W." alt="" coords="228,5,426,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,71,223,53,219,56,148,76"/>
+<area shape="rect" id="Node000003" href="$classPhaseController.html#a05a4b355e3a6ae64cedd0120fe02062f" title="Liest, ob ein gültiger GPIO&#45;Pin auf HIGH steht." alt="" coords="480,99,673,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,89,465,105,464,110,174,95"/>
+<area shape="rect" id="Node000004" href="$classPhaseController.html#ae8746d7fb368969fbf543ec4efd0bf0c" title="Schaltet ein Relais unter Berücksichtigung der Mindestverweildauer." alt="" coords="222,124,432,152"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,99,246,120,241,121,157,105"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="432,125,462,125,467,124,433,130"/>
+</map>

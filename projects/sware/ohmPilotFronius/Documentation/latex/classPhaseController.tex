@@ -1,0 +1,516 @@
+\doxysection{Phase\+Controller Class Reference}
+\hypertarget{classPhaseController}{}\label{classPhaseController}\index{PhaseController@{PhaseController}}
+
+
+Steuert die zwei Relaisphasen und die PWM-\/\+Phase des Heizstabs.  
+
+
+
+
+{\ttfamily \+\#include $<$phase\+Controller.\+h$>$}
+
+
+
+Collaboration diagram for Phase\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classPhaseController__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classPhaseController_a069d76d0704ef81ec13a7ffcef775e7f}{Phase\+Controller}} ()
+\begin{DoxyCompactList}\small\item\em Erstellt die Steuerung mit noch nicht zugeordneten Pins. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classPhaseController_ac089df3a602267056cd5524d237aeb2f}{\texorpdfstring{$\sim$}{\string~}\+Phase\+Controller}} ()
+\begin{DoxyCompactList}\small\item\em Gibt die Steuerung frei. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classPhaseController_a1a38520ace71cb5fb9c4c08ec575b66f}{init\+Pins}} (int l1, int l2, int pwm)
+\begin{DoxyCompactList}\small\item\em Ordnet die GPIO-\/\+Pins zu und konfiguriert sie als Ausgänge. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classPhaseController_a08f2361a1824c90d4e2643d4f807f90d}{set\+One\+Phase}} (int w)
+\begin{DoxyCompactList}\small\item\em Setzt die Nennleistung einer Phase. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classPhaseController_a6f5e177ff85960e02aa21e7de745db6d}{apply}} (int target\+Power, Log\+Entry \&log\+Entry)
+\begin{DoxyCompactList}\small\item\em Setzt eine Zielheizleistung über Relais und PWM um. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{classPhaseController_a1d55fb5fd5048fef0a6c4ea02582edd0}{get\+One\+Phase}} () const
+\begin{DoxyCompactList}\small\item\em Liefert die konfigurierte Leistung einer Phase in W. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{classPhaseController_a253ba63cf7ce1e57cc69495515ecd378}{get\+Active\+Phases}} () const
+\begin{DoxyCompactList}\small\item\em Liefert die Zahl der momentan eingeschalteten Relaisphasen. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{classPhaseController_a2b5f06786ade7bd38f37d9559919220c}{get\+Pwm}} () const
+\begin{DoxyCompactList}\small\item\em Liefert den letzten PWM-\/\+Wert von 0 bis 255. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{classPhaseController_a321e932d3698ed277b9485a8040bdd7d}{get\+Heater\+Power}} () const
+\begin{DoxyCompactList}\small\item\em Berechnet die momentan ausgegebene Heizleistung in W. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classPhaseController_a1202caf305128eda3b73b52271d0d468}{all\+On}} ()
+\begin{DoxyCompactList}\small\item\em Schaltet beide Relais und die PWM-\/\+Phase unmittelbar ein. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classPhaseController_a50a9a6c1fbad8135c3b52aff1cf5487a}{all\+Off}} ()
+\begin{DoxyCompactList}\small\item\em Schaltet beide Relais und die PWM-\/\+Phase unmittelbar aus. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classPhaseController_a53ad4f88ba9436674bc6f22f5f4a1035}{test\+Pins}} (int test\+Duration\+Ms=3000)
+\begin{DoxyCompactList}\small\item\em Testet PWM und Relais nacheinander mit kurzen Impulsen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{classPhaseController_a05a4b355e3a6ae64cedd0120fe02062f}{is\+Pin\+High}} (int pin)
+\begin{DoxyCompactList}\small\item\em Liest, ob ein gültiger GPIO-\/\+Pin auf HIGH steht. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classPhaseController_ae8746d7fb368969fbf543ec4efd0bf0c}{toggle\+Relay}} (int pin, bool want\+On, bool keep\+On, unsigned long \&last\+Switch, unsigned long min\+Switch, unsigned long now)
+\begin{DoxyCompactList}\small\item\em Schaltet ein Relais unter Berücksichtigung der Mindestverweildauer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{classPhaseController_a3b481216823d7b4618dff58a2a2e9091}{pin\+L1}} = -\/1
+\item 
+int \doxymbox{\hyperlink{classPhaseController_ad1745973ff2023af07017a36dd9f867d}{pin\+L2}} = -\/1
+\item 
+int \doxymbox{\hyperlink{classPhaseController_aba96df58db794845e50cbc316f3ed9ff}{pwm\+Pin}} = -\/1
+\item 
+int \doxymbox{\hyperlink{classPhaseController_a453656e9bc2a6710b35cf73fca8e9607}{current\+Phases}} = 0
+\item 
+int \doxymbox{\hyperlink{classPhaseController_ac91b0f016b5c6df2a8da4599fe531c4e}{current\+PWM}} = 0
+\item 
+unsigned long \doxymbox{\hyperlink{classPhaseController_a589badbed9633e6c1c74a0897ad03bf3}{last\+Switch\+L1}} = 0
+\item 
+unsigned long \doxymbox{\hyperlink{classPhaseController_af68719b78d9ac4ec71b7a4f7613095ad}{last\+Switch\+L2}} = 0
+\item 
+unsigned long \doxymbox{\hyperlink{classPhaseController_aa36b20864bc336d4aaf40a0436fa8c34}{last\+Switch\+Pwm}} = 0
+\item 
+int \doxymbox{\hyperlink{classPhaseController_a0724e29417a0e158e01dd60b86f4787f}{last\+Target\+Power}} = 0
+\item 
+int \doxymbox{\hyperlink{classPhaseController_a09c4d63383ca6218a843ba650f837c66}{one\+Phase}}
+\item 
+const unsigned long \doxymbox{\hyperlink{classPhaseController_a12789cb5c597493b915dc7d7aaa8d423}{MIN\+\_\+\+SWITCH\+\_\+\+L1}} = 10000
+\item 
+const unsigned long \doxymbox{\hyperlink{classPhaseController_a2637649a0d15b0dc69c3a1ba0a05cf8f}{MIN\+\_\+\+SWITCH\+\_\+\+L2}} = 10000
+\item 
+const unsigned long \doxymbox{\hyperlink{classPhaseController_a49e9e43e61d49e597294bad5dc0dbeef}{MIN\+\_\+\+SWITCH\+\_\+\+PWM}} = 2000
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classPhaseController_a0c027575a41235b02c08cf0b1f3876d9}{Pin\+Manager}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Steuert die zwei Relaisphasen und die PWM-\/\+Phase des Heizstabs. 
+
+Relaiswechsel unterliegen einer Mindestverweildauer; \doxylink{classPhaseController_a6f5e177ff85960e02aa21e7de745db6d}{apply()} berücksichtigt außerdem Hysterese und eine Totzone um die angeforderte Leistung. 
+
+\label{classPhaseController_doc-constructors}
+\Hypertarget{classPhaseController_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPhaseController_a069d76d0704ef81ec13a7ffcef775e7f}\index{PhaseController@{PhaseController}!PhaseController@{PhaseController}}
+\index{PhaseController@{PhaseController}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{PhaseController()}{PhaseController()}}
+{\footnotesize\ttfamily \label{classPhaseController_a069d76d0704ef81ec13a7ffcef775e7f} 
+Phase\+Controller::\+\+Phase\+Controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Erstellt die Steuerung mit noch nicht zugeordneten Pins. 
+
+\Hypertarget{classPhaseController_ac089df3a602267056cd5524d237aeb2f}\index{PhaseController@{PhaseController}!````~PhaseController@{\texorpdfstring{$\sim$}{\string~}PhaseController}}
+\index{````~PhaseController@{\texorpdfstring{$\sim$}{\string~}PhaseController}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}PhaseController()}{\string~PhaseController()}}
+{\footnotesize\ttfamily \label{classPhaseController_ac089df3a602267056cd5524d237aeb2f} 
+Phase\+Controller::\+\texorpdfstring{$\sim$}{\string~}\+Phase\+Controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Gibt die Steuerung frei. 
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_ac089df3a602267056cd5524d237aeb2f_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classPhaseController_doc-func-members}
+\Hypertarget{classPhaseController_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPhaseController_a50a9a6c1fbad8135c3b52aff1cf5487a}\index{PhaseController@{PhaseController}!allOff@{allOff}}
+\index{allOff@{allOff}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{allOff()}{allOff()}}
+{\footnotesize\ttfamily \label{classPhaseController_a50a9a6c1fbad8135c3b52aff1cf5487a} 
+void Phase\+Controller::\+all\+Off (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Schaltet beide Relais und die PWM-\/\+Phase unmittelbar aus. 
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a50a9a6c1fbad8135c3b52aff1cf5487a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a1202caf305128eda3b73b52271d0d468}\index{PhaseController@{PhaseController}!allOn@{allOn}}
+\index{allOn@{allOn}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{allOn()}{allOn()}}
+{\footnotesize\ttfamily \label{classPhaseController_a1202caf305128eda3b73b52271d0d468} 
+void Phase\+Controller::\+all\+On (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Schaltet beide Relais und die PWM-\/\+Phase unmittelbar ein. 
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a1202caf305128eda3b73b52271d0d468_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a6f5e177ff85960e02aa21e7de745db6d}\index{PhaseController@{PhaseController}!apply@{apply}}
+\index{apply@{apply}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{apply()}{apply()}}
+{\footnotesize\ttfamily \label{classPhaseController_a6f5e177ff85960e02aa21e7de745db6d} 
+void Phase\+Controller::\+apply (\begin{DoxyParamCaption}\item[{int}]{target\+Power}{, }\item[{Log\+Entry \&}]{log\+Entry}{}\end{DoxyParamCaption})}
+
+
+
+Setzt eine Zielheizleistung über Relais und PWM um. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em target\+Power} & Angeforderte Heizleistung in W. \\
+\hline
+\doxymbox{\texttt{in,out}}  & {\em log\+Entry} & Erhält Zustand, Zielwert und PWM-\/\+Wert. \\
+\hline
+\end{DoxyParams}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a6f5e177ff85960e02aa21e7de745db6d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a6f5e177ff85960e02aa21e7de745db6d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a253ba63cf7ce1e57cc69495515ecd378}\index{PhaseController@{PhaseController}!getActivePhases@{getActivePhases}}
+\index{getActivePhases@{getActivePhases}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{getActivePhases()}{getActivePhases()}}
+{\footnotesize\ttfamily \label{classPhaseController_a253ba63cf7ce1e57cc69495515ecd378} 
+int Phase\+Controller::\+get\+Active\+Phases (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Liefert die Zahl der momentan eingeschalteten Relaisphasen. 
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a253ba63cf7ce1e57cc69495515ecd378_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a321e932d3698ed277b9485a8040bdd7d}\index{PhaseController@{PhaseController}!getHeaterPower@{getHeaterPower}}
+\index{getHeaterPower@{getHeaterPower}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{getHeaterPower()}{getHeaterPower()}}
+{\footnotesize\ttfamily \label{classPhaseController_a321e932d3698ed277b9485a8040bdd7d} 
+int Phase\+Controller::\+get\+Heater\+Power (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Berechnet die momentan ausgegebene Heizleistung in W. 
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a321e932d3698ed277b9485a8040bdd7d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a1d55fb5fd5048fef0a6c4ea02582edd0}\index{PhaseController@{PhaseController}!getOnePhase@{getOnePhase}}
+\index{getOnePhase@{getOnePhase}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{getOnePhase()}{getOnePhase()}}
+{\footnotesize\ttfamily \label{classPhaseController_a1d55fb5fd5048fef0a6c4ea02582edd0} 
+int Phase\+Controller::\+get\+One\+Phase (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Liefert die konfigurierte Leistung einer Phase in W. 
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a1d55fb5fd5048fef0a6c4ea02582edd0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a2b5f06786ade7bd38f37d9559919220c}\index{PhaseController@{PhaseController}!getPwm@{getPwm}}
+\index{getPwm@{getPwm}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{getPwm()}{getPwm()}}
+{\footnotesize\ttfamily \label{classPhaseController_a2b5f06786ade7bd38f37d9559919220c} 
+int Phase\+Controller::\+get\+Pwm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Liefert den letzten PWM-\/\+Wert von 0 bis 255. 
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a2b5f06786ade7bd38f37d9559919220c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a1a38520ace71cb5fb9c4c08ec575b66f}\index{PhaseController@{PhaseController}!initPins@{initPins}}
+\index{initPins@{initPins}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{initPins()}{initPins()}}
+{\footnotesize\ttfamily \label{classPhaseController_a1a38520ace71cb5fb9c4c08ec575b66f} 
+void Phase\+Controller::\+init\+Pins (\begin{DoxyParamCaption}\item[{int}]{l1}{, }\item[{int}]{l2}{, }\item[{int}]{pwm}{}\end{DoxyParamCaption})}
+
+
+
+Ordnet die GPIO-\/\+Pins zu und konfiguriert sie als Ausgänge. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l1} & Pin des ersten Relais. \\
+\hline
+{\em l2} & Pin des zweiten Relais. \\
+\hline
+{\em pwm} & Pin des PWM-\/\+Ausgangs. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a1a38520ace71cb5fb9c4c08ec575b66f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a05a4b355e3a6ae64cedd0120fe02062f}\index{PhaseController@{PhaseController}!isPinHigh@{isPinHigh}}
+\index{isPinHigh@{isPinHigh}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{isPinHigh()}{isPinHigh()}}
+{\footnotesize\ttfamily \label{classPhaseController_a05a4b355e3a6ae64cedd0120fe02062f} 
+bool Phase\+Controller::\+is\+Pin\+High (\begin{DoxyParamCaption}\item[{int}]{pin}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Liest, ob ein gültiger GPIO-\/\+Pin auf HIGH steht. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pin} & GPIO-\/\+Pinnummer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei gültigem Pin mit HIGH-\/\+Pegel. 
+\end{DoxyReturn}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a05a4b355e3a6ae64cedd0120fe02062f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a08f2361a1824c90d4e2643d4f807f90d}\index{PhaseController@{PhaseController}!setOnePhase@{setOnePhase}}
+\index{setOnePhase@{setOnePhase}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{setOnePhase()}{setOnePhase()}}
+{\footnotesize\ttfamily \label{classPhaseController_a08f2361a1824c90d4e2643d4f807f90d} 
+void Phase\+Controller::\+set\+One\+Phase (\begin{DoxyParamCaption}\item[{int}]{w}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Setzt die Nennleistung einer Phase. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & Phasenleistung in W. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a08f2361a1824c90d4e2643d4f807f90d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_a53ad4f88ba9436674bc6f22f5f4a1035}\index{PhaseController@{PhaseController}!testPins@{testPins}}
+\index{testPins@{testPins}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{testPins()}{testPins()}}
+{\footnotesize\ttfamily \label{classPhaseController_a53ad4f88ba9436674bc6f22f5f4a1035} 
+void Phase\+Controller::\+test\+Pins (\begin{DoxyParamCaption}\item[{int}]{test\+Duration\+Ms}{ = {\ttfamily 3000}}\end{DoxyParamCaption})}
+
+
+
+Testet PWM und Relais nacheinander mit kurzen Impulsen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em test\+Duration\+Ms} & Gesamtdauer des Pin-\/\+Tests in Millisekunden. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_a53ad4f88ba9436674bc6f22f5f4a1035_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classPhaseController_ae8746d7fb368969fbf543ec4efd0bf0c}\index{PhaseController@{PhaseController}!toggleRelay@{toggleRelay}}
+\index{toggleRelay@{toggleRelay}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{toggleRelay()}{toggleRelay()}}
+{\footnotesize\ttfamily \label{classPhaseController_ae8746d7fb368969fbf543ec4efd0bf0c} 
+bool Phase\+Controller::\+toggle\+Relay (\begin{DoxyParamCaption}\item[{int}]{pin}{, }\item[{bool}]{want\+On}{, }\item[{bool}]{keep\+On}{, }\item[{unsigned long \&}]{last\+Switch}{, }\item[{unsigned long}]{min\+Switch}{, }\item[{unsigned long}]{now}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Schaltet ein Relais unter Berücksichtigung der Mindestverweildauer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em pin} & GPIO-\/\+Pinnummer. \\
+\hline
+ & {\em want\+On} & Einschalten angefordert. \\
+\hline
+ & {\em keep\+On} & Bestehenden Einschaltzustand in der Hysterese halten. \\
+\hline
+\doxymbox{\texttt{in,out}}  & {\em last\+Switch} & Zeit des letzten Wechsels in Millisekunden. \\
+\hline
+ & {\em min\+Switch} & Mindestabstand zwischen Wechseln in Millisekunden. \\
+\hline
+ & {\em now} & Aktueller Zeitstempel in Millisekunden. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Tatsächlicher Einschaltzustand nach der Prüfung. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_ae8746d7fb368969fbf543ec4efd0bf0c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPhaseController_ae8746d7fb368969fbf543ec4efd0bf0c_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classPhaseController_doc-related-members}
+\Hypertarget{classPhaseController_doc-related-members}
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classPhaseController_a0c027575a41235b02c08cf0b1f3876d9}\index{PhaseController@{PhaseController}!PinManager@{PinManager}}
+\index{PinManager@{PinManager}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{PinManager}{PinManager}}
+{\footnotesize\ttfamily \label{classPhaseController_a0c027575a41235b02c08cf0b1f3876d9} 
+friend class \doxymbox{\hyperlink{classPinManager}{Pin\+Manager}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\label{classPhaseController_doc-variable-members}
+\Hypertarget{classPhaseController_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classPhaseController_a453656e9bc2a6710b35cf73fca8e9607}\index{PhaseController@{PhaseController}!currentPhases@{currentPhases}}
+\index{currentPhases@{currentPhases}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{currentPhases}{currentPhases}}
+{\footnotesize\ttfamily \label{classPhaseController_a453656e9bc2a6710b35cf73fca8e9607} 
+int Phase\+Controller::\+current\+Phases = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_ac91b0f016b5c6df2a8da4599fe531c4e}\index{PhaseController@{PhaseController}!currentPWM@{currentPWM}}
+\index{currentPWM@{currentPWM}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{currentPWM}{currentPWM}}
+{\footnotesize\ttfamily \label{classPhaseController_ac91b0f016b5c6df2a8da4599fe531c4e} 
+int Phase\+Controller::\+current\+PWM = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a589badbed9633e6c1c74a0897ad03bf3}\index{PhaseController@{PhaseController}!lastSwitchL1@{lastSwitchL1}}
+\index{lastSwitchL1@{lastSwitchL1}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{lastSwitchL1}{lastSwitchL1}}
+{\footnotesize\ttfamily \label{classPhaseController_a589badbed9633e6c1c74a0897ad03bf3} 
+unsigned long Phase\+Controller::\+last\+Switch\+L1 = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_af68719b78d9ac4ec71b7a4f7613095ad}\index{PhaseController@{PhaseController}!lastSwitchL2@{lastSwitchL2}}
+\index{lastSwitchL2@{lastSwitchL2}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{lastSwitchL2}{lastSwitchL2}}
+{\footnotesize\ttfamily \label{classPhaseController_af68719b78d9ac4ec71b7a4f7613095ad} 
+unsigned long Phase\+Controller::\+last\+Switch\+L2 = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_aa36b20864bc336d4aaf40a0436fa8c34}\index{PhaseController@{PhaseController}!lastSwitchPwm@{lastSwitchPwm}}
+\index{lastSwitchPwm@{lastSwitchPwm}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{lastSwitchPwm}{lastSwitchPwm}}
+{\footnotesize\ttfamily \label{classPhaseController_aa36b20864bc336d4aaf40a0436fa8c34} 
+unsigned long Phase\+Controller::\+last\+Switch\+Pwm = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a0724e29417a0e158e01dd60b86f4787f}\index{PhaseController@{PhaseController}!lastTargetPower@{lastTargetPower}}
+\index{lastTargetPower@{lastTargetPower}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{lastTargetPower}{lastTargetPower}}
+{\footnotesize\ttfamily \label{classPhaseController_a0724e29417a0e158e01dd60b86f4787f} 
+int Phase\+Controller::\+last\+Target\+Power = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a12789cb5c597493b915dc7d7aaa8d423}\index{PhaseController@{PhaseController}!MIN\_SWITCH\_L1@{MIN\_SWITCH\_L1}}
+\index{MIN\_SWITCH\_L1@{MIN\_SWITCH\_L1}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{MIN\_SWITCH\_L1}{MIN\_SWITCH\_L1}}
+{\footnotesize\ttfamily \label{classPhaseController_a12789cb5c597493b915dc7d7aaa8d423} 
+const unsigned long Phase\+Controller::\+\+MIN\+\_\+\+SWITCH\+\_\+\+L1 = 10000\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a2637649a0d15b0dc69c3a1ba0a05cf8f}\index{PhaseController@{PhaseController}!MIN\_SWITCH\_L2@{MIN\_SWITCH\_L2}}
+\index{MIN\_SWITCH\_L2@{MIN\_SWITCH\_L2}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{MIN\_SWITCH\_L2}{MIN\_SWITCH\_L2}}
+{\footnotesize\ttfamily \label{classPhaseController_a2637649a0d15b0dc69c3a1ba0a05cf8f} 
+const unsigned long Phase\+Controller::\+\+MIN\+\_\+\+SWITCH\+\_\+\+L2 = 10000\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a49e9e43e61d49e597294bad5dc0dbeef}\index{PhaseController@{PhaseController}!MIN\_SWITCH\_PWM@{MIN\_SWITCH\_PWM}}
+\index{MIN\_SWITCH\_PWM@{MIN\_SWITCH\_PWM}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{MIN\_SWITCH\_PWM}{MIN\_SWITCH\_PWM}}
+{\footnotesize\ttfamily \label{classPhaseController_a49e9e43e61d49e597294bad5dc0dbeef} 
+const unsigned long Phase\+Controller::\+\+MIN\+\_\+\+SWITCH\+\_\+\+PWM = 2000\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a09c4d63383ca6218a843ba650f837c66}\index{PhaseController@{PhaseController}!onePhase@{onePhase}}
+\index{onePhase@{onePhase}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{onePhase}{onePhase}}
+{\footnotesize\ttfamily \label{classPhaseController_a09c4d63383ca6218a843ba650f837c66} 
+int Phase\+Controller::\+one\+Phase\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_a3b481216823d7b4618dff58a2a2e9091}\index{PhaseController@{PhaseController}!pinL1@{pinL1}}
+\index{pinL1@{pinL1}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{pinL1}{pinL1}}
+{\footnotesize\ttfamily \label{classPhaseController_a3b481216823d7b4618dff58a2a2e9091} 
+int Phase\+Controller::\+pin\+L1 = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_ad1745973ff2023af07017a36dd9f867d}\index{PhaseController@{PhaseController}!pinL2@{pinL2}}
+\index{pinL2@{pinL2}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{pinL2}{pinL2}}
+{\footnotesize\ttfamily \label{classPhaseController_ad1745973ff2023af07017a36dd9f867d} 
+int Phase\+Controller::\+pin\+L2 = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classPhaseController_aba96df58db794845e50cbc316f3ed9ff}\index{PhaseController@{PhaseController}!pwmPin@{pwmPin}}
+\index{pwmPin@{pwmPin}!PhaseController@{PhaseController}}
+\doxysubsubsection{\texorpdfstring{pwmPin}{pwmPin}}
+{\footnotesize\ttfamily \label{classPhaseController_aba96df58db794845e50cbc316f3ed9ff} 
+int Phase\+Controller::\+pwm\+Pin = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+pid/\doxymbox{\hyperlink{phaseController_8h}{phase\+Controller.\+h}}\item 
+src/\+pid/\doxymbox{\hyperlink{phaseController_8cpp}{phase\+Controller.\+cpp}}\end{DoxyCompactItemize}

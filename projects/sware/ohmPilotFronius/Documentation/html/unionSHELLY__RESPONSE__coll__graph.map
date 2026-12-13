@@ -1,0 +1,7 @@
+<map id="SHELLY_RESPONSE" name="SHELLY_RESPONSE">
+<area shape="rect" id="Node000001" title=" " alt="" coords="108,195,242,268"/>
+<area shape="rect" id="Node000002" href="$structSHELLY__STATUS.html" title=" " alt="" coords="5,5,177,122"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,120,152,180,147,180,119,124"/>
+<area shape="rect" id="Node000003" href="$structSHELLY__SWITCH.html" title=" " alt="" coords="201,28,318,100"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,98,210,173,205,182,201,178,205,170,241,101"/>
+</map>

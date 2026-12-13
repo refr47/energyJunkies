@@ -1,0 +1,10 @@
+<map id="HuaweiModbus::parseInt32" name="HuaweiModbus::parseInt32">
+<area shape="rect" id="Node000001" title=" " alt="" coords="500,32,698,60"/>
+<area shape="rect" id="Node000002" href="$classHuaweiModbus.html#a30a48bf6b20c4b46dbeed5f69425e0df" title=" " alt="" coords="298,5,448,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="482,32,449,31,449,25,487,32"/>
+<area shape="rect" id="Node000004" href="$classHuaweiModbus.html#aac78385246ff5b77a24038123007e82c" title=" " alt="" coords="294,57,452,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="487,58,453,65,452,60,482,59"/>
+<area shape="rect" id="Node000003" href="$classHuaweiModbus.html#a512416484b395fa7a0be5f48b863d46a" title=" " alt="" coords="5,32,246,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="280,29,247,35,246,30,285,28"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="275,62,246,61,246,56,281,61"/>
+</map>

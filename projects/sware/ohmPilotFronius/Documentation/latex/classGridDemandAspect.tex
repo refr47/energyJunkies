@@ -1,0 +1,165 @@
+\doxysection{Grid\+Demand\+Aspect Class Reference}
+\hypertarget{classGridDemandAspect}{}\label{classGridDemandAspect}\index{GridDemandAspect@{GridDemandAspect}}
+
+
+{\ttfamily \+\#include $<$grid\+Demand\+Aspect.\+h$>$}
+
+
+
+Collaboration diagram for Grid\+Demand\+Aspect:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classGridDemandAspect__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+const \doxymbox{\hyperlink{structGridDemandState}{Grid\+Demand\+State}} \& \doxymbox{\hyperlink{classGridDemandAspect_a81eade34effc985f23ec3f3be57cb814}{state}} () const
+\item 
+void \doxymbox{\hyperlink{classGridDemandAspect_aacd46f53353544dde24e771072256b4c}{update}} (const \doxymbox{\hyperlink{structGridDemandConfig}{Grid\+Demand\+Config}} \&c, int64\+\_\+t wall, uint32\+\_\+t tick, bool night, bool valid, uint32\+\_\+t seq, uint32\+\_\+t sampled\+At, double gridW, int heater\+At\+Sample, uint32\+\_\+t max\+Age\+Ms)
+\item 
+int \doxymbox{\hyperlink{classGridDemandAspect_a5911025948cb191d885817f059ee657a}{limit\+Heating}} (int requested)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structGridDemandState}{Grid\+Demand\+State}} \doxymbox{\hyperlink{classGridDemandAspect_ab7d9dadfc96f6874cea4b270208c860d}{state\_}}
+\item 
+bool \doxymbox{\hyperlink{classGridDemandAspect_a3cc4d7409b49b467b98be8ce74e66589}{running}} = false
+\item 
+bool \doxymbox{\hyperlink{classGridDemandAspect_af528f6f5af7ef229520b295bcc5eb232}{usable}} = false
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{classGridDemandAspect_af277fc9365dd4e8e94eb6ef00536cdf0}{last\+Wall}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{classGridDemandAspect_ab17de76959ed5a6125d01542a5f4173c}{last\+Tick}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{classGridDemandAspect_ac96d7a3c23df3e543bfbfbfb4e5e644a}{sequence}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{classGridDemandAspect_aa77aecd0e7788dc5b432913b83d8d5a6}{sample\+At}} = 0
+\item 
+double \doxymbox{\hyperlink{classGridDemandAspect_ac1b5f11c9f730f2eaf3e720cf2c6ab45}{grid}} = 0
+\item 
+int \doxymbox{\hyperlink{classGridDemandAspect_af2785a61222c259c19851ec5b4a78555}{heater}} = 0
+\item 
+int \doxymbox{\hyperlink{classGridDemandAspect_ac1c31de677f2850256f4dfee2f7d7727}{held\+Cap}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{classGridDemandAspect_doc-func-members}
+\Hypertarget{classGridDemandAspect_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classGridDemandAspect_a5911025948cb191d885817f059ee657a}\index{GridDemandAspect@{GridDemandAspect}!limitHeating@{limitHeating}}
+\index{limitHeating@{limitHeating}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{limitHeating()}{limitHeating()}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_a5911025948cb191d885817f059ee657a} 
+int Grid\+Demand\+Aspect::\+limit\+Heating (\begin{DoxyParamCaption}\item[{int}]{requested}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classGridDemandAspect_a5911025948cb191d885817f059ee657a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classGridDemandAspect_a81eade34effc985f23ec3f3be57cb814}\index{GridDemandAspect@{GridDemandAspect}!state@{state}}
+\index{state@{state}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{state()}{state()}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_a81eade34effc985f23ec3f3be57cb814} 
+const \doxymbox{\hyperlink{structGridDemandState}{Grid\+Demand\+State}} \& Grid\+Demand\+Aspect::\+state (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classGridDemandAspect_a81eade34effc985f23ec3f3be57cb814_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classGridDemandAspect_aacd46f53353544dde24e771072256b4c}\index{GridDemandAspect@{GridDemandAspect}!update@{update}}
+\index{update@{update}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_aacd46f53353544dde24e771072256b4c} 
+void Grid\+Demand\+Aspect::\+update (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structGridDemandConfig}{Grid\+Demand\+Config}} \&}]{c}{, }\item[{int64\+\_\+t}]{wall}{, }\item[{uint32\+\_\+t}]{tick}{, }\item[{bool}]{night}{, }\item[{bool}]{valid}{, }\item[{uint32\+\_\+t}]{seq}{, }\item[{uint32\+\_\+t}]{sampled\+At}{, }\item[{double}]{gridW}{, }\item[{int}]{heater\+At\+Sample}{, }\item[{uint32\+\_\+t}]{max\+Age\+Ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classGridDemandAspect_aacd46f53353544dde24e771072256b4c_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classGridDemandAspect_doc-variable-members}
+\Hypertarget{classGridDemandAspect_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classGridDemandAspect_ac1b5f11c9f730f2eaf3e720cf2c6ab45}\index{GridDemandAspect@{GridDemandAspect}!grid@{grid}}
+\index{grid@{grid}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{grid}{grid}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_ac1b5f11c9f730f2eaf3e720cf2c6ab45} 
+double Grid\+Demand\+Aspect::\+grid = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_af2785a61222c259c19851ec5b4a78555}\index{GridDemandAspect@{GridDemandAspect}!heater@{heater}}
+\index{heater@{heater}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{heater}{heater}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_af2785a61222c259c19851ec5b4a78555} 
+int Grid\+Demand\+Aspect::\+heater = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_ac1c31de677f2850256f4dfee2f7d7727}\index{GridDemandAspect@{GridDemandAspect}!heldCap@{heldCap}}
+\index{heldCap@{heldCap}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{heldCap}{heldCap}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_ac1c31de677f2850256f4dfee2f7d7727} 
+int Grid\+Demand\+Aspect::\+held\+Cap = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_ab17de76959ed5a6125d01542a5f4173c}\index{GridDemandAspect@{GridDemandAspect}!lastTick@{lastTick}}
+\index{lastTick@{lastTick}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{lastTick}{lastTick}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_ab17de76959ed5a6125d01542a5f4173c} 
+uint32\+\_\+t Grid\+Demand\+Aspect::\+last\+Tick = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_af277fc9365dd4e8e94eb6ef00536cdf0}\index{GridDemandAspect@{GridDemandAspect}!lastWall@{lastWall}}
+\index{lastWall@{lastWall}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{lastWall}{lastWall}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_af277fc9365dd4e8e94eb6ef00536cdf0} 
+int64\+\_\+t Grid\+Demand\+Aspect::\+last\+Wall = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_a3cc4d7409b49b467b98be8ce74e66589}\index{GridDemandAspect@{GridDemandAspect}!running@{running}}
+\index{running@{running}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_a3cc4d7409b49b467b98be8ce74e66589} 
+bool Grid\+Demand\+Aspect::\+running = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_aa77aecd0e7788dc5b432913b83d8d5a6}\index{GridDemandAspect@{GridDemandAspect}!sampleAt@{sampleAt}}
+\index{sampleAt@{sampleAt}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{sampleAt}{sampleAt}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_aa77aecd0e7788dc5b432913b83d8d5a6} 
+uint32\+\_\+t Grid\+Demand\+Aspect::\+sample\+At = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_ac96d7a3c23df3e543bfbfbfb4e5e644a}\index{GridDemandAspect@{GridDemandAspect}!sequence@{sequence}}
+\index{sequence@{sequence}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{sequence}{sequence}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_ac96d7a3c23df3e543bfbfbfb4e5e644a} 
+uint32\+\_\+t Grid\+Demand\+Aspect::\+sequence = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_ab7d9dadfc96f6874cea4b270208c860d}\index{GridDemandAspect@{GridDemandAspect}!state\_@{state\_}}
+\index{state\_@{state\_}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{state\_}{state\_}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_ab7d9dadfc96f6874cea4b270208c860d} 
+\doxymbox{\hyperlink{structGridDemandState}{Grid\+Demand\+State}} Grid\+Demand\+Aspect::\+state\_\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classGridDemandAspect_af528f6f5af7ef229520b295bcc5eb232}\index{GridDemandAspect@{GridDemandAspect}!usable@{usable}}
+\index{usable@{usable}!GridDemandAspect@{GridDemandAspect}}
+\doxysubsubsection{\texorpdfstring{usable}{usable}}
+{\footnotesize\ttfamily \label{classGridDemandAspect_af528f6f5af7ef229520b295bcc5eb232} 
+bool Grid\+Demand\+Aspect::\+usable = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{gridDemandAspect_8h}{grid\+Demand\+Aspect.\+h}}\end{DoxyCompactItemize}

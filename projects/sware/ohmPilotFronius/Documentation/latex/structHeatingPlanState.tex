@@ -1,0 +1,189 @@
+\doxysection{Heating\+Plan\+State Struct Reference}
+\hypertarget{structHeatingPlanState}{}\label{structHeatingPlanState}\index{HeatingPlanState@{HeatingPlanState}}
+
+
+{\ttfamily \+\#include $<$heating\+Plan.\+h$>$}
+
+
+
+Collaboration diagram for Heating\+Plan\+State:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=190pt]{structHeatingPlanState__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}{status}} = "{}disabled"{}
+\item 
+bool \doxymbox{\hyperlink{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}{window\+Active}} = false
+\item 
+bool \doxymbox{\hyperlink{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}{emergency}} = false
+\item 
+bool \doxymbox{\hyperlink{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}{request\+Heat}} = false
+\item 
+bool \doxymbox{\hyperlink{structHeatingPlanState_a474b8ac492b36204d2a38694bc48a1f2}{polling\+Override}} = false
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_a4e6fc722f2ae5a618f44a677fb443152}{window\+End}} = 0
+\item 
+double \doxymbox{\hyperlink{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3}{required\+Wh}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_a77aae83269f2fceb75be4509907790a6}{estimated\+Seconds}} = 0
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_a64e3d09b6efd8f32928eee04a882d183}{latest\+Start}} = 0
+\item 
+int \doxymbox{\hyperlink{structHeatingPlanState_a1b0bee9f3441178e4821a980961c67ef}{load\+HeadroomW}} = -\/1
+\item 
+int \doxymbox{\hyperlink{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba}{planned\+PowerW}} = 0
+\item 
+bool \doxymbox{\hyperlink{structHeatingPlanState_ae0a09f43a5a30182a4724848fbc932ea}{legionella\+Due}} = false
+\item 
+bool \doxymbox{\hyperlink{structHeatingPlanState_a6b95eb63029b420d7771976987fde2fb}{legionella\+Active}} = false
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_ae1aeb99a5949c568b4f367f2fcfff297}{legionella\+Last\+Success}} = 0
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_aae6f369b682aefcec18217fca596c5a1}{legionella\+Next\+Due}} = 0
+\item 
+int64\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_ac889504b6012952ea7b6f8791a4cc02c}{legionella\+Planned\+Start}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structHeatingPlanState_a28f40724b0e15439f1d063a48faf5e72}{legionella\+Estimated\+Seconds}} = 0
+\item 
+int \doxymbox{\hyperlink{structHeatingPlanState_a7095c23040386504388b3339970e9e65}{legionella\+TargetC}} = 0
+\item 
+int \doxymbox{\hyperlink{structHeatingPlanState_a9093f5d38ac1be45c9d0ce9559bfad77}{legionella\+CurrentC}} = -\/1
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structHeatingPlanState_aefb70c13aab6d44945cb0a09b4edd41a}{legionella\+Status}} = "{}disabled"{}
+\end{DoxyCompactItemize}
+
+
+\label{structHeatingPlanState_doc-variable-members}
+\Hypertarget{structHeatingPlanState_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea}\index{HeatingPlanState@{HeatingPlanState}!emergency@{emergency}}
+\index{emergency@{emergency}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{emergency}{emergency}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a528e08f4021a23d1951b841f4e5570ea} 
+bool Heating\+Plan\+State::\+emergency = false}
+
+\Hypertarget{structHeatingPlanState_a77aae83269f2fceb75be4509907790a6}\index{HeatingPlanState@{HeatingPlanState}!estimatedSeconds@{estimatedSeconds}}
+\index{estimatedSeconds@{estimatedSeconds}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{estimatedSeconds}{estimatedSeconds}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a77aae83269f2fceb75be4509907790a6} 
+uint32\+\_\+t Heating\+Plan\+State::\+estimated\+Seconds = 0}
+
+\Hypertarget{structHeatingPlanState_a64e3d09b6efd8f32928eee04a882d183}\index{HeatingPlanState@{HeatingPlanState}!latestStart@{latestStart}}
+\index{latestStart@{latestStart}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{latestStart}{latestStart}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a64e3d09b6efd8f32928eee04a882d183} 
+int64\+\_\+t Heating\+Plan\+State::\+latest\+Start = 0}
+
+\Hypertarget{structHeatingPlanState_a6b95eb63029b420d7771976987fde2fb}\index{HeatingPlanState@{HeatingPlanState}!legionellaActive@{legionellaActive}}
+\index{legionellaActive@{legionellaActive}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaActive}{legionellaActive}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a6b95eb63029b420d7771976987fde2fb} 
+bool Heating\+Plan\+State::\+legionella\+Active = false}
+
+\Hypertarget{structHeatingPlanState_a9093f5d38ac1be45c9d0ce9559bfad77}\index{HeatingPlanState@{HeatingPlanState}!legionellaCurrentC@{legionellaCurrentC}}
+\index{legionellaCurrentC@{legionellaCurrentC}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaCurrentC}{legionellaCurrentC}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a9093f5d38ac1be45c9d0ce9559bfad77} 
+int Heating\+Plan\+State::\+legionella\+CurrentC = -\/1}
+
+\Hypertarget{structHeatingPlanState_ae0a09f43a5a30182a4724848fbc932ea}\index{HeatingPlanState@{HeatingPlanState}!legionellaDue@{legionellaDue}}
+\index{legionellaDue@{legionellaDue}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaDue}{legionellaDue}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_ae0a09f43a5a30182a4724848fbc932ea} 
+bool Heating\+Plan\+State::\+legionella\+Due = false}
+
+\Hypertarget{structHeatingPlanState_a28f40724b0e15439f1d063a48faf5e72}\index{HeatingPlanState@{HeatingPlanState}!legionellaEstimatedSeconds@{legionellaEstimatedSeconds}}
+\index{legionellaEstimatedSeconds@{legionellaEstimatedSeconds}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaEstimatedSeconds}{legionellaEstimatedSeconds}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a28f40724b0e15439f1d063a48faf5e72} 
+uint32\+\_\+t Heating\+Plan\+State::\+legionella\+Estimated\+Seconds = 0}
+
+\Hypertarget{structHeatingPlanState_ae1aeb99a5949c568b4f367f2fcfff297}\index{HeatingPlanState@{HeatingPlanState}!legionellaLastSuccess@{legionellaLastSuccess}}
+\index{legionellaLastSuccess@{legionellaLastSuccess}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaLastSuccess}{legionellaLastSuccess}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_ae1aeb99a5949c568b4f367f2fcfff297} 
+int64\+\_\+t Heating\+Plan\+State::\+legionella\+Last\+Success = 0}
+
+\Hypertarget{structHeatingPlanState_aae6f369b682aefcec18217fca596c5a1}\index{HeatingPlanState@{HeatingPlanState}!legionellaNextDue@{legionellaNextDue}}
+\index{legionellaNextDue@{legionellaNextDue}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaNextDue}{legionellaNextDue}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_aae6f369b682aefcec18217fca596c5a1} 
+int64\+\_\+t Heating\+Plan\+State::\+legionella\+Next\+Due = 0}
+
+\Hypertarget{structHeatingPlanState_ac889504b6012952ea7b6f8791a4cc02c}\index{HeatingPlanState@{HeatingPlanState}!legionellaPlannedStart@{legionellaPlannedStart}}
+\index{legionellaPlannedStart@{legionellaPlannedStart}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaPlannedStart}{legionellaPlannedStart}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_ac889504b6012952ea7b6f8791a4cc02c} 
+int64\+\_\+t Heating\+Plan\+State::\+legionella\+Planned\+Start = 0}
+
+\Hypertarget{structHeatingPlanState_aefb70c13aab6d44945cb0a09b4edd41a}\index{HeatingPlanState@{HeatingPlanState}!legionellaStatus@{legionellaStatus}}
+\index{legionellaStatus@{legionellaStatus}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaStatus}{legionellaStatus}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_aefb70c13aab6d44945cb0a09b4edd41a} 
+const char\texorpdfstring{$\ast$}{*} Heating\+Plan\+State::\+legionella\+Status = "{}disabled"{}}
+
+\Hypertarget{structHeatingPlanState_a7095c23040386504388b3339970e9e65}\index{HeatingPlanState@{HeatingPlanState}!legionellaTargetC@{legionellaTargetC}}
+\index{legionellaTargetC@{legionellaTargetC}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{legionellaTargetC}{legionellaTargetC}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a7095c23040386504388b3339970e9e65} 
+int Heating\+Plan\+State::\+legionella\+TargetC = 0}
+
+\Hypertarget{structHeatingPlanState_a1b0bee9f3441178e4821a980961c67ef}\index{HeatingPlanState@{HeatingPlanState}!loadHeadroomW@{loadHeadroomW}}
+\index{loadHeadroomW@{loadHeadroomW}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{loadHeadroomW}{loadHeadroomW}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a1b0bee9f3441178e4821a980961c67ef} 
+int Heating\+Plan\+State::\+load\+HeadroomW = -\/1}
+
+\Hypertarget{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba}\index{HeatingPlanState@{HeatingPlanState}!plannedPowerW@{plannedPowerW}}
+\index{plannedPowerW@{plannedPowerW}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{plannedPowerW}{plannedPowerW}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_aa46f933f19d303f7524d6c3bd3dfa8ba} 
+int Heating\+Plan\+State::\+planned\+PowerW = 0}
+
+\Hypertarget{structHeatingPlanState_a474b8ac492b36204d2a38694bc48a1f2}\index{HeatingPlanState@{HeatingPlanState}!pollingOverride@{pollingOverride}}
+\index{pollingOverride@{pollingOverride}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{pollingOverride}{pollingOverride}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a474b8ac492b36204d2a38694bc48a1f2} 
+bool Heating\+Plan\+State::\+polling\+Override = false}
+
+\Hypertarget{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521}\index{HeatingPlanState@{HeatingPlanState}!requestHeat@{requestHeat}}
+\index{requestHeat@{requestHeat}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{requestHeat}{requestHeat}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a971c88c9963c3f3269b1c6f02822a521} 
+bool Heating\+Plan\+State::\+request\+Heat = false}
+
+\Hypertarget{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3}\index{HeatingPlanState@{HeatingPlanState}!requiredWh@{requiredWh}}
+\index{requiredWh@{requiredWh}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{requiredWh}{requiredWh}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a6ed36dc999ba06d31d6017e945a6c3b3} 
+double Heating\+Plan\+State::\+required\+Wh = 0}
+
+\Hypertarget{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805}\index{HeatingPlanState@{HeatingPlanState}!status@{status}}
+\index{status@{status}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{status}{status}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a911dbcbae12dbdb713d6a4127db02805} 
+const char\texorpdfstring{$\ast$}{*} Heating\+Plan\+State::\+status = "{}disabled"{}}
+
+\Hypertarget{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25}\index{HeatingPlanState@{HeatingPlanState}!windowActive@{windowActive}}
+\index{windowActive@{windowActive}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{windowActive}{windowActive}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a0f403640a3ba806bc2a0f64ea7158d25} 
+bool Heating\+Plan\+State::\+window\+Active = false}
+
+\Hypertarget{structHeatingPlanState_a4e6fc722f2ae5a618f44a677fb443152}\index{HeatingPlanState@{HeatingPlanState}!windowEnd@{windowEnd}}
+\index{windowEnd@{windowEnd}!HeatingPlanState@{HeatingPlanState}}
+\doxysubsubsection{\texorpdfstring{windowEnd}{windowEnd}}
+{\footnotesize\ttfamily \label{structHeatingPlanState_a4e6fc722f2ae5a618f44a677fb443152} 
+int64\+\_\+t Heating\+Plan\+State::\+window\+End = 0}
+
+
+
+The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{heatingPlan_8h}{heating\+Plan.\+h}}\end{DoxyCompactItemize}

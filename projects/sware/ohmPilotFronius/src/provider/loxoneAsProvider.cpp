@@ -14,37 +14,25 @@
 #endif
 
 namespace {
-    // One table is used both for MQTT subscriptions and for field assignment.
-    // Build flags may override these defaults to match a Loxone installation.
-#ifndef LOXONE_TOPIC_P_GRID
-#define LOXONE_TOPIC_P_GRID "fronius/p_grid_watt"
-#endif
-#ifndef LOXONE_TOPIC_P_LOAD
-#define LOXONE_TOPIC_P_LOAD "fronius/p_load_watt"
-#endif
-#ifndef LOXONE_TOPIC_P_PV
-#define LOXONE_TOPIC_P_PV "fronius/p_pv_watt"
-#endif
-#ifndef LOXONE_TOPIC_P_AKKU
-#define LOXONE_TOPIC_P_AKKU "fronius/p_batt_watt"
-#endif
-#ifndef LOXONE_TOPIC_SOC
-#define LOXONE_TOPIC_SOC "fronius/p_socc_prozent"
-#endif
-
-
+    /** @brief Ordnet ein MQTT-Thema einem Feld des Energiezustands zu. */
     struct TopicField {
-        const char* topic;
+        MqttTopicId topic;
         double ENERGY_STATE::* field;
     };
 
     constexpr TopicField topics[] = {
-        { LOXONE_TOPIC_P_GRID, &ENERGY_STATE::p_grid },
-        { LOXONE_TOPIC_P_LOAD, &ENERGY_STATE::p_load },
-        { LOXONE_TOPIC_P_PV, &ENERGY_STATE::p_pv },
-        { LOXONE_TOPIC_P_AKKU, &ENERGY_STATE::p_akku },
-        { LOXONE_TOPIC_SOC, &ENERGY_STATE::soc },
+        { MqttTopicId::FroniusGridW, &ENERGY_STATE::p_grid },
+        { MqttTopicId::FroniusLoadW, &ENERGY_STATE::p_load },
+        { MqttTopicId::FroniusPvW, &ENERGY_STATE::p_pv },
+        { MqttTopicId::FroniusBatteryW, &ENERGY_STATE::p_akku },
+        { MqttTopicId::FroniusSoc, &ENERGY_STATE::soc },
     };
+    /** @brief Liest eine endliche Dezimalzahl aus einer MQTT-Payload.
+     * @param payload Empfangene Bytes ohne erforderlichen Nullabschluss.
+     * @param length Anzahl der Bytes.
+     * @param[out] number Gelesene Zahl bei Erfolg.
+     * @return Wahr bei vollständig gültiger Zahl.
+     */
     bool parseNumber(const uint8_t* payload, unsigned length, double& number)
     {
         if (!payload || !length || length >= 48) return false;
@@ -72,9 +60,10 @@ bool LoxoneAsProvider::init(Setup& setupData, WEBSOCK_DATA& webSockData)
     }
     valuesMutex_ = xSemaphoreCreateMutex();
     if (!valuesMutex_) return false;
-    static const char *const topicNames[] = {
-        LOXONE_TOPIC_P_GRID, LOXONE_TOPIC_P_LOAD, LOXONE_TOPIC_P_PV,
-        LOXONE_TOPIC_P_AKKU, LOXONE_TOPIC_SOC
+    static const MqttTopicRef topicNames[] = {
+        {MqttTopicId::FroniusGridW}, {MqttTopicId::FroniusLoadW},
+        {MqttTopicId::FroniusPvW}, {MqttTopicId::FroniusBatteryW},
+        {MqttTopicId::FroniusSoc}
     };
     if (!mqtt_register_receiver(topicNames, sizeof(topicNames) / sizeof(topicNames[0]),
                                 this, mqttMessage, mqttConnection)) {
@@ -123,15 +112,16 @@ bool LoxoneAsProvider::read(WEBSOCK_DATA& webSockData)
     return success;
 }
 
-void LoxoneAsProvider::receive(const char* topic, const uint8_t* payload, unsigned length)
+void LoxoneAsProvider::receive(MqttTopicId topic, const uint8_t* payload, unsigned length)
 {
+    const char *path = mqttTopicPath(topic);
     double value;
     if (!parseNumber(payload, length, value)) {
-        LOG_WARNING(TAG_LOXONE, "Loxone: invalid MQTT value on %s", topic);
+        LOG_WARNING(TAG_LOXONE, "Loxone: invalid MQTT value on %s", path ? path : "?");
         return;
     }
     for (unsigned i = 0; i < sizeof(topics) / sizeof(topics[0]); ++i) {
-        if (strcmp(topic, topics[i].topic) != 0) continue;
+        if (topic != topics[i].topic) continue;
         if (topics[i].field == &ENERGY_STATE::soc && (value < 0 || value > 100)) {
             LOG_WARNING(TAG_LOXONE, "Loxone: SOC out of range");
             return;
@@ -143,22 +133,22 @@ void LoxoneAsProvider::receive(const char* topic, const uint8_t* payload, unsign
             const uint8_t mask = receivedMask_;
             xSemaphoreGive(valuesMutex_);
             LOG_INFO(TAG_LOXONE, "Loxone: received %s = %.3f (mask=%02X)",
-                     topic, value, mask);
+                     path, value, mask);
 #ifdef FEATURE_MQTT
             char valueText[33];
             snprintf(valueText, sizeof(valueText), "%.3f", value);
-            mqttActivity_record(true, topic, valueText);
+            mqttActivity_record(true, path, valueText);
 #endif
         }
         return;
     }
-    LOG_WARNING(TAG_LOXONE, "Loxone: unexpected MQTT topic %s", topic);
+    LOG_WARNING(TAG_LOXONE, "Loxone: unexpected MQTT topic %s", path ? path : "?");
 }
  
-void LoxoneAsProvider::mqttMessage(void* context, const char* topic,
+void LoxoneAsProvider::mqttMessage(void* context, MqttTopicRef topic,
                                    const uint8_t* payload, unsigned length)
 {
-    static_cast<LoxoneAsProvider*>(context)->receive(topic, payload, length);
+    static_cast<LoxoneAsProvider*>(context)->receive(topic.id, payload, length);
 }
 
 void LoxoneAsProvider::mqttConnection(void* context, bool connected, bool brokerChanged)

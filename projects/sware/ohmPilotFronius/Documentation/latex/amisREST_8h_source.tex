@@ -1,0 +1,34 @@
+\doxysection{amis\+REST.\+h}
+\hypertarget{amisREST_8h_source}{}\label{amisREST_8h_source}\index{include/provider/amisREST.h@{include/provider/amisREST.h}}
+\doxymbox{\hyperlink{amisREST_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{energySource_8h}{energySource.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ AmisREST\ —\ Adapter\ um\ die\ existierende\ AmisReader\ REST\ API}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ Nutzt\ amisReader\_initRestTargets()\ +\ amisReader\_readRestTarget()\ als\ Backend.}}
+\DoxyCodeLine{00009\ \ \textcolor{comment}{//\ =============================================================================}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classAmisREST_aecf05fb07638eea8c09e921956576a2c}{AmisREST}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{classEnergySource}{EnergySource}}}
+\DoxyCodeLine{00012\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \doxymbox{\hyperlink{classAmisREST_aecf05fb07638eea8c09e921956576a2c}{AmisREST}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00015\ \ \ \ \ \doxymbox{\hyperlink{classAmisREST_a9c7212ea42547414ab6da50ff39cd2c3}{\string~AmisREST}}()\ \textcolor{keyword}{override}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93}{init}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&setupData,\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&webSockData)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classAmisREST_a12d75fac0fed215d00b595ebc181e567}{read}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&webSockData)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \ \ \ \ \ \doxymbox{\hyperlink{classAmisREST_ab531ac34bd736f4757c9d34ea3a8bc83}{name}}()\textcolor{keyword}{\ \ \ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}amis"{}};\ \}}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{EnergySourceType}}\ \doxymbox{\hyperlink{classAmisREST_a4d5bdc991f9c53ca8ae1cb1c1de87172}{type}}()\textcolor{keyword}{\ \ \ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affba9c880a88b86023cdc41f9ea65b194a57}{EnergySourceType::SOURCE\_AMIS}};\ \}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classAmisREST_a3c1c76eef95c897a55b193c77abf09e7}{hasBattery}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00023\ \};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ Forward-\/Deklaration\ (existierende\ Funktionen\ in\ amisReader.cpp)}}
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{amisREST_8h_a19eb90b502a28156b0b21380296a7d4b}{amisReader\_initRestTargets}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}});}
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{amisREST_8h_ae1c43b91b533826f1a9dba7fc7ad5f5a}{amisReader\_readRestTarget}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&);}
+\DoxyCodeLine{00028\ \ }
+
+\end{DoxyCode}

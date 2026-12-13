@@ -1,0 +1,7 @@
+<map id="LoxoneAsProvider" name="LoxoneAsProvider">
+<area shape="rect" id="Node000001" title="Liest Fronius&#45;kompatible Energiewerte aus Loxone&#45;MQTT&#45;Themen. MQTT&#45;Rückrufe schreiben geschützte Wert..." alt="" coords="83,374,244,714"/>
+<area shape="rect" id="Node000002" href="$classEnergySource.html" title=" " alt="" coords="5,50,142,256"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,268,127,374,122,374,100,273"/>
+<area shape="rect" id="Node000003" href="$structenergyState.html" title=" " alt="" coords="166,5,338,301"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,298,208,359,203,357,218,303"/>
+</map>

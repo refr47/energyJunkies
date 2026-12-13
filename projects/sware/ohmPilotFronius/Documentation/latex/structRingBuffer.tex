@@ -1,0 +1,93 @@
+\doxysection{Ring\+Buffer Struct Reference}
+\hypertarget{structRingBuffer}{}\label{structRingBuffer}\index{RingBuffer@{RingBuffer}}
+
+
+{\ttfamily \+\#include $<$defines.\+h$>$}
+
+
+
+Collaboration diagram for Ring\+Buffer:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{structRingBuffer__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Log\+Entry \doxymbox{\hyperlink{structRingBuffer_ac8650d749948f4c1d965bdc7e674ad42}{buffer}} \+[\doxymbox{\hyperlink{defines_8h_a381c342b2b34df0b1a5b39c0d94da4e1}{LOG\+\_\+\+BUFFER\+\_\+\+SIZE}}]
+\item 
+volatile uint16\+\_\+t \doxymbox{\hyperlink{structRingBuffer_a2d4fef1fdabfc4bd7182876d529509c2}{write\+Index}} = 0
+\item 
+volatile uint16\+\_\+t \doxymbox{\hyperlink{structRingBuffer_aedce5d1cde86132320956a26ef185b2d}{read\+Index}} = 0
+\item 
+Log\+Entry \doxymbox{\hyperlink{structRingBuffer_a7e5f6ed91e56d66c28855a3596f8f86f}{last\+Added\+Entry}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structRingBuffer_a1b8a7e40806c89a6757e4d7a77de1b8c}{last\+Added\+Time}} = 0
+\item 
+bool \doxymbox{\hyperlink{structRingBuffer_ad1bc918dc8a3e5da324911938d2bc058}{first\+Entry\+Made}} = false
+\item 
+volatile bool \doxymbox{\hyperlink{structRingBuffer_a394c5346d114e47a16e2c286dde8a6dd}{active}} = true
+\item 
+Semaphore\+Handle\+\_\+t \doxymbox{\hyperlink{structRingBuffer_aee9f5f5c94e3f8947059cabb6ef470f6}{mutex}}
+\end{DoxyCompactItemize}
+
+
+\label{structRingBuffer_doc-variable-members}
+\Hypertarget{structRingBuffer_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structRingBuffer_a394c5346d114e47a16e2c286dde8a6dd}\index{RingBuffer@{RingBuffer}!active@{active}}
+\index{active@{active}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily \label{structRingBuffer_a394c5346d114e47a16e2c286dde8a6dd} 
+volatile bool Ring\+Buffer::\+active = true}
+
+\Hypertarget{structRingBuffer_ac8650d749948f4c1d965bdc7e674ad42}\index{RingBuffer@{RingBuffer}!buffer@{buffer}}
+\index{buffer@{buffer}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{buffer}{buffer}}
+{\footnotesize\ttfamily \label{structRingBuffer_ac8650d749948f4c1d965bdc7e674ad42} 
+Log\+Entry Ring\+Buffer::\+buffer\+[\doxymbox{\hyperlink{defines_8h_a381c342b2b34df0b1a5b39c0d94da4e1}{LOG\+\_\+\+BUFFER\+\_\+\+SIZE}}]}
+
+\Hypertarget{structRingBuffer_ad1bc918dc8a3e5da324911938d2bc058}\index{RingBuffer@{RingBuffer}!firstEntryMade@{firstEntryMade}}
+\index{firstEntryMade@{firstEntryMade}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{firstEntryMade}{firstEntryMade}}
+{\footnotesize\ttfamily \label{structRingBuffer_ad1bc918dc8a3e5da324911938d2bc058} 
+bool Ring\+Buffer::\+first\+Entry\+Made = false}
+
+\Hypertarget{structRingBuffer_a7e5f6ed91e56d66c28855a3596f8f86f}\index{RingBuffer@{RingBuffer}!lastAddedEntry@{lastAddedEntry}}
+\index{lastAddedEntry@{lastAddedEntry}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{lastAddedEntry}{lastAddedEntry}}
+{\footnotesize\ttfamily \label{structRingBuffer_a7e5f6ed91e56d66c28855a3596f8f86f} 
+Log\+Entry Ring\+Buffer::\+last\+Added\+Entry}
+
+\Hypertarget{structRingBuffer_a1b8a7e40806c89a6757e4d7a77de1b8c}\index{RingBuffer@{RingBuffer}!lastAddedTime@{lastAddedTime}}
+\index{lastAddedTime@{lastAddedTime}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{lastAddedTime}{lastAddedTime}}
+{\footnotesize\ttfamily \label{structRingBuffer_a1b8a7e40806c89a6757e4d7a77de1b8c} 
+uint32\+\_\+t Ring\+Buffer::\+last\+Added\+Time = 0}
+
+\Hypertarget{structRingBuffer_aee9f5f5c94e3f8947059cabb6ef470f6}\index{RingBuffer@{RingBuffer}!mutex@{mutex}}
+\index{mutex@{mutex}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{mutex}{mutex}}
+{\footnotesize\ttfamily \label{structRingBuffer_aee9f5f5c94e3f8947059cabb6ef470f6} 
+Semaphore\+Handle\+\_\+t Ring\+Buffer::\+mutex}
+
+\Hypertarget{structRingBuffer_aedce5d1cde86132320956a26ef185b2d}\index{RingBuffer@{RingBuffer}!readIndex@{readIndex}}
+\index{readIndex@{readIndex}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{readIndex}{readIndex}}
+{\footnotesize\ttfamily \label{structRingBuffer_aedce5d1cde86132320956a26ef185b2d} 
+volatile uint16\+\_\+t Ring\+Buffer::\+read\+Index = 0}
+
+\Hypertarget{structRingBuffer_a2d4fef1fdabfc4bd7182876d529509c2}\index{RingBuffer@{RingBuffer}!writeIndex@{writeIndex}}
+\index{writeIndex@{writeIndex}!RingBuffer@{RingBuffer}}
+\doxysubsubsection{\texorpdfstring{writeIndex}{writeIndex}}
+{\footnotesize\ttfamily \label{structRingBuffer_a2d4fef1fdabfc4bd7182876d529509c2} 
+volatile uint16\+\_\+t Ring\+Buffer::\+write\+Index = 0}
+
+
+
+The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{defines_8h}{defines.\+h}}\end{DoxyCompactItemize}

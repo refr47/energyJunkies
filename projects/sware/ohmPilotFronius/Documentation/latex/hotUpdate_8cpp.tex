@@ -1,0 +1,110 @@
+\doxysection{src/\+utils/\+hot\+Update.cpp File Reference}
+\hypertarget{hotUpdate_8cpp}{}\label{hotUpdate_8cpp}\index{src/utils/hotUpdate.cpp@{src/utils/hotUpdate.cpp}}
+{\ttfamily \+\#include "{}hot\+Update.\+h"{}}\newline
+{\ttfamily \+\#include "{}eprom.\+h"{}}\newline
+{\ttfamily \+\#include "{}app\+\_\+state.\+h"{}}\newline
+{\ttfamily \+\#include $<$atomic$>$}\newline
+Include dependency graph for hot\+Update.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{hotUpdate_8cpp_a643a5ff3c04d34921eaa7b4510fc2562}{setup\+Applied\+Revision}} ()
+\item 
+bool \doxymbox{\hyperlink{hotUpdate_8cpp_ac4a16cae99aa5c577d1a5c5592f00f52}{setup\+Needs\+Restart}} (const \doxymbox{\hyperlink{structSetup}{Setup}} \&a, const \doxymbox{\hyperlink{structSetup}{Setup}} \&b)
+\item 
+\doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}{Setup\+Apply\+Result}} \doxymbox{\hyperlink{hotUpdate_8cpp_af15f9fed9b360c367705c86dba3a335e}{hot\+Update}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static std::\+atomic$<$ uint32\+\_\+t $>$ \doxymbox{\hyperlink{hotUpdate_8cpp_ae3a89d9cac46d18107a3248bea608fdb}{applied\+Revision}} \{0\}
+\end{DoxyCompactItemize}
+
+
+\label{hotUpdate_8cpp_doc-func-members}
+\Hypertarget{hotUpdate_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{hotUpdate_8cpp_af15f9fed9b360c367705c86dba3a335e}\index{hotUpdate.cpp@{hotUpdate.cpp}!hotUpdate@{hotUpdate}}
+\index{hotUpdate@{hotUpdate}!hotUpdate.cpp@{hotUpdate.cpp}}
+\doxysubsubsection{\texorpdfstring{hotUpdate()}{hotUpdate()}}
+{\footnotesize\ttfamily \label{hotUpdate_8cpp_af15f9fed9b360c367705c86dba3a335e} 
+\doxymbox{\hyperlink{hotUpdate_8h_ac5f035f47874376b5a976bbe33e953a1}{Setup\+Apply\+Result}} hot\+Update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{hotUpdate_8cpp_af15f9fed9b360c367705c86dba3a335e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8cpp_af15f9fed9b360c367705c86dba3a335e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hotUpdate_8cpp_a643a5ff3c04d34921eaa7b4510fc2562}\index{hotUpdate.cpp@{hotUpdate.cpp}!setupAppliedRevision@{setupAppliedRevision}}
+\index{setupAppliedRevision@{setupAppliedRevision}!hotUpdate.cpp@{hotUpdate.cpp}}
+\doxysubsubsection{\texorpdfstring{setupAppliedRevision()}{setupAppliedRevision()}}
+{\footnotesize\ttfamily \label{hotUpdate_8cpp_a643a5ff3c04d34921eaa7b4510fc2562} 
+uint32\+\_\+t setup\+Applied\+Revision (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=202pt]{hotUpdate_8cpp_a643a5ff3c04d34921eaa7b4510fc2562_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8cpp_a643a5ff3c04d34921eaa7b4510fc2562_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{hotUpdate_8cpp_ac4a16cae99aa5c577d1a5c5592f00f52}\index{hotUpdate.cpp@{hotUpdate.cpp}!setupNeedsRestart@{setupNeedsRestart}}
+\index{setupNeedsRestart@{setupNeedsRestart}!hotUpdate.cpp@{hotUpdate.cpp}}
+\doxysubsubsection{\texorpdfstring{setupNeedsRestart()}{setupNeedsRestart()}}
+{\footnotesize\ttfamily \label{hotUpdate_8cpp_ac4a16cae99aa5c577d1a5c5592f00f52} 
+bool setup\+Needs\+Restart (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structSetup}{Setup}} \&}]{a}{, }\item[{const \doxymbox{\hyperlink{structSetup}{Setup}} \&}]{b}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=189pt]{hotUpdate_8cpp_ac4a16cae99aa5c577d1a5c5592f00f52_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hotUpdate_8cpp_ac4a16cae99aa5c577d1a5c5592f00f52_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{hotUpdate_8cpp_doc-var-members}
+\Hypertarget{hotUpdate_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{hotUpdate_8cpp_ae3a89d9cac46d18107a3248bea608fdb}\index{hotUpdate.cpp@{hotUpdate.cpp}!appliedRevision@{appliedRevision}}
+\index{appliedRevision@{appliedRevision}!hotUpdate.cpp@{hotUpdate.cpp}}
+\doxysubsubsection{\texorpdfstring{appliedRevision}{appliedRevision}}
+{\footnotesize\ttfamily \label{hotUpdate_8cpp_ae3a89d9cac46d18107a3248bea608fdb} 
+std::\+atomic$<$uint32\+\_\+t$>$ applied\+Revision \{0\}\hspace{0.3cm}{\ttfamily [static]}}
+

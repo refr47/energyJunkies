@@ -1,0 +1,32 @@
+<map id="tryMarkNetworkDown" name="tryMarkNetworkDown">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,180,170,208"/>
+<area shape="poly" id="edge20_Node000001_Node000001" title=" " alt="" coords="52,180,47,171,51,161,65,155,88,153,112,156,126,164,121,166,110,161,87,159,66,161,55,165,52,171,57,179"/>
+<area shape="rect" id="Node000002" href="$app__state_8cpp.html#abfe296959cf2c062859ed6e0ddbb8f77" title=" " alt="" coords="238,29,344,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,178,148,128,181,99,216,73,239,62,235,66,219,77,184,103,152,132,104,181"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#a1547186df15bfa414b4ad9398dc0782f" title=" " alt="" coords="464,80,582,108"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="105,178,154,145,185,129,217,117,276,102,338,93,450,90,446,92,338,99,277,107,218,122,187,134,157,150,109,182"/>
+<area shape="rect" id="Node000004" href="$app__state_8cpp.html#aec2032a129e290949c73df3472a861f0" title=" " alt="" coords="231,356,352,384"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="103,206,153,257,219,317,258,347,253,347,216,321,150,261,101,211"/>
+<area shape="rect" id="Node000005" href="$app__state_8cpp.html#a8287520c38764e71f8393da1ad954d3b" title=" " alt="" coords="456,156,589,184"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="169,194,264,195,365,191,443,184,438,186,365,196,264,201,171,200"/>
+<area shape="rect" id="Node000006" href="$app__services_8cpp.html#ad45bc6ed45c6169f213379f28c45c744" title=" " alt="" coords="222,155,361,182"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="169,181,209,178,204,180,171,186"/>
+<area shape="rect" id="Node000009" href="$app__services_8cpp.html#a06d9aa7b8db7114f8879981d746acb39" title=" " alt="" coords="218,280,365,308"/>
+<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="118,206,250,271,246,274,117,211"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="256,29,250,20,255,11,269,5,291,3,315,5,330,13,325,15,314,10,291,8,270,10,259,15,256,20,261,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="483,79,477,71,482,61,497,55,523,53,550,56,566,64,561,65,548,61,523,59,499,61,485,65,482,71,488,80"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="256,354,250,347,255,337,269,331,291,329,315,332,330,341,325,340,314,337,291,335,270,337,259,341,256,347,261,357"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="483,155,477,147,482,137,497,131,523,129,550,132,566,141,561,141,548,137,523,135,499,137,485,141,482,147,488,156"/>
+<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="324,152,412,118,451,109,446,112,414,123,327,156"/>
+<area shape="poly" id="edge11_Node000006_Node000005" title=" " alt="" coords="361,166,443,169,438,170,362,172"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="256,154,250,146,255,136,269,130,291,128,315,131,330,139,325,140,314,136,291,133,270,135,259,140,256,145,261,154"/>
+<area shape="rect" id="Node000007" href="$classPinManager.html#ac09c33a96da524901820a1cea3876d05" title="Schaltet den Heizstab aus und setzt lokale Regelzustände zurück." alt="" coords="453,208,592,236"/>
+<area shape="poly" id="edge13_Node000006_Node000007" title=" " alt="" coords="354,180,447,203,442,205,355,186"/>
+<area shape="rect" id="Node000008" href="$classPhaseController.html#a50a9a6c1fbad8135c3b52aff1cf5487a" title="Schaltet beide Relais und die PWM&#45;Phase unmittelbar aus." alt="" coords="680,208,849,236"/>
+<area shape="poly" id="edge14_Node000007_Node000008" title=" " alt="" coords="592,219,667,221,662,222,593,224"/>
+<area shape="poly" id="edge19_Node000009_Node000007" title=" " alt="" coords="327,277,412,246,445,239,440,241,414,251,328,282"/>
+<area shape="poly" id="edge18_Node000009_Node000009" title=" " alt="" coords="256,279,250,271,255,261,269,255,291,253,315,256,330,265,325,265,314,261,291,259,270,261,259,265,256,271,261,280"/>
+<area shape="rect" id="Node000010" href="$ledHandler_8cpp.html#a3a52a09d24f96eed7dc1b8452ef19f40" title=" " alt="" coords="413,284,632,312"/>
+<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="365,292,400,295,395,296,366,298"/>
+<area shape="poly" id="edge17_Node000010_Node000010" title=" " alt="" coords="483,283,477,275,482,265,497,259,523,257,550,260,566,269,561,268,548,265,523,263,499,265,485,269,482,275,488,284"/>
+</map>

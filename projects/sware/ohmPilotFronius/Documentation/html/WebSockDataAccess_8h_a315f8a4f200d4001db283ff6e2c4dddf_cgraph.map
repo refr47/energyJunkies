@@ -1,0 +1,10 @@
+<map id="ws_getAmisReader" name="ws_getAmisReader">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,152,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="49,68,45,59,48,50,60,43,79,41,98,44,110,52,105,53,97,49,78,47,62,49,52,53,50,59,54,67"/>
+<area shape="rect" id="Node000002" href="$app__state_8cpp.html#ac755bd34d4a149f1007e75a527b456fa" title=" " alt="" coords="207,29,282,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,65,194,54,189,56,142,70"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#af0181af9b844885c9f7914b0c688c033" title=" " alt="" coords="200,105,290,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="143,94,187,105,182,106,143,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="215,28,211,20,215,11,226,5,245,3,265,5,277,14,271,14,263,10,245,8,228,10,219,15,216,20,221,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="216,104,211,96,215,87,226,81,245,79,265,81,277,90,271,90,263,86,245,84,228,86,219,91,216,96,220,106"/>
+</map>

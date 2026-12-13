@@ -1,0 +1,35 @@
+\doxysection{mqtt.\+h}
+\hypertarget{mqtt_8h_source}{}\label{mqtt_8h_source}\index{include/devices/mqtt.h@{include/devices/mqtt.h}}
+\doxymbox{\hyperlink{mqtt_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifdef\ FEATURE\_MQTT}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{mqttTopics_8h}{mqttTopics.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00010\ \textcolor{keywordtype}{bool}\ mqtt\_init();}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00016\ \textcolor{keywordtype}{void}\ mqtt\_publish\_en(\textcolor{keywordtype}{int}\ pwm,\ \textcolor{keywordtype}{double}\ availableWatt);}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ void\ mqtt\_publish\_available\_energy\_with\_akku(double\ availableWatt,double\ akku);}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{void}\ mqtt\_publish\_alarm\_temp(\textcolor{keywordtype}{int}\ tempS1,\ \textcolor{keywordtype}{int}\ tempS2);}
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{void}\ mqtt\_publish\_modbus\_reconnect(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *ip);}
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ mqtt\_publish\_modbus\_wrong\_production\_val(\textcolor{keywordtype}{double}\ readVal);}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ void\ mqtt\_publish\_modbus\_current\_state(MB\_CONTAINER\ \&modb);}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{bool}\ mqtt\_loop();}
+\DoxyCodeLine{00040\ uint32\_t\ mqtt\_appliedRevision();}
+\DoxyCodeLine{00042\ uint32\_t\ mqtt\_connectionCount();}
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{bool}\ mqtt\_publish(\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *payload,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *instance\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00051\ \textcolor{keyword}{using\ }MqttMessageHandler\ =\ void\ (*)(\textcolor{keywordtype}{void}\ *context,\ \doxymbox{\hyperlink{structMqttTopicRef}{MqttTopicRef}}\ topic,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *payload,\ \textcolor{keywordtype}{unsigned}\ length);}
+\DoxyCodeLine{00054\ \textcolor{keyword}{using\ }MqttConnectionHandler\ =\ void\ (*)(\textcolor{keywordtype}{void}\ *context,\ \textcolor{keywordtype}{bool}\ connected,\ \textcolor{keywordtype}{bool}\ brokerChanged);}
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{bool}\ mqtt\_register\_receiver(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structMqttTopicRef}{MqttTopicRef}}\ *topics,\ \textcolor{keywordtype}{unsigned}\ count,\ \textcolor{keywordtype}{void}\ *context,}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MqttMessageHandler\ onMessage,\ MqttConnectionHandler\ onConnection);}
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{bool}\ mqtt\_register\_load\_receiver(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structMqttTopicRef}{MqttTopicRef}}\ *topics,\ \textcolor{keywordtype}{unsigned}\ count,\ \textcolor{keywordtype}{void}\ *context,}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MqttMessageHandler\ onMessage,\ MqttConnectionHandler\ onConnection);}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00081\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{mqtt_8h_ab0ce703856bf7e947846435a69995e3e}{mqtt\_publish\_log}}(\textcolor{keywordtype}{char}\ token,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *logM);}
+
+\end{DoxyCode}

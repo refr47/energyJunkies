@@ -1,0 +1,100 @@
+\doxysection{modbus\+Register.\+h}
+\hypertarget{modbusRegister_8h_source}{}\label{modbusRegister_8h_source}\index{include/modbus/modbusRegister.h@{include/modbus/modbusRegister.h}}
+\doxymbox{\hyperlink{modbusRegister_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{/*\ ───\ Array-\/Größen\ für\ die\ Union-\/Structs\ ───────────\ */}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ INVERTER\_SUM\_VALUE\_LEN\ \ 3}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ INVERTER\_STATE\_VALUE\_LEN\ 4}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ INVERTER\_STRG\_VALUE\_LEN\ \ 7}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ METER\_VALUE\_LEN\ \ \ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{/*\ ───\ Wert-\/Datentypen\ ──────────────────────────────}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ Diese\ Typen\ werden\ von\ defines.h::MB\_CONTAINER}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ consumed.\ Die\ Union-\/Struktur\ erlaubt\ Zugriff\ per}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ Index\ (scaleValues)\ und\ per\ benanntem\ Feld.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union\ }\doxymbox{\hyperlink{unioninverterSumValue}{inverterSumValue}}}
+\DoxyCodeLine{00019\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{unioninverterSumValue_a75ae30e7699e8decfb44453efe8b814b}{value}}[\doxymbox{\hyperlink{modbusRegister_8h_a73f1d45932c97771ad49f2de24b0d09c}{INVERTER\_SUM\_VALUE\_LEN}}];}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structinverterSumValue_1_1inverterSumData}{inverterSumData}}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structinverterSumValue_1_1inverterSumData_a9cc094a462edfa155a8f4571bbd9a496}{acCurrentPower}};\ \textcolor{comment}{//\ AC\ power\ in\ kW}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structinverterSumValue_1_1inverterSumData_a3074a0724406a31422c48817eade770c}{acTotalEnergy}};\ \ \textcolor{comment}{//\ total\ AC\ energy\ produced}}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structinverterSumValue_1_1inverterSumData_ac5b55de15d7ee85ecb56085fea128f91}{dcCurrentPower}};\ \textcolor{comment}{//\ DC\ current\ power}}
+\DoxyCodeLine{00026\ \ \ \ \ \}\ \doxymbox{\hyperlink{unioninverterSumValue_ab2872c784d2b74d1e8bee298e3c180cd}{data}};}
+\DoxyCodeLine{00027\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_a1f79ac4e61055de41eb6bcb7903d5406}{INVERTER\_SUM\_VALUE\_t}};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union\ }\doxymbox{\hyperlink{unionmeterValue}{meterValue}}}
+\DoxyCodeLine{00030\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{unionmeterValue_a956d27c77f22ccfd30ff26aea3a96f93}{value}}[\doxymbox{\hyperlink{modbusRegister_8h_ad63a543777bdd9d1ddcab4526ee45deb}{METER\_VALUE\_LEN}}];}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structmeterValue_1_1meterData}{meterData}}}
+\DoxyCodeLine{00033\ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structmeterValue_1_1meterData_a690112627c259d168d5aeb59541c74d0}{acCurrentPower}};\ \ \ \textcolor{comment}{//\ AC\ power\ in\ kW\ (neg=einspeisung,\ pos=bezug)}}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structmeterValue_1_1meterData_a4852920df19a2cdb61626e9561c989d7}{acTotalEnergyExp}};\ \textcolor{comment}{//\ total\ AC\ energy\ exported\ in\ Wh}}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structmeterValue_1_1meterData_aaaea6c93e46f790cd411d563590533e5}{acTotalEnergyImp}};\ \textcolor{comment}{//\ total\ AC\ energy\ imported\ in\ Wh}}
+\DoxyCodeLine{00037\ \ \ \ \ \}\ \doxymbox{\hyperlink{unionmeterValue_a47304f39455a92ffb53d5b90e4441533}{data}};}
+\DoxyCodeLine{00038\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_abeec7b1a7d0f8f8f1149b7120d3daf51}{METER\_VALUE\_t}};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union\ }\doxymbox{\hyperlink{unionakkuStateValue}{akkuStateValue}}}
+\DoxyCodeLine{00041\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{unionakkuStateValue_a654c863fe386cc0cfa5907dd677f8bd2}{value}}[\doxymbox{\hyperlink{modbusRegister_8h_a29e7db15226410e671e5aa9c294e4c4a}{INVERTER\_STATE\_VALUE\_LEN}}];}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structakkuStateValue_1_1inverterStateData}{inverterStateData}}}
+\DoxyCodeLine{00044\ \ \ \ \ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStateValue_1_1inverterStateData_acb0a9ac5de42d849793289a5681da12b}{capacity}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ storage\ capacity\ in\ Wh}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStateValue_1_1inverterStateData_aec968cad79e86d8239d07a2c012e4ea2}{chargeRateLimit}};\ \ \ \ \textcolor{comment}{//\ max.\ charge\ rate}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStateValue_1_1inverterStateData_a25cb62a8558ccf09c7b27768129ccc36}{dischargeRateLimit}};\ \textcolor{comment}{//\ max\ discharge\ rate}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStateValue_1_1inverterStateData_af5c1de9da0617ae4c570aea51439b89e}{lifetimeEnergy}};\ \ \ \ \ \textcolor{comment}{//\ lifetime\ energy\ stored}}
+\DoxyCodeLine{00049\ \ \ \ \ \}\ \doxymbox{\hyperlink{unionakkuStateValue_a6601a1e9b03aae610f6b06513701ee68}{data}};}
+\DoxyCodeLine{00050\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_ae8515e12ea778cfe2ae7551cbdd19757}{AKKU\_STATE\_VALUE\_t}};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union\ }\doxymbox{\hyperlink{unionakkuStrgValue}{akkuStrgValue}}}
+\DoxyCodeLine{00053\ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{unionakkuStrgValue_a61ac4595f09f0a93b205471e7c1ea8f3}{value}}[\doxymbox{\hyperlink{modbusRegister_8h_a7a2ad9b784feed408b649899887f5e7c}{INVERTER\_STRG\_VALUE\_LEN}}];}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData}{akkuStrgData}}}
+\DoxyCodeLine{00056\ \ \ \ \ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_ab4a49e9a3b5ac61aa01a78a7e85f786f}{maxChargePower}};\ \ \ \textcolor{comment}{//\ max.\ charge\ rate\ in\ W}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_ab57245e26a0140fa39030c6809589d2c}{maxChargeRate}};\ \ \ \ \textcolor{comment}{//\ max.\ charge\ rate\ in\ \%}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_a64f4f12e6001a6c6d0a60e38caf77678}{maxDischargeRate}};\ \textcolor{comment}{//\ max\ discharge\ rate\ in\ \%}}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_adf92417cbfdc32cba7b3a45d2d95c667}{minReservePct}};\ \ \ \ \textcolor{comment}{//\ min.\ emergency\ reserve\ in\ \%}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_af8be5fe5b49d7e2b457fd1c8bb946a79}{stateOfCharge}};\ \ \ \ \textcolor{comment}{//\ state\ of\ charge\ in\ \%}}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_a017b7a228b2d4bbe02d15f1202268fce}{chargeRate}};\ \ \ \ \ \ \ \textcolor{comment}{//\ charge\ rate\ in\ \%}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structakkuStrgValue_1_1akkuStrgData_aed684607b5cd72040b18507c6589ad40}{dischargeRate}};\ \ \ \ \textcolor{comment}{//\ discharge\ rate\ in\ \%}}
+\DoxyCodeLine{00064\ \ \ \ \ \}\ \doxymbox{\hyperlink{unionakkuStrgValue_a7e3ac09a512710cf0c934703768baa9e}{data}};}
+\DoxyCodeLine{00065\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_a5ee9853245fc82c75921c6ea3d2b378d}{AKKU\_STRG\_VALUE\_t}};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{comment}{/*\ ───\ Skalierungs-\/Relations\ ────────────────────────\ */}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union\ }\doxymbox{\hyperlink{unionregValue32}{regValue32}}}
+\DoxyCodeLine{00070\ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{byte}\ \doxymbox{\hyperlink{unionregValue32_a1507a7fccee4641f59e3b8708a935f60}{bytes}}[4];}
+\DoxyCodeLine{00072\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{unionregValue32_ac97e8bef1ca9da2db47629742dc62231}{regs}}[2];}
+\DoxyCodeLine{00073\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{unionregValue32_ad5d8b3fed75815e634fee240549ddae1}{value32}};}
+\DoxyCodeLine{00074\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_adc63e775ba4530b4d5f821f333197140}{REG\_VALUE32\_t}};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union\ }\doxymbox{\hyperlink{unionregValue64}{regValue64}}}
+\DoxyCodeLine{00077\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{byte}\ \doxymbox{\hyperlink{unionregValue64_a7e0c9222fb6165eebb212b606473dd16}{bytes}}[8];}
+\DoxyCodeLine{00079\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{unionregValue64_a2a30b9c4653a990f270625dfb8d6c862}{regs}}[4];}
+\DoxyCodeLine{00080\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{unionregValue64_a2ddbbe60cbb4ac56353bcdb3fd056888}{value32}}[2];}
+\DoxyCodeLine{00081\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{unionregValue64_a13d36c6a2303eec6ed3659efef125580}{value64}};}
+\DoxyCodeLine{00082\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_a3ff5f72885e50d5511c0c28b373eeeb9}{REG\_VALUE64\_t}};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structscaleIndex_aaa424b09121dd00c180a1b39ced21087}{scaleIndex}}}
+\DoxyCodeLine{00085\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structscaleIndex_ae1901b5e8b98eb6e920d27b8848fb476}{targetIndex}};\ \textcolor{comment}{//\ index\ into\ target\ values\ array}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structscaleIndex_ab0d4a5cb694ec1d12fdb4d4457e93a85}{sourceIndex}};\ \textcolor{comment}{//\ index\ into\ source\ registers\ array}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structscaleIndex_aaa424b09121dd00c180a1b39ced21087}{scaleIndex}};\ \ \textcolor{comment}{//\ index\ into\ source\ registers\ array\ (scale\ factor),\ -\/1\ =\ none}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structscaleIndex_a3442673ea656b9f4db206ddef9263385}{regCount}};\ \ \ \ \textcolor{comment}{//\ number\ of\ registers\ to\ combine\ (1,\ 2,\ or\ 4)}}
+\DoxyCodeLine{00090\ \}\ \doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\_INDEX\_t}};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{comment}{/*\ ───\ Skalierungsfunktion\ ──────────────────────────\ */}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{modbusRegister_8h_a5865ee4273ad77b632355aa435266d3b}{scaleValues}}(\textcolor{keywordtype}{double}\ target[],\ int16\_t\ source[],\ \doxymbox{\hyperlink{modbusRegister_8h_aa73259c4a882145a3edea240dcb6fcd8}{SCALE\_INDEX\_t}}\ relation[],\ \textcolor{keywordtype}{int}\ count);}
+
+\end{DoxyCode}

@@ -1,0 +1,129 @@
+\doxysection{include/\+weather/\+weather.h File Reference}
+\hypertarget{weather_8h}{}\label{weather_8h}\index{include/weather/weather.h@{include/weather/weather.h}}
+{\ttfamily \+\#include $<$ctime$>$}\newline
+{\ttfamily \+\#include $<$cstdint$>$}\newline
+Include dependency graph for weather.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=226pt]{weather_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{weather_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structPROGNOSE}{PROGNOSE}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{weather_8h_ac9a3803302d0d53db36d46041e0e56de}{weather\+\_\+parse}} (const char \texorpdfstring{$\ast$}{*}payload, time\+\_\+t now, \doxymbox{\hyperlink{structPROGNOSE}{PROGNOSE}} \&forecast)
+\item 
+int \doxymbox{\hyperlink{weather_8h_aeb227464eedf07cd72ff0f5e6bac7058}{weather\+\_\+preheat\+Bonus}} (int today, int remaining, int tomorrow, int day\+After, float \&ratio)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+constexpr int \doxymbox{\hyperlink{weather_8h_a20c0815d454b67b8194f424822bf7251}{WEATHER\+\_\+\+PREHEAT\+\_\+\+MAX\+\_\+\+BONUS}} = 20
+\item 
+constexpr int \doxymbox{\hyperlink{weather_8h_a46b1aa910f3c367624cbd9dce8873b1e}{WEATHER\+\_\+\+PREHEAT\+\_\+\+MAX\+\_\+\+SAFE}} = 80
+\item 
+constexpr time\+\_\+t \doxymbox{\hyperlink{weather_8h_add8eb8d98c9d26610f17713f8a6b1d4d}{WEATHER\+\_\+\+DATA\+\_\+\+MAX\+\_\+\+AGE\+\_\+\+SEC}} = 6 \texorpdfstring{$\ast$}{*} 3600
+\item 
+constexpr uint32\+\_\+t \doxymbox{\hyperlink{weather_8h_adc072e01f931b5aa51aa6b32230a4143}{WEATHER\+\_\+\+FETCH\+\_\+\+INTERVAL\+\_\+\+MS}} = 6UL \texorpdfstring{$\ast$}{*} 3600 \texorpdfstring{$\ast$}{*} 1000
+\item 
+constexpr uint32\+\_\+t \doxymbox{\hyperlink{weather_8h_a40ed5687346306fbb90a118c538a9aff}{WEATHER\+\_\+\+RETRY\+\_\+\+INTERVAL\+\_\+\+MS}} = 5UL \texorpdfstring{$\ast$}{*} 60 \texorpdfstring{$\ast$}{*} 1000
+\end{DoxyCompactItemize}
+
+
+\label{weather_8h_doc-func-members}
+\Hypertarget{weather_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{weather_8h_ac9a3803302d0d53db36d46041e0e56de}\index{weather.h@{weather.h}!weather\_parse@{weather\_parse}}
+\index{weather\_parse@{weather\_parse}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{weather\_parse()}{weather\_parse()}}
+{\footnotesize\ttfamily \label{weather_8h_ac9a3803302d0d53db36d46041e0e56de} 
+bool weather\+\_\+parse (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{time\+\_\+t}]{now}{, }\item[{\doxymbox{\hyperlink{structPROGNOSE}{PROGNOSE}} \&}]{forecast}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{weather_8h_ac9a3803302d0d53db36d46041e0e56de_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{weather_8h_ac9a3803302d0d53db36d46041e0e56de_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{weather_8h_aeb227464eedf07cd72ff0f5e6bac7058}\index{weather.h@{weather.h}!weather\_preheatBonus@{weather\_preheatBonus}}
+\index{weather\_preheatBonus@{weather\_preheatBonus}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{weather\_preheatBonus()}{weather\_preheatBonus()}}
+{\footnotesize\ttfamily \label{weather_8h_aeb227464eedf07cd72ff0f5e6bac7058} 
+int weather\+\_\+preheat\+Bonus (\begin{DoxyParamCaption}\item[{int}]{today}{, }\item[{int}]{remaining}{, }\item[{int}]{tomorrow}{, }\item[{int}]{day\+After}{, }\item[{float \&}]{ratio}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{weather_8h_aeb227464eedf07cd72ff0f5e6bac7058_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=333pt]{weather_8h_aeb227464eedf07cd72ff0f5e6bac7058_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{weather_8h_doc-var-members}
+\Hypertarget{weather_8h_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{weather_8h_add8eb8d98c9d26610f17713f8a6b1d4d}\index{weather.h@{weather.h}!WEATHER\_DATA\_MAX\_AGE\_SEC@{WEATHER\_DATA\_MAX\_AGE\_SEC}}
+\index{WEATHER\_DATA\_MAX\_AGE\_SEC@{WEATHER\_DATA\_MAX\_AGE\_SEC}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{WEATHER\_DATA\_MAX\_AGE\_SEC}{WEATHER\_DATA\_MAX\_AGE\_SEC}}
+{\footnotesize\ttfamily \label{weather_8h_add8eb8d98c9d26610f17713f8a6b1d4d} 
+time\+\_\+t WEATHER\+\_\+\+DATA\+\_\+\+MAX\+\_\+\+AGE\+\_\+\+SEC = 6 \texorpdfstring{$\ast$}{*} 3600\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{weather_8h_adc072e01f931b5aa51aa6b32230a4143}\index{weather.h@{weather.h}!WEATHER\_FETCH\_INTERVAL\_MS@{WEATHER\_FETCH\_INTERVAL\_MS}}
+\index{WEATHER\_FETCH\_INTERVAL\_MS@{WEATHER\_FETCH\_INTERVAL\_MS}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{WEATHER\_FETCH\_INTERVAL\_MS}{WEATHER\_FETCH\_INTERVAL\_MS}}
+{\footnotesize\ttfamily \label{weather_8h_adc072e01f931b5aa51aa6b32230a4143} 
+uint32\+\_\+t WEATHER\+\_\+\+FETCH\+\_\+\+INTERVAL\+\_\+\+MS = 6UL \texorpdfstring{$\ast$}{*} 3600 \texorpdfstring{$\ast$}{*} 1000\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{weather_8h_a20c0815d454b67b8194f424822bf7251}\index{weather.h@{weather.h}!WEATHER\_PREHEAT\_MAX\_BONUS@{WEATHER\_PREHEAT\_MAX\_BONUS}}
+\index{WEATHER\_PREHEAT\_MAX\_BONUS@{WEATHER\_PREHEAT\_MAX\_BONUS}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{WEATHER\_PREHEAT\_MAX\_BONUS}{WEATHER\_PREHEAT\_MAX\_BONUS}}
+{\footnotesize\ttfamily \label{weather_8h_a20c0815d454b67b8194f424822bf7251} 
+int WEATHER\+\_\+\+PREHEAT\+\_\+\+MAX\+\_\+\+BONUS = 20\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{weather_8h_a46b1aa910f3c367624cbd9dce8873b1e}\index{weather.h@{weather.h}!WEATHER\_PREHEAT\_MAX\_SAFE@{WEATHER\_PREHEAT\_MAX\_SAFE}}
+\index{WEATHER\_PREHEAT\_MAX\_SAFE@{WEATHER\_PREHEAT\_MAX\_SAFE}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{WEATHER\_PREHEAT\_MAX\_SAFE}{WEATHER\_PREHEAT\_MAX\_SAFE}}
+{\footnotesize\ttfamily \label{weather_8h_a46b1aa910f3c367624cbd9dce8873b1e} 
+int WEATHER\+\_\+\+PREHEAT\+\_\+\+MAX\+\_\+\+SAFE = 80\hspace{0.3cm}{\ttfamily [constexpr]}}
+
+\Hypertarget{weather_8h_a40ed5687346306fbb90a118c538a9aff}\index{weather.h@{weather.h}!WEATHER\_RETRY\_INTERVAL\_MS@{WEATHER\_RETRY\_INTERVAL\_MS}}
+\index{WEATHER\_RETRY\_INTERVAL\_MS@{WEATHER\_RETRY\_INTERVAL\_MS}!weather.h@{weather.h}}
+\doxysubsubsection{\texorpdfstring{WEATHER\_RETRY\_INTERVAL\_MS}{WEATHER\_RETRY\_INTERVAL\_MS}}
+{\footnotesize\ttfamily \label{weather_8h_a40ed5687346306fbb90a118c538a9aff} 
+uint32\+\_\+t WEATHER\+\_\+\+RETRY\+\_\+\+INTERVAL\+\_\+\+MS = 5UL \texorpdfstring{$\ast$}{*} 60 \texorpdfstring{$\ast$}{*} 1000\hspace{0.3cm}{\ttfamily [constexpr]}}
+

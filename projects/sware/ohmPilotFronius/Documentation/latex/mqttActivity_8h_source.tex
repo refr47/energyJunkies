@@ -1,0 +1,36 @@
+\doxysection{mqtt\+Activity.\+h}
+\hypertarget{mqttActivity_8h_source}{}\label{mqttActivity_8h_source}\index{include/devices/mqttActivity.h@{include/devices/mqttActivity.h}}
+\doxymbox{\hyperlink{mqttActivity_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifdef\ FEATURE\_MQTT}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ MQTT\_ACTIVITY\_CAPACITY\ =\ 8;}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{struct\ }MqttActivityEvent\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ uint32\_t\ sequence;}
+\DoxyCodeLine{00012\ \ \ \ \ uint32\_t\ recordedAtMs;}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{bool}\ received;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{char}\ topic[49];}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{char}\ payload[33];}
+\DoxyCodeLine{00016\ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }MqttActivitySnapshot\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ MqttActivityEvent\ events[MQTT\_ACTIVITY\_CAPACITY];}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ count;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasPublished;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ hasReceived;}
+\DoxyCodeLine{00024\ \ \ \ \ MqttActivityEvent\ lastPublished;}
+\DoxyCodeLine{00025\ \ \ \ \ MqttActivityEvent\ lastReceived;}
+\DoxyCodeLine{00026\ \};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{void}\ mqttActivity\_record(\textcolor{keywordtype}{bool}\ received,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *topic,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *payload);}
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{void}\ mqttActivity\_clear();}
+\DoxyCodeLine{00040\ \textcolor{keywordtype}{void}\ mqttActivity\_snapshot(MqttActivitySnapshot\ \&snapshot);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

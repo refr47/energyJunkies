@@ -1,0 +1,164 @@
+\doxysection{src/\+provider/\+fronius\+Solar\+API.cpp File Reference}
+\hypertarget{froniusSolarAPI_8cpp}{}\label{froniusSolarAPI_8cpp}\index{src/provider/froniusSolarAPI.cpp@{src/provider/froniusSolarAPI.cpp}}
+{\ttfamily \+\#include "{}fronius\+Solar\+API.\+h"{}}\newline
+{\ttfamily \+\#include "{}utils.\+h"{}}\newline
+{\ttfamily \+\#include $<$Arduino\+\_\+\+JSON.\+h$>$}\newline
+{\ttfamily \+\#include "{}defines.\+h"{}}\newline
+{\ttfamily \+\#include "{}debug\+Console.\+h"{}}\newline
+Include dependency graph for fronius\+Solar\+API.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{froniusSolarAPI_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{froniusSolarAPI_8cpp_a8d041c90ff7f9c44c0614e5a7fd79450}{PATH\+\_\+\+NAME\+\_\+\+FORECAST}}~"{}/solar\+\_\+api/v1/Get\+Power\+Flow\+Realtime\+Data.\+fcgi"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{froniusSolarAPI_8cpp_a1a04a216deea2efed3d6e88b3f371e57}{map\+Json\+Values\+Fronius}} (\doxymbox{\hyperlink{structHTTP__REST__TARGET__t}{HTTP\+\_\+\+REST\+\_\+\+TARGET\+\_\+t}} \texorpdfstring{$\ast$}{*}target, char \texorpdfstring{$\ast$}{*}json\+Start, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)
+\item 
+bool \doxymbox{\hyperlink{froniusSolarAPI_8cpp_ae89de133bcb217921fed58c7aac8f946}{soloar\+\_\+init}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)
+\item 
+bool \doxymbox{\hyperlink{froniusSolarAPI_8cpp_abda10c8e66140e0a0e95555812518918}{solar\+\_\+get\+\_\+powerflow}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static String \doxymbox{\hyperlink{froniusSolarAPI_8cpp_a8f8a521015a35a8ffff43be8c8687ddb}{u\+RL}} = "{}"{}
+\item 
+static bool \doxymbox{\hyperlink{froniusSolarAPI_8cpp_a52d33fb93a1098bdd2f2f648776e11ee}{solar\+\_\+valid}} = false
+\item 
+static bool \doxymbox{\hyperlink{froniusSolarAPI_8cpp_ab12e680ec90fb7932af477218fac1622}{p\+\_\+solar\+Valid}} = \&\doxymbox{\hyperlink{froniusSolarAPI_8cpp_a52d33fb93a1098bdd2f2f648776e11ee}{solar\+\_\+valid}}
+\item 
+\doxymbox{\hyperlink{structKEY__VALUE__MAP__t}{KEY\+\_\+\+VALUE\+\_\+\+MAP\+\_\+t}} \doxymbox{\hyperlink{froniusSolarAPI_8cpp_aec06009afdd335aa956465b4cc70fb34}{fronius\+Key\+Value\+Map}} \+[\doxymbox{\hyperlink{defines_8h_a1b49ba7978e2ddeb0da93f2cab1e5def}{FRONIUS\+\_\+\+VALUE\+\_\+\+COUNT}}]
+\end{DoxyCompactItemize}
+
+
+\label{froniusSolarAPI_8cpp_doc-define-members}
+\Hypertarget{froniusSolarAPI_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{froniusSolarAPI_8cpp_a8d041c90ff7f9c44c0614e5a7fd79450}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!PATH\_NAME\_FORECAST@{PATH\_NAME\_FORECAST}}
+\index{PATH\_NAME\_FORECAST@{PATH\_NAME\_FORECAST}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{PATH\_NAME\_FORECAST}{PATH\_NAME\_FORECAST}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_a8d041c90ff7f9c44c0614e5a7fd79450} 
+\+\#define PATH\+\_\+\+NAME\+\_\+\+FORECAST~"{}/solar\+\_\+api/v1/Get\+Power\+Flow\+Realtime\+Data.\+fcgi"{}}
+
+
+
+\label{froniusSolarAPI_8cpp_doc-func-members}
+\Hypertarget{froniusSolarAPI_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{froniusSolarAPI_8cpp_a1a04a216deea2efed3d6e88b3f371e57}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!mapJsonValuesFronius@{mapJsonValuesFronius}}
+\index{mapJsonValuesFronius@{mapJsonValuesFronius}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{mapJsonValuesFronius()}{mapJsonValuesFronius()}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_a1a04a216deea2efed3d6e88b3f371e57} 
+void map\+Json\+Values\+Fronius (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structHTTP__REST__TARGET__t}{HTTP\+\_\+\+REST\+\_\+\+TARGET\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{target}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{json\+Start}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=206pt]{froniusSolarAPI_8cpp_a1a04a216deea2efed3d6e88b3f371e57_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{froniusSolarAPI_8cpp_a1a04a216deea2efed3d6e88b3f371e57_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{froniusSolarAPI_8cpp_abda10c8e66140e0a0e95555812518918}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!solar\_get\_powerflow@{solar\_get\_powerflow}}
+\index{solar\_get\_powerflow@{solar\_get\_powerflow}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{solar\_get\_powerflow()}{solar\_get\_powerflow()}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_abda10c8e66140e0a0e95555812518918} 
+bool solar\+\_\+get\+\_\+powerflow (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{froniusSolarAPI_8cpp_abda10c8e66140e0a0e95555812518918_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{froniusSolarAPI_8cpp_abda10c8e66140e0a0e95555812518918_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{froniusSolarAPI_8cpp_ae89de133bcb217921fed58c7aac8f946}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!soloar\_init@{soloar\_init}}
+\index{soloar\_init@{soloar\_init}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{soloar\_init()}{soloar\_init()}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_ae89de133bcb217921fed58c7aac8f946} 
+bool soloar\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=285pt]{froniusSolarAPI_8cpp_ae89de133bcb217921fed58c7aac8f946_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{froniusSolarAPI_8cpp_ae89de133bcb217921fed58c7aac8f946_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{froniusSolarAPI_8cpp_doc-var-members}
+\Hypertarget{froniusSolarAPI_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{froniusSolarAPI_8cpp_aec06009afdd335aa956465b4cc70fb34}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!froniusKeyValueMap@{froniusKeyValueMap}}
+\index{froniusKeyValueMap@{froniusKeyValueMap}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{froniusKeyValueMap}{froniusKeyValueMap}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_aec06009afdd335aa956465b4cc70fb34} 
+\doxymbox{\hyperlink{structKEY__VALUE__MAP__t}{KEY\+\_\+\+VALUE\+\_\+\+MAP\+\_\+t}} fronius\+Key\+Value\+Map\+[\doxymbox{\hyperlink{defines_8h_a1b49ba7978e2ddeb0da93f2cab1e5def}{FRONIUS\+\_\+\+VALUE\+\_\+\+COUNT}}]}
+
+{\bfseries Initial value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \{}
+\DoxyCodeLine{\ \ \ \ \{\ \textcolor{stringliteral}{"{}site.P\_Akku"{}},\ 0\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ \textcolor{stringliteral}{"{}site.P\_Grid"{}},\ 1\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ \textcolor{stringliteral}{"{}site.P\_Load"{}},\ 2\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ \textcolor{stringliteral}{"{}site.P\_PV"{}},\ 3\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ \textcolor{stringliteral}{"{}site.rel\_Autonomy"{}},\ 4\ \},}
+\DoxyCodeLine{\ \ \ \ \{\ \textcolor{stringliteral}{"{}site.rel\_SelfConsumption"{}},\ 5\ \},}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{froniusSolarAPI_8cpp_ab12e680ec90fb7932af477218fac1622}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!p\_solarValid@{p\_solarValid}}
+\index{p\_solarValid@{p\_solarValid}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{p\_solarValid}{p\_solarValid}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_ab12e680ec90fb7932af477218fac1622} 
+bool p\+\_\+solar\+Valid = \&\doxymbox{\hyperlink{froniusSolarAPI_8cpp_a52d33fb93a1098bdd2f2f648776e11ee}{solar\+\_\+valid}}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{froniusSolarAPI_8cpp_a52d33fb93a1098bdd2f2f648776e11ee}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!solar\_valid@{solar\_valid}}
+\index{solar\_valid@{solar\_valid}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{solar\_valid}{solar\_valid}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_a52d33fb93a1098bdd2f2f648776e11ee} 
+bool solar\+\_\+valid = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{froniusSolarAPI_8cpp_a8f8a521015a35a8ffff43be8c8687ddb}\index{froniusSolarAPI.cpp@{froniusSolarAPI.cpp}!uRL@{uRL}}
+\index{uRL@{uRL}!froniusSolarAPI.cpp@{froniusSolarAPI.cpp}}
+\doxysubsubsection{\texorpdfstring{uRL}{uRL}}
+{\footnotesize\ttfamily \label{froniusSolarAPI_8cpp_a8f8a521015a35a8ffff43be8c8687ddb} 
+String u\+RL = "{}"{}\hspace{0.3cm}{\ttfamily [static]}}
+

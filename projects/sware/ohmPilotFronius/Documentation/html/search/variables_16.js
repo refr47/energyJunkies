@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['w1_0',['w1',['../classTinyNN.html#ac5684a36ce091ebbddc1d2b43df75592',1,'TinyNN']]],
+  ['w2_1',['w2',['../classTinyNN.html#a731941761c78b8506db7297a9133579f',1,'TinyNN']]],
+  ['wakepvwatts_2',['wakePvWatts',['../structEnergyPollingConfig.html#aabc215bc7b407d1d4c207b9877a948c2',1,'EnergyPollingConfig::wakePvWatts'],['../namespaceFields.html#a4efdc80864c650d1f5ca79a529be99da',1,'Fields::wakePvWatts']]],
+  ['wallnow_3',['wallNow',['../classPinManager.html#a3811b8449def0f45cbe9cb9ccf1f3489',1,'PinManager']]],
+  ['wason_4',['wasOn',['../structSHELLY__SWITCH.html#a5b19888668b1c43bb7c7f663ba810086',1,'SHELLY_SWITCH']]],
+  ['wattbiasfortest_5',['wattBiasForTest',['../struct__STATES.html#a1b8e49e56656aff5017f43b504c936ad',1,'_STATES']]],
+  ['wattsetupfortest_6',['wattSetupForTest',['../structSetup.html#a3403745fb2f972b5d8466719c1422522',1,'Setup::wattSetupForTest'],['../structLegacySetupV1.html#ad97382cb133582453eab104f4f46f3ce',1,'LegacySetupV1::wattSetupForTest']]],
+  ['wd_7',['wd',['../app__monitor_8cpp.html#a8b713617eb2dbffb08c1d96c4b13c8e2',1,'app_monitor.cpp']]],
+  ['wdcount_8',['wdCount',['../app__monitor_8cpp.html#a52e153a51c4940449edde713a37b5779',1,'app_monitor.cpp']]],
+  ['weather_5fdata_5fmax_5fage_5fsec_9',['WEATHER_DATA_MAX_AGE_SEC',['../weather_8h.html#add8eb8d98c9d26610f17713f8a6b1d4d',1,'weather.h']]],
+  ['weather_5ffetch_5finterval_5fms_10',['WEATHER_FETCH_INTERVAL_MS',['../weather_8h.html#adc072e01f931b5aa51aa6b32230a4143',1,'weather.h']]],
+  ['weather_5fpreheat_5fmax_5fbonus_11',['WEATHER_PREHEAT_MAX_BONUS',['../weather_8h.html#a20c0815d454b67b8194f424822bf7251',1,'weather.h']]],
+  ['weather_5fpreheat_5fmax_5fsafe_12',['WEATHER_PREHEAT_MAX_SAFE',['../weather_8h.html#a46b1aa910f3c367624cbd9dce8873b1e',1,'weather.h']]],
+  ['weather_5fretry_5finterval_5fms_13',['WEATHER_RETRY_INTERVAL_MS',['../weather_8h.html#a40ed5687346306fbb90a118c538a9aff',1,'weather.h']]],
+  ['weatherbonus_14',['weatherBonus',['../structpidContaienr.html#ac2558098142f2725a739789359864a0c',1,'pidContaienr']]],
+  ['weathercloudavg_15',['weatherCloudAvg',['../structpidContaienr.html#af9a16caa46af14eafc4e2b8e7fc5ac6e',1,'pidContaienr']]],
+  ['weatherouttemp_16',['weatherOutTemp',['../structpidContaienr.html#a1a087938f29dfdc70758e60f70edc039',1,'pidContaienr']]],
+  ['weatherpvratio_17',['weatherPvRatio',['../structpidContaienr.html#ad163df7cfb2875fe80184d1d9f74de56',1,'pidContaienr']]],
+  ['websockdata_18',['webSockData',['../struct__APP__RUNTIME.html#a7076cecfabcc292b66777f3ac5c7e1c8',1,'_APP_RUNTIME::webSockData'],['../classWebSocketPublisher.html#af4e7c3f1516fa1d4f3f6e792cad82031',1,'WebSocketPublisher::webSockData'],['../influx_8cpp.html#a263362c88d015e8193f9fcba1c672509',1,'webSockData:&#160;influx.cpp']]],
+  ['wifi_5fdiagnostic_5fmagic_19',['WIFI_DIAGNOSTIC_MAGIC',['../wlan_8cpp.html#af8726de55616f4e3a8a56e90704d77fd',1,'wlan.cpp']]],
+  ['wifi_5fevent_5fgroup_20',['wifi_event_group',['../app__tasks_8cpp.html#a20c6ba80259caf6916ca631b853d82af',1,'app_tasks.cpp']]],
+  ['windowactive_21',['windowActive',['../structHeatingPlanState.html#a0f403640a3ba806bc2a0f64ea7158d25',1,'HeatingPlanState']]],
+  ['windowend_22',['windowEnd',['../structHeatingPlanState.html#a4e6fc722f2ae5a618f44a677fb443152',1,'HeatingPlanState']]],
+  ['writeindex_23',['writeIndex',['../structRingBuffer.html#a2d4fef1fdabfc4bd7182876d529509c2',1,'RingBuffer::writeIndex'],['../logReader_8cpp.html#ac5eadd630a3688d343a500929422a731',1,'writeIndex:&#160;logReader.cpp']]],
+  ['ws_24',['ws',['../classWebSocketPublisher.html#a3e6a81545f510e38c7a984c8eb0f6d6d',1,'WebSocketPublisher']]]
+];

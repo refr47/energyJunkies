@@ -1,0 +1,11 @@
+<map id="HuaweiModbus::init" name="HuaweiModbus::init">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,156,85"/>
+<area shape="rect" id="Node000002" href="$classHuaweiModbus.html#a704909a2fd50bda44bc661b3ee01040d" title=" " alt="" coords="213,5,393,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,54,228,36,223,38,144,59"/>
+<area shape="rect" id="Node000003" href="$classHuaweiModbus.html#a88009729e482cc335e3338658076bf3a" title=" " alt="" coords="204,57,402,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,69,190,71,185,72,157,74"/>
+<area shape="rect" id="Node000004" href="$classHuaweiModbus.html#a5e079a587aa6de7cb85762dc938fed4b" title=" " alt="" coords="205,109,400,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="143,83,228,104,223,106,143,88"/>
+<area shape="rect" id="Node000005" href="$classHuaweiModbus.html#a88d3003a8760d30a7ac90ed11b8ab3ba" title=" " alt="" coords="450,109,678,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="401,121,437,123,432,123,401,126"/>
+</map>

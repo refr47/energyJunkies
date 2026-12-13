@@ -38,6 +38,10 @@ Die Notfallgrenze muss unter der Zieltemperatur liegen; andernfalls lässt sich 
 // ── Constants ──
 #define FASE_EINS_POWER 576     // W per phase (standard 3-phase heater)
 
+/** @brief Liefert einen kurzen Text für einen Regelmodus.
+ * @param m Zu beschreibender Regelmodus.
+ * @return Statischer Modusname oder "???" bei unbekanntem Wert.
+ */
 static const char* modeStr(ControlMode m)
 {
     switch (m) {

@@ -1,0 +1,27 @@
+var classBatteryMonitor =
+[
+    [ "BatteryMonitor", "classBatteryMonitor.html#a18d0b41efbbd1f94668666d3a7bd246e", null ],
+    [ "getAvailablePower", "classBatteryMonitor.html#aa21377df9445266f11a84f01d98b1bc1", null ],
+    [ "isBatteryCharging", "classBatteryMonitor.html#a82cc28aa002854efdee485d22879fba4", null ],
+    [ "isBatteryOK", "classBatteryMonitor.html#a4df39875f65c0ac8ff4c9e2bad079522", null ],
+    [ "update", "classBatteryMonitor.html#af03a3148eb62743a292c68a38bc2f2c2", null ],
+    [ "PinManager", "classBatteryMonitor.html#a0c027575a41235b02c08cf0b1f3876d9", null ],
+    [ "DISCHARGE_RELEASE_SAMPLES", "classBatteryMonitor.html#a145d9c4efa6d9304c58a0cc62c409429", null ],
+    [ "EMA_ALPHA", "classBatteryMonitor.html#a3d8b1c7a827b95a46b538128c7aa3f27", null ],
+    [ "m_akkuPriori", "classBatteryMonitor.html#ab7b81f6c527cb0da932a47c58c2ddf6a", null ],
+    [ "m_availablePower", "classBatteryMonitor.html#a3743f1ae7e1df9bd375732371ff5a91f", null ],
+    [ "m_battPower", "classBatteryMonitor.html#ae6aaaebdf6e57274b04a9437e147d5f6", null ],
+    [ "m_budgetDirty", "classBatteryMonitor.html#a9cbd8d5ad2dbf426ef2379bb92425316", null ],
+    [ "m_clearDischargeSamples", "classBatteryMonitor.html#a3a773ded9b154936665988de981da084", null ],
+    [ "m_dischargeBlocked", "classBatteryMonitor.html#a16bd0785068b361e2694fae7254b1db1", null ],
+    [ "m_emaInitialized", "classBatteryMonitor.html#a004cb83b2d0bc9808b3a547720ed2db5", null ],
+    [ "m_emaSurplus", "classBatteryMonitor.html#a36d30474cba6f0579001f41e16fc7b69", null ],
+    [ "m_gridPower", "classBatteryMonitor.html#a6353653578271f7eeeb5349eef4d7f0d", null ],
+    [ "m_heaterPowerAtSample", "classBatteryMonitor.html#a0c9f085b5767bded664fa3f2dd8a01de", null ],
+    [ "m_sampleSequence", "classBatteryMonitor.html#ac807fa7f37450fd8b76d2932908a1240", null ],
+    [ "m_soc", "classBatteryMonitor.html#a5d5b3b09e4fbc1f67055066cf0310ad7", null ],
+    [ "m_socReleased", "classBatteryMonitor.html#aff25e39a5e2354e1385fdd1592f81606", null ],
+    [ "m_wattSetupForTest", "classBatteryMonitor.html#a1be07895a1de43afc05b43364564ac89", null ],
+    [ "SOC_BLOCK", "classBatteryMonitor.html#a7dd51412ddb1124197e3de0eeeb94015", null ],
+    [ "SOC_RELEASE", "classBatteryMonitor.html#a16a65625d617bfaaa0df276640364975", null ]
+];

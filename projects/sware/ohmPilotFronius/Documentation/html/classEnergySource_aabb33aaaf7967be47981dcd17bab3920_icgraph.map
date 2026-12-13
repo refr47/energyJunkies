@@ -1,0 +1,15 @@
+<map id="EnergySource::publishSample" name="EnergySource::publishSample">
+<area shape="rect" id="Node000001" title=" " alt="" coords="500,57,714,85"/>
+<area shape="rect" id="Node000002" href="$classAmisREST.html#a12d75fac0fed215d00b595ebc181e567" title=" " alt="" coords="311,5,434,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="524,54,435,35,435,30,529,53"/>
+<area shape="rect" id="Node000004" href="$classFroniusHTTP.html#a441be6d97630c65e6755f9edad41e7e2" title=" " alt="" coords="303,57,442,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="482,71,443,74,443,69,487,71"/>
+<area shape="rect" id="Node000006" href="$classHuaweiModbus.html#aac78385246ff5b77a24038123007e82c" title=" " alt="" coords="294,109,452,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="529,89,439,111,438,106,524,89"/>
+<area shape="rect" id="Node000003" href="$classAmisREST.html#a9c7212ea42547414ab6da50ff39cd2c3" title=" " alt="" coords="40,5,211,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,20,212,22,211,17,298,18"/>
+<area shape="rect" id="Node000005" href="$classFroniusHTTP.html#a2d4caef4c348ddc9946437dde100103d" title=" " alt="" coords="24,57,227,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="285,72,227,74,227,69,290,71"/>
+<area shape="rect" id="Node000007" href="$classHuaweiModbus.html#a512416484b395fa7a0be5f48b863d46a" title=" " alt="" coords="5,109,246,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="275,123,246,126,246,121,281,123"/>
+</map>

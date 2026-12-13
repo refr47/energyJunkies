@@ -1,0 +1,334 @@
+\doxysection{Tiny\+NN Class Reference}
+\hypertarget{classTinyNN}{}\label{classTinyNN}\index{TinyNN@{TinyNN}}
+
+
+{\ttfamily \+\#include $<$Tiny\+NN.\+h$>$}
+
+
+
+Collaboration diagram for Tiny\+NN:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classTinyNN__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classTinyNN_a3daa6b407aa425c57d43451ead31e0f1}{Tiny\+NN}} (float MAX\+\_\+\+POWER, float MIN\+\_\+\+Temperature, float MAX\+\_\+\+Temperature)
+\item 
+\doxymbox{\hyperlink{structTinyNNPrediction}{Tiny\+NNPrediction}} \doxymbox{\hyperlink{classTinyNN_a5e0478bde2d7f54a56e2dee40f455430}{predict}} (float temp, float pv\+\_\+ratio, float cloud\+\_\+avg, float temp\+\_\+outside)
+\item 
+void \doxymbox{\hyperlink{classTinyNN_ab7136481b83eaa9a448842ad1355ff32}{remember}} (const \doxymbox{\hyperlink{structTinyNNExperience}{Tiny\+NNExperience}} \&exp)
+\item 
+void \doxymbox{\hyperlink{classTinyNN_a3d99f40c98db2d413f00d05168d12f9e}{train\+Replay}} ()
+\item 
+unsigned \doxymbox{\hyperlink{classTinyNN_a7e6110908d8fa6e9be255b51b7b14f55}{sample\+Count}} () const
+\item 
+void \doxymbox{\hyperlink{classTinyNN_a64b4f7423b3e4264616177be31fa22b1}{save}} ()
+\item 
+void \doxymbox{\hyperlink{classTinyNN_af90d9751c360b1fd292b22319d0fb06d}{load}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classTinyNN_a1e93302ce7b3ec4ce0b7848b6272f00b}{forward}} (float in\+[\doxymbox{\hyperlink{TinyNN_8h_a550b70f70f149007cd36fd53536bc46d}{TINYNN\+\_\+\+INPUTS}}]\+)
+\item 
+void \doxymbox{\hyperlink{classTinyNN_a3d0de8808a254ab7132b14193f05eae1}{train}} (float in\+[\doxymbox{\hyperlink{TinyNN_8h_a550b70f70f149007cd36fd53536bc46d}{TINYNN\+\_\+\+INPUTS}}]\+, float target\+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]\+)
+\item 
+void \doxymbox{\hyperlink{classTinyNN_ab480bf0ceed89cf186e5f4d939c4d9a6}{random\+Init}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Preferences \doxymbox{\hyperlink{classTinyNN_a9969f16e154932521cf0c765b5564787}{prefs}}
+\item 
+float \doxymbox{\hyperlink{classTinyNN_ac5684a36ce091ebbddc1d2b43df75592}{w1}} \+[\doxymbox{\hyperlink{TinyNN_8h_a550b70f70f149007cd36fd53536bc46d}{TINYNN\+\_\+\+INPUTS}}]\+\+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]
+\item 
+float \doxymbox{\hyperlink{classTinyNN_a091a1d34fb140239a0851ba4c62a04aa}{b1}} \+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]
+\item 
+float \doxymbox{\hyperlink{classTinyNN_a731941761c78b8506db7297a9133579f}{w2}} \+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]\+\+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]
+\item 
+float \doxymbox{\hyperlink{classTinyNN_aeb47262dda418d5bb57dd6b4260226c3}{b2}} \+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]
+\item 
+float \doxymbox{\hyperlink{classTinyNN_ae489b255cb0352125feb756736b60472}{hidden}} \+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]
+\item 
+float \doxymbox{\hyperlink{classTinyNN_ae86fe5c091b332a7854f810fc3566288}{output}} \+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]
+\item 
+float \doxymbox{\hyperlink{classTinyNN_a62c203ec3746f913a01ef1fecf1e5e77}{lr}} = 0.\+005
+\item 
+unsigned \doxymbox{\hyperlink{classTinyNN_a60e2de5f8952381a08db4c0fff257c53}{training\+Samples}} = 0
+\item 
+unsigned long \doxymbox{\hyperlink{classTinyNN_a8214c3f0f23ef5969e39adedba9c3b46}{last\+Saved}} = 0
+\item 
+float \doxymbox{\hyperlink{classTinyNN_a9bb92db6a6c62a58eb0114b42f2efcde}{MIN\+\_\+\+Temp}}
+\item 
+float \doxymbox{\hyperlink{classTinyNN_aecc441cc01668ddae39087abccf29932}{MAX\+\_\+\+Temp}}
+\item 
+\doxymbox{\hyperlink{structTinyNNExperience}{Tiny\+NNExperience}} \doxymbox{\hyperlink{classTinyNN_af4ff8f24dc9abf4734bb6495545af578}{replay}} \+[\doxymbox{\hyperlink{TinyNN_8h_a9f20bfe50deb2fef486df7f7fcc2441c}{TINYNN\+\_\+\+REPLAY}}]
+\item 
+int \doxymbox{\hyperlink{classTinyNN_aef5386af30690ba1b90f75e6cd8f1198}{replay\+Index}} = 0
+\item 
+int \doxymbox{\hyperlink{classTinyNN_acb9e2f34cbf5d3ee05f457b65c4be648}{replay\+Count}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{classTinyNN_doc-constructors}
+\Hypertarget{classTinyNN_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classTinyNN_a3daa6b407aa425c57d43451ead31e0f1}\index{TinyNN@{TinyNN}!TinyNN@{TinyNN}}
+\index{TinyNN@{TinyNN}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{TinyNN()}{TinyNN()}}
+{\footnotesize\ttfamily \label{classTinyNN_a3daa6b407aa425c57d43451ead31e0f1} 
+Tiny\+NN::\+\+Tiny\+NN (\begin{DoxyParamCaption}\item[{float}]{MAX\+\_\+\+POWER}{, }\item[{float}]{MIN\+\_\+\+Temperature}{, }\item[{float}]{MAX\+\_\+\+Temperature}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTinyNN_a3daa6b407aa425c57d43451ead31e0f1_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTinyNN_a3daa6b407aa425c57d43451ead31e0f1_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{classTinyNN_doc-func-members}
+\Hypertarget{classTinyNN_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTinyNN_a1e93302ce7b3ec4ce0b7848b6272f00b}\index{TinyNN@{TinyNN}!forward@{forward}}
+\index{forward@{forward}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{forward()}{forward()}}
+{\footnotesize\ttfamily \label{classTinyNN_a1e93302ce7b3ec4ce0b7848b6272f00b} 
+void Tiny\+NN::\+forward (\begin{DoxyParamCaption}\item[{float}]{in}{\+[\+TINYNN\+\_\+\+INPUTS]}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTinyNN_a1e93302ce7b3ec4ce0b7848b6272f00b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classTinyNN_af90d9751c360b1fd292b22319d0fb06d}\index{TinyNN@{TinyNN}!load@{load}}
+\index{load@{load}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{classTinyNN_af90d9751c360b1fd292b22319d0fb06d} 
+void Tiny\+NN::\+load (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=305pt]{classTinyNN_af90d9751c360b1fd292b22319d0fb06d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTinyNN_af90d9751c360b1fd292b22319d0fb06d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classTinyNN_a5e0478bde2d7f54a56e2dee40f455430}\index{TinyNN@{TinyNN}!predict@{predict}}
+\index{predict@{predict}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{predict()}{predict()}}
+{\footnotesize\ttfamily \label{classTinyNN_a5e0478bde2d7f54a56e2dee40f455430} 
+\doxymbox{\hyperlink{structTinyNNPrediction}{Tiny\+NNPrediction}} Tiny\+NN::\+predict (\begin{DoxyParamCaption}\item[{float}]{temp}{, }\item[{float}]{pv\+\_\+ratio}{, }\item[{float}]{cloud\+\_\+avg}{, }\item[{float}]{temp\+\_\+outside}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=302pt]{classTinyNN_a5e0478bde2d7f54a56e2dee40f455430_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classTinyNN_ab480bf0ceed89cf186e5f4d939c4d9a6}\index{TinyNN@{TinyNN}!randomInit@{randomInit}}
+\index{randomInit@{randomInit}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{randomInit()}{randomInit()}}
+{\footnotesize\ttfamily \label{classTinyNN_ab480bf0ceed89cf186e5f4d939c4d9a6} 
+void Tiny\+NN::\+random\+Init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTinyNN_ab480bf0ceed89cf186e5f4d939c4d9a6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classTinyNN_ab7136481b83eaa9a448842ad1355ff32}\index{TinyNN@{TinyNN}!remember@{remember}}
+\index{remember@{remember}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{remember()}{remember()}}
+{\footnotesize\ttfamily \label{classTinyNN_ab7136481b83eaa9a448842ad1355ff32} 
+void Tiny\+NN::\+remember (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structTinyNNExperience}{Tiny\+NNExperience}} \&}]{exp}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classTinyNN_a7e6110908d8fa6e9be255b51b7b14f55}\index{TinyNN@{TinyNN}!sampleCount@{sampleCount}}
+\index{sampleCount@{sampleCount}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{sampleCount()}{sampleCount()}}
+{\footnotesize\ttfamily \label{classTinyNN_a7e6110908d8fa6e9be255b51b7b14f55} 
+unsigned Tiny\+NN::\+sample\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classTinyNN_a64b4f7423b3e4264616177be31fa22b1}\index{TinyNN@{TinyNN}!save@{save}}
+\index{save@{save}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{save()}{save()}}
+{\footnotesize\ttfamily \label{classTinyNN_a64b4f7423b3e4264616177be31fa22b1} 
+void Tiny\+NN::\+save (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=310pt]{classTinyNN_a64b4f7423b3e4264616177be31fa22b1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classTinyNN_a3d0de8808a254ab7132b14193f05eae1}\index{TinyNN@{TinyNN}!train@{train}}
+\index{train@{train}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{train()}{train()}}
+{\footnotesize\ttfamily \label{classTinyNN_a3d0de8808a254ab7132b14193f05eae1} 
+void Tiny\+NN::\+train (\begin{DoxyParamCaption}\item[{float}]{in}{\+[\+TINYNN\+\_\+\+INPUTS], }\item[{float}]{target}{\+[\+TINYNN\+\_\+\+OUTPUTS]}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=291pt]{classTinyNN_a3d0de8808a254ab7132b14193f05eae1_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=309pt]{classTinyNN_a3d0de8808a254ab7132b14193f05eae1_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classTinyNN_a3d99f40c98db2d413f00d05168d12f9e}\index{TinyNN@{TinyNN}!trainReplay@{trainReplay}}
+\index{trainReplay@{trainReplay}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{trainReplay()}{trainReplay()}}
+{\footnotesize\ttfamily \label{classTinyNN_a3d99f40c98db2d413f00d05168d12f9e} 
+void Tiny\+NN::\+train\+Replay (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTinyNN_a3d99f40c98db2d413f00d05168d12f9e_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{classTinyNN_doc-variable-members}
+\Hypertarget{classTinyNN_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classTinyNN_a091a1d34fb140239a0851ba4c62a04aa}\index{TinyNN@{TinyNN}!b1@{b1}}
+\index{b1@{b1}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{b1}{b1}}
+{\footnotesize\ttfamily \label{classTinyNN_a091a1d34fb140239a0851ba4c62a04aa} 
+float Tiny\+NN::\+b1\+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_aeb47262dda418d5bb57dd6b4260226c3}\index{TinyNN@{TinyNN}!b2@{b2}}
+\index{b2@{b2}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{b2}{b2}}
+{\footnotesize\ttfamily \label{classTinyNN_aeb47262dda418d5bb57dd6b4260226c3} 
+float Tiny\+NN::\+b2\+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_ae489b255cb0352125feb756736b60472}\index{TinyNN@{TinyNN}!hidden@{hidden}}
+\index{hidden@{hidden}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{hidden}{hidden}}
+{\footnotesize\ttfamily \label{classTinyNN_ae489b255cb0352125feb756736b60472} 
+float Tiny\+NN::\+hidden\+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_a8214c3f0f23ef5969e39adedba9c3b46}\index{TinyNN@{TinyNN}!lastSaved@{lastSaved}}
+\index{lastSaved@{lastSaved}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{lastSaved}{lastSaved}}
+{\footnotesize\ttfamily \label{classTinyNN_a8214c3f0f23ef5969e39adedba9c3b46} 
+unsigned long Tiny\+NN::\+last\+Saved = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_a62c203ec3746f913a01ef1fecf1e5e77}\index{TinyNN@{TinyNN}!lr@{lr}}
+\index{lr@{lr}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{lr}{lr}}
+{\footnotesize\ttfamily \label{classTinyNN_a62c203ec3746f913a01ef1fecf1e5e77} 
+float Tiny\+NN::\+lr = 0.\+005\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_aecc441cc01668ddae39087abccf29932}\index{TinyNN@{TinyNN}!MAX\_Temp@{MAX\_Temp}}
+\index{MAX\_Temp@{MAX\_Temp}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{MAX\_Temp}{MAX\_Temp}}
+{\footnotesize\ttfamily \label{classTinyNN_aecc441cc01668ddae39087abccf29932} 
+float Tiny\+NN::\+\+MAX\+\_\+\+Temp\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_a9bb92db6a6c62a58eb0114b42f2efcde}\index{TinyNN@{TinyNN}!MIN\_Temp@{MIN\_Temp}}
+\index{MIN\_Temp@{MIN\_Temp}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{MIN\_Temp}{MIN\_Temp}}
+{\footnotesize\ttfamily \label{classTinyNN_a9bb92db6a6c62a58eb0114b42f2efcde} 
+float Tiny\+NN::\+\+MIN\+\_\+\+Temp\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_ae86fe5c091b332a7854f810fc3566288}\index{TinyNN@{TinyNN}!output@{output}}
+\index{output@{output}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{output}{output}}
+{\footnotesize\ttfamily \label{classTinyNN_ae86fe5c091b332a7854f810fc3566288} 
+float Tiny\+NN::\+output\+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_a9969f16e154932521cf0c765b5564787}\index{TinyNN@{TinyNN}!prefs@{prefs}}
+\index{prefs@{prefs}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{prefs}{prefs}}
+{\footnotesize\ttfamily \label{classTinyNN_a9969f16e154932521cf0c765b5564787} 
+Preferences Tiny\+NN::\+prefs\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_af4ff8f24dc9abf4734bb6495545af578}\index{TinyNN@{TinyNN}!replay@{replay}}
+\index{replay@{replay}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{replay}{replay}}
+{\footnotesize\ttfamily \label{classTinyNN_af4ff8f24dc9abf4734bb6495545af578} 
+\doxymbox{\hyperlink{structTinyNNExperience}{Tiny\+NNExperience}} Tiny\+NN::\+replay\+[\doxymbox{\hyperlink{TinyNN_8h_a9f20bfe50deb2fef486df7f7fcc2441c}{TINYNN\+\_\+\+REPLAY}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_acb9e2f34cbf5d3ee05f457b65c4be648}\index{TinyNN@{TinyNN}!replayCount@{replayCount}}
+\index{replayCount@{replayCount}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{replayCount}{replayCount}}
+{\footnotesize\ttfamily \label{classTinyNN_acb9e2f34cbf5d3ee05f457b65c4be648} 
+int Tiny\+NN::\+replay\+Count = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_aef5386af30690ba1b90f75e6cd8f1198}\index{TinyNN@{TinyNN}!replayIndex@{replayIndex}}
+\index{replayIndex@{replayIndex}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{replayIndex}{replayIndex}}
+{\footnotesize\ttfamily \label{classTinyNN_aef5386af30690ba1b90f75e6cd8f1198} 
+int Tiny\+NN::\+replay\+Index = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_a60e2de5f8952381a08db4c0fff257c53}\index{TinyNN@{TinyNN}!trainingSamples@{trainingSamples}}
+\index{trainingSamples@{trainingSamples}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{trainingSamples}{trainingSamples}}
+{\footnotesize\ttfamily \label{classTinyNN_a60e2de5f8952381a08db4c0fff257c53} 
+unsigned Tiny\+NN::\+training\+Samples = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_ac5684a36ce091ebbddc1d2b43df75592}\index{TinyNN@{TinyNN}!w1@{w1}}
+\index{w1@{w1}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{w1}{w1}}
+{\footnotesize\ttfamily \label{classTinyNN_ac5684a36ce091ebbddc1d2b43df75592} 
+float Tiny\+NN::\+w1\+[\doxymbox{\hyperlink{TinyNN_8h_a550b70f70f149007cd36fd53536bc46d}{TINYNN\+\_\+\+INPUTS}}]\+\+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classTinyNN_a731941761c78b8506db7297a9133579f}\index{TinyNN@{TinyNN}!w2@{w2}}
+\index{w2@{w2}!TinyNN@{TinyNN}}
+\doxysubsubsection{\texorpdfstring{w2}{w2}}
+{\footnotesize\ttfamily \label{classTinyNN_a731941761c78b8506db7297a9133579f} 
+float Tiny\+NN::\+w2\+[\doxymbox{\hyperlink{TinyNN_8h_ab6961f27f2e72419622e1353eaaff3d5}{TINYNN\+\_\+\+HIDDEN}}]\+\+[\doxymbox{\hyperlink{TinyNN_8h_a3a4c402cf350a244572bb0901649aff4}{TINYNN\+\_\+\+OUTPUTS}}]\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+ai/\doxymbox{\hyperlink{TinyNN_8h}{Tiny\+NN.\+h}}\item 
+src/\+ai/\doxymbox{\hyperlink{TinyNN_8cpp}{Tiny\+NN.\+cpp}}\end{DoxyCompactItemize}

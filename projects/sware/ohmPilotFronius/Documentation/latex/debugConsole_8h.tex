@@ -1,0 +1,508 @@
+\doxysection{include/\+utils/\+debug\+Console.h File Reference}
+\hypertarget{debugConsole_8h}{}\label{debugConsole_8h}\index{include/utils/debugConsole.h@{include/utils/debugConsole.h}}
+{\ttfamily \+\#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \+\#include $<$esp\+\_\+log.\+h$>$}\newline
+{\ttfamily \+\#include $<$time.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include "{}mqtt.\+h"{}}\newline
+Include dependency graph for debug\+Console.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{debugConsole_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{debugConsole_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a94253da7c896b6bad6f37138776820b4}{TEXTIFY}}(A)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a7b7a44cc02c6f75a1755e473ba0fd12a}{ESCAPEQUOTE}}(A)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a2b1da0cb514f35f2dad5f19754377274}{DEBUG\+\_\+\+OUTPUT}}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}{MIN\+\_\+\+LOG\+\_\+\+LEVEL}}~3
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ad7725bd9f76ca4bbdfdeb470ac223138}{DEBUG\+\_\+\+PORT}}~Serial
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a42963e0953093a037d340836f211bb7b}{FINFO}}~strrchr(\+\_\+\+\_\+\+FILE\+\_\+\_, \textquotesingle{}/\+\textquotesingle{}) + 1
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a5716eca626eccd2e437177f7caee8cf4}{DBGbgn}}(speed)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a3b6df6c0437761aa7936a3520793f67d}{DBGf}}(M, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a24f416177d0421fce89cd9cba660b3b5}{TAG\+\_\+\+MAIN}}~"{}APP\+\_\+\+MAIN"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ae4a60b85911b7d6b2dd1b8af6ffacccc}{TAG\+\_\+\+WLAN}}~"{}WLAN"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a7bf88b2efce4c3e06de66cfe89bc0f77}{TAG\+\_\+\+TEMP}}~"{}TEMP"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_abc703db3959b38b04229ea8111c1e322}{TAG\+\_\+\+PID}}~"{}PID\+\_\+\+CONTROL"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ad7f2b7b9579e610c330b8e323ba3c350}{TAG\+\_\+\+MQTT}}~"{}MQTT"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_aa26a2951d9b376e9de7377cb232b10d3}{TAG\+\_\+\+WEB}}~"{}WEB"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_afdc2128a4db50da210c7fd48ea44187b}{TAG\+\_\+\+APP\+\_\+\+TASKS}}~"{}APP\+\_\+\+TASKS"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a1f964c042e0885a8b8f4e538d3a5e8a8}{TAG\+\_\+\+SHELLY}}~"{}SHELLY"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a4c4dc16976211061d4467d594d14a698}{TAG\+\_\+\+CARD}}~"{}CARD"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ac50f7db4a665061c2741c281f9952391}{TAG\+\_\+\+MODBUS}}~"{}MODBUS"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a8069df0a6a214e05d0687482c9a2cb51}{TAG\+\_\+\+FRONIUS}}~"{}FRONIUS"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_af8ce04343c68b1396b6007fef8f280c8}{TAG\+\_\+\+HUAWEI}}~"{}HUAWEI"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a92a1738488c1aa90babcbe1cb274634d}{TAG\+\_\+\+AMIS}}~"{}AMIS"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_afef83a3edc1b4435daebf8722bb9cb00}{TAG\+\_\+\+LOXONE}}~"{}LOXONE"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_aa89689ce47d033480da25a93d8ef1b36}{TAG\+\_\+\+WEATHER}}~"{}WEATHER"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_abc0667500a9d5788b9fa241ba1f29caf}{TAG\+\_\+\+INFLUX}}~"{}INFLUX"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a18ce5dec27247366b104513188d62efe}{TAG\+\_\+\+APP\+\_\+\+SERVICES}}~"{}APP\+\_\+\+SERVICE"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a098da7580b19ec3daabc5fa174603833}{TAG\+\_\+\+WEB\+\_\+\+SOCKETS}}~"{}WEB\+\_\+\+SOCKETS"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a01a3a824e54f70faf1c0e7f6ca012fba}{TAG\+\_\+\+AJAX}}~"{}AJAX"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a5695d2acabc597249165a660b5056977}{TAG\+\_\+\+EPPROM}}~"{}EPROM"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ad95cfd988cfc7d48da9cae36cc134ead}{TAG\+\_\+\+SOLAR}}~"{}SOLAR"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a059df68ab8244fa673157938287580c0}{TAG\+\_\+\+HOT\+\_\+\+UPDATE}}~"{}HOT\+\_\+\+UPDATE"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a1f845deb0c0c121d4482e6b2ea2d73da}{TAG\+\_\+\+UTILS}}~"{}UTILS"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_afac7a33ca3136afabc0218bfebdffcfe}{TAG\+\_\+\+TIME}}~"{}TIME"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a6398fd777d607d73e00a0b2c801da2f5}{TAG\+\_\+\+LOGGER}}~"{}LOGGER"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_aa7d127fe1bdad3554fd8e384e9191e11}{TAG\+\_\+\+TFT}}~"{}TFT"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ae27062a68194de681e9b6e7d0c303eed}{TAG\+\_\+\+PHASE}}~"{}PHASE"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a80f94fb5bebb37fa48efd901352db2bf}{TAG\+\_\+\+BATT}}~"{}BATTERY"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ac0ffd95043826f5035705e08659cdd77}{TAG\+\_\+\+ML}}~"{}ML\+\_\+\+PRED"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a4850fb73a18a53fe676ebd107cdf404e}{TAG\+\_\+\+THERMAL}}~"{}THERMAL"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a27127a171c58cee1720db1458f6732fe}{TAG\+\_\+\+TINYNN}}~"{}TINYNN"{}
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a8e985420ebb9d1d9339c37233d89b117}{LOG\+\_\+\+ERROR}}(tag,  M, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a68f7e6dbcf8246c960dc90d47529059b}{LOG\+\_\+\+WARNING}}(tag,  M, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a32f4fc25bbf53f324e679318735c739f}{LOG\+\_\+\+INFO}}(tag,  M, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_ac59ec3c7c716c78b3067fe36903f41ef}{LOG\+\_\+\+DEBUG}}(tag,  M, ...)
+\item 
+\+\#define \doxymbox{\hyperlink{debugConsole_8h_a5466bfd400939d3328b4fd709bae5ebb}{DBG}}(M, ...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}{smart\+Log\+Exec}} (esp\+\_\+log\+\_\+level\+\_\+t level, const char \texorpdfstring{$\ast$}{*}tag, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}format,...)
+\item 
+void \doxymbox{\hyperlink{debugConsole_8h_ac675f9ae76b69c46098216199a1f1f56}{debug\+Console\+\_\+init\+Network}} ()
+\item 
+void \doxymbox{\hyperlink{debugConsole_8h_a4fae61c2eb44f57a1d938715ee088d2c}{debug\+Console\+\_\+service\+Network}} ()
+\end{DoxyCompactItemize}
+
+
+\label{debugConsole_8h_doc-define-members}
+\Hypertarget{debugConsole_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{debugConsole_8h_a5466bfd400939d3328b4fd709bae5ebb}\index{debugConsole.h@{debugConsole.h}!DBG@{DBG}}
+\index{DBG@{DBG}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{DBG}{DBG}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a5466bfd400939d3328b4fd709bae5ebb} 
+\+\#define DBG(\begin{DoxyParamCaption}\item[{}]{M}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}{MIN\_LOG\_LEVEL}}\ >=\ ESP\_LOG\_DEBUG)\ \ \doxymbox{\hyperlink{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}{smartLogExec}}(ESP\_LOG\_DEBUG,\ \ \textcolor{stringliteral}{"{}*"{}},\ M,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a5716eca626eccd2e437177f7caee8cf4}\index{debugConsole.h@{debugConsole.h}!DBGbgn@{DBGbgn}}
+\index{DBGbgn@{DBGbgn}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{DBGbgn}{DBGbgn}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a5716eca626eccd2e437177f7caee8cf4} 
+\+\#define DBGbgn(\begin{DoxyParamCaption}\item[{}]{speed}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Serial.begin(speed)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a3b6df6c0437761aa7936a3520793f67d}\index{debugConsole.h@{debugConsole.h}!DBGf@{DBGf}}
+\index{DBGf@{DBGf}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{DBGf}{DBGf}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a3b6df6c0437761aa7936a3520793f67d} 
+\+\#define DBGf(\begin{DoxyParamCaption}\item[{}]{M}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{ESP\_LOGD(\textcolor{stringliteral}{"{}APP"{}},\ \textcolor{stringliteral}{"{}\%s:\%d\ |\ "{}}\ M,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\#\_\_VA\_ARGS\_\_)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a2b1da0cb514f35f2dad5f19754377274}\index{debugConsole.h@{debugConsole.h}!DEBUG\_OUTPUT@{DEBUG\_OUTPUT}}
+\index{DEBUG\_OUTPUT@{DEBUG\_OUTPUT}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{DEBUG\_OUTPUT}{DEBUG\_OUTPUT}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a2b1da0cb514f35f2dad5f19754377274} 
+\+\#define DEBUG\+\_\+\+OUTPUT}
+
+\Hypertarget{debugConsole_8h_ad7725bd9f76ca4bbdfdeb470ac223138}\index{debugConsole.h@{debugConsole.h}!DEBUG\_PORT@{DEBUG\_PORT}}
+\index{DEBUG\_PORT@{DEBUG\_PORT}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{DEBUG\_PORT}{DEBUG\_PORT}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ad7725bd9f76ca4bbdfdeb470ac223138} 
+\+\#define DEBUG\+\_\+\+PORT~Serial}
+
+\Hypertarget{debugConsole_8h_a7b7a44cc02c6f75a1755e473ba0fd12a}\index{debugConsole.h@{debugConsole.h}!ESCAPEQUOTE@{ESCAPEQUOTE}}
+\index{ESCAPEQUOTE@{ESCAPEQUOTE}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{ESCAPEQUOTE}{ESCAPEQUOTE}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a7b7a44cc02c6f75a1755e473ba0fd12a} 
+\+\#define ESCAPEQUOTE(\begin{DoxyParamCaption}\item[{}]{A}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{debugConsole_8h_a94253da7c896b6bad6f37138776820b4}{TEXTIFY}}(A)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a42963e0953093a037d340836f211bb7b}\index{debugConsole.h@{debugConsole.h}!FINFO@{FINFO}}
+\index{FINFO@{FINFO}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{FINFO}{FINFO}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a42963e0953093a037d340836f211bb7b} 
+\+\#define FINFO~strrchr(\+\_\+\+\_\+\+FILE\+\_\+\_, \textquotesingle{}/\+\textquotesingle{}) + 1}
+
+\Hypertarget{debugConsole_8h_ac59ec3c7c716c78b3067fe36903f41ef}\index{debugConsole.h@{debugConsole.h}!LOG\_DEBUG@{LOG\_DEBUG}}
+\index{LOG\_DEBUG@{LOG\_DEBUG}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{LOG\_DEBUG}{LOG\_DEBUG}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ac59ec3c7c716c78b3067fe36903f41ef} 
+\+\#define LOG\+\_\+\+DEBUG(\begin{DoxyParamCaption}\item[{}]{tag}{, }\item[{}]{M}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}{MIN\_LOG\_LEVEL}}\ >=\ ESP\_LOG\_DEBUG)\ \ \doxymbox{\hyperlink{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}{smartLogExec}}(ESP\_LOG\_DEBUG,\ \ tag,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ M,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a8e985420ebb9d1d9339c37233d89b117}\index{debugConsole.h@{debugConsole.h}!LOG\_ERROR@{LOG\_ERROR}}
+\index{LOG\_ERROR@{LOG\_ERROR}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{LOG\_ERROR}{LOG\_ERROR}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a8e985420ebb9d1d9339c37233d89b117} 
+\+\#define LOG\+\_\+\+ERROR(\begin{DoxyParamCaption}\item[{}]{tag}{, }\item[{}]{M}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}{MIN\_LOG\_LEVEL}}\ >=\ ESP\_LOG\_ERROR)\ \ \doxymbox{\hyperlink{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}{smartLogExec}}(ESP\_LOG\_ERROR,\ \ tag,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ M,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a32f4fc25bbf53f324e679318735c739f}\index{debugConsole.h@{debugConsole.h}!LOG\_INFO@{LOG\_INFO}}
+\index{LOG\_INFO@{LOG\_INFO}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{LOG\_INFO}{LOG\_INFO}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a32f4fc25bbf53f324e679318735c739f} 
+\+\#define LOG\+\_\+\+INFO(\begin{DoxyParamCaption}\item[{}]{tag}{, }\item[{}]{M}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}{MIN\_LOG\_LEVEL}}\ >=\ ESP\_LOG\_INFO)\ \ \ \doxymbox{\hyperlink{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}{smartLogExec}}(ESP\_LOG\_INFO,\ \ \ tag,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ M,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a68f7e6dbcf8246c960dc90d47529059b}\index{debugConsole.h@{debugConsole.h}!LOG\_WARNING@{LOG\_WARNING}}
+\index{LOG\_WARNING@{LOG\_WARNING}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{LOG\_WARNING}{LOG\_WARNING}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a68f7e6dbcf8246c960dc90d47529059b} 
+\+\#define LOG\+\_\+\+WARNING(\begin{DoxyParamCaption}\item[{}]{tag}{, }\item[{}]{M}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}{MIN\_LOG\_LEVEL}}\ >=\ ESP\_LOG\_WARN)\ \ \ \doxymbox{\hyperlink{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}{smartLogExec}}(ESP\_LOG\_WARN,\ \ \ tag,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ M,\ \#\#\_\_VA\_ARGS\_\_);\ \}\ \textcolor{keywordflow}{while}(0)}
+
+\end{DoxyCode}
+\Hypertarget{debugConsole_8h_a4d87af61376292afbd0c2332a697174f}\index{debugConsole.h@{debugConsole.h}!MIN\_LOG\_LEVEL@{MIN\_LOG\_LEVEL}}
+\index{MIN\_LOG\_LEVEL@{MIN\_LOG\_LEVEL}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{MIN\_LOG\_LEVEL}{MIN\_LOG\_LEVEL}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a4d87af61376292afbd0c2332a697174f} 
+\+\#define MIN\+\_\+\+LOG\+\_\+\+LEVEL~3}
+
+\Hypertarget{debugConsole_8h_a01a3a824e54f70faf1c0e7f6ca012fba}\index{debugConsole.h@{debugConsole.h}!TAG\_AJAX@{TAG\_AJAX}}
+\index{TAG\_AJAX@{TAG\_AJAX}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_AJAX}{TAG\_AJAX}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a01a3a824e54f70faf1c0e7f6ca012fba} 
+\+\#define TAG\+\_\+\+AJAX~"{}AJAX"{}}
+
+\Hypertarget{debugConsole_8h_a92a1738488c1aa90babcbe1cb274634d}\index{debugConsole.h@{debugConsole.h}!TAG\_AMIS@{TAG\_AMIS}}
+\index{TAG\_AMIS@{TAG\_AMIS}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_AMIS}{TAG\_AMIS}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a92a1738488c1aa90babcbe1cb274634d} 
+\+\#define TAG\+\_\+\+AMIS~"{}AMIS"{}}
+
+\Hypertarget{debugConsole_8h_a18ce5dec27247366b104513188d62efe}\index{debugConsole.h@{debugConsole.h}!TAG\_APP\_SERVICES@{TAG\_APP\_SERVICES}}
+\index{TAG\_APP\_SERVICES@{TAG\_APP\_SERVICES}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_APP\_SERVICES}{TAG\_APP\_SERVICES}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a18ce5dec27247366b104513188d62efe} 
+\+\#define TAG\+\_\+\+APP\+\_\+\+SERVICES~"{}APP\+\_\+\+SERVICE"{}}
+
+\Hypertarget{debugConsole_8h_afdc2128a4db50da210c7fd48ea44187b}\index{debugConsole.h@{debugConsole.h}!TAG\_APP\_TASKS@{TAG\_APP\_TASKS}}
+\index{TAG\_APP\_TASKS@{TAG\_APP\_TASKS}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_APP\_TASKS}{TAG\_APP\_TASKS}}
+{\footnotesize\ttfamily \label{debugConsole_8h_afdc2128a4db50da210c7fd48ea44187b} 
+\+\#define TAG\+\_\+\+APP\+\_\+\+TASKS~"{}APP\+\_\+\+TASKS"{}}
+
+\Hypertarget{debugConsole_8h_a80f94fb5bebb37fa48efd901352db2bf}\index{debugConsole.h@{debugConsole.h}!TAG\_BATT@{TAG\_BATT}}
+\index{TAG\_BATT@{TAG\_BATT}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_BATT}{TAG\_BATT}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a80f94fb5bebb37fa48efd901352db2bf} 
+\+\#define TAG\+\_\+\+BATT~"{}BATTERY"{}}
+
+\Hypertarget{debugConsole_8h_a4c4dc16976211061d4467d594d14a698}\index{debugConsole.h@{debugConsole.h}!TAG\_CARD@{TAG\_CARD}}
+\index{TAG\_CARD@{TAG\_CARD}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_CARD}{TAG\_CARD}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a4c4dc16976211061d4467d594d14a698} 
+\+\#define TAG\+\_\+\+CARD~"{}CARD"{}}
+
+\Hypertarget{debugConsole_8h_a5695d2acabc597249165a660b5056977}\index{debugConsole.h@{debugConsole.h}!TAG\_EPPROM@{TAG\_EPPROM}}
+\index{TAG\_EPPROM@{TAG\_EPPROM}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_EPPROM}{TAG\_EPPROM}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a5695d2acabc597249165a660b5056977} 
+\+\#define TAG\+\_\+\+EPPROM~"{}EPROM"{}}
+
+\Hypertarget{debugConsole_8h_a8069df0a6a214e05d0687482c9a2cb51}\index{debugConsole.h@{debugConsole.h}!TAG\_FRONIUS@{TAG\_FRONIUS}}
+\index{TAG\_FRONIUS@{TAG\_FRONIUS}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_FRONIUS}{TAG\_FRONIUS}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a8069df0a6a214e05d0687482c9a2cb51} 
+\+\#define TAG\+\_\+\+FRONIUS~"{}FRONIUS"{}}
+
+\Hypertarget{debugConsole_8h_a059df68ab8244fa673157938287580c0}\index{debugConsole.h@{debugConsole.h}!TAG\_HOT\_UPDATE@{TAG\_HOT\_UPDATE}}
+\index{TAG\_HOT\_UPDATE@{TAG\_HOT\_UPDATE}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_HOT\_UPDATE}{TAG\_HOT\_UPDATE}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a059df68ab8244fa673157938287580c0} 
+\+\#define TAG\+\_\+\+HOT\+\_\+\+UPDATE~"{}HOT\+\_\+\+UPDATE"{}}
+
+\Hypertarget{debugConsole_8h_af8ce04343c68b1396b6007fef8f280c8}\index{debugConsole.h@{debugConsole.h}!TAG\_HUAWEI@{TAG\_HUAWEI}}
+\index{TAG\_HUAWEI@{TAG\_HUAWEI}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_HUAWEI}{TAG\_HUAWEI}}
+{\footnotesize\ttfamily \label{debugConsole_8h_af8ce04343c68b1396b6007fef8f280c8} 
+\+\#define TAG\+\_\+\+HUAWEI~"{}HUAWEI"{}}
+
+\Hypertarget{debugConsole_8h_abc0667500a9d5788b9fa241ba1f29caf}\index{debugConsole.h@{debugConsole.h}!TAG\_INFLUX@{TAG\_INFLUX}}
+\index{TAG\_INFLUX@{TAG\_INFLUX}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_INFLUX}{TAG\_INFLUX}}
+{\footnotesize\ttfamily \label{debugConsole_8h_abc0667500a9d5788b9fa241ba1f29caf} 
+\+\#define TAG\+\_\+\+INFLUX~"{}INFLUX"{}}
+
+\Hypertarget{debugConsole_8h_a6398fd777d607d73e00a0b2c801da2f5}\index{debugConsole.h@{debugConsole.h}!TAG\_LOGGER@{TAG\_LOGGER}}
+\index{TAG\_LOGGER@{TAG\_LOGGER}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_LOGGER}{TAG\_LOGGER}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a6398fd777d607d73e00a0b2c801da2f5} 
+\+\#define TAG\+\_\+\+LOGGER~"{}LOGGER"{}}
+
+\Hypertarget{debugConsole_8h_afef83a3edc1b4435daebf8722bb9cb00}\index{debugConsole.h@{debugConsole.h}!TAG\_LOXONE@{TAG\_LOXONE}}
+\index{TAG\_LOXONE@{TAG\_LOXONE}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_LOXONE}{TAG\_LOXONE}}
+{\footnotesize\ttfamily \label{debugConsole_8h_afef83a3edc1b4435daebf8722bb9cb00} 
+\+\#define TAG\+\_\+\+LOXONE~"{}LOXONE"{}}
+
+\Hypertarget{debugConsole_8h_a24f416177d0421fce89cd9cba660b3b5}\index{debugConsole.h@{debugConsole.h}!TAG\_MAIN@{TAG\_MAIN}}
+\index{TAG\_MAIN@{TAG\_MAIN}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_MAIN}{TAG\_MAIN}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a24f416177d0421fce89cd9cba660b3b5} 
+\+\#define TAG\+\_\+\+MAIN~"{}APP\+\_\+\+MAIN"{}}
+
+\Hypertarget{debugConsole_8h_ac0ffd95043826f5035705e08659cdd77}\index{debugConsole.h@{debugConsole.h}!TAG\_ML@{TAG\_ML}}
+\index{TAG\_ML@{TAG\_ML}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_ML}{TAG\_ML}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ac0ffd95043826f5035705e08659cdd77} 
+\+\#define TAG\+\_\+\+ML~"{}ML\+\_\+\+PRED"{}}
+
+\Hypertarget{debugConsole_8h_ac50f7db4a665061c2741c281f9952391}\index{debugConsole.h@{debugConsole.h}!TAG\_MODBUS@{TAG\_MODBUS}}
+\index{TAG\_MODBUS@{TAG\_MODBUS}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_MODBUS}{TAG\_MODBUS}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ac50f7db4a665061c2741c281f9952391} 
+\+\#define TAG\+\_\+\+MODBUS~"{}MODBUS"{}}
+
+\Hypertarget{debugConsole_8h_ad7f2b7b9579e610c330b8e323ba3c350}\index{debugConsole.h@{debugConsole.h}!TAG\_MQTT@{TAG\_MQTT}}
+\index{TAG\_MQTT@{TAG\_MQTT}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_MQTT}{TAG\_MQTT}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ad7f2b7b9579e610c330b8e323ba3c350} 
+\+\#define TAG\+\_\+\+MQTT~"{}MQTT"{}}
+
+\Hypertarget{debugConsole_8h_ae27062a68194de681e9b6e7d0c303eed}\index{debugConsole.h@{debugConsole.h}!TAG\_PHASE@{TAG\_PHASE}}
+\index{TAG\_PHASE@{TAG\_PHASE}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_PHASE}{TAG\_PHASE}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ae27062a68194de681e9b6e7d0c303eed} 
+\+\#define TAG\+\_\+\+PHASE~"{}PHASE"{}}
+
+\Hypertarget{debugConsole_8h_abc703db3959b38b04229ea8111c1e322}\index{debugConsole.h@{debugConsole.h}!TAG\_PID@{TAG\_PID}}
+\index{TAG\_PID@{TAG\_PID}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_PID}{TAG\_PID}}
+{\footnotesize\ttfamily \label{debugConsole_8h_abc703db3959b38b04229ea8111c1e322} 
+\+\#define TAG\+\_\+\+PID~"{}PID\+\_\+\+CONTROL"{}}
+
+\Hypertarget{debugConsole_8h_a1f964c042e0885a8b8f4e538d3a5e8a8}\index{debugConsole.h@{debugConsole.h}!TAG\_SHELLY@{TAG\_SHELLY}}
+\index{TAG\_SHELLY@{TAG\_SHELLY}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_SHELLY}{TAG\_SHELLY}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a1f964c042e0885a8b8f4e538d3a5e8a8} 
+\+\#define TAG\+\_\+\+SHELLY~"{}SHELLY"{}}
+
+\Hypertarget{debugConsole_8h_ad95cfd988cfc7d48da9cae36cc134ead}\index{debugConsole.h@{debugConsole.h}!TAG\_SOLAR@{TAG\_SOLAR}}
+\index{TAG\_SOLAR@{TAG\_SOLAR}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_SOLAR}{TAG\_SOLAR}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ad95cfd988cfc7d48da9cae36cc134ead} 
+\+\#define TAG\+\_\+\+SOLAR~"{}SOLAR"{}}
+
+\Hypertarget{debugConsole_8h_a7bf88b2efce4c3e06de66cfe89bc0f77}\index{debugConsole.h@{debugConsole.h}!TAG\_TEMP@{TAG\_TEMP}}
+\index{TAG\_TEMP@{TAG\_TEMP}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_TEMP}{TAG\_TEMP}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a7bf88b2efce4c3e06de66cfe89bc0f77} 
+\+\#define TAG\+\_\+\+TEMP~"{}TEMP"{}}
+
+\Hypertarget{debugConsole_8h_aa7d127fe1bdad3554fd8e384e9191e11}\index{debugConsole.h@{debugConsole.h}!TAG\_TFT@{TAG\_TFT}}
+\index{TAG\_TFT@{TAG\_TFT}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_TFT}{TAG\_TFT}}
+{\footnotesize\ttfamily \label{debugConsole_8h_aa7d127fe1bdad3554fd8e384e9191e11} 
+\+\#define TAG\+\_\+\+TFT~"{}TFT"{}}
+
+\Hypertarget{debugConsole_8h_a4850fb73a18a53fe676ebd107cdf404e}\index{debugConsole.h@{debugConsole.h}!TAG\_THERMAL@{TAG\_THERMAL}}
+\index{TAG\_THERMAL@{TAG\_THERMAL}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_THERMAL}{TAG\_THERMAL}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a4850fb73a18a53fe676ebd107cdf404e} 
+\+\#define TAG\+\_\+\+THERMAL~"{}THERMAL"{}}
+
+\Hypertarget{debugConsole_8h_afac7a33ca3136afabc0218bfebdffcfe}\index{debugConsole.h@{debugConsole.h}!TAG\_TIME@{TAG\_TIME}}
+\index{TAG\_TIME@{TAG\_TIME}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_TIME}{TAG\_TIME}}
+{\footnotesize\ttfamily \label{debugConsole_8h_afac7a33ca3136afabc0218bfebdffcfe} 
+\+\#define TAG\+\_\+\+TIME~"{}TIME"{}}
+
+\Hypertarget{debugConsole_8h_a27127a171c58cee1720db1458f6732fe}\index{debugConsole.h@{debugConsole.h}!TAG\_TINYNN@{TAG\_TINYNN}}
+\index{TAG\_TINYNN@{TAG\_TINYNN}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_TINYNN}{TAG\_TINYNN}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a27127a171c58cee1720db1458f6732fe} 
+\+\#define TAG\+\_\+\+TINYNN~"{}TINYNN"{}}
+
+\Hypertarget{debugConsole_8h_a1f845deb0c0c121d4482e6b2ea2d73da}\index{debugConsole.h@{debugConsole.h}!TAG\_UTILS@{TAG\_UTILS}}
+\index{TAG\_UTILS@{TAG\_UTILS}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_UTILS}{TAG\_UTILS}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a1f845deb0c0c121d4482e6b2ea2d73da} 
+\+\#define TAG\+\_\+\+UTILS~"{}UTILS"{}}
+
+\Hypertarget{debugConsole_8h_aa89689ce47d033480da25a93d8ef1b36}\index{debugConsole.h@{debugConsole.h}!TAG\_WEATHER@{TAG\_WEATHER}}
+\index{TAG\_WEATHER@{TAG\_WEATHER}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_WEATHER}{TAG\_WEATHER}}
+{\footnotesize\ttfamily \label{debugConsole_8h_aa89689ce47d033480da25a93d8ef1b36} 
+\+\#define TAG\+\_\+\+WEATHER~"{}WEATHER"{}}
+
+\Hypertarget{debugConsole_8h_aa26a2951d9b376e9de7377cb232b10d3}\index{debugConsole.h@{debugConsole.h}!TAG\_WEB@{TAG\_WEB}}
+\index{TAG\_WEB@{TAG\_WEB}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_WEB}{TAG\_WEB}}
+{\footnotesize\ttfamily \label{debugConsole_8h_aa26a2951d9b376e9de7377cb232b10d3} 
+\+\#define TAG\+\_\+\+WEB~"{}WEB"{}}
+
+\Hypertarget{debugConsole_8h_a098da7580b19ec3daabc5fa174603833}\index{debugConsole.h@{debugConsole.h}!TAG\_WEB\_SOCKETS@{TAG\_WEB\_SOCKETS}}
+\index{TAG\_WEB\_SOCKETS@{TAG\_WEB\_SOCKETS}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_WEB\_SOCKETS}{TAG\_WEB\_SOCKETS}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a098da7580b19ec3daabc5fa174603833} 
+\+\#define TAG\+\_\+\+WEB\+\_\+\+SOCKETS~"{}WEB\+\_\+\+SOCKETS"{}}
+
+\Hypertarget{debugConsole_8h_ae4a60b85911b7d6b2dd1b8af6ffacccc}\index{debugConsole.h@{debugConsole.h}!TAG\_WLAN@{TAG\_WLAN}}
+\index{TAG\_WLAN@{TAG\_WLAN}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TAG\_WLAN}{TAG\_WLAN}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ae4a60b85911b7d6b2dd1b8af6ffacccc} 
+\+\#define TAG\+\_\+\+WLAN~"{}WLAN"{}}
+
+\Hypertarget{debugConsole_8h_a94253da7c896b6bad6f37138776820b4}\index{debugConsole.h@{debugConsole.h}!TEXTIFY@{TEXTIFY}}
+\index{TEXTIFY@{TEXTIFY}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{TEXTIFY}{TEXTIFY}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a94253da7c896b6bad6f37138776820b4} 
+\+\#define TEXTIFY(\begin{DoxyParamCaption}\item[{}]{A}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#A}}
+
+\end{DoxyCode}
+
+
+\label{debugConsole_8h_doc-func-members}
+\Hypertarget{debugConsole_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{debugConsole_8h_ac675f9ae76b69c46098216199a1f1f56}\index{debugConsole.h@{debugConsole.h}!debugConsole\_initNetwork@{debugConsole\_initNetwork}}
+\index{debugConsole\_initNetwork@{debugConsole\_initNetwork}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{debugConsole\_initNetwork()}{debugConsole\_initNetwork()}}
+{\footnotesize\ttfamily \label{debugConsole_8h_ac675f9ae76b69c46098216199a1f1f56} 
+void debug\+Console\+\_\+init\+Network (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{debugConsole_8h_ac675f9ae76b69c46098216199a1f1f56_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{debugConsole_8h_ac675f9ae76b69c46098216199a1f1f56_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{debugConsole_8h_a4fae61c2eb44f57a1d938715ee088d2c}\index{debugConsole.h@{debugConsole.h}!debugConsole\_serviceNetwork@{debugConsole\_serviceNetwork}}
+\index{debugConsole\_serviceNetwork@{debugConsole\_serviceNetwork}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{debugConsole\_serviceNetwork()}{debugConsole\_serviceNetwork()}}
+{\footnotesize\ttfamily \label{debugConsole_8h_a4fae61c2eb44f57a1d938715ee088d2c} 
+void debug\+Console\+\_\+service\+Network (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{debugConsole_8h_a4fae61c2eb44f57a1d938715ee088d2c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=328pt]{debugConsole_8h_a4fae61c2eb44f57a1d938715ee088d2c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e}\index{debugConsole.h@{debugConsole.h}!smartLogExec@{smartLogExec}}
+\index{smartLogExec@{smartLogExec}!debugConsole.h@{debugConsole.h}}
+\doxysubsubsection{\texorpdfstring{smartLogExec()}{smartLogExec()}}
+{\footnotesize\ttfamily \label{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e} 
+void smart\+Log\+Exec (\begin{DoxyParamCaption}\item[{esp\+\_\+log\+\_\+level\+\_\+t}]{level}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{tag}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{file}{, }\item[{int}]{line}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{format}{, }\item[{}]{...}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=165pt]{debugConsole_8h_aa6366c28e4d9aaf87b3f2bab3b43f99e_icgraph}
+\end{center}
+\end{figure}

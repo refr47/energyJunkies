@@ -1,0 +1,101 @@
+\doxysection{Grid\+Load\+Evu\+Runtime Struct Reference}
+\hypertarget{structGridLoadEvuRuntime}{}\label{structGridLoadEvuRuntime}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+
+
+Laufzustand einer EVU-\/\+Sperranforderung. Eine publizierte Sperre wurde vom MQTT-\/\+Broker angenommen; der Zustand am EVU-\/\+Eingang ist dadurch noch nicht bestätigt.  
+
+
+
+
+{\ttfamily \+\#include $<$grid\+Loads.\+h$>$}
+
+
+
+Collaboration diagram for Grid\+Load\+Evu\+Runtime:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{structGridLoadEvuRuntime__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{structGridLoadEvuRuntime_a4f5eb75038b5650f5eec4f2fb3153360}{block\+Requested}} = false
+\item 
+\doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4}{Grid\+Load\+Evu\+Feedback}} \doxymbox{\hyperlink{structGridLoadEvuRuntime_a4420b303ed71aa3810a1b00b163f6b58}{feedback}} = \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4a88183b946cc5f0e8c96b2e66e1c74a7e}{Grid\+Load\+Evu\+Feedback::\+\+Unknown}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadEvuRuntime_ac58fb61e4eaa4a96aad2f3c406f851b0}{last\+Feedback\+Ms}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadEvuRuntime_a57c0d08f695cef68b960f040f7522067}{blocked\+Since\+Ms}} = 0
+\item 
+bool \doxymbox{\hyperlink{structGridLoadEvuRuntime_a2c33c4dc0b22f64427259f3ef14497b9}{block\+Published}} = false
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadEvuRuntime_ab271efb24073d327201e718708334093}{revision}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadEvuRuntime_a756114926bd69c7ba1d4c6d504dc6e80}{published\+Revision}} = 0
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structGridLoadEvuRuntime_a4e53a772503e1364cdd1420f052d177e}{release\+Ready\+Since\+Ms}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Laufzustand einer EVU-\/\+Sperranforderung. Eine publizierte Sperre wurde vom MQTT-\/\+Broker angenommen; der Zustand am EVU-\/\+Eingang ist dadurch noch nicht bestätigt. 
+
+\label{structGridLoadEvuRuntime_doc-variable-members}
+\Hypertarget{structGridLoadEvuRuntime_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structGridLoadEvuRuntime_a57c0d08f695cef68b960f040f7522067}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!blockedSinceMs@{blockedSinceMs}}
+\index{blockedSinceMs@{blockedSinceMs}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{blockedSinceMs}{blockedSinceMs}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_a57c0d08f695cef68b960f040f7522067} 
+uint32\+\_\+t Grid\+Load\+Evu\+Runtime::\+blocked\+Since\+Ms = 0}
+
+\Hypertarget{structGridLoadEvuRuntime_a2c33c4dc0b22f64427259f3ef14497b9}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!blockPublished@{blockPublished}}
+\index{blockPublished@{blockPublished}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{blockPublished}{blockPublished}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_a2c33c4dc0b22f64427259f3ef14497b9} 
+bool Grid\+Load\+Evu\+Runtime::\+block\+Published = false}
+
+\Hypertarget{structGridLoadEvuRuntime_a4f5eb75038b5650f5eec4f2fb3153360}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!blockRequested@{blockRequested}}
+\index{blockRequested@{blockRequested}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{blockRequested}{blockRequested}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_a4f5eb75038b5650f5eec4f2fb3153360} 
+bool Grid\+Load\+Evu\+Runtime::\+block\+Requested = false}
+
+\Hypertarget{structGridLoadEvuRuntime_a4420b303ed71aa3810a1b00b163f6b58}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!feedback@{feedback}}
+\index{feedback@{feedback}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{feedback}{feedback}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_a4420b303ed71aa3810a1b00b163f6b58} 
+\doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4}{Grid\+Load\+Evu\+Feedback}} Grid\+Load\+Evu\+Runtime::\+feedback = \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4a88183b946cc5f0e8c96b2e66e1c74a7e}{Grid\+Load\+Evu\+Feedback::\+\+Unknown}}}
+
+\Hypertarget{structGridLoadEvuRuntime_ac58fb61e4eaa4a96aad2f3c406f851b0}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!lastFeedbackMs@{lastFeedbackMs}}
+\index{lastFeedbackMs@{lastFeedbackMs}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{lastFeedbackMs}{lastFeedbackMs}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_ac58fb61e4eaa4a96aad2f3c406f851b0} 
+uint32\+\_\+t Grid\+Load\+Evu\+Runtime::\+last\+Feedback\+Ms = 0}
+
+\Hypertarget{structGridLoadEvuRuntime_a756114926bd69c7ba1d4c6d504dc6e80}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!publishedRevision@{publishedRevision}}
+\index{publishedRevision@{publishedRevision}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{publishedRevision}{publishedRevision}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_a756114926bd69c7ba1d4c6d504dc6e80} 
+uint32\+\_\+t Grid\+Load\+Evu\+Runtime::\+published\+Revision = 0}
+
+\Hypertarget{structGridLoadEvuRuntime_a4e53a772503e1364cdd1420f052d177e}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!releaseReadySinceMs@{releaseReadySinceMs}}
+\index{releaseReadySinceMs@{releaseReadySinceMs}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{releaseReadySinceMs}{releaseReadySinceMs}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_a4e53a772503e1364cdd1420f052d177e} 
+uint32\+\_\+t Grid\+Load\+Evu\+Runtime::\+release\+Ready\+Since\+Ms = 0}
+
+\Hypertarget{structGridLoadEvuRuntime_ab271efb24073d327201e718708334093}\index{GridLoadEvuRuntime@{GridLoadEvuRuntime}!revision@{revision}}
+\index{revision@{revision}!GridLoadEvuRuntime@{GridLoadEvuRuntime}}
+\doxysubsubsection{\texorpdfstring{revision}{revision}}
+{\footnotesize\ttfamily \label{structGridLoadEvuRuntime_ab271efb24073d327201e718708334093} 
+uint32\+\_\+t Grid\+Load\+Evu\+Runtime::\+revision = 0}
+
+
+
+The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+include/\doxymbox{\hyperlink{gridLoads_8h}{grid\+Loads.\+h}}\end{DoxyCompactItemize}

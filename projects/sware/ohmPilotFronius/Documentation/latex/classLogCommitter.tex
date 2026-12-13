@@ -1,0 +1,143 @@
+\doxysection{Log\+Committer Class Reference}
+\hypertarget{classLogCommitter}{}\label{classLogCommitter}\index{LogCommitter@{LogCommitter}}
+
+
+Erstellt und schreibt Log\+Entry-\/\+Einträge in den Ringpuffer.  
+
+
+
+
+{\ttfamily \+\#include $<$log\+Committer.\+h$>$}
+
+
+
+Collaboration diagram for Log\+Committer:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=160pt]{classLogCommitter__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classLogCommitter_ad67180d7e6fc18326f6679e732be296a}{fill\+Entry}} (Log\+Entry \&le, unsigned long now, uint8\+\_\+t state, int power, uint8\+\_\+t pwm, int temp)
+\begin{DoxyCompactList}\small\item\em Belegt die Felder eines Logeintrags. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classLogCommitter_ac3c18ab16b35f16e784b1f33d152eb38}{write\+To\+Log}} (const Log\+Entry \&le, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)
+\begin{DoxyCompactList}\small\item\em Schreibt einen Eintrag in den Log-\/\+Ringpuffer. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classLogCommitter_a44e54e6c08daf2e8ff1e692e723e8112}{commit}} (unsigned long now, uint8\+\_\+t state, int power, uint8\+\_\+t pwm, int temp, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)
+\begin{DoxyCompactList}\small\item\em Erstellt und schreibt einen vollständigen Logeintrag. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Erstellt und schreibt Log\+Entry-\/\+Einträge in den Ringpuffer. 
+
+\label{classLogCommitter_doc-func-members}
+\Hypertarget{classLogCommitter_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLogCommitter_a44e54e6c08daf2e8ff1e692e723e8112}\index{LogCommitter@{LogCommitter}!commit@{commit}}
+\index{commit@{commit}!LogCommitter@{LogCommitter}}
+\doxysubsubsection{\texorpdfstring{commit()}{commit()}}
+{\footnotesize\ttfamily \label{classLogCommitter_a44e54e6c08daf2e8ff1e692e723e8112} 
+void Log\+Committer::\+commit (\begin{DoxyParamCaption}\item[{unsigned long}]{now}{, }\item[{uint8\+\_\+t}]{state}{, }\item[{int}]{power}{, }\item[{uint8\+\_\+t}]{pwm}{, }\item[{int}]{temp}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Erstellt und schreibt einen vollständigen Logeintrag. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em now} & Zeitstempel in Millisekunden. \\
+\hline
+ & {\em state} & Betriebszustand. \\
+\hline
+ & {\em power} & Heizleistung in W. \\
+\hline
+ & {\em pwm} & PWM-\/\+Wert von 0 bis 255. \\
+\hline
+ & {\em temp} & Temperatur in Grad Celsius. \\
+\hline
+\doxymbox{\texttt{in,out}}  & {\em web\+Sock\+Data} & Enthält den Log-\/\+Ringpuffer. \\
+\hline
+\end{DoxyParams}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classLogCommitter_a44e54e6c08daf2e8ff1e692e723e8112_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classLogCommitter_ad67180d7e6fc18326f6679e732be296a}\index{LogCommitter@{LogCommitter}!fillEntry@{fillEntry}}
+\index{fillEntry@{fillEntry}!LogCommitter@{LogCommitter}}
+\doxysubsubsection{\texorpdfstring{fillEntry()}{fillEntry()}}
+{\footnotesize\ttfamily \label{classLogCommitter_ad67180d7e6fc18326f6679e732be296a} 
+void Log\+Committer::\+fill\+Entry (\begin{DoxyParamCaption}\item[{Log\+Entry \&}]{le}{, }\item[{unsigned long}]{now}{, }\item[{uint8\+\_\+t}]{state}{, }\item[{int}]{power}{, }\item[{uint8\+\_\+t}]{pwm}{, }\item[{int}]{temp}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Belegt die Felder eines Logeintrags. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{out}}  & {\em le} & Zu befüllender Eintrag. \\
+\hline
+ & {\em now} & Zeitstempel in Millisekunden. \\
+\hline
+ & {\em state} & Betriebszustand. \\
+\hline
+ & {\em power} & Heizleistung in W. \\
+\hline
+ & {\em pwm} & PWM-\/\+Wert von 0 bis 255. \\
+\hline
+ & {\em temp} & Temperatur in Grad Celsius. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classLogCommitter_ad67180d7e6fc18326f6679e732be296a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classLogCommitter_ac3c18ab16b35f16e784b1f33d152eb38}\index{LogCommitter@{LogCommitter}!writeToLog@{writeToLog}}
+\index{writeToLog@{writeToLog}!LogCommitter@{LogCommitter}}
+\doxysubsubsection{\texorpdfstring{writeToLog()}{writeToLog()}}
+{\footnotesize\ttfamily \label{classLogCommitter_ac3c18ab16b35f16e784b1f33d152eb38} 
+void Log\+Committer::\+write\+To\+Log (\begin{DoxyParamCaption}\item[{const Log\+Entry \&}]{le}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Schreibt einen Eintrag in den Log-\/\+Ringpuffer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em le} & Zu schreibender Eintrag. \\
+\hline
+\doxymbox{\texttt{in,out}}  & {\em web\+Sock\+Data} & Enthält den Log-\/\+Ringpuffer. \\
+\hline
+\end{DoxyParams}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=344pt]{classLogCommitter_ac3c18ab16b35f16e784b1f33d152eb38_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classLogCommitter_ac3c18ab16b35f16e784b1f33d152eb38_icgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+pid/\doxymbox{\hyperlink{logCommitter_8h}{log\+Committer.\+h}}\item 
+src/\+pid/\doxymbox{\hyperlink{logCommitter_8cpp}{log\+Committer.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,282 @@
+\doxysection{include/\+main\+Loop/\+app\+\_\+monitor.h File Reference}
+\hypertarget{app__monitor_8h}{}\label{app__monitor_8h}\index{include/mainLoop/app\_monitor.h@{include/mainLoop/app\_monitor.h}}
+{\ttfamily \+\#include "{}defines.\+h"{}}\newline
+Include dependency graph for app\+\_\+monitor.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structTaskWatchdogEntry}{Task\+Watchdog\+Entry}}
+\item 
+struct \doxymbox{\hyperlink{struct__TaskEntry}{\+\_\+\+Task\+Entry}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}~16
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_adb106922055728569b636578ddcf22a3}{T\+\_\+\+NETWORK}}~0
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_a46403201b355d850ee375a2482a16fc5}{T\+\_\+\+WEB}}~1
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_a50a688083581b006a6a8dea6965cd65d}{T\+\_\+\+TEMPERATURE}}~2
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_abc9a89af80020843f88bbf5286bf3bc0}{T\+\_\+\+ENERGY}}~3
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_ae5cd25199d0990bfaaf96fd994c125c4}{T\+\_\+\+PID}}~4
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_ac0b8cba4a6d5366bc217487f701c601b}{T\+\_\+\+MAINTENANCE}}~5
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_af4548682020bc2c084ff6ae384fbcc65}{T\+\_\+\+WIFI}}~6
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_a7a7f19ec64b47efbcd693ae2114af23b}{T\+\_\+\+CLOCK}}~7
+\item 
+\+\#define \doxymbox{\hyperlink{app__monitor_8h_ab17e77ec2f78de181ec0c510f688683e}{T\+\_\+\+WATCHDOG}}~8
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \doxymbox{\hyperlink{struct__TaskEntry}{\+\_\+\+Task\+Entry}} \doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{app__monitor_8h_ab14729bd0969ec87b3149387f6965adf}{watchdog\+Register}} (const char \texorpdfstring{$\ast$}{*}name, uint32\+\_\+t timeout\+Ms)
+\item 
+void \doxymbox{\hyperlink{app__monitor_8h_a48346c18d9c142f2050b51b4c69fe110}{watchdog\+Kick}} (int id)
+\item 
+void \doxymbox{\hyperlink{app__monitor_8h_abf5d483f83e2ec450e86d2824d475955}{task\+Watchdog}} (void \texorpdfstring{$\ast$}{*}pv)
+\item 
+void \doxymbox{\hyperlink{app__monitor_8h_a15d111a7c7293fa715cd173ce8d4e36f}{register\+Task}} (const char \texorpdfstring{$\ast$}{*}name, Task\+Handle\+\_\+t handle)
+\item 
+\doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}} \& \doxymbox{\hyperlink{app__monitor_8h_ac794b35ec82473f1d74f5a98e8ac72d9}{get\+Task\+Handle}} (unsigned index)
+\item 
+int \doxymbox{\hyperlink{app__monitor_8h_a2d864b9cdf5ad71e33b308c9b38b11b3}{get\+Registered\+Task\+Count}} ()
+\end{DoxyCompactItemize}
+
+
+\label{app__monitor_8h_doc-define-members}
+\Hypertarget{app__monitor_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{app__monitor_8h_aac747bed84189f8cfa509b94d488e622}\index{app\_monitor.h@{app\_monitor.h}!MAX\_TASKS@{MAX\_TASKS}}
+\index{MAX\_TASKS@{MAX\_TASKS}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_TASKS}{MAX\_TASKS}}
+{\footnotesize\ttfamily \label{app__monitor_8h_aac747bed84189f8cfa509b94d488e622} 
+\+\#define MAX\+\_\+\+TASKS~16}
+
+\Hypertarget{app__monitor_8h_a7a7f19ec64b47efbcd693ae2114af23b}\index{app\_monitor.h@{app\_monitor.h}!T\_CLOCK@{T\_CLOCK}}
+\index{T\_CLOCK@{T\_CLOCK}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_CLOCK}{T\_CLOCK}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a7a7f19ec64b47efbcd693ae2114af23b} 
+\+\#define T\+\_\+\+CLOCK~7}
+
+\Hypertarget{app__monitor_8h_abc9a89af80020843f88bbf5286bf3bc0}\index{app\_monitor.h@{app\_monitor.h}!T\_ENERGY@{T\_ENERGY}}
+\index{T\_ENERGY@{T\_ENERGY}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_ENERGY}{T\_ENERGY}}
+{\footnotesize\ttfamily \label{app__monitor_8h_abc9a89af80020843f88bbf5286bf3bc0} 
+\+\#define T\+\_\+\+ENERGY~3}
+
+\Hypertarget{app__monitor_8h_ac0b8cba4a6d5366bc217487f701c601b}\index{app\_monitor.h@{app\_monitor.h}!T\_MAINTENANCE@{T\_MAINTENANCE}}
+\index{T\_MAINTENANCE@{T\_MAINTENANCE}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_MAINTENANCE}{T\_MAINTENANCE}}
+{\footnotesize\ttfamily \label{app__monitor_8h_ac0b8cba4a6d5366bc217487f701c601b} 
+\+\#define T\+\_\+\+MAINTENANCE~5}
+
+\Hypertarget{app__monitor_8h_adb106922055728569b636578ddcf22a3}\index{app\_monitor.h@{app\_monitor.h}!T\_NETWORK@{T\_NETWORK}}
+\index{T\_NETWORK@{T\_NETWORK}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_NETWORK}{T\_NETWORK}}
+{\footnotesize\ttfamily \label{app__monitor_8h_adb106922055728569b636578ddcf22a3} 
+\+\#define T\+\_\+\+NETWORK~0}
+
+\Hypertarget{app__monitor_8h_ae5cd25199d0990bfaaf96fd994c125c4}\index{app\_monitor.h@{app\_monitor.h}!T\_PID@{T\_PID}}
+\index{T\_PID@{T\_PID}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_PID}{T\_PID}}
+{\footnotesize\ttfamily \label{app__monitor_8h_ae5cd25199d0990bfaaf96fd994c125c4} 
+\+\#define T\+\_\+\+PID~4}
+
+\Hypertarget{app__monitor_8h_a50a688083581b006a6a8dea6965cd65d}\index{app\_monitor.h@{app\_monitor.h}!T\_TEMPERATURE@{T\_TEMPERATURE}}
+\index{T\_TEMPERATURE@{T\_TEMPERATURE}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_TEMPERATURE}{T\_TEMPERATURE}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a50a688083581b006a6a8dea6965cd65d} 
+\+\#define T\+\_\+\+TEMPERATURE~2}
+
+\Hypertarget{app__monitor_8h_ab17e77ec2f78de181ec0c510f688683e}\index{app\_monitor.h@{app\_monitor.h}!T\_WATCHDOG@{T\_WATCHDOG}}
+\index{T\_WATCHDOG@{T\_WATCHDOG}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_WATCHDOG}{T\_WATCHDOG}}
+{\footnotesize\ttfamily \label{app__monitor_8h_ab17e77ec2f78de181ec0c510f688683e} 
+\+\#define T\+\_\+\+WATCHDOG~8}
+
+\Hypertarget{app__monitor_8h_a46403201b355d850ee375a2482a16fc5}\index{app\_monitor.h@{app\_monitor.h}!T\_WEB@{T\_WEB}}
+\index{T\_WEB@{T\_WEB}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_WEB}{T\_WEB}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a46403201b355d850ee375a2482a16fc5} 
+\+\#define T\+\_\+\+WEB~1}
+
+\Hypertarget{app__monitor_8h_af4548682020bc2c084ff6ae384fbcc65}\index{app\_monitor.h@{app\_monitor.h}!T\_WIFI@{T\_WIFI}}
+\index{T\_WIFI@{T\_WIFI}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{T\_WIFI}{T\_WIFI}}
+{\footnotesize\ttfamily \label{app__monitor_8h_af4548682020bc2c084ff6ae384fbcc65} 
+\+\#define T\+\_\+\+WIFI~6}
+
+
+
+\label{app__monitor_8h_doc-typedef-members}
+\Hypertarget{app__monitor_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}\index{app\_monitor.h@{app\_monitor.h}!TaskEntry@{TaskEntry}}
+\index{TaskEntry@{TaskEntry}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{TaskEntry}{TaskEntry}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527} 
+typedef struct \doxymbox{\hyperlink{struct__TaskEntry}{\+\_\+\+Task\+Entry}} \doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}}}
+
+
+
+\label{app__monitor_8h_doc-func-members}
+\Hypertarget{app__monitor_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{app__monitor_8h_a2d864b9cdf5ad71e33b308c9b38b11b3}\index{app\_monitor.h@{app\_monitor.h}!getRegisteredTaskCount@{getRegisteredTaskCount}}
+\index{getRegisteredTaskCount@{getRegisteredTaskCount}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{getRegisteredTaskCount()}{getRegisteredTaskCount()}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a2d864b9cdf5ad71e33b308c9b38b11b3} 
+int get\+Registered\+Task\+Count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{app__monitor_8h_a2d864b9cdf5ad71e33b308c9b38b11b3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{app__monitor_8h_a2d864b9cdf5ad71e33b308c9b38b11b3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8h_ac794b35ec82473f1d74f5a98e8ac72d9}\index{app\_monitor.h@{app\_monitor.h}!getTaskHandle@{getTaskHandle}}
+\index{getTaskHandle@{getTaskHandle}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{getTaskHandle()}{getTaskHandle()}}
+{\footnotesize\ttfamily \label{app__monitor_8h_ac794b35ec82473f1d74f5a98e8ac72d9} 
+\doxymbox{\hyperlink{app__monitor_8h_a27688cae8b20d591a6f19d65e5be2527}{Task\+Entry}} \& get\+Task\+Handle (\begin{DoxyParamCaption}\item[{unsigned}]{index}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{app__monitor_8h_ac794b35ec82473f1d74f5a98e8ac72d9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=168pt]{app__monitor_8h_ac794b35ec82473f1d74f5a98e8ac72d9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8h_a15d111a7c7293fa715cd173ce8d4e36f}\index{app\_monitor.h@{app\_monitor.h}!registerTask@{registerTask}}
+\index{registerTask@{registerTask}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{registerTask()}{registerTask()}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a15d111a7c7293fa715cd173ce8d4e36f} 
+void register\+Task (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{Task\+Handle\+\_\+t}]{handle}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{app__monitor_8h_a15d111a7c7293fa715cd173ce8d4e36f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8h_a15d111a7c7293fa715cd173ce8d4e36f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8h_abf5d483f83e2ec450e86d2824d475955}\index{app\_monitor.h@{app\_monitor.h}!taskWatchdog@{taskWatchdog}}
+\index{taskWatchdog@{taskWatchdog}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{taskWatchdog()}{taskWatchdog()}}
+{\footnotesize\ttfamily \label{app__monitor_8h_abf5d483f83e2ec450e86d2824d475955} 
+void task\+Watchdog (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{pv}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=166pt]{app__monitor_8h_abf5d483f83e2ec450e86d2824d475955_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8h_abf5d483f83e2ec450e86d2824d475955_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8h_a48346c18d9c142f2050b51b4c69fe110}\index{app\_monitor.h@{app\_monitor.h}!watchdogKick@{watchdogKick}}
+\index{watchdogKick@{watchdogKick}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{watchdogKick()}{watchdogKick()}}
+{\footnotesize\ttfamily \label{app__monitor_8h_a48346c18d9c142f2050b51b4c69fe110} 
+void watchdog\+Kick (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=164pt]{app__monitor_8h_a48346c18d9c142f2050b51b4c69fe110_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8h_a48346c18d9c142f2050b51b4c69fe110_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{app__monitor_8h_ab14729bd0969ec87b3149387f6965adf}\index{app\_monitor.h@{app\_monitor.h}!watchdogRegister@{watchdogRegister}}
+\index{watchdogRegister@{watchdogRegister}!app\_monitor.h@{app\_monitor.h}}
+\doxysubsubsection{\texorpdfstring{watchdogRegister()}{watchdogRegister()}}
+{\footnotesize\ttfamily \label{app__monitor_8h_ab14729bd0969ec87b3149387f6965adf} 
+int watchdog\+Register (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{uint32\+\_\+t}]{timeout\+Ms}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{app__monitor_8h_ab14729bd0969ec87b3149387f6965adf_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{app__monitor_8h_ab14729bd0969ec87b3149387f6965adf_icgraph}
+\end{center}
+\end{figure}

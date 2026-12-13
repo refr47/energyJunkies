@@ -1,0 +1,7 @@
+<map id="scaleValues" name="scaleValues">
+<area shape="rect" id="Node000001" title="Kombiniert 16&#45;Bit&#45;Modbus&#45;Registern zu 32/64&#45;Bit integers, wendet optional Skalierungsfaktor an und sc..." alt="" coords="5,29,105,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="30,29,26,20,29,11,39,5,55,3,72,5,82,13,77,14,70,10,55,8,41,10,33,14,31,20,35,29"/>
+<area shape="rect" id="Node000002" href="$modbusRegister_8cpp.html#a875b481a65f6db86eb7637807f619407" title=" " alt="" coords="153,29,240,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="105,41,140,43,134,43,105,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="171,28,167,20,170,11,180,5,196,3,213,5,224,14,218,13,211,10,196,8,182,10,175,14,173,20,176,30"/>
+</map>

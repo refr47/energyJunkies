@@ -1,0 +1,468 @@
+\doxysection{Web\+Sock\+Data\+Access.\+h}
+\hypertarget{WebSockDataAccess_8h_source}{}\label{WebSockDataAccess_8h_source}\index{include/data/WebSockDataAccess.h@{include/data/WebSockDataAccess.h}}
+\doxymbox{\hyperlink{WebSockDataAccess_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{app__state_8h}{app\_state.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{app__sync_8h}{app\_sync.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ ============================================================================}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ Thread-\/safe\ accessor\ wrapper\ für\ g\_app.webSockData}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ Nutzung\ von\ g\_appMutex\ =\ kein\ doppeltes\ Lock\ (Deadlock)\ in\ bereits}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ appLock()-\/geschützten\ Blöcken.\ Diese\ Funktionen\ sind\ FÜR\ Zugriffe}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ AUSSERHALB\ bestehender\ Lock-\/Bereiche.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ ============================================================================}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ -\/-\/-\/\ STATES\ (Read)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00013\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a92b231bc45a1fc1ae1491c3cb644d76d}{ws\_getNetworkOK}}()}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00017\ \ \ \ \ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a5aa6eaa47a00419aa61b38572971c8f5}{networkOK}};}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00020\ \ \ \ \ \}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00022\ \ \ \ \ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00026\ \}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a3facb2fe7d1363e91eb103a395083cf8}{ws\_getMqtt}}()}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00032\ \ \ \ \ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_ab7fc8fc4a970bc2fde663c3430637783}{mqtt}};}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00035\ \ \ \ \ \}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00037\ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00039\ \ \ \ \ \}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00041\ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a9418f373e320886bfc6109b7e73346ba}{ws\_getModbusOK}}()}
+\DoxyCodeLine{00044\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00047\ \ \ \ \ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a7809e352eaea7ee1a11bf7defaf32401}{modbusOK}};}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00052\ \ \ \ \ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00056\ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a315f8a4f200d4001db283ff6e2c4dddf}{ws\_getAmisReader}}()}
+\DoxyCodeLine{00059\ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00062\ \ \ \ \ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_af2e70c8a69d7eb8ed7ffd8d87c167ee0}{device}};}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00067\ \ \ \ \ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00069\ \ \ \ \ \}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00071\ \}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ada8c88a4be6d1e4f1e627ce52d011496}{ws\_getTempSensorOK}}()}
+\DoxyCodeLine{00074\ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00077\ \ \ \ \ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a403ef2a6c6e0e8089535a232ef09ce2c}{tempSensorOK}};}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00082\ \ \ \ \ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00086\ \}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a0d81729cb7ca56fdcc9ad59f784b6ddd}{ws\_getFroniusAPI}}()}
+\DoxyCodeLine{00089\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00092\ \ \ \ \ \{}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_af2e70c8a69d7eb8ed7ffd8d87c167ee0}{device}};}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00095\ \ \ \ \ \}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00097\ \ \ \ \ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00099\ \ \ \ \ \}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00101\ \}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a90260c744fb85b8d2b4462a37ef5d16c}{ws\_getCardWriterOK}}()}
+\DoxyCodeLine{00104\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00107\ \ \ \ \ \{}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_aa0d0f44f74d2ad4a05b26ff1baf5f770}{cardWriterOK}};}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00112\ \ \ \ \ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00114\ \ \ \ \ \}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00116\ \}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ad3a96de588ce9420e79bececcc190507}{ws\_getFlashOK}}()}
+\DoxyCodeLine{00119\ \{}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00122\ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a4476540505cb2e8e13d3ca1b62a6a145}{flashOK}};}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00125\ \ \ \ \ \}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00127\ \ \ \ \ \{}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00129\ \ \ \ \ \}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00131\ \}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a8ff09fad31e26c2f2eee67dabc8d62ef}{ws\_getInflux}}()}
+\DoxyCodeLine{00134\ \{}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00137\ \ \ \ \ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a622f7e29166cd96c1b4bbc0b1965b858}{influx}};}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00140\ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00142\ \ \ \ \ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00144\ \ \ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00146\ \}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a1ffb207f16202443fb3ae8b6e060ab72}{ws\_getTimeServer}}()}
+\DoxyCodeLine{00149\ \{}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00152\ \ \ \ \ \{}
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a31f8e413e569789414b6472224b34e09}{timeServer}};}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00155\ \ \ \ \ \}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00157\ \ \ \ \ \{}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00159\ \ \ \ \ \}}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00161\ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a01cd653d9d471670671b30dac9fb3681}{ws\_getBoilerHeating}}()}
+\DoxyCodeLine{00164\ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00167\ \ \ \ \ \{}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a3165f69b81c24fccc167151f8f31953a}{boilerHeating}};}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00170\ \ \ \ \ \}}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00172\ \ \ \ \ \{}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00174\ \ \ \ \ \}}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00176\ \}}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a2b457430a4b521d8527aefa0937feadc}{ws\_getTempUnderflow}}()}
+\DoxyCodeLine{00179\ \{}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00182\ \ \ \ \ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a0d588eb7c42f108049473404f2b494d1}{tempUnderflow}};}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00185\ \ \ \ \ \}}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00187\ \ \ \ \ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00189\ \ \ \ \ \}}
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00191\ \}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{comment}{//\ -\/-\/-\/\ STATES\ (Write)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00194\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_abafa2d04d8af52101234e482b1467867}{ws\_setNetworkOK}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00195\ \{}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00197\ \ \ \ \ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a5aa6eaa47a00419aa61b38572971c8f5}{networkOK}}\ =\ val;}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00200\ \ \ \ \ \}}
+\DoxyCodeLine{00201\ \}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a8addc96dc3e3fc76c9a079910bd15bbd}{ws\_setFroniusAPI}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00204\ \{}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00206\ \ \ \ \ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_af2e70c8a69d7eb8ed7ffd8d87c167ee0}{device}}\ =\ val;}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00209\ \ \ \ \ \}}
+\DoxyCodeLine{00210\ \}}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_adaf42631b094f3b7b4cb58c9c7c6cb25}{ws\_setModbusOK}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00213\ \{}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00215\ \ \ \ \ \{}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a7809e352eaea7ee1a11bf7defaf32401}{modbusOK}}\ =\ val;}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00218\ \ \ \ \ \}}
+\DoxyCodeLine{00219\ \}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_af9f521225f4eda39b2a8e3d59abe5e18}{ws\_setAmisReader}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00222\ \{}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00224\ \ \ \ \ \{}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_af2e70c8a69d7eb8ed7ffd8d87c167ee0}{device}}\ =\ val;}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00227\ \ \ \ \ \}}
+\DoxyCodeLine{00228\ \}}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a65d73d1e199c9f156aa926b2e2e66728}{ws\_setTempSensorOK}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00231\ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00233\ \ \ \ \ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a403ef2a6c6e0e8089535a232ef09ce2c}{tempSensorOK}}\ =\ val;}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00236\ \ \ \ \ \}}
+\DoxyCodeLine{00237\ \}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a9c713a756fe8a274ed01228337c62381}{ws\_setMqtt}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00240\ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00242\ \ \ \ \ \{}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_ab7fc8fc4a970bc2fde663c3430637783}{mqtt}}\ =\ val;}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00245\ \ \ \ \ \}}
+\DoxyCodeLine{00246\ \}}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a7a254feedcdea865a4f8c2281bf7f6f0}{ws\_setTempUnderflow}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00249\ \{}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00251\ \ \ \ \ \{}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}}.\doxymbox{\hyperlink{struct__STATES_a0d588eb7c42f108049473404f2b494d1}{tempUnderflow}}\ =\ val;}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00254\ \ \ \ \ \}}
+\DoxyCodeLine{00255\ \}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{comment}{//\ -\/-\/-\/\ SETUP\ (Read)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00258\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ae250c478652e62d673af830674ea36c8}{ws\_getTempMaxAllowed}}()}
+\DoxyCodeLine{00259\ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ result\ =\ 0;}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00262\ \ \ \ \ \{}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a6e3338c806d0818d99a68fb6b7b9ad4c}{tempMaxAllowedInGrad}};}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00265\ \ \ \ \ \}}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00267\ \}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a91230be92bfdb8bbe6d59944b8445722}{ws\_getTempMin}}()}
+\DoxyCodeLine{00270\ \{}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ result\ =\ 0;}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00273\ \ \ \ \ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a028c158007b33a698ca92c75c694731f}{tempMinInGrad}};}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00276\ \ \ \ \ \}}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00278\ \}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a5acddfe8eea5acbd6f4073895270b285}{ws\_getForceHeating}}()}
+\DoxyCodeLine{00281\ \{}
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keywordtype}{int}\ result;}
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00284\ \ \ \ \ \{}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a4ed62d96dc294084eef1653b3c217828}{forceHeating}};}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00287\ \ \ \ \ \}}
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00289\ \ \ \ \ \{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{00291\ \ \ \ \ \}}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00293\ \}}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ab93cd51363584cb8cea7e723e903f14e}{ws\_getSetupChanged}}()}
+\DoxyCodeLine{00296\ \{}
+\DoxyCodeLine{00297\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00299\ \ \ \ \ \{}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_abc4437af74244e8dcb35c04db4d52021}{setupChanged}};}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00302\ \ \ \ \ \}}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00304\ \ \ \ \ \{}
+\DoxyCodeLine{00305\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00306\ \ \ \ \ \}}
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00308\ \}}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{structSetup}{Setup}}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_abed0d9d577cc392fcce651a9bc71deb7}{ws\_getSetupCopy}}()}
+\DoxyCodeLine{00311\ \{}
+\DoxyCodeLine{00312\ \ \ \ \ \doxymbox{\hyperlink{structSetup}{Setup}}\ copy;}
+\DoxyCodeLine{00313\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00314\ \ \ \ \ \{}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ copy\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}};}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00317\ \ \ \ \ \}}
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordflow}{return}\ copy;}
+\DoxyCodeLine{00319\ \}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{char}*\ \doxymbox{\hyperlink{WebSockDataAccess_8h_add6ee43a43b8ec5cdc8dc507d32c1cec}{ws\_getSsid}}(\textcolor{keywordtype}{char}\ *buf,\ \textcolor{keywordtype}{size\_t}\ len)}
+\DoxyCodeLine{00322\ \{}
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00324\ \ \ \ \ \{}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ strncpy(buf,\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a14ff365fcff4661a93190dae7d265035}{ssid}},\ len\ -\/\ 1);}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ buf[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00327\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00328\ \ \ \ \ \}}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00330\ \ \ \ \ \{}
+\DoxyCodeLine{00331\ \ \ \ \ \ \ \ \ strncpy(buf,\ \textcolor{stringliteral}{"{}"{}},\ len\ -\/\ 1);}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ buf[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00333\ \ \ \ \ \}}
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{keywordflow}{return}\ buf;}
+\DoxyCodeLine{00335\ \}}
+\DoxyCodeLine{00336\ }
+\DoxyCodeLine{00337\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{char}*\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ad10c2d8b22d298143c6963ef6f58d709}{ws\_getPasswd}}(\textcolor{keywordtype}{char}\ *buf,\ \textcolor{keywordtype}{size\_t}\ len)}
+\DoxyCodeLine{00338\ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00340\ \ \ \ \ \{}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ strncpy(buf,\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a9fa30cf355c255096eb801d794ed86ba}{passwd}},\ len\ -\/\ 1);}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ buf[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00344\ \ \ \ \ \}}
+\DoxyCodeLine{00345\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00346\ \ \ \ \ \{}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ strncpy(buf,\ \textcolor{stringliteral}{"{}"{}},\ len\ -\/\ 1);}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ buf[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00349\ \ \ \ \ \}}
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{keywordflow}{return}\ buf;}
+\DoxyCodeLine{00351\ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{char}*\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ab51cb59fc0bff3a6e083ca288ed5beda}{ws\_getCurrentIP}}(\textcolor{keywordtype}{char}\ *buf,\ \textcolor{keywordtype}{size\_t}\ len)}
+\DoxyCodeLine{00354\ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00356\ \ \ \ \ \{}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ strncpy(buf,\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a86cb2676b750f1b145c59dc5079a34e8}{currentIP}},\ len\ -\/\ 1);}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ buf[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00360\ \ \ \ \ \}}
+\DoxyCodeLine{00361\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00362\ \ \ \ \ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ strncpy(buf,\ \textcolor{stringliteral}{"{}"{}},\ len\ -\/\ 1);}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ buf[len\ -\/\ 1]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{00365\ \ \ \ \ \}}
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{keywordflow}{return}\ buf;}
+\DoxyCodeLine{00367\ \}}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \textcolor{comment}{//\ -\/-\/-\/\ SETUP\ (Write)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00370\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_afbccc5a1b4ec4013531452dbcbbe9220}{ws\_setSetupChanged}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00371\ \{}
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00373\ \ \ \ \ \{}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_abc4437af74244e8dcb35c04db4d52021}{setupChanged}}\ =\ val;}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00376\ \ \ \ \ \}}
+\DoxyCodeLine{00377\ \}}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_aa0dd6695fa1e81bd9bfffb37801283d9}{ws\_setForceHeating}}(\textcolor{keywordtype}{int}\ val)}
+\DoxyCodeLine{00380\ \{}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00382\ \ \ \ \ \{}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}.\doxymbox{\hyperlink{structSetup_a4ed62d96dc294084eef1653b3c217828}{forceHeating}}\ =\ val;}
+\DoxyCodeLine{00384\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00385\ \ \ \ \ \}}
+\DoxyCodeLine{00386\ \}}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00388\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a5b68d645105e603d1d6d345aedc51a11}{ws\_setSetup}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structSetup}{Setup}}\ \&val)}
+\DoxyCodeLine{00389\ \{}
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(200))}
+\DoxyCodeLine{00391\ \ \ \ \ \{}
+\DoxyCodeLine{00392\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}}\ =\ val;}
+\DoxyCodeLine{00393\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00394\ \ \ \ \ \}}
+\DoxyCodeLine{00395\ \}}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00397\ \textcolor{comment}{//\ -\/-\/-\/\ TEMPERATURE\ (Read)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00398\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_ada7da03eaa3d1af518877025ffa47ad1}{ws\_getSensor1}}()}
+\DoxyCodeLine{00399\ \{}
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{keywordtype}{int}\ result;}
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00402\ \ \ \ \ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a651e4adf037bbbbbc53ff071c48698b9}{temperature}}.\doxymbox{\hyperlink{structTEMPERATURE_a96d952708defe40ea05297d8d7dfb21e}{sensor1}};}
+\DoxyCodeLine{00404\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00405\ \ \ \ \ \}}
+\DoxyCodeLine{00406\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00407\ \ \ \ \ \{}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{00409\ \ \ \ \ \}}
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00411\ \}}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00413\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_afd1cf70f89a7f9aa12411aa5dd84ec0e}{ws\_getSensor2}}()}
+\DoxyCodeLine{00414\ \{}
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{keywordtype}{int}\ result;}
+\DoxyCodeLine{00416\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00417\ \ \ \ \ \{}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a651e4adf037bbbbbc53ff071c48698b9}{temperature}}.\doxymbox{\hyperlink{structTEMPERATURE_ad0dfaadf984467e777b2f58726276dd6}{sensor2}};}
+\DoxyCodeLine{00419\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00420\ \ \ \ \ \}}
+\DoxyCodeLine{00421\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00422\ \ \ \ \ \{}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ result\ =\ 0;}
+\DoxyCodeLine{00424\ \ \ \ \ \}}
+\DoxyCodeLine{00425\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00426\ \}}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a814b7853be328ce346cd473da1b16718}{ws\_getTempAlarm}}()}
+\DoxyCodeLine{00429\ \{}
+\DoxyCodeLine{00430\ \ \ \ \ \textcolor{keywordtype}{bool}\ result;}
+\DoxyCodeLine{00431\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(50))}
+\DoxyCodeLine{00432\ \ \ \ \ \{}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ result\ =\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a651e4adf037bbbbbc53ff071c48698b9}{temperature}}.\doxymbox{\hyperlink{structTEMPERATURE_a98815f1dc4cb88f487f1496b3cdcb2b1}{alarm}};}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00435\ \ \ \ \ \}}
+\DoxyCodeLine{00436\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00437\ \ \ \ \ \{}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00439\ \ \ \ \ \}}
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00441\ \}}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00443\ \textcolor{comment}{//\ -\/-\/-\/\ TEMPERATURE\ (Write)\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00444\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a78c0076b7fba37cedc6e754ece5db728}{ws\_setTempAlarm}}(\textcolor{keywordtype}{bool}\ val)}
+\DoxyCodeLine{00445\ \{}
+\DoxyCodeLine{00446\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(100))}
+\DoxyCodeLine{00447\ \ \ \ \ \{}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a651e4adf037bbbbbc53ff071c48698b9}{temperature}}.\doxymbox{\hyperlink{structTEMPERATURE_a98815f1dc4cb88f487f1496b3cdcb2b1}{alarm}}\ =\ val;}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00450\ \ \ \ \ \}}
+\DoxyCodeLine{00451\ \}}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00453\ \textcolor{comment}{//\ -\/-\/-\/\ LOW-\/LEVEL:\ Setup\ direct\ access\ for\ EEPROM\ /\ initial\ load\ (no\ lock)\ -\/-\/-\/}}
+\DoxyCodeLine{00454\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{structSetup}{Setup}}\&\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a6e59e46dae15400f998afdce4473f8c9}{ws\_getSetupRaw}}()}
+\DoxyCodeLine{00455\ \{}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}}.\doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}};}
+\DoxyCodeLine{00457\ \}}
+\DoxyCodeLine{00458\ }
+\DoxyCodeLine{00459\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\&\ \doxymbox{\hyperlink{WebSockDataAccess_8h_a5dc4142b3a8a88bc9c3ae45fa4ebe661}{ws\_getDataRaw}}()}
+\DoxyCodeLine{00460\ \{}
+\DoxyCodeLine{00461\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}}.\doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}};}
+\DoxyCodeLine{00462\ \}}
+
+\end{DoxyCode}

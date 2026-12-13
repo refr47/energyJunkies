@@ -8,8 +8,6 @@
 #include <cstring>
 
 namespace {
-constexpr char POWER_TOPIC[] = "boiler/watt";
-constexpr char TEMPERATURE_TOPIC[] = "boiler/temp";
 constexpr uint32_t REFRESH_MS = 15U * 60U * 1000U;
 
 // All state is protected by the application data lock. The change handlers
@@ -27,13 +25,26 @@ uint32_t lastTemperatureProbeAt = 0;
 bool powerNightLogged = false;
 bool temperatureNightLogged = false;
 
-bool enqueueValue(const char *topic, int value)
+/** @brief Reiht einen ganzzahligen Messwert als MQTT-Nachricht ein.
+ * @param id Zielthema.
+ * @param value Wert als Dezimalzahl.
+ * @return Wahr bei Aufnahme in die MQTT-Queue.
+ */
+bool enqueueValue(MqttTopicId id, int value)
 {
     char payload[16];
     snprintf(payload, sizeof(payload), "%d", value);
-    return mqtt_publish_retained(topic, payload);
+    return mqtt_publish(id, payload);
 }
 
+/** @brief Prüft Änderung oder Ablauf des periodischen Auffrischungsintervalls.
+ * @param haveValue Wahr, wenn bereits ein Wert eingereiht wurde.
+ * @param value Neuer Wert.
+ * @param lastValue Zuletzt eingereihter Wert.
+ * @param lastAt Zeit der letzten Einreihung in Millisekunden.
+ * @param now Aktueller Zeitstempel in Millisekunden.
+ * @return Wahr, wenn ein neuer Versand erforderlich ist.
+ */
 bool shouldPublish(bool haveValue, int value, int lastValue,
                    uint32_t lastAt, uint32_t now)
 {
@@ -61,7 +72,7 @@ void heatingPublisher_powerChanged(int watts)
     }
     powerNightLogged = false;
     if (shouldPublish(havePower, watts, lastPower, lastPowerAt, now)) {
-        if (!enqueueValue(POWER_TOPIC, watts)) {
+        if (!enqueueValue(MqttTopicId::BoilerPower, watts)) {
             LOG_WARNING(TAG_MQTT, "Heater power could not be queued: %d W", watts);
             return;
         }
@@ -97,7 +108,7 @@ void heatingPublisher_temperatureChanged(int degrees)
     }
     temperatureNightLogged = false;
     if (shouldPublish(haveTemperature, degrees, lastTemperature, lastTemperatureAt, now)) {
-        if (!enqueueValue(TEMPERATURE_TOPIC, degrees)) {
+        if (!enqueueValue(MqttTopicId::BoilerTemperature, degrees)) {
             LOG_WARNING(TAG_MQTT, "Heater temperature could not be queued: %d C", degrees);
             return;
         }
@@ -106,11 +117,6 @@ void heatingPublisher_temperatureChanged(int degrees)
         lastTemperatureAt = now;
         haveTemperature = true;
     }
-}
-
-bool heatingPublisher_isTopic(const char *topic)
-{
-    return topic && (!strcmp(topic, POWER_TOPIC) || !strcmp(topic, TEMPERATURE_TOPIC));
 }
 
 bool heatingPublisher_isNightRest()
@@ -135,8 +141,8 @@ bool heatingPublisher_resendSnapshot()
     const int degrees = (g_app.webSockData.temperature.sensor1 +
                          g_app.webSockData.temperature.sensor2) / 2;
     const uint32_t now = millis();
-    const bool powerQueued = enqueueValue(POWER_TOPIC, watts);
-    const bool temperatureQueued = !temperatureValid || enqueueValue(TEMPERATURE_TOPIC, degrees);
+    const bool powerQueued = enqueueValue(MqttTopicId::BoilerPower, watts);
+    const bool temperatureQueued = !temperatureValid || enqueueValue(MqttTopicId::BoilerTemperature, degrees);
     if (powerQueued) {
         lastPower = watts;
         lastPowerAt = now;

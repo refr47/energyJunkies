@@ -1,0 +1,446 @@
+\doxysection{defines.\+h}
+\hypertarget{defines_8h_source}{}\label{defines_8h_source}\index{include/defines.h@{include/defines.h}}
+\doxymbox{\hyperlink{defines_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{energyPolling_8h}{energyPolling.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{gridDemandAspect_8h}{gridDemandAspect.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{gridLoads_8h}{gridLoads.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{heatingPlan_8h}{heatingPlan.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <freertos/FreeRTOS.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <freertos/semphr.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <WiFi.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <arpa/inet.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <lwip/sockets.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <lwip/netdb.h>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ influx,\ curTime:}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ NtpServer1\ "{}pool.ntp.org"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ NtpServer2\ "{}time.nist.gov"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ EUROPE\_VIENNA\_TZ\ "{}CET-\/1CEST,M3.5.0,M10.5.0/3"{}\ }\textcolor{comment}{//\ https://github.com/nayarsystems/posix\_tz\_db/blob/master/zones.csv}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ NET\_HOSTNAME\ "{}E-\/Junkies.at"{}}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ LEN\_WLAN\ 30}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ MODBUS\_PORT\ "{}502"{}\ \ \ }}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ LEN\_INVERTER\ 16}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ AMIS\_KEY\_LEN\ 35}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ AMIS\_HOST\_LEN\ 50}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ MQTT\_HOST\_LEN\ 50}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ MQTT\_USER\_LEN\ 25}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ MQTT\_PASS\_LEN\ 25}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ INFLUX\_HOST\_LEN\ 50}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ INFLUX\_TOKEN\_LEN\ 95}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ INFLUX\_ORG\_LEN\ 30}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ INFLUX\_BUCKET\_LEN\ 30}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ HEATING\_OFF\ 10}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ HEATING\_ON\_PHASE\_1\ 1}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ HEATING\_ON\_PHASE\_1\_2\ 2}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ HEATING\_ON\_PHASE\_1\_2\_3\ 3}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ HEATING\_AUTOMATIC\ 0}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ AKKU\_PRIORITY\_PRIMARY\ '1'}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ AKKU\_PRIORITY\_SUBORDINATED\ '2'}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ EMPTY\_VALUE\_IN\_SETUP\ "{}-\/-\/-\/"{}}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ JSON\_OBJECT\_SETUP\_LEN\ 1024\ }}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{comment}{/*\ ──\ Legacy-\/Defines\ (MB\_CONTAINER\ entfaellt,\ EnergyState\ direkt)\ ──}}
+\DoxyCodeLine{00049\ \textcolor{comment}{\ \ \ INVERTER\_DATA,\ METER\_DATA,\ AKKU\_STATE,\ AKKU\_STRG\ sind\ entfaellt.}}
+\DoxyCodeLine{00050\ \textcolor{comment}{\ \ \ Direkt:\ g\_app.webSockData.energyState.p\_grid,\ .p\_pv,\ .soc,\ .p\_akku\ \ ──\ */}}
+\DoxyCodeLine{00051\ \ \ \ \textcolor{comment}{//\ \#define\ FRONIUS\ webSockData.fronius\_SOLAR\_POWERFLOW}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \textcolor{comment}{/*\ ******************\ SOCKETS\ *****************/}}
+\DoxyCodeLine{00054\ \ \ \ \textcolor{comment}{//\ length\ of\ ip\ address\ string}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ IP\_LENGTH\ 64}}
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ host\ name\ length}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ HOSTNAME\_LENGTH\ 64}}
+\DoxyCodeLine{00058\ \textcolor{comment}{//\ length\ of\ the\ resource\ identifier}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ RESOURCE\_LENGTH\ 64}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ HTTP\ rest\ API\ request\ length}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ REQUEST\_LENGTH\ 64}}
+\DoxyCodeLine{00062\ \textcolor{comment}{//\ length\ of\ json\ object\ key}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ KEY\_LENGTH\ 32}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ TARGET\_NAME\_LEN\ 24}}
+\DoxyCodeLine{00065\ \textcolor{comment}{/*\ \ shelly*/}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ SHELLY\_MAC\_ADDR\_LEN\ 13}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ SHELLY\_MAX\_DEVICE\_NAME\_LENGTH\ 40}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ SHELLY\_METHODE\_LEN\ 64}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ SHELLY\_ERROR\_CONTAINER\_LEN\ 128}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{comment}{/*\ \ \ \ sock*/}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ REST\_TARGET\_COUNT\ 2}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ AMIS\_READER\_INDEX\ 0}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ FRONIUS\_SOLAR\_API\_INDEX\ 1}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ AMIS\_VALUE\_COUNT\ 3}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ FRONIUS\_VALUE\_COUNT\ 6}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{comment}{//\ esp\ logging\ system}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#ifndef\ TAG}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ TAG\ "{}E-\/JUNKIES"{}}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ LOG\_LEVEL\ ESP\_LOG\_INFO}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ MY\_ESP\_LOG\_LEVEL\ ESP\_DEBUG}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{debugConsole_8h}{debugConsole.h}}"{}}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{modbusRegister_8h}{modbusRegister.h}}"{}}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ DEFAULT\_IP\_ACCESS\_POINT\ "{}192.168.4.1"{}}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcb}{ControlMode}}}
+\DoxyCodeLine{00091\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcba4490f51e1ae54eaeb72eb72c49e1a077}{MODE\_OFF}},\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Alles\ aus\ (Max\ Temp\ erreicht)}}
+\DoxyCodeLine{00093\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcba321cb2be052e7c567a553a67a28e110b}{MODE\_LEGIONELLA}},\ \textcolor{comment}{//\ Vollgas\ (Legionellen-\/Programm)}}
+\DoxyCodeLine{00094\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcbaf57d4d16f03f77d0e0633663b49c52a4}{MODE\_MIN\_TEMP}},\ \ \ \textcolor{comment}{//\ Vollgas\ (Frostschutz\ /\ Min-\/Temp)}}
+\DoxyCodeLine{00095\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcba52efbc15969a1887156a463d344c4b8e}{MODE\_MANUAL}},\ \ \ \ \ \textcolor{comment}{//\ Manuelle\ Steuerung}}
+\DoxyCodeLine{00096\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcbadf9227ae7f4f43eb87b8648334d70486}{MODE\_AUTO}},\ \ \ \ \ \ \ \textcolor{comment}{//\ RL\ /\ PID\ Controller\ übernimmt}}
+\DoxyCodeLine{00097\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcba651f702df9b89f3c76cfd1a5c089ae86}{MODE\_PLAN}}\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Tagesplan\ mit\ begrenzter\ Leistung}}
+\DoxyCodeLine{00098\ \};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ UDP\_LOCAL\_PORT\ 5683}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ UDP\_SHELLY\_DEFAULT\_PORT\ 5683}}
+\DoxyCodeLine{00102\ \textcolor{comment}{/*\ shelly*/}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#ifdef\ SHELLY}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ SHELLY\_ERROR\_CONTAINER\_LEN\ 128}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ SHELLY\_SHELLY\_METHODE\_LEN\ 64}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ TROCKNER\_shellyIndex\ 0}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ POOL\_PUMPE\_shellyIndex\ 1}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ POOL\_WPUMPE\_shellyIndex\ 2}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ TROCKNER\_SHELLY\_ID\ 10}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ POOL\_PUMPE\_SHELLY\_ID\ 11}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ POOL\_WPUMPE\_SHELLY\_ID\ 12}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ SHELLY\_DEVICES\ POOL\_WPUMPE\_shellyIndex\ +\ 1}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ TEMPERATURE\_SIZE\ 100}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ SUNDAY\_LIGHT\_SIZE\ 100}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ DAILY\_VALUES\_SIZE\ 100}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ LOG\_BUFFER\_SIZE\ 60}}
+\DoxyCodeLine{00122\ \textcolor{comment}{//\ \#defin}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structINFLUX__SETUP_a336e61c7df2b48eec86417b9addb749f}{influxHost}}[\doxymbox{\hyperlink{defines_8h_a5574564ef09a095b228fe6f8ea186b08}{INFLUX\_HOST\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structINFLUX__SETUP_afa6d7e5194297d5b8a40343e6c997edf}{influxToken}}[\doxymbox{\hyperlink{defines_8h_a2c5bab91c0cfd6e798d4e989eaf02862}{INFLUX\_TOKEN\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structINFLUX__SETUP_ac8247c626333ce8431007afe27edd683}{influxOrg}}[\doxymbox{\hyperlink{defines_8h_aecd5e3448967f073048df17bc5fe99f7}{INFLUX\_ORG\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structINFLUX__SETUP_abe755a544f535f4fb6e4df332ce3dfaf}{influxBucket}}[\doxymbox{\hyperlink{defines_8h_a59ad8d12d22c3aea3cc36e1513d80951}{INFLUX\_BUCKET\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00130\ \}\ \doxymbox{\hyperlink{structINFLUX__SETUP}{INFLUX\_SETUP}};}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structMQTT__SETUP_afaf39ef601d421456314167f58e34914}{mqttHost}}[\doxymbox{\hyperlink{defines_8h_aff6c7d46c74167dc14bbdc8730de8589}{MQTT\_HOST\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structMQTT__SETUP_ad536041f5f84f9370bb495f84f3415a5}{mqttUser}}[\doxymbox{\hyperlink{defines_8h_a4ceef1803a65275aa700886ef336f086}{MQTT\_USER\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structMQTT__SETUP_a6c498752bc584acfb4d410b463a52bc1}{mqttPass}}[\doxymbox{\hyperlink{defines_8h_a3977b559de10c1ca6e3d39759c993a95}{MQTT\_PASS\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00137\ \}\ \doxymbox{\hyperlink{structMQTT__SETUP}{MQTT\_SETUP}};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00141\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSetup_a14ff365fcff4661a93190dae7d265035}{ssid}}[\doxymbox{\hyperlink{defines_8h_a4c32931a18a19fa3eea8c27c5db1a868}{LEN\_WLAN}}\ +\ 1];}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSetup_a9fa30cf355c255096eb801d794ed86ba}{passwd}}[\doxymbox{\hyperlink{defines_8h_a4c32931a18a19fa3eea8c27c5db1a868}{LEN\_WLAN}}\ +\ 1];}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_aabcd32a41448725534d0f33f53917e2f}{heizstab\_leistung\_in\_watt}};}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_ae54d738b5d4b42648dd6550af28fa96e}{phasen\_leistung\_in\_watt}};\ \textcolor{comment}{//\ heizstab\_leistung\_in\_watt\ \ pre\ calculation\ \#define\ LOG\_BUFFER\_SIZE\ 256@see:\ eprom\_getSetup}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_a6e3338c806d0818d99a68fb6b7b9ad4c}{tempMaxAllowedInGrad}};}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_a028c158007b33a698ca92c75c694731f}{tempMinInGrad}};}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ unsigned\ int\ ipInverter;}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSetup_a34d28684b88e2b6165e69b7f09e61e54}{inverter}}[INET\_ADDRSTRLEN\ +\ 1];}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSetup_a86cb2676b750f1b145c59dc5079a34e8}{currentIP}}[INET\_ADDRSTRLEN\ +\ 1];}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structSetup_ac5504367bee59726cdb51571389073f8}{akku}};}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{short}\ \doxymbox{\hyperlink{structSetup_ae69b9ee4fd4b77ecf9c3a17fba12022e}{akkuPriori}};\ \textcolor{comment}{//\ 0=Heizpatrone\ zuerst,\ 1=Akku\ zuerst;\ keine\ Akkuentladung}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ unsigned\ int\ pid\_min\_time\_without\_contoller\_inMS;}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_a7de9bafd4394fa0ae4f7fd174243c2fd}{legionellenDelta}};}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_abf4e7d340135893f888a782ff0631c4e}{legionellenMaxTemp}};}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ \doxymbox{\hyperlink{structINFLUX__SETUP}{INFLUX\_SETUP}}\ \doxymbox{\hyperlink{structSetup_a74039a33fcb65a42ade2a9febe9df9f8}{influxSetup}};}
+\DoxyCodeLine{00160\ \ \ \ \ \doxymbox{\hyperlink{structMQTT__SETUP}{MQTT\_SETUP}}\ \doxymbox{\hyperlink{structSetup_ac444cace1e9a6f1511bc330c5823645e}{mqttSetup}};}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{comment}{//\ unsigned\ int\ pid\_powerWhichNeedNotConsumed;\ //\ Wieviel\ müss\ übrig\ bleiben}}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{comment}{//\ \ bool\ pidChanged;}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{comment}{//\ \ unsigned\ int\ ipAmisReaderHost;}}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSetup_aec211dd98f7630b0d0185e91fe1e962c}{amisKey}}[\doxymbox{\hyperlink{defines_8h_a8d1c470d89287e8ee630b6880aea3367}{AMIS\_KEY\_LEN}}\ +\ 1];}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSetup_a91236f1b62ef0eee4528a6de0a068717}{amisReaderHost}}[INET\_ADDRSTRLEN\ +\ 1];}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{comment}{//char\ loxoneHost[INET\_ADDRSTRLEN\ +\ 1];}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structSetup_a85a9bb75b760d6e98a6e4d0c1668f59b}{epsilonML\_PinManager}};}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_a4ed62d96dc294084eef1653b3c217828}{forceHeating}};}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{short}\ \doxymbox{\hyperlink{structSetup_ae515597bf3a8836da438af2a5052264b}{forceHeatingStop}};}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSetup_a3403745fb2f972b5d8466719c1422522}{wattSetupForTest}};}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structSetup_abc4437af74244e8dcb35c04db4d52021}{setupChanged}};}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structSetup_a518ef6fb665a5a9df02ed88693f9539b}{mqttEnabled}};}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ \doxymbox{\hyperlink{structSetup_aacdd1e26cf204967c59594e2e7759e6d}{mqttPort}};}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structSetup_a5d5c48051aa187886759e4755dcdaa6d}{influxEnabled}};}
+\DoxyCodeLine{00180\ \ \ \ \ \doxymbox{\hyperlink{structEnergyPollingConfig}{EnergyPollingConfig}}\ \doxymbox{\hyperlink{structSetup_a14e23359b308e1c0d1caf29165902cbd}{energyPolling}};}
+\DoxyCodeLine{00181\ \ \ \ \ \doxymbox{\hyperlink{structGridDemandConfig}{GridDemandConfig}}\ \doxymbox{\hyperlink{structSetup_ad3a81de83da0a8ee8e37ffc4f8ebf49d}{gridDemand}};}
+\DoxyCodeLine{00182\ \ \ \ \ \doxymbox{\hyperlink{structHeatingPlanConfig}{HeatingPlanConfig}}\ \doxymbox{\hyperlink{structSetup_a8c115fbbba5e43070fdf7fad8a9089c9}{heatingPlan}};}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \}\ \doxymbox{\hyperlink{structSetup}{Setup}};}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00187\ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structTEMPERATURE_a98815f1dc4cb88f487f1496b3cdcb2b1}{alarm}};}
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structTEMPERATURE_a96d952708defe40ea05297d8d7dfb21e}{sensor1}};}
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structTEMPERATURE_ad0dfaadf984467e777b2f58726276dd6}{sensor2}};}
+\DoxyCodeLine{00191\ \}\ \doxymbox{\hyperlink{structTEMPERATURE}{TEMPERATURE}};}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structenergyState}{energyState}}}
+\DoxyCodeLine{00194\ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structenergyState_a89752079cc83c770676ecf4037cc8314}{p\_grid}};\ \ \ \ \ \ \ \textcolor{comment}{//\ Netz\ (W),\ neg\ =\ Einspeisung,\ pos\ =\ Bezug}}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structenergyState_ae11734594f1dc4ac076ee65ef9561fc2}{p\_load}};\ \ \ \ \ \ \ \textcolor{comment}{//\ Hauslast\ (W),\ neg\ =\ Verbrauch}}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structenergyState_a9cb561dfea6f985389a1010b3153b625}{p\_pv}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ PV-\/Ertrag\ (W)}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structenergyState_ad8b0f905ef164c6059cadc6a0b8154e6}{soc}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Batterie\ SoC\ (\%)}}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structenergyState_a7780cf246de13d9a8bb08a07725d9ffa}{p\_akku}};\ \ \ \ \ \ \ \textcolor{comment}{//\ Batterieleistung\ (W),\ neg\ =\ laden}}
+\DoxyCodeLine{00200\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structenergyState_a51136fc29a5d7a915d57658c7b354280}{valid}}\ =\ \textcolor{keyword}{false};\ \textcolor{comment}{//\ false\ on\ read\ failure,\ expiry\ or\ night\ pause}}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structenergyState_a2e5444418fcfbc9902b422b604d117d4}{saving}}\ =\ \textcolor{keyword}{false};\ \textcolor{comment}{//\ automatic\ heating\ limited\ to\ minimum\ temperature}}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structenergyState_a3996a3b37e7779d28be852fcf08ecd9b}{night}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00203\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structenergyState_a9507be1528a978ce72380dd89492b54b}{sampledAt}}\ =\ 0;\ \textcolor{comment}{//\ millis(),\ last\ successful\ measurement}}
+\DoxyCodeLine{00204\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structenergyState_a492c0bdef4a73a133fe9134fb802a0e4}{sampleSequence}}\ =\ 0;\ \textcolor{comment}{//\ 0\ =\ no\ successful\ measurement\ yet}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structenergyState_a96f2b409a5702f64e5f38ba22199a16a}{heaterPowerAtSample}}\ =\ 0;\ \textcolor{comment}{//\ Applied\ heater\ output\ when\ sample\ was\ received}}
+\DoxyCodeLine{00206\ \}\ \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\_STATE}};}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \textcolor{comment}{//\ ──\ MB\_CONTAINER:\ nur\ fuer\ Modbus-\/Infrastruktur\ (mb\_readInverter)}}
+\DoxyCodeLine{00209\ \textcolor{comment}{//\ \ \ \ \ Der\ aktive\ Pfad\ (PID/WebSocket/Influx/TFT)\ nutzt\ ENERGY\_STATE.}}
+\DoxyCodeLine{00210\ \textcolor{comment}{//\ \ \ \ \ MB\_CONTAINER\ bleibt\ als\ Modbus-\/Interface,\ wird\ aber\ nicht\ mehr}}
+\DoxyCodeLine{00211\ \textcolor{comment}{//\ \ \ \ \ in\ WEBSOCK\_DATA\ eingebettet.}}
+\DoxyCodeLine{00212\ \textcolor{comment}{//\ ────────────────────────────────────────────────────────────────────}}
+\DoxyCodeLine{00213\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structmbContainer}{mbContainer}}}
+\DoxyCodeLine{00214\ \{}
+\DoxyCodeLine{00215\ \ \ \ \ \doxymbox{\hyperlink{modbusRegister_8h_a1f79ac4e61055de41eb6bcb7903d5406}{INVERTER\_SUM\_VALUE\_t}}\ \doxymbox{\hyperlink{structmbContainer_a33ab7cb422fb5601d71abfc93cd59bc3}{inverterSumValues}};}
+\DoxyCodeLine{00216\ \ \ \ \ \doxymbox{\hyperlink{modbusRegister_8h_abeec7b1a7d0f8f8f1149b7120d3daf51}{METER\_VALUE\_t}}\ \doxymbox{\hyperlink{structmbContainer_aceb34f1f32c28efbc8f8e168eafa8fb2}{meterValues}};}
+\DoxyCodeLine{00217\ \ \ \ \ \doxymbox{\hyperlink{modbusRegister_8h_ae8515e12ea778cfe2ae7551cbdd19757}{AKKU\_STATE\_VALUE\_t}}\ \doxymbox{\hyperlink{structmbContainer_a6b4b84ef0ed3024b68cef8d1006972cf}{akkuState}};}
+\DoxyCodeLine{00218\ \ \ \ \ \doxymbox{\hyperlink{modbusRegister_8h_a5ee9853245fc82c75921c6ea3d2b378d}{AKKU\_STRG\_VALUE\_t}}\ \doxymbox{\hyperlink{structmbContainer_aa73a577c0cd2cd64ed74f825091ebd54}{akkuStr}};}
+\DoxyCodeLine{00219\ \}\ \doxymbox{\hyperlink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\_CONTAINER}};}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structpidContaienr}{pidContaienr}}}
+\DoxyCodeLine{00222\ \{}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structpidContaienr_a83643e20b323b06c05bfcff9d8ffb9d4}{mCurrentPower}};}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a5390f320e94c123dc5e09822ddab4f17}{mAnalogOut}};}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a6af5a74bd9e61f07cbc38ff96b11c3af}{powerNotUseable}};\ \textcolor{comment}{//\ power,\ die\ nicht\ verbraucht\ werden\ darf}}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_aa0dd7968bff6999c6cb8cf27094410ec}{PID\_PIN1}};}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a7270b7663e9653b6ccc548db939ef09c}{PID\_PIN2}};}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{comment}{//\ ──\ Wetter-\/Prediction\ (immer\ vorhanden,\ Dummy-\/Werte\ wenn\ WEATHER\_API\ aus)\ ──}}
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_ac2558098142f2725a739789359864a0c}{weatherBonus}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Preheat-\/Bonus\ in\ °C\ (0..WEATHER\_PREHEAT\_MAX\_BONUS)}}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structpidContaienr_ad163df7cfb2875fe80184d1d9f74de56}{weatherPvRatio}};\ \ \ \ \textcolor{comment}{//\ heute/morgen\ PV-\/Verhältnis\ [0..2]}}
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structpidContaienr_af9a16caa46af14eafc4e2b8e7fc5ac6e}{weatherCloudAvg}};\ \ \ \textcolor{comment}{//\ Wolken-\/Mittelwert\ [0..1]\ \ (0=klar,\ 1=bedeckt)}}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structpidContaienr_a1a087938f29dfdc70758e60f70edc039}{weatherOutTemp}};\ \ \ \ \textcolor{comment}{//\ Aussentemperatur\ [°C]}}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a4af4efc55d9fc7fd96dd289e57d2ca32}{forecastTodayWh}};}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a9c44dfadd1fcce8446fea69372a24346}{forecastRemainingTodayWh}};}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a1d144a09525864a58b8e15056924eca4}{forecastTomorrowWh}};}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a8add480d0d54e19f4e61f9aab4ffd48a}{forecastDayAfterTomorrowWh}};}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structpidContaienr_a6772243d0476215c12c4e42239a77c9b}{forecastValid}};}
+\DoxyCodeLine{00240\ \ \ \ \ int64\_t\ \doxymbox{\hyperlink{structpidContaienr_a187aa3d05753d16bcd9fa065d085f1da}{forecastValidUntil}};}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpidContaienr_a39756577ce2e40f05fc67092e8e88f00}{availableHeatingPowerW}};}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#ifdef\ TINYNN\_ENABLE}}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{float}\ tinyNN\_preheat\_score;\ \ \textcolor{comment}{//\ NN\ Preheat-\/Wahrscheinlichkeit\ [0.0..1.0]\ }}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordtype}{float}\ tinyNN\_buffer\_pct;\ \ \ \ \ \textcolor{comment}{//\ NN\ Energiebudget-\/Füllung\ [0.0..1.0]}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00246\ \}\ \doxymbox{\hyperlink{defines_8h_aa5be3d61c00a3ccbb68968878ee4cf69}{PID\_CONTAINER}};}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__LIFE__DATA}{\_LIFE\_DATA}}}
+\DoxyCodeLine{00249\ \{}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__LIFE__DATA_aa26b0817aeadfe27d42a2be6bd6d25ea}{tempLimitReached}};\ \textcolor{comment}{//\ timestamp}}
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__LIFE__DATA_ac992b0640b06dfc3e7e8d5219c341bfc}{heatingLastTime}};}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \}\ \doxymbox{\hyperlink{defines_8h_a1dcaa884d89f0aa440b4f717d59f36f1}{LIFE\_DATA}};}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__STATES}{\_STATES}}}
+\DoxyCodeLine{00256\ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_aa0d0f44f74d2ad4a05b26ff1baf5f770}{cardWriterOK}};}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a5aa6eaa47a00419aa61b38572971c8f5}{networkOK}};}
+\DoxyCodeLine{00259\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a7809e352eaea7ee1a11bf7defaf32401}{modbusOK}};}
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a4476540505cb2e8e13d3ca1b62a6a145}{flashOK}};}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a403ef2a6c6e0e8089535a232ef09ce2c}{tempSensorOK}};}
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a0d588eb7c42f108049473404f2b494d1}{tempUnderflow}};}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_af2e70c8a69d7eb8ed7ffd8d87c167ee0}{device}};}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a65632c1d865cb2a89bcc1d6f66745e10}{loxone}};}
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a31f8e413e569789414b6472224b34e09}{timeServer}};}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a622f7e29166cd96c1b4bbc0b1965b858}{influx}};}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_ab7fc8fc4a970bc2fde663c3430637783}{mqtt}};}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a3165f69b81c24fccc167151f8f31953a}{boilerHeating}};\ \textcolor{comment}{//\ on\ or\ off}}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{comment}{//unsigned\ int\ heating;}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__STATES_a1b8e49e56656aff5017f43b504c936ad}{wattBiasForTest}};\ \textcolor{comment}{//\ only\ for\ testing,\ overrides\ available\ watt\ in\ PinManager::preCheck}}
+\DoxyCodeLine{00271\ \}\ \doxymbox{\hyperlink{defines_8h_af17f16cfea64fb401e659536e6ee9c88}{STATES}};}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW}{\_FRONIUS\_SOLAR\_POWERFLOW}}}
+\DoxyCodeLine{00274\ \{}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_a54461d8daa5ebb6233b3e29e330a6f6b}{p\_akku}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Site:\ Lade/Entladeleistung\ Akku\ (W),\ -\/\ =\ laden,\ +\ =\ entladen}}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_a076baa58f36c3b396f48b5e332bdbfb4}{p\_grid}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Site:\ Netzleistung\ (W)}}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_a0b9e3a0ad5894598254788feb80d3228}{p\_load}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Site:\ Hauslast\ (W)}}
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_a766a4dfa97ae9a3d9ba7a16d11450f9c}{p\_pv}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Site:\ PV-\/Leistung\ (W)}}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_ac24e8d2c8a0a103f712e8c5a3079ed0d}{soc}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Inverter[1].SOC:\ Ladezustand\ Batterie\ (\%)\ \ \ }}
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_a78a9ffbd4776d400efc17bc80b020ff0}{e\_day}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Inverter[1].E\_Day:\ Tagesertrag\ (Wh)}}
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_aa287a323e6e3466dc6d75ba2416ed3ed}{e\_total}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Inverter[1].E\_Total:\ Gesamtertrag\ (Wh)}}
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_aa258bc2d16549c3bf90e0afa5c56029b}{rel\_Autonomy}};}
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct__FRONIUS__SOLAR__POWERFLOW_aea48931bbd4276082502800aaa2a2946}{rel\_SelfConsumption}};}
+\DoxyCodeLine{00284\ \}\ \doxymbox{\hyperlink{defines_8h_a9bdef16b09f7b94e356c58574fd99e81}{FRONIUS\_SOLAR\_POWERFLOW}};}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__AMIS__READER}{\_AMIS\_READER}}}
+\DoxyCodeLine{00287\ \{}
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__AMIS__READER_add81ce52fc018c01e323dfd4a4744a17}{absolutImportInkWh}};}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__AMIS__READER_abcc8508d29ada653e89f2d4ece971bc4}{absolutExportInkWh}};}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__AMIS__READER_ad8246b3a1dcd92639caf52004286de4a}{consumptionInWatt}};}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__AMIS__READER_a4e3eb6465b64faff5d8181b70da8b36b}{exportInWatt}};}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__AMIS__READER_abf2198676b13aa5793f570844fcd647a}{saldo}};}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \}\ \doxymbox{\hyperlink{defines_8h_a6453e869690ed56469cccf580479f67d}{AMIS\_READER}};}
+\DoxyCodeLine{00295\ \textcolor{comment}{/*\ shelly\ */}}
+\DoxyCodeLine{00296\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00297\ \{}
+\DoxyCodeLine{00298\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structSHELLY__SWITCH_a5b19888668b1c43bb7c7f663ba810086}{wasOn}};}
+\DoxyCodeLine{00299\ \}\ \doxymbox{\hyperlink{structSHELLY__SWITCH}{SHELLY\_SWITCH}};}
+\DoxyCodeLine{00300\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00301\ \{}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structERROR__CONTAINER_ad4c3421f161ac892c3f9a874ebf22904}{errorHappend}};}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structERROR__CONTAINER_a82489ea5f9375a2d7baab43247d87f71}{id}};}
+\DoxyCodeLine{00304\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structERROR__CONTAINER_a06bfeb482b1383d30379308476447389}{usedMethod}}[\doxymbox{\hyperlink{defines_8h_a681dc939b07be95efe3adfbcb83df7ff}{SHELLY\_METHODE\_LEN}}];}
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structERROR__CONTAINER_a38a4217e577485956bc5458ce24b3cda}{errorMessage}}[\doxymbox{\hyperlink{defines_8h_ae94b225d3cb365728e9554b8333b3c6b}{SHELLY\_ERROR\_CONTAINER\_LEN}}];}
+\DoxyCodeLine{00306\ \}\ \doxymbox{\hyperlink{structERROR__CONTAINER}{ERROR\_CONTAINER}};}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00308\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00309\ \{}
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structSHELLY__STATUS_a69f0ac006c7154697bcee85e315a57c6}{currentConsumption}};}
+\DoxyCodeLine{00311\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structSHELLY__STATUS_aec50e540603449c0de0b85aaf5e50836}{currentAmpere}};}
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structSHELLY__STATUS_a4e1f36853b05d8b92df4d09b4799d0e2}{collectedConsumption}};}
+\DoxyCodeLine{00313\ \}\ \doxymbox{\hyperlink{structSHELLY__STATUS}{SHELLY\_STATUS}};}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{union}}
+\DoxyCodeLine{00316\ \{}
+\DoxyCodeLine{00317\ \ \ \ \ \doxymbox{\hyperlink{structSHELLY__STATUS}{SHELLY\_STATUS}}\ \doxymbox{\hyperlink{unionSHELLY__RESPONSE_a80f6a4231b10456657bab4f18062b943}{status}};}
+\DoxyCodeLine{00318\ \ \ \ \ \doxymbox{\hyperlink{structSHELLY__SWITCH}{SHELLY\_SWITCH}}\ \doxymbox{\hyperlink{unionSHELLY__RESPONSE_aeb192363b70b0fe6afd1c6665245f790}{switchStatus}};}
+\DoxyCodeLine{00319\ \}\ \doxymbox{\hyperlink{unionSHELLY__RESPONSE}{SHELLY\_RESPONSE}};}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00322\ \{}
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSHELLY__DEVICE_aec7c75ec8375d02fbc519e6c60f5de6e}{ip}}[INET\_ADDRSTRLEN];}
+\DoxyCodeLine{00324\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSHELLY__DEVICE_a7e2fb097920636f9eb35258e68a82362}{mac}}[\doxymbox{\hyperlink{defines_8h_ae630e0d8d3c90499dfb40831c3c958a9}{SHELLY\_MAC\_ADDR\_LEN}}];}
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSHELLY__DEVICE_a33269b4c50be65be7eb1b5c4f3e07a5a}{name}}[\doxymbox{\hyperlink{defines_8h_a8ece434dcc51740f7c517f06e09ca638}{SHELLY\_MAX\_DEVICE\_NAME\_LENGTH}}];}
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSHELLY__DEVICE_ac02f95a49b99c3076ef1a767cc9b257f}{port}};}
+\DoxyCodeLine{00327\ \}\ \doxymbox{\hyperlink{structSHELLY__DEVICE}{SHELLY\_DEVICE}};}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#define\ SHELLY\_DEVICE\_LEN\ sizeof(SHELLY\_DEVICE)}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00332\ \{}
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structSHELLY__OBJ_a2cc1b06cfcd1ceb6122458d757dc699a}{id}};}
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structSHELLY__OBJ_a3932dbbd21b4c56eef164ce1bca43afd}{ip}}[INET\_ADDRSTRLEN];}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structSHELLY__OBJ_a2b7a8533b29e8a260ea08bfa3363aa1e}{sent}},\ \doxymbox{\hyperlink{structSHELLY__OBJ_a10710aa3472db209f700de427b55a87c}{received}};}
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{structSHELLY__OBJ_a856c79a039a265c11993dd313fcd0db1}{timestamp64Sent}};}
+\DoxyCodeLine{00337\ \ \ \ \ \doxymbox{\hyperlink{structERROR__CONTAINER}{ERROR\_CONTAINER}}*\ \doxymbox{\hyperlink{structSHELLY__OBJ_a716982e930a2edc3146ab74656302383}{errorContainer}};}
+\DoxyCodeLine{00338\ \ \ \ \ \doxymbox{\hyperlink{structSHELLY__DEVICE}{SHELLY\_DEVICE}}\ \doxymbox{\hyperlink{structSHELLY__OBJ_a306319fae5d8ac10f0329ad48940958a}{shellyDevice}};}
+\DoxyCodeLine{00339\ \ \ \ \ \doxymbox{\hyperlink{unionSHELLY__RESPONSE}{SHELLY\_RESPONSE}}\ \doxymbox{\hyperlink{structSHELLY__OBJ_a0a4c9a30474f9692047222cf278a4d93}{response}};}
+\DoxyCodeLine{00340\ \}\ \doxymbox{\hyperlink{structSHELLY__OBJ}{SHELLY\_OBJ}};}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00342\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00343\ \{}
+\DoxyCodeLine{00344\ \ \ \ \ \doxymbox{\hyperlink{structSHELLY__DEVICE}{SHELLY\_DEVICE}}*\ \doxymbox{\hyperlink{structALL__SHELLY__DEVICES_a30743096b9ff841038befdfd1245d071}{shellyDevice}};}
+\DoxyCodeLine{00345\ \ \ \ \ \doxymbox{\hyperlink{structERROR__CONTAINER}{ERROR\_CONTAINER}}*\ \doxymbox{\hyperlink{structALL__SHELLY__DEVICES_a2844aa2274fecd661f2f88151684a1a4}{errorContainer}};}
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structALL__SHELLY__DEVICES_ac0c9f2881a79a1992c060693e0929a64}{valid}};}
+\DoxyCodeLine{00347\ \}\ \doxymbox{\hyperlink{structALL__SHELLY__DEVICES}{ALL\_SHELLY\_DEVICES}};}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{defines_8h_ae405ee9bfc5ca1d9bcad368fa0add05f}{\_\_attribute\_\_}}((packed))\ LogEntry}
+\DoxyCodeLine{00350\ \{}
+\DoxyCodeLine{00351\ \ \ \ \ uint32\_t\ ts;}
+\DoxyCodeLine{00352\ \ \ \ \ uint8\_t\ state;}
+\DoxyCodeLine{00353\ \ \ \ \ int16\_t\ power;}
+\DoxyCodeLine{00354\ \ \ \ \ uint8\_t\ pwm;}
+\DoxyCodeLine{00355\ \ \ \ \ int16\_t\ temp;}
+\DoxyCodeLine{00356\ \};}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structRingBuffer}{RingBuffer}}}
+\DoxyCodeLine{00359\ \{}
+\DoxyCodeLine{00360\ \ \ \ \ LogEntry\ \doxymbox{\hyperlink{structRingBuffer_ac8650d749948f4c1d965bdc7e674ad42}{buffer}}[\doxymbox{\hyperlink{defines_8h_a381c342b2b34df0b1a5b39c0d94da4e1}{LOG\_BUFFER\_SIZE}}];}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keyword}{volatile}\ uint16\_t\ \doxymbox{\hyperlink{structRingBuffer_a2d4fef1fdabfc4bd7182876d529509c2}{writeIndex}}\ =\ 0;}
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{keyword}{volatile}\ uint16\_t\ \doxymbox{\hyperlink{structRingBuffer_aedce5d1cde86132320956a26ef185b2d}{readIndex}}\ =\ 0;}
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{comment}{//\ Speicher\ für\ den\ letzten\ Zustand,\ der\ TATSÄCHLICH\ in\ den\ Buffer\ geschrieben\ wurde}}
+\DoxyCodeLine{00365\ \ \ \ \ LogEntry\ \doxymbox{\hyperlink{structRingBuffer_a7e5f6ed91e56d66c28855a3596f8f86f}{lastAddedEntry}};}
+\DoxyCodeLine{00366\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structRingBuffer_a1b8a7e40806c89a6757e4d7a77de1b8c}{lastAddedTime}}\ =\ 0;}
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structRingBuffer_ad1bc918dc8a3e5da324911938d2bc058}{firstEntryMade}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structRingBuffer_a394c5346d114e47a16e2c286dde8a6dd}{active}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00370\ \ \ \ \ SemaphoreHandle\_t\ \doxymbox{\hyperlink{structRingBuffer_aee9f5f5c94e3f8947059cabb6ef470f6}{mutex}};\ \textcolor{comment}{//\ Mutex\ für\ thread-\/sicheren\ Zugriff}}
+\DoxyCodeLine{00371\ \};}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__WEBSOCK}{\_WEBSOCK}}}
+\DoxyCodeLine{00374\ \{}
+\DoxyCodeLine{00375\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\_STATE}}\ \doxymbox{\hyperlink{struct__WEBSOCK_af3d10cbd7b9fcfa66c44a05ed28813bb}{energyState}};}
+\DoxyCodeLine{00376\ \ \ \ \ \doxymbox{\hyperlink{structGridDemandState}{GridDemandState}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a72c53b7e2e9445b4a14281f9f92063d2}{gridDemand}};}
+\DoxyCodeLine{00377\ \ \ \ \ \doxymbox{\hyperlink{structGridLoadsState}{GridLoadsState}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a464d31e7ea58c076ebb28af30b4f09cd}{gridLoads}};}
+\DoxyCodeLine{00378\ \ \ \ \ \doxymbox{\hyperlink{structHeatingPlanState}{HeatingPlanState}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a2bfa9e985f75a10b98c43ad33372bf4e}{heatingPlan}};}
+\DoxyCodeLine{00379\ \ \ \ \ \textcolor{comment}{//\ Setup\ setup;}}
+\DoxyCodeLine{00380\ \ \ \ \ \doxymbox{\hyperlink{structTEMPERATURE}{TEMPERATURE}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a651e4adf037bbbbbc53ff071c48698b9}{temperature}};}
+\DoxyCodeLine{00381\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_aa5be3d61c00a3ccbb68968878ee4cf69}{PID\_CONTAINER}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a0b48468a295695493aaaa7d8425fb304}{pidContainer}};}
+\DoxyCodeLine{00382\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_af17f16cfea64fb401e659536e6ee9c88}{STATES}}\ \doxymbox{\hyperlink{struct__WEBSOCK_adad2c91646ce8382d6add7706a0d0841}{states}};}
+\DoxyCodeLine{00383\ \ \ \ \ \doxymbox{\hyperlink{structSetup}{Setup}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a4e915abf97db58f13b744f7576f218bd}{setupData}};}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00385\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_a9bdef16b09f7b94e356c58574fd99e81}{FRONIUS\_SOLAR\_POWERFLOW}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a33c2f4412fb04a63ff1ddd2d60531e12}{fronius\_SOLAR\_POWERFLOW}};}
+\DoxyCodeLine{00386\ \ \ \ \ \doxymbox{\hyperlink{structRingBuffer}{RingBuffer}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a340b29e225a4b02d050dcce32c937442}{logBuffer}};}
+\DoxyCodeLine{00387\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_a6453e869690ed56469cccf580479f67d}{AMIS\_READER}}\ \doxymbox{\hyperlink{struct__WEBSOCK_a55c49d268a8e41008ff07f94c2cb293c}{amisReader}};}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#ifdef\ SHELLY}}
+\DoxyCodeLine{00389\ \ \ \ \ \doxymbox{\hyperlink{structSHELLY__OBJ}{SHELLY\_OBJ}}\ shellyObj[SHELLY\_DEVICES];}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00391\ }
+\DoxyCodeLine{00392\ \}\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}};}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00394\ \textcolor{keyword}{typedef}\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\&\ (*CALLBACK\_GET\_DATA)();}
+\DoxyCodeLine{00395\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{bool}\&\ (*CALLBACK\_SET\_SETUP\_CHANGED)(bool);}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00397\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00398\ \{}
+\DoxyCodeLine{00399\ \ \ \ \ \textcolor{comment}{//\ (start)\ index\ of\ source\ register}}
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structKEY__VALUE__MAP__t_ae3e05bba735d1dd27d335e0979f9e578}{key}}[\doxymbox{\hyperlink{defines_8h_a5145aca5cb4a65b79b24d162d6fd72eb}{KEY\_LENGTH}}];}
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{comment}{//\ index\ of\ destination\ field\ element}}
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structKEY__VALUE__MAP__t_adee9a079ebe12ab762aa4a36f0324101}{valueIndex}};}
+\DoxyCodeLine{00403\ \}\ \doxymbox{\hyperlink{structKEY__VALUE__MAP__t}{KEY\_VALUE\_MAP\_t}};}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00406\ \{}
+\DoxyCodeLine{00407\ \ \ \ \ \textcolor{comment}{//\ rest\ API\ target\ name}}
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_ae0b763013cd08546237896bbd0c07641}{text}}[\doxymbox{\hyperlink{defines_8h_a04ecb6d4445daf4c6d5efcd6f1f8ada6}{TARGET\_NAME\_LEN}}];}
+\DoxyCodeLine{00409\ \ \ \ \ \textcolor{comment}{//\ host\ name\ of\ the\ rest\ API\ target}}
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_a0af62a4b05c4159ca565d0c45c6fb6aa}{hostname}}[\doxymbox{\hyperlink{defines_8h_ad9680ec5e05e66d8aef66d444dfd0d6c}{HOSTNAME\_LENGTH}}];}
+\DoxyCodeLine{00411\ \ \ \ \ \textcolor{comment}{//\ server\ details}}
+\DoxyCodeLine{00412\ \ \ \ \ \textcolor{keyword}{struct\ }sockaddr\_in\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_acdbdb83f3c27b7141d3a85edde2ee506}{serverAddr}};}
+\DoxyCodeLine{00413\ \ \ \ \ \textcolor{comment}{//\ rest\ API\ port}}
+\DoxyCodeLine{00414\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_ac1597fb0cf02801a36ddea596719776f}{port}};}
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{comment}{//\ rest\ API\ resource\ identifier}}
+\DoxyCodeLine{00416\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_ad30d0e5239914d8f478aff578eecdb8b}{resource}}[\doxymbox{\hyperlink{defines_8h_af060bc92f6ce8ebacdbe7e921f3a2b12}{RESOURCE\_LENGTH}}];}
+\DoxyCodeLine{00417\ \ \ \ \ \textcolor{comment}{//\ complete\ rest\ API\ HTTP\ request}}
+\DoxyCodeLine{00418\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_a0fa026fe0d63cbe658d5111049456ca5}{request}}[\doxymbox{\hyperlink{defines_8h_aedb30b22454ae67edc548a754da4579e}{REQUEST\_LENGTH}}];}
+\DoxyCodeLine{00419\ \ \ \ \ \textcolor{comment}{//\ file\ descriptor\ of\ connection\ socket}}
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_af8f6d5dc38f312b8f5155e61bfd9fcd7}{socketFd}};}
+\DoxyCodeLine{00421\ \ \ \ \ \textcolor{comment}{//\ number\ of\ values\ to\ build\ from\ json\ object}}
+\DoxyCodeLine{00422\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_a48bc9356635a4f3bfc10e80d6fbeca90}{valueCount}};}
+\DoxyCodeLine{00423\ \ \ \ \ \textcolor{comment}{//\ json\ object\ key\ to\ values\ mapping\ array}}
+\DoxyCodeLine{00424\ \ \ \ \ \doxymbox{\hyperlink{structKEY__VALUE__MAP__t}{KEY\_VALUE\_MAP\_t}}*\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_a1d554e6a69415446187f4f01dcd1b032}{mapping}};}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00426\ \ \ \ \ WiFiClient\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t_a39bc02e1a89c23a1f9aad1348fc00c6c}{localClient}};}
+\DoxyCodeLine{00427\ \}\ \doxymbox{\hyperlink{structHTTP__REST__TARGET__t}{HTTP\_REST\_TARGET\_t}};}
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00429\ \textcolor{keyword}{typedef}\ void\ (*\doxymbox{\hyperlink{defines_8h_ae6c7ef36d83fcd71c25cb4bc96b32fad}{GET\_JSON\_DATA}})(\doxymbox{\hyperlink{structHTTP__REST__TARGET__t}{HTTP\_REST\_TARGET\_t}}*,\ \textcolor{keywordtype}{char}*,\ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\&);}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\#ifdef\ WEATHER\_API}}
+\DoxyCodeLine{00432\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\_WHEATER\_DATA}
+\DoxyCodeLine{00433\ \{}
+\DoxyCodeLine{00434\ \ \ \ \ \textcolor{keywordtype}{double}\ temperature[\doxymbox{\hyperlink{defines_8h_ad78c515b9d4e33f72f79f9369ed6ad88}{TEMPERATURE\_SIZE}}];}
+\DoxyCodeLine{00435\ \ \ \ \ \textcolor{keywordtype}{double}\ daylight[\doxymbox{\hyperlink{defines_8h_a23c37d70ddafac1fc4e1dfd9fe3e7bd6}{SUNDAY\_LIGHT\_SIZE}}];}
+\DoxyCodeLine{00436\ \ \ \ \ time\_t\ sunrise[\doxymbox{\hyperlink{defines_8h_a2a0dfb431c02c85a1bb821806f237a83}{DAILY\_VALUES\_SIZE}}];}
+\DoxyCodeLine{00437\ \ \ \ \ time\_t\ sunset[\doxymbox{\hyperlink{defines_8h_a2a0dfb431c02c85a1bb821806f237a83}{DAILY\_VALUES\_SIZE}}];}
+\DoxyCodeLine{00438\ \ \ \ \ \textcolor{keywordtype}{double}\ uvIndex[\doxymbox{\hyperlink{defines_8h_a2a0dfb431c02c85a1bb821806f237a83}{DAILY\_VALUES\_SIZE}}];}
+\DoxyCodeLine{00439\ \}\ WHEATER\_DATA;}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

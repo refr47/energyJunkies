@@ -1,0 +1,189 @@
+\doxysection{Thermal\+Controller Class Reference}
+\hypertarget{classThermalController}{}\label{classThermalController}\index{ThermalController@{ThermalController}}
+
+
+Wertet Temperaturfühler, Schutzgrenzen und den Heizmodus aus.  
+
+
+
+
+{\ttfamily \+\#include $<$thermal\+Controller.\+h$>$}
+
+
+
+Collaboration diagram for Thermal\+Controller:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=195pt]{classThermalController__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int \doxymbox{\hyperlink{classThermalController_aaa3a1e0c7a4b7784a4c5d453c84f81c7}{resolve\+Input\+Temp}} (int sensor1, int sensor2, int temp\+Max\+Allowed, int temp\+Min)
+\begin{DoxyCompactList}\small\item\em Ermittelt die Temperatur aus den verfügbaren Sensoren. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classThermalController_a382d0b5e8aa99eea19fea101bc03028c}{evaluate\+Mode}} (int temp, int effective\+Max, int temp\+Min, int legionellen\+Max\+Temp, unsigned long legionellen\+Delta, unsigned long now\+MS, bool \&legionella\+Cycle\+Active, unsigned long \&last\+Legionella\+Ms, \doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcb}{Control\+Mode}} \&mode, bool \&do\+ML)
+\begin{DoxyCompactList}\small\item\em Bestimmt den Heizmodus und aktualisiert den Legionellenzyklus. \end{DoxyCompactList}\item 
+static bool \doxymbox{\hyperlink{classThermalController_ab247440c9560c0c378909228cc35a07b}{must\+Stop\+Heating}} (int sensor1, int sensor2)
+\begin{DoxyCompactList}\small\item\em Prüft Sensorfehler und absolute Sicherheitsgrenze. \end{DoxyCompactList}\item 
+static bool \doxymbox{\hyperlink{classThermalController_a4307c795cabc9bd70976b322d59523b0}{is\+Temp\+Above\+Max}} (int temp, int effective\+Max)
+\begin{DoxyCompactList}\small\item\em Prüft, ob die wirksame Obergrenze erreicht ist. \end{DoxyCompactList}\item 
+static bool \doxymbox{\hyperlink{classThermalController_a1c4eaa764a95cf7428f9e83f828b0435}{is\+Temp\+Below\+Min}} (int temp, int temp\+Min)
+\begin{DoxyCompactList}\small\item\em Prüft, ob die untere Temperaturgrenze unterschritten ist. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Wertet Temperaturfühler, Schutzgrenzen und den Heizmodus aus. 
+
+\label{classThermalController_doc-func-members}
+\Hypertarget{classThermalController_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classThermalController_a382d0b5e8aa99eea19fea101bc03028c}\index{ThermalController@{ThermalController}!evaluateMode@{evaluateMode}}
+\index{evaluateMode@{evaluateMode}!ThermalController@{ThermalController}}
+\doxysubsubsection{\texorpdfstring{evaluateMode()}{evaluateMode()}}
+{\footnotesize\ttfamily \label{classThermalController_a382d0b5e8aa99eea19fea101bc03028c} 
+void Thermal\+Controller::\+evaluate\+Mode (\begin{DoxyParamCaption}\item[{int}]{temp}{, }\item[{int}]{effective\+Max}{, }\item[{int}]{temp\+Min}{, }\item[{int}]{legionellen\+Max\+Temp}{, }\item[{unsigned long}]{legionellen\+Delta}{, }\item[{unsigned long}]{now\+MS}{, }\item[{bool \&}]{legionella\+Cycle\+Active}{, }\item[{unsigned long \&}]{last\+Legionella\+Ms}{, }\item[{\doxymbox{\hyperlink{defines_8h_aee3ea37f4f505980157cf93a84687bcb}{Control\+Mode}} \&}]{mode}{, }\item[{bool \&}]{do\+ML}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Bestimmt den Heizmodus und aktualisiert den Legionellenzyklus. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em temp} & Aktuelle Temperatur in Grad Celsius. \\
+\hline
+ & {\em effective\+Max} & Wirksame obere Temperaturgrenze in Grad Celsius. \\
+\hline
+ & {\em temp\+Min} & Untere Temperaturgrenze in Grad Celsius. \\
+\hline
+ & {\em legionellen\+Max\+Temp} & Zieltemperatur des Legionellenzyklus in Grad Celsius. \\
+\hline
+ & {\em legionellen\+Delta} & Wiederholintervall in Stunden; 0 deaktiviert den Zyklus. \\
+\hline
+ & {\em now\+MS} & Aktueller Zeitstempel in Millisekunden. \\
+\hline
+\doxymbox{\texttt{in,out}}  & {\em legionella\+Cycle\+Active} & Status des laufenden Zyklus. \\
+\hline
+\doxymbox{\texttt{in,out}}  & {\em last\+Legionella\+Ms} & Zeitstempel des letzten Zyklus in Millisekunden. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em mode} & Gewählter \doxylink{defines_8h_aee3ea37f4f505980157cf93a84687bcb}{Control\+Mode}. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em do\+ML} & Wahr im Automatikmodus. \\
+\hline
+\end{DoxyParams}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classThermalController_a382d0b5e8aa99eea19fea101bc03028c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classThermalController_a4307c795cabc9bd70976b322d59523b0}\index{ThermalController@{ThermalController}!isTempAboveMax@{isTempAboveMax}}
+\index{isTempAboveMax@{isTempAboveMax}!ThermalController@{ThermalController}}
+\doxysubsubsection{\texorpdfstring{isTempAboveMax()}{isTempAboveMax()}}
+{\footnotesize\ttfamily \label{classThermalController_a4307c795cabc9bd70976b322d59523b0} 
+bool Thermal\+Controller::\+is\+Temp\+Above\+Max (\begin{DoxyParamCaption}\item[{int}]{temp}{, }\item[{int}]{effective\+Max}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Prüft, ob die wirksame Obergrenze erreicht ist. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em temp} & Aktuelle Temperatur in Grad Celsius; negativ bei Sensorfehler. \\
+\hline
+{\em effective\+Max} & Wirksame obere Temperaturgrenze in Grad Celsius. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei Sensorfehler oder erreichter Obergrenze. 
+\end{DoxyReturn}
+\Hypertarget{classThermalController_a1c4eaa764a95cf7428f9e83f828b0435}\index{ThermalController@{ThermalController}!isTempBelowMin@{isTempBelowMin}}
+\index{isTempBelowMin@{isTempBelowMin}!ThermalController@{ThermalController}}
+\doxysubsubsection{\texorpdfstring{isTempBelowMin()}{isTempBelowMin()}}
+{\footnotesize\ttfamily \label{classThermalController_a1c4eaa764a95cf7428f9e83f828b0435} 
+bool Thermal\+Controller::\+is\+Temp\+Below\+Min (\begin{DoxyParamCaption}\item[{int}]{temp}{, }\item[{int}]{temp\+Min}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Prüft, ob die untere Temperaturgrenze unterschritten ist. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em temp} & Aktuelle Temperatur in Grad Celsius. \\
+\hline
+{\em temp\+Min} & Untere Temperaturgrenze in Grad Celsius. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei gültigem Messwert unter der Grenze. 
+\end{DoxyReturn}
+\Hypertarget{classThermalController_ab247440c9560c0c378909228cc35a07b}\index{ThermalController@{ThermalController}!mustStopHeating@{mustStopHeating}}
+\index{mustStopHeating@{mustStopHeating}!ThermalController@{ThermalController}}
+\doxysubsubsection{\texorpdfstring{mustStopHeating()}{mustStopHeating()}}
+{\footnotesize\ttfamily \label{classThermalController_ab247440c9560c0c378909228cc35a07b} 
+bool Thermal\+Controller::\+must\+Stop\+Heating (\begin{DoxyParamCaption}\item[{int}]{sensor1}{, }\item[{int}]{sensor2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Prüft Sensorfehler und absolute Sicherheitsgrenze. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sensor1} & Temperatur des ersten Sensors in Grad Celsius. \\
+\hline
+{\em sensor2} & Temperatur des zweiten Sensors in Grad Celsius. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei Doppelfehler oder Übertemperatur eines Sensors. 
+\end{DoxyReturn}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classThermalController_ab247440c9560c0c378909228cc35a07b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classThermalController_aaa3a1e0c7a4b7784a4c5d453c84f81c7}\index{ThermalController@{ThermalController}!resolveInputTemp@{resolveInputTemp}}
+\index{resolveInputTemp@{resolveInputTemp}!ThermalController@{ThermalController}}
+\doxysubsubsection{\texorpdfstring{resolveInputTemp()}{resolveInputTemp()}}
+{\footnotesize\ttfamily \label{classThermalController_aaa3a1e0c7a4b7784a4c5d453c84f81c7} 
+int Thermal\+Controller::\+resolve\+Input\+Temp (\begin{DoxyParamCaption}\item[{int}]{sensor1}{, }\item[{int}]{sensor2}{, }\item[{int}]{temp\+Max\+Allowed}{, }\item[{int}]{temp\+Min}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Ermittelt die Temperatur aus den verfügbaren Sensoren. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sensor1} & Temperatur des ersten Sensors in Grad Celsius; negativ bei Fehler. \\
+\hline
+{\em sensor2} & Temperatur des zweiten Sensors in Grad Celsius; negativ bei Fehler. \\
+\hline
+{\em temp\+Max\+Allowed} & Derzeit ungenutzte konfigurierte Obergrenze. \\
+\hline
+{\em temp\+Min} & Derzeit ungenutzte konfigurierte Untergrenze. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Mittelwert beider gültigen Sensoren, Einzelwert oder -\/1 bei Doppelfehler. 
+\end{DoxyReturn}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classThermalController_aaa3a1e0c7a4b7784a4c5d453c84f81c7_icgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+pid/\doxymbox{\hyperlink{thermalController_8h}{thermal\+Controller.\+h}}\item 
+src/\+pid/\doxymbox{\hyperlink{thermalController_8cpp}{thermal\+Controller.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,202 @@
+\doxysection{src/\+main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{src/main.cpp@{src/main.cpp}}
+{\ttfamily \+\#include $<$Arduino.\+h$>$}\newline
+{\ttfamily \+\#include $<$Arduino\+OTA.\+h$>$}\newline
+{\ttfamily \+\#include $<$Update.\+h$>$}\newline
+{\ttfamily \+\#include $<$SPI.\+h$>$}\newline
+{\ttfamily \+\#include "{}esp32-\/hal-\/log.\+h"{}}\newline
+{\ttfamily \+\#include "{}esp\+\_\+heap\+\_\+trace.\+h"{}}\newline
+{\ttfamily \+\#include "{}esp\+\_\+wifi.\+h"{}}\newline
+{\ttfamily \+\#include "{}Little\+FS.\+h"{}}\newline
+{\ttfamily \+\#include "{}debug\+Console.\+h"{}}\newline
+{\ttfamily \+\#include "{}wlan.\+h"{}}\newline
+{\ttfamily \+\#include "{}energy\+Source.\+h"{}}\newline
+{\ttfamily \+\#include "{}utils.\+h"{}}\newline
+{\ttfamily \+\#include "{}tft.\+h"{}}\newline
+{\ttfamily \+\#include "{}eprom.\+h"{}}\newline
+{\ttfamily \+\#include "{}pin\+Manager.\+h"{}}\newline
+{\ttfamily \+\#include "{}pin\+\_\+config.\+h"{}}\newline
+{\ttfamily \+\#include "{}www.\+h"{}}\newline
+{\ttfamily \+\#include "{}temp.\+h"{}}\newline
+{\ttfamily \+\#include "{}cur\+Time.\+h"{}}\newline
+{\ttfamily \+\#include "{}grid\+Loads.\+h"{}}\newline
+{\ttfamily \+\#include "{}web\+Sockets.\+h"{}}\newline
+{\ttfamily \+\#include "{}weather.\+h"{}}\newline
+{\ttfamily \+\#include "{}led\+Handler.\+h"{}}\newline
+{\ttfamily \+\#include "{}log\+Reader.\+h"{}}\newline
+{\ttfamily \+\#include "{}energie\+Manager.\+h"{}}\newline
+{\ttfamily \+\#include "{}hot\+Update.\+h"{}}\newline
+{\ttfamily \+\#include "{}shelly.\+h"{}}\newline
+{\ttfamily \+\#include "{}system.\+h"{}}\newline
+{\ttfamily \+\#include "{}app\+\_\+sync.\+h"{}}\newline
+{\ttfamily \+\#include "{}app\+\_\+state.\+h"{}}\newline
+{\ttfamily \+\#include "{}app\+\_\+tasks.\+h"{}}\newline
+{\ttfamily \+\#include "{}data/\+\+Web\+Sock\+Data\+Access.\+h"{}}\newline
+Include dependency graph for main.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \& \doxymbox{\hyperlink{main_8cpp_a85f583a4d978d03dc72e04ca8cffb2d7}{get\+Data\+For\+Web\+Socket}} ()
+\item 
+bool \& \doxymbox{\hyperlink{main_8cpp_a09ab5e4998043216214b0d237723cc44}{set\+Setup\+Changed}} (bool did\+Setup\+Changed)
+\item 
+void \doxymbox{\hyperlink{main_8cpp_a1b4ab7a6715e20d01d1b46611f838758}{logging\+\_\+init}} ()
+\item 
+void \doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}} ()
+\item 
+void \doxymbox{\hyperlink{main_8cpp_afe461d27b9c48d5921c00d521181f12f}{loop}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static RTC\+\_\+\+DATA\+\_\+\+ATTR int \doxymbox{\hyperlink{main_8cpp_a22ebbc698373afce094b495bf7605750}{boot\+Count}} = 0
+\item 
+static bool \doxymbox{\hyperlink{main_8cpp_a5c16ce28090b3d21c8236bffc1207399}{g\+\_\+ota\+Configured}} = false
+\item 
+static bool \doxymbox{\hyperlink{main_8cpp_aad33ff562b4dc9d8a3cc2797395fab4a}{g\+\_\+ota\+Running}} = false
+\end{DoxyCompactItemize}
+
+
+\label{main_8cpp_doc-func-members}
+\Hypertarget{main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_a85f583a4d978d03dc72e04ca8cffb2d7}\index{main.cpp@{main.cpp}!getDataForWebSocket@{getDataForWebSocket}}
+\index{getDataForWebSocket@{getDataForWebSocket}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{getDataForWebSocket()}{getDataForWebSocket()}}
+{\footnotesize\ttfamily \label{main_8cpp_a85f583a4d978d03dc72e04ca8cffb2d7} 
+\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \& get\+Data\+For\+Web\+Socket (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=204pt]{main_8cpp_a85f583a4d978d03dc72e04ca8cffb2d7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a85f583a4d978d03dc72e04ca8cffb2d7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a1b4ab7a6715e20d01d1b46611f838758}\index{main.cpp@{main.cpp}!logging\_init@{logging\_init}}
+\index{logging\_init@{logging\_init}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{logging\_init()}{logging\_init()}}
+{\footnotesize\ttfamily \label{main_8cpp_a1b4ab7a6715e20d01d1b46611f838758} 
+void logging\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a1b4ab7a6715e20d01d1b46611f838758_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a1b4ab7a6715e20d01d1b46611f838758_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_afe461d27b9c48d5921c00d521181f12f}\index{main.cpp@{main.cpp}!loop@{loop}}
+\index{loop@{loop}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{loop()}{loop()}}
+{\footnotesize\ttfamily \label{main_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+void loop (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_afe461d27b9c48d5921c00d521181f12f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=117pt]{main_8cpp_afe461d27b9c48d5921c00d521181f12f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a09ab5e4998043216214b0d237723cc44}\index{main.cpp@{main.cpp}!setSetupChanged@{setSetupChanged}}
+\index{setSetupChanged@{setSetupChanged}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{setSetupChanged()}{setSetupChanged()}}
+{\footnotesize\ttfamily \label{main_8cpp_a09ab5e4998043216214b0d237723cc44} 
+bool \& set\+Setup\+Changed (\begin{DoxyParamCaption}\item[{bool}]{did\+Setup\+Changed}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a09ab5e4998043216214b0d237723cc44_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a09ab5e4998043216214b0d237723cc44_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}\index{main.cpp@{main.cpp}!setup@{setup}}
+\index{setup@{setup}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{setup()}{setup()}}
+{\footnotesize\ttfamily \label{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d} 
+void setup (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{main_8cpp_doc-var-members}
+\Hypertarget{main_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8cpp_a22ebbc698373afce094b495bf7605750}\index{main.cpp@{main.cpp}!bootCount@{bootCount}}
+\index{bootCount@{bootCount}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{bootCount}{bootCount}}
+{\footnotesize\ttfamily \label{main_8cpp_a22ebbc698373afce094b495bf7605750} 
+RTC\+\_\+\+DATA\+\_\+\+ATTR int boot\+Count = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{main_8cpp_a5c16ce28090b3d21c8236bffc1207399}\index{main.cpp@{main.cpp}!g\_otaConfigured@{g\_otaConfigured}}
+\index{g\_otaConfigured@{g\_otaConfigured}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{g\_otaConfigured}{g\_otaConfigured}}
+{\footnotesize\ttfamily \label{main_8cpp_a5c16ce28090b3d21c8236bffc1207399} 
+bool g\+\_\+ota\+Configured = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{main_8cpp_aad33ff562b4dc9d8a3cc2797395fab4a}\index{main.cpp@{main.cpp}!g\_otaRunning@{g\_otaRunning}}
+\index{g\_otaRunning@{g\_otaRunning}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{g\_otaRunning}{g\_otaRunning}}
+{\footnotesize\ttfamily \label{main_8cpp_aad33ff562b4dc9d8a3cc2797395fab4a} 
+bool g\+\_\+ota\+Running = false\hspace{0.3cm}{\ttfamily [static]}}
+

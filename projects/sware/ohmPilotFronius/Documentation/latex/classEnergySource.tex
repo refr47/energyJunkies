@@ -1,0 +1,156 @@
+\doxysection{Energy\+Source Class Reference}
+\hypertarget{classEnergySource}{}\label{classEnergySource}\index{EnergySource@{EnergySource}}
+
+
+{\ttfamily \+\#include $<$energy\+Source.\+h$>$}
+
+
+
+Inheritance diagram for Energy\+Source:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classEnergySource__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Energy\+Source:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classEnergySource__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual \doxymbox{\hyperlink{classEnergySource_a328572c1a8db45b6e67ee53fff165e48}{\texorpdfstring{$\sim$}{\string~}\+Energy\+Source}} ()=default
+\item 
+virtual bool \doxymbox{\hyperlink{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8}{init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup\+Data, \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)=0
+\item 
+virtual bool \doxymbox{\hyperlink{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b}{read}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)=0
+\item 
+virtual const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94}{name}} () const =0
+\item 
+virtual \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} \doxymbox{\hyperlink{classEnergySource_aeed8be15492d132f2149aa12dfa3368b}{type}} () const =0
+\item 
+virtual bool \doxymbox{\hyperlink{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c}{has\+Battery}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{classEnergySource_aabb33aaaf7967be47981dcd17bab3920}{publish\+Sample}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&data, \doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}} sample)
+\end{DoxyCompactItemize}
+
+
+\label{classEnergySource_doc-constructors}
+\Hypertarget{classEnergySource_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classEnergySource_a328572c1a8db45b6e67ee53fff165e48}\index{EnergySource@{EnergySource}!````~EnergySource@{\texorpdfstring{$\sim$}{\string~}EnergySource}}
+\index{````~EnergySource@{\texorpdfstring{$\sim$}{\string~}EnergySource}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}EnergySource()}{\string~EnergySource()}}
+{\footnotesize\ttfamily \label{classEnergySource_a328572c1a8db45b6e67ee53fff165e48} 
+virtual Energy\+Source::\+\texorpdfstring{$\sim$}{\string~}\+Energy\+Source (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+\label{classEnergySource_doc-func-members}
+\Hypertarget{classEnergySource_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c}\index{EnergySource@{EnergySource}!hasBattery@{hasBattery}}
+\index{hasBattery@{hasBattery}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{hasBattery()}{hasBattery()}}
+{\footnotesize\ttfamily \label{classEnergySource_aa3818a7db973da3b171ef409c0e61d7c} 
+virtual bool Energy\+Source::\+has\+Battery (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented in \doxymbox{\hyperlink{classAmisREST_a3c1c76eef95c897a55b193c77abf09e7}{Amis\+REST}}, \doxymbox{\hyperlink{classFroniusHTTP_ae3bdc63269f5f3d0f535aee1e14a12c5}{Fronius\+HTTP}}, \doxymbox{\hyperlink{classHuaweiModbus_ab2a81184aa79e40d25ed187b0d136796}{Huawei\+Modbus}}, and \doxymbox{\hyperlink{classLoxoneAsProvider_adc7974168dfc377b7a8a3d2fec4cca10}{Loxone\+As\+Provider}}.
+
+\Hypertarget{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8}\index{EnergySource@{EnergySource}!init@{init}}
+\index{init@{init}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{classEnergySource_a1cb918bcff1175c69c2126a57b319eb8} 
+virtual bool Energy\+Source::\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup\+Data}{, }\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{classAmisREST_a34e6ed0ba7f0b11ba3d8f75eb8a2eb93}{Amis\+REST}}, \doxymbox{\hyperlink{classFroniusHTTP_af8a30ca9774282208764e238ad9e67a5}{Fronius\+HTTP}}, \doxymbox{\hyperlink{classHuaweiModbus_a30a48bf6b20c4b46dbeed5f69425e0df}{Huawei\+Modbus}}, and \doxymbox{\hyperlink{classLoxoneAsProvider_a857b248dbafa39c8bc69ef7beabd19d1}{Loxone\+As\+Provider}}.
+
+\Hypertarget{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94}\index{EnergySource@{EnergySource}!name@{name}}
+\index{name@{name}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{name()}{name()}}
+{\footnotesize\ttfamily \label{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94} 
+virtual const char \texorpdfstring{$\ast$}{*} Energy\+Source::\+name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{classAmisREST_ab531ac34bd736f4757c9d34ea3a8bc83}{Amis\+REST}}, \doxymbox{\hyperlink{classFroniusHTTP_aeeca3ab554e2c8915da14016b73cfec4}{Fronius\+HTTP}}, \doxymbox{\hyperlink{classHuaweiModbus_a2e96db7cc22d82eafe3e650ad961da3a}{Huawei\+Modbus}}, and \doxymbox{\hyperlink{classLoxoneAsProvider_a0ba6e7ab5c4e3d20b377bdf44e28da21}{Loxone\+As\+Provider}}.
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classEnergySource_acae7155fb5ec822bf0a1c274e14c3d94_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classEnergySource_aabb33aaaf7967be47981dcd17bab3920}\index{EnergySource@{EnergySource}!publishSample@{publishSample}}
+\index{publishSample@{publishSample}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{publishSample()}{publishSample()}}
+{\footnotesize\ttfamily \label{classEnergySource_aabb33aaaf7967be47981dcd17bab3920} 
+bool Energy\+Source::\+publish\+Sample (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{data}{, }\item[{\doxymbox{\hyperlink{defines_8h_ad91b717cef1d633060c25ba61c10abd2}{ENERGY\+\_\+\+STATE}}}]{sample}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classEnergySource_aabb33aaaf7967be47981dcd17bab3920_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classEnergySource_aabb33aaaf7967be47981dcd17bab3920_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b}\index{EnergySource@{EnergySource}!read@{read}}
+\index{read@{read}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{read()}{read()}}
+{\footnotesize\ttfamily \label{classEnergySource_a58afe693b3a6e32e65b3f168c5544f3b} 
+virtual bool Energy\+Source::\+read (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{classAmisREST_a12d75fac0fed215d00b595ebc181e567}{Amis\+REST}}, \doxymbox{\hyperlink{classFroniusHTTP_a441be6d97630c65e6755f9edad41e7e2}{Fronius\+HTTP}}, \doxymbox{\hyperlink{classHuaweiModbus_aac78385246ff5b77a24038123007e82c}{Huawei\+Modbus}}, and \doxymbox{\hyperlink{classLoxoneAsProvider_aeed7ff9193f67351621c5a694cdd17d9}{Loxone\+As\+Provider}}.
+
+\Hypertarget{classEnergySource_aeed8be15492d132f2149aa12dfa3368b}\index{EnergySource@{EnergySource}!type@{type}}
+\index{type@{type}!EnergySource@{EnergySource}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classEnergySource_aeed8be15492d132f2149aa12dfa3368b} 
+virtual \doxymbox{\hyperlink{energySource_8h_a390a88052c74f950c7718f450e92affb}{Energy\+Source\+Type}} Energy\+Source::\+type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Implemented in \doxymbox{\hyperlink{classAmisREST_a4d5bdc991f9c53ca8ae1cb1c1de87172}{Amis\+REST}}, \doxymbox{\hyperlink{classFroniusHTTP_a136adad3f086d032845484bc687ab8bb}{Fronius\+HTTP}}, \doxymbox{\hyperlink{classHuaweiModbus_afa697c40bc7a3f894cd2fbd13540d345}{Huawei\+Modbus}}, and \doxymbox{\hyperlink{classLoxoneAsProvider_a6e780703975a6c9d057e0e55e8473894}{Loxone\+As\+Provider}}.
+
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classEnergySource_aeed8be15492d132f2149aa12dfa3368b_icgraph}
+\end{center}
+\end{figure}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+include/\+provider/\doxymbox{\hyperlink{energySource_8h}{energy\+Source.\+h}}\item 
+src/\+provider/\doxymbox{\hyperlink{energySource_8cpp}{energy\+Source.\+cpp}}\end{DoxyCompactItemize}

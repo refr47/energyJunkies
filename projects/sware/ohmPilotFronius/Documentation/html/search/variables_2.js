@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['b1_0',['b1',['../classTinyNN.html#a091a1d34fb140239a0851ba4c62a04aa',1,'TinyNN']]],
+  ['b2_1',['b2',['../classTinyNN.html#aeb47262dda418d5bb57dd6b4260226c3',1,'TinyNN']]],
+  ['batterymon_2',['batteryMon',['../classPinManager.html#a61ecca561b5c027bf6ead5973df60ba5',1,'PinManager']]],
+  ['biaswatt_3',['biasWatt',['../namespaceFields.html#a64c1043e423d19df52be075cf85db40d',1,'Fields']]],
+  ['blockedsincems_4',['blockedSinceMs',['../structGridLoadEvuRuntime.html#a57c0d08f695cef68b960f040f7522067',1,'GridLoadEvuRuntime']]],
+  ['blockofftopic_5',['blockOffTopic',['../structGridLoadConfig.html#ae32d3f2957ae8b97df757aab95b13741',1,'GridLoadConfig']]],
+  ['blockontopic_6',['blockOnTopic',['../structGridLoadConfig.html#aafe9bf539ce045a7a80cec9dbc7ca2bf',1,'GridLoadConfig']]],
+  ['blockpublished_7',['blockPublished',['../structGridLoadEvuRuntime.html#a2c33c4dc0b22f64427259f3ef14497b9',1,'GridLoadEvuRuntime']]],
+  ['blockrequested_8',['blockRequested',['../structGridLoadEvuRuntime.html#a4f5eb75038b5650f5eec4f2fb3153360',1,'GridLoadEvuRuntime']]],
+  ['boilerheating_9',['boilerHeating',['../struct__STATES.html#a3165f69b81c24fccc167151f8f31953a',1,'_STATES']]],
+  ['boilerliters_10',['boilerLiters',['../structHeatingPlanConfig.html#a5397e3402b35194d1452bb8fc34664d3',1,'HeatingPlanConfig']]],
+  ['bootcount_11',['bootCount',['../main_8cpp.html#a22ebbc698373afce094b495bf7605750',1,'main.cpp']]],
+  ['buf_12',['buf',['../curTime_8cpp.html#a9b2c184788fa540108d86ce03be4d11c',1,'curTime.cpp']]],
+  ['buffer_13',['buffer',['../structRingBuffer.html#ac8650d749948f4c1d965bdc7e674ad42',1,'RingBuffer']]],
+  ['buffer_5fpct_14',['buffer_pct',['../structTinyNNPrediction.html#a0888e8bea86f1e18b01dcc616f69ea20',1,'TinyNNPrediction']]],
+  ['bytes_15',['bytes',['../unionregValue32.html#a1507a7fccee4641f59e3b8708a935f60',1,'regValue32::bytes'],['../unionregValue64.html#a7e0c9222fb6165eebb212b606473dd16',1,'regValue64::bytes']]]
+];

@@ -1,0 +1,70 @@
+\doxysection{grid\+Loads.\+h}
+\hypertarget{gridLoads_8h_source}{}\label{gridLoads_8h_source}\index{include/gridLoads.h@{include/gridLoads.h}}
+\doxymbox{\hyperlink{gridLoads_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{mqttTopics_8h}{mqttTopics.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{gridLoads_8h_a28b6eed7c77e3130c19a21470f871926}{GRID\_LOAD\_COUNT}}\ =\ 4;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ EvuBlock\ requests\ an\ external\ inhibit;\ it\ does\ not\ switch\ the\ appliance's}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ own\ controller\ or\ imply\ that\ the\ appliance\ was\ running.}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0}{GridLoadControl}}\ :\ uint8\_t\ \{\ \doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0abbc155fb2b111bf61c4f5ff892915e6b}{Switch}},\ \doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0ae6872c6bbcba71c055c75c6bd9c06c59}{Adjustable}},\ \doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0accd57d9adb766bf3122488c1bac6e03b}{EvuBlock}}\ \};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structGridLoadConfig}{GridLoadConfig}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{char}\ \textcolor{keywordtype}{id}[10];}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{structGridLoadConfig_ad82ab65e22319a3f0f5b4b018c19927b}{name}}[40];}
+\DoxyCodeLine{00017\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadConfig_a469267dc4252b6ff650722757fb96d73}{nominalW}};\ \textcolor{comment}{//\ planning\ estimate;\ individual\ power\ telemetry\ is\ optional\ for\ EVU\ loads}}
+\DoxyCodeLine{00018\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structGridLoadConfig_a3a723c1a0b7e0edff8bc157b76c18d64}{priority}};\ \textcolor{comment}{//\ 1\ is\ shed\ first}}
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{gridLoads_8h_a13a116cf011aaf1a19fc84239e713dd0}{GridLoadControl}}\ \doxymbox{\hyperlink{structGridLoadConfig_aefed2857f00d57b508a47c2b0dafe31d}{control}};}
+\DoxyCodeLine{00020\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadConfig_ab92784f5e7ea5938a35c49c769ae3a4d}{minBlockSeconds}};\ \textcolor{comment}{//\ minimum\ time\ after\ broker\ accepts\ EVU\ block\ before\ release}}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \doxymbox{\hyperlink{structGridLoadConfig_acdaf9a2c888653d124cea5745359c179}{runningOnTopic}}\ =\ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{MqttTopicId::None}};}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \doxymbox{\hyperlink{structGridLoadConfig_abb9ccbda7dabb21918e8d9c77a9c2807}{runningOffTopic}}\ =\ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{MqttTopicId::None}};}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \doxymbox{\hyperlink{structGridLoadConfig_aafe9bf539ce045a7a80cec9dbc7ca2bf}{blockOnTopic}}\ =\ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{MqttTopicId::None}};}
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \doxymbox{\hyperlink{structGridLoadConfig_ae32d3f2957ae8b97df757aab95b13741}{blockOffTopic}}\ =\ \doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076a6adf97f83acf6453d4a6a4b1070f3754}{MqttTopicId::None}};}
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{enum\ class}\ \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4}{GridLoadEvuFeedback}}\ :\ uint8\_t\ \{\ \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4a88183b946cc5f0e8c96b2e66e1c74a7e}{Unknown}},\ \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4aea1e34304a5d8ffa7c9b0ed8ede4ef1a}{Released}},\ \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4a4ecc0d90eec1cea3e9db96583a1bb9c2}{Blocked}}\ \};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structGridLoadEvuRuntime}{GridLoadEvuRuntime}}\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_a4f5eb75038b5650f5eec4f2fb3153360}{blockRequested}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00036\ \ \ \ \ \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4}{GridLoadEvuFeedback}}\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_a4420b303ed71aa3810a1b00b163f6b58}{feedback}}\ =\ \doxymbox{\hyperlink{gridLoads_8h_aae43989062a47d7ca2c68294a2fad0d4a88183b946cc5f0e8c96b2e66e1c74a7e}{GridLoadEvuFeedback::Unknown}};}
+\DoxyCodeLine{00037\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_ac58fb61e4eaa4a96aad2f3c406f851b0}{lastFeedbackMs}}\ =\ 0;}
+\DoxyCodeLine{00038\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_a57c0d08f695cef68b960f040f7522067}{blockedSinceMs}}\ =\ 0;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_a2c33c4dc0b22f64427259f3ef14497b9}{blockPublished}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00040\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_ab271efb24073d327201e718708334093}{revision}}\ =\ 0;}
+\DoxyCodeLine{00041\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_a756114926bd69c7ba1d4c6d504dc6e80}{publishedRevision}}\ =\ 0;}
+\DoxyCodeLine{00042\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadEvuRuntime_a4e53a772503e1364cdd1420f052d177e}{releaseReadySinceMs}}\ =\ 0;}
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ \ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structGridLoadRuntime}{GridLoadRuntime}}\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ Legacy\ MQTT\ load\ state.\ EVU\ loads\ must\ not\ infer\ their\ block\ state\ from\ on.}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadRuntime_a3a57a72176ad28f0b22314b1b43d1b82}{fresh}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadRuntime_a9d70bcee2f4021f25bafb569a7e19a1a}{on}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadRuntime_a02f08929a87ea1439fb92cb0c9eca50a}{available}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadRuntime_ab22ac2bba5f6d2a3eb8ec13a174760ad}{shedByUs}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadRuntime_aece38ed6b90faf8717c8795acd1c2a5d}{pending}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structGridLoadRuntime_afaa328a7e9a71223295ec5c2ff06856a}{desiredOn}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00054\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadRuntime_aa1093c17a27c7935cc31b8549cdf92f1}{actualW}}\ =\ 0;}
+\DoxyCodeLine{00055\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadRuntime_a29d5833528558b6b5123968c694a8748}{shedPowerW}}\ =\ 0;}
+\DoxyCodeLine{00056\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadRuntime_a2546a084b50611c6ef38a342059c5277}{lastSeenMs}}\ =\ 0;}
+\DoxyCodeLine{00057\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadRuntime_a6cfc10e324f38eab9e3a9458bd557590}{lastCommandMs}}\ =\ 0;}
+\DoxyCodeLine{00058\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structGridLoadRuntime_a3bdd7e7bf95020c21159522f19c17253}{commandId}}\ =\ 0;}
+\DoxyCodeLine{00059\ \ \ \ \ \doxymbox{\hyperlink{structGridLoadEvuRuntime}{GridLoadEvuRuntime}}\ \doxymbox{\hyperlink{structGridLoadRuntime_a9aa6c072f6ff70400527af100ff50631}{evu}};}
+\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00063\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structGridLoadsState}{GridLoadsState}}\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \doxymbox{\hyperlink{structGridLoadRuntime}{GridLoadRuntime}}\ \doxymbox{\hyperlink{structGridLoadsState_a20d0d033fb61dc4753019f2f9fea36e2}{loads}}[\doxymbox{\hyperlink{gridLoads_8h_a28b6eed7c77e3130c19a21470f871926}{GRID\_LOAD\_COUNT}}];}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structGridLoadConfig}{GridLoadConfig}}\ *\doxymbox{\hyperlink{gridLoads_8h_a4e09ff43d7006b1b7e0266f56da6d769}{gridLoadConfigs}}();}
+\DoxyCodeLine{00074\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{gridLoads_8h_ae7969bf295c2525912112581bc26c028}{gridLoadsInit}}();}
+\DoxyCodeLine{00078\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{gridLoads_8h_a34937e8c97b0bfde8e506c5d429feca9}{gridLoadsEvaluate}}();\ \textcolor{comment}{//\ called\ with\ application\ DATA\ lock\ held}}
+\DoxyCodeLine{00085\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{gridLoads_8h_a072507d12efb027f014a050172048e87}{gridLoadsCommandCurrent}}(\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ topic,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *instance,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *payload);}
+\DoxyCodeLine{00095\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{gridLoads_8h_a85904c21a8adb153a28659115962bab3}{gridLoadsNextEvuCommand}}(\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{MqttTopicId}}\ \&topic,\ \textcolor{keywordtype}{char}\ *payload,\ \textcolor{keywordtype}{size\_t}\ payloadSize,}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \&index,\ uint32\_t\ \&revision);}
+\DoxyCodeLine{00102\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{gridLoads_8h_a90d8853923d0d1216de352343de8bff5}{gridLoadsEvuPublished}}(\textcolor{keywordtype}{unsigned}\ index,\ uint32\_t\ revision,\ \textcolor{keywordtype}{bool}\ blocked);}
+
+\end{DoxyCode}

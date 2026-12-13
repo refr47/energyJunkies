@@ -1,0 +1,26 @@
+\doxysection{wlan.\+h}
+\hypertarget{wlan_8h_source}{}\label{wlan_8h_source}\index{include/devices/wlan.h@{include/devices/wlan.h}}
+\doxymbox{\hyperlink{wlan_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <WiFi.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structWifiDiagnostics}{WifiDiagnostics}}\ \{}
+\DoxyCodeLine{00007\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structWifiDiagnostics_a5105264f72f1bfe6adf55b2e5f3de8b2}{disconnectCount}};}
+\DoxyCodeLine{00008\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structWifiDiagnostics_a58486459e148149170eb7f83ff76f997}{apFallbackCount}};}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structWifiDiagnostics_a96620081055ed43ba2157e64006852d8}{lastDisconnectReason}};}
+\DoxyCodeLine{00010\ \};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{wlan_8h_aa6d2e85492c4c79df56347ca3d62ac4f}{wifi\_init}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}});}
+\DoxyCodeLine{00013\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{wlan_8h_ac2fd4a1fc6267e645e7e2e32190f6af6}{wifi\_logConnection}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *source);}
+\DoxyCodeLine{00014\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{wlan_8h_a01eb1a28801e15187557d4dccdf3b5f5}{wifi\_recordApFallback}}();}
+\DoxyCodeLine{00015\ \doxymbox{\hyperlink{structWifiDiagnostics}{WifiDiagnostics}}\ \doxymbox{\hyperlink{wlan_8h_adc7223b21dc965548f27240086d84f82}{wifi\_getDiagnostics}}();}
+\DoxyCodeLine{00016\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{wlan_8h_a8ea337d9e48f5060d87c45f5abed7da3}{wifi\_scan\_network}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *configuredSsid\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00017\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{wlan_8h_a86e99c05bb29b243adbe3124ebd8e055}{wifi\_getLocalIP}}(\textcolor{keywordtype}{char}\ **pBuffer16);}
+\DoxyCodeLine{00018\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{wlan_8h_ac84c6710cfc5f01346f7cc90f14a34da}{wifi\_isStillConnected}}();}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ bool\ wifi\_tryToReconnect(char\ **);}}
+
+\end{DoxyCode}

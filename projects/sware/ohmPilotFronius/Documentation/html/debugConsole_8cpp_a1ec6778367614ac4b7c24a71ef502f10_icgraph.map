@@ -1,0 +1,14 @@
+<map id="releaseNetworkLogSlot" name="releaseNetworkLogSlot">
+<area shape="rect" id="Node000001" title=" " alt="" coords="637,29,809,57"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="762,14,749,10,723,8,698,10,684,15,681,20,687,30,682,28,676,20,681,11,697,5,723,3,751,5,767,14"/>
+<area shape="rect" id="Node000002" href="$debugConsole_8cpp.html#a4fae61c2eb44f57a1d938715ee088d2c" title=" " alt="" coords="113,29,335,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="618,33,589,34,486,31,383,34,336,36,336,31,383,29,486,26,589,29,624,33"/>
+<area shape="rect" id="Node000004" href="$debugConsole_8cpp.html#a7d6e514bcdc86a6134cb3b58f3a3cb53" title=" " alt="" coords="383,67,589,94"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="624,59,578,69,578,63,619,59"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="254,14,244,10,224,8,205,10,195,15,192,20,197,30,192,28,187,20,191,11,204,5,224,3,246,5,259,14"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#afe461d27b9c48d5921c00d521181f12f" title=" " alt="" coords="16,29,65,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="95,45,66,46,65,41,100,42"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="72,20,71,16,66,12,40,8,20,10,10,16,9,22,17,31,13,33,4,24,6,13,18,5,40,3,68,7,75,13,77,21"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="367,64,326,60,326,55,372,64"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="525,51,512,48,486,45,461,47,448,52,444,57,450,67,445,65,439,58,444,48,460,42,486,40,514,43,530,52"/>
+</map>

@@ -1,0 +1,50 @@
+<map id="taskNetwork" name="taskNetwork">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,295,110,322"/>
+<area shape="poly" id="edge29_Node000001_Node000001" title=" " alt="" coords="23,295,18,286,22,276,36,270,58,268,81,271,94,278,90,280,79,276,57,273,37,275,26,280,23,285,28,293"/>
+<area shape="rect" id="Node000002" href="$app__services_8cpp.html#a3ac96d8b97955bdc95400937ee2d04ca" title=" " alt="" coords="158,219,350,246"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,292,157,257,182,250,178,253,159,262,86,296"/>
+<area shape="rect" id="Node000014" href="$app__monitor_8cpp.html#a48346c18d9c142f2050b51b4c69fe110" title=" " alt="" coords="198,295,310,322"/>
+<area shape="poly" id="edge30_Node000001_Node000014" title=" " alt="" coords="109,306,184,307,180,310,111,311"/>
+<area shape="rect" id="Node000015" href="$app__monitor_8cpp.html#ab14729bd0969ec87b3149387f6965adf" title=" " alt="" coords="185,371,323,398"/>
+<area shape="poly" id="edge32_Node000001_Node000015" title=" " alt="" coords="96,320,204,363,200,366,96,326"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="220,218,214,210,219,200,232,194,254,192,277,195,291,203,286,204,276,200,254,197,234,199,222,204,220,209,225,218"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#abfe296959cf2c062859ed6e0ddbb8f77" title=" " alt="" coords="631,29,737,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,216,328,180,397,142,512,95,620,61,615,63,514,99,399,147,331,185,277,220"/>
+<area shape="rect" id="Node000004" href="$app__state_8cpp.html#aec2032a129e290949c73df3472a861f0" title=" " alt="" coords="623,105,745,133"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="292,216,397,181,507,153,610,132,605,135,508,158,399,186,294,221"/>
+<area shape="rect" id="Node000005" href="$ledHandler_8cpp.html#a3a52a09d24f96eed7dc1b8452ef19f40" title=" " alt="" coords="806,384,1025,412"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="314,244,351,257,392,275,425,294,480,331,535,365,569,380,611,393,655,401,701,406,793,410,788,410,701,411,655,406,610,398,567,385,532,370,477,336,423,299,390,280,349,262,314,250"/>
+<area shape="rect" id="Node000006" href="$app__services_8cpp.html#af50b026b0632817bfd48bb6178696c2f" title=" " alt="" coords="398,219,562,246"/>
+<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="349,230,385,232,380,233,351,235"/>
+<area shape="rect" id="Node000013" href="$wlan_8cpp.html#ac84c6710cfc5f01346f7cc90f14a34da" title=" " alt="" coords="402,481,559,509"/>
+<area shape="poly" id="edge27_Node000002_Node000013" title=" " alt="" coords="333,244,352,257,369,280,378,302,381,346,381,390,387,413,400,438,417,456,438,474,433,472,413,460,396,441,382,415,376,391,375,346,373,303,364,282,348,261,333,249"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="649,28,643,20,648,11,662,5,684,3,708,5,723,14,717,14,707,10,684,8,663,10,651,15,648,20,654,29"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="649,104,643,96,648,87,662,81,684,79,708,81,723,90,717,90,707,86,684,84,663,86,651,91,648,96,654,105"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="876,382,869,375,874,365,890,359,915,357,942,360,959,369,953,368,941,365,915,363,891,365,878,369,875,375,881,384"/>
+<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="487,216,532,146,567,104,609,68,621,63,617,66,612,72,571,108,537,150,491,220"/>
+<area shape="poly" id="edge13_Node000006_Node000004" title=" " alt="" coords="500,216,549,184,609,149,636,139,631,141,612,154,552,189,503,221"/>
+<area shape="poly" id="edge26_Node000006_Node000006" title=" " alt="" coords="445,218,439,210,444,200,458,194,480,192,504,195,519,203,513,204,503,200,480,197,459,199,448,204,445,209,450,219"/>
+<area shape="rect" id="Node000007" href="$app__state_8cpp.html#a1547186df15bfa414b4ad9398dc0782f" title=" " alt="" coords="856,239,974,266"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="520,244,564,257,611,267,671,272,732,272,844,264,838,265,732,277,671,278,610,272,563,262,520,250"/>
+<area shape="rect" id="Node000008" href="$app__state_8cpp.html#a8287520c38764e71f8393da1ad954d3b" title=" " alt="" coords="849,160,982,188"/>
+<area shape="poly" id="edge14_Node000006_Node000008" title=" " alt="" coords="522,216,610,193,727,178,836,174,831,176,727,183,611,198,524,221"/>
+<area shape="rect" id="Node000009" href="$app__services_8cpp.html#ad45bc6ed45c6169f213379f28c45c744" title=" " alt="" coords="614,231,754,258"/>
+<area shape="poly" id="edge16_Node000006_Node000009" title=" " alt="" coords="562,235,602,239,596,240,563,240"/>
+<area shape="rect" id="Node000012" href="$app__services_8cpp.html#a06d9aa7b8db7114f8879981d746acb39" title=" " alt="" coords="610,356,758,384"/>
+<area shape="poly" id="edge22_Node000006_Node000012" title=" " alt="" coords="503,244,652,347,647,347,502,250"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="876,237,869,230,874,220,890,214,915,212,942,215,959,223,953,223,941,220,915,217,891,219,878,224,875,229,881,239"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="875,159,869,151,874,141,890,135,915,133,942,136,959,145,953,145,941,141,915,139,891,141,878,145,875,151,881,160"/>
+<area shape="poly" id="edge17_Node000009_Node000007" title=" " alt="" coords="754,244,843,249,838,250,754,250"/>
+<area shape="poly" id="edge18_Node000009_Node000008" title=" " alt="" coords="724,228,805,201,846,191,841,193,806,206,726,233"/>
+<area shape="poly" id="edge19_Node000009_Node000009" title=" " alt="" coords="649,229,643,222,648,212,662,206,684,204,708,207,723,215,717,215,707,212,684,209,663,211,651,216,648,221,654,231"/>
+<area shape="rect" id="Node000010" href="$classPinManager.html#ac09c33a96da524901820a1cea3876d05" title="Schaltet den Heizstab aus und setzt lokale Regelzustände zurück." alt="" coords="846,296,985,324"/>
+<area shape="poly" id="edge20_Node000009_Node000010" title=" " alt="" coords="736,256,852,291,846,291,736,262"/>
+<area shape="rect" id="Node000011" href="$classPhaseController.html#a50a9a6c1fbad8135c3b52aff1cf5487a" title="Schaltet beide Relais und die PWM&#45;Phase unmittelbar aus." alt="" coords="1073,296,1241,324"/>
+<area shape="poly" id="edge21_Node000010_Node000011" title=" " alt="" coords="985,307,1060,310,1055,310,985,312"/>
+<area shape="poly" id="edge23_Node000012_Node000005" title=" " alt="" coords="758,376,792,383,787,383,758,381"/>
+<area shape="poly" id="edge25_Node000012_Node000010" title=" " alt="" coords="739,353,842,329,847,327,741,358"/>
+<area shape="poly" id="edge24_Node000012_Node000012" title=" " alt="" coords="649,354,643,347,648,337,662,331,684,329,708,332,723,341,717,340,707,337,684,335,663,337,651,341,648,347,654,356"/>
+<area shape="poly" id="edge28_Node000013_Node000013" title=" " alt="" coords="445,480,439,472,444,463,458,457,480,455,504,457,519,466,513,466,503,462,480,460,459,462,448,467,445,472,450,482"/>
+<area shape="poly" id="edge31_Node000014_Node000014" title=" " alt="" coords="220,294,214,286,219,276,232,270,254,268,277,271,291,279,286,280,276,276,254,273,234,275,222,280,220,285,225,294"/>
+<area shape="poly" id="edge33_Node000015_Node000015" title=" " alt="" coords="220,370,214,362,219,352,232,346,254,344,277,347,291,355,286,355,276,352,254,349,234,351,222,356,220,361,225,371"/>
+</map>

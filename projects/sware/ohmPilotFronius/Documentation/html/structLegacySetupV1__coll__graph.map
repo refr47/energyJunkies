@@ -1,0 +1,7 @@
+<map id="LegacySetupV1" name="LegacySetupV1">
+<area shape="rect" id="Node000001" title=" " alt="" coords="28,218,224,513"/>
+<area shape="rect" id="Node000002" href="$structLegacyInfluxV1.html" title=" " alt="" coords="5,5,116,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,142,72,193,73,201,68,201,66,194,62,147"/>
+<area shape="rect" id="Node000003" href="$structLegacyMqttV1.html" title=" " alt="" coords="140,16,243,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,131,166,202,160,200,177,136"/>
+</map>

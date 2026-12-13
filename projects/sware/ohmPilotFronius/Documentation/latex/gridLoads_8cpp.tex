@@ -1,0 +1,236 @@
+\doxysection{src/\+pid/\+grid\+Loads.cpp File Reference}
+\hypertarget{gridLoads_8cpp}{}\label{gridLoads_8cpp}\index{src/pid/gridLoads.cpp@{src/pid/gridLoads.cpp}}
+{\ttfamily \+\#include "{}grid\+Loads.\+h"{}}\newline
+Include dependency graph for grid\+Loads.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=221pt]{gridLoads_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const \doxymbox{\hyperlink{structGridLoadConfig}{Grid\+Load\+Config}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{gridLoads_8cpp_a4e09ff43d7006b1b7e0266f56da6d769}{grid\+Load\+Configs}} ()
+\begin{DoxyCompactList}\small\item\em Liefert die Konfiguration der externen Lasten. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{gridLoads_8cpp_ae7969bf295c2525912112581bc26c028}{grid\+Loads\+Init}} ()
+\begin{DoxyCompactList}\small\item\em Registriert die MQTT-\/\+Statusrückmeldungen der Lasten. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{gridLoads_8cpp_a34937e8c97b0bfde8e506c5d429feca9}{grid\+Loads\+Evaluate}} ()
+\begin{DoxyCompactList}\small\item\em Wertet das Netzlastbudget aus und schaltet externe Lasten. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{gridLoads_8cpp_aabb1036b5823a56e0c07ce2663f0a6c7}{grid\+Loads\+Command\+Current}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}, const char \texorpdfstring{$\ast$}{*}, const char \texorpdfstring{$\ast$}{*})
+\begin{DoxyCompactList}\small\item\em Prüft, ob ein MQTT-\/\+Schaltbefehl noch aktuell ist. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{gridLoads_8cpp_a44ea0f0da0727e055aa9d7849fddfdde}{grid\+Loads\+Next\+Evu\+Command}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} \&, char \texorpdfstring{$\ast$}{*}, size\+\_\+t, unsigned \&, uint32\+\_\+t \&)
+\begin{DoxyCompactList}\small\item\em Holt den nächsten noch nicht publizierten EVU-\/\+Befehl. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{gridLoads_8cpp_a512aae304466e15b6a440d55d2f60e5b}{grid\+Loads\+Evu\+Published}} (unsigned, uint32\+\_\+t, bool)
+\begin{DoxyCompactList}\small\item\em Bestätigt die Annahme eines EVU-\/\+Befehls durch den MQTT-\/\+Broker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{gridLoads_8cpp_doc-func-members}
+\Hypertarget{gridLoads_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{gridLoads_8cpp_a4e09ff43d7006b1b7e0266f56da6d769}\index{gridLoads.cpp@{gridLoads.cpp}!gridLoadConfigs@{gridLoadConfigs}}
+\index{gridLoadConfigs@{gridLoadConfigs}!gridLoads.cpp@{gridLoads.cpp}}
+\doxysubsubsection{\texorpdfstring{gridLoadConfigs()}{gridLoadConfigs()}}
+{\footnotesize\ttfamily \label{gridLoads_8cpp_a4e09ff43d7006b1b7e0266f56da6d769} 
+const \doxymbox{\hyperlink{structGridLoadConfig}{Grid\+Load\+Config}} \texorpdfstring{$\ast$}{*} grid\+Load\+Configs (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Liefert die Konfiguration der externen Lasten. 
+
+\begin{DoxyReturn}{Returns}
+Zeiger auf GRID\+\_\+\+LOAD\+\_\+\+COUNT Einträge; nullptr ohne MQTT-\/\+Unterstützung. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=175pt]{gridLoads_8cpp_a4e09ff43d7006b1b7e0266f56da6d769_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gridLoads_8cpp_a4e09ff43d7006b1b7e0266f56da6d769_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gridLoads_8cpp_aabb1036b5823a56e0c07ce2663f0a6c7}\index{gridLoads.cpp@{gridLoads.cpp}!gridLoadsCommandCurrent@{gridLoadsCommandCurrent}}
+\index{gridLoadsCommandCurrent@{gridLoadsCommandCurrent}!gridLoads.cpp@{gridLoads.cpp}}
+\doxysubsubsection{\texorpdfstring{gridLoadsCommandCurrent()}{gridLoadsCommandCurrent()}}
+{\footnotesize\ttfamily \label{gridLoads_8cpp_aabb1036b5823a56e0c07ce2663f0a6c7} 
+bool grid\+Loads\+Command\+Current (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}}]{topic}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{instance}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{payload}{}\end{DoxyParamCaption})}
+
+
+
+Prüft, ob ein MQTT-\/\+Schaltbefehl noch aktuell ist. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em topic} & MQTT-\/\+Thema des Befehls. \\
+\hline
+{\em instance} & Lastkennung im Thema. \\
+\hline
+{\em payload} & JSON-\/\+Payload des Befehls. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr, wenn der Befehl noch zur aktuellen Anforderung passt. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{gridLoads_8cpp_aabb1036b5823a56e0c07ce2663f0a6c7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{gridLoads_8cpp_aabb1036b5823a56e0c07ce2663f0a6c7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gridLoads_8cpp_a34937e8c97b0bfde8e506c5d429feca9}\index{gridLoads.cpp@{gridLoads.cpp}!gridLoadsEvaluate@{gridLoadsEvaluate}}
+\index{gridLoadsEvaluate@{gridLoadsEvaluate}!gridLoads.cpp@{gridLoads.cpp}}
+\doxysubsubsection{\texorpdfstring{gridLoadsEvaluate()}{gridLoadsEvaluate()}}
+{\footnotesize\ttfamily \label{gridLoads_8cpp_a34937e8c97b0bfde8e506c5d429feca9} 
+void grid\+Loads\+Evaluate (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Wertet das Netzlastbudget aus und schaltet externe Lasten. 
+
+\begin{DoxyPrecond}{Precondition}
+Der Aufrufer hält die Anwendungssperre für DATA. 
+\end{DoxyPrecond}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=186pt]{gridLoads_8cpp_a34937e8c97b0bfde8e506c5d429feca9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gridLoads_8cpp_a34937e8c97b0bfde8e506c5d429feca9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gridLoads_8cpp_a512aae304466e15b6a440d55d2f60e5b}\index{gridLoads.cpp@{gridLoads.cpp}!gridLoadsEvuPublished@{gridLoadsEvuPublished}}
+\index{gridLoadsEvuPublished@{gridLoadsEvuPublished}!gridLoads.cpp@{gridLoads.cpp}}
+\doxysubsubsection{\texorpdfstring{gridLoadsEvuPublished()}{gridLoadsEvuPublished()}}
+{\footnotesize\ttfamily \label{gridLoads_8cpp_a512aae304466e15b6a440d55d2f60e5b} 
+void grid\+Loads\+Evu\+Published (\begin{DoxyParamCaption}\item[{unsigned}]{index}{, }\item[{uint32\+\_\+t}]{revision}{, }\item[{bool}]{blocked}{}\end{DoxyParamCaption})}
+
+
+
+Bestätigt die Annahme eines EVU-\/\+Befehls durch den MQTT-\/\+Broker. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index der betroffenen Last. \\
+\hline
+{\em revision} & Publizierte Versionsnummer. \\
+\hline
+{\em blocked} & Wahr für Sperre, falsch für Freigabe. \\
+\hline
+\end{DoxyParams}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{gridLoads_8cpp_a512aae304466e15b6a440d55d2f60e5b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=209pt]{gridLoads_8cpp_a512aae304466e15b6a440d55d2f60e5b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gridLoads_8cpp_ae7969bf295c2525912112581bc26c028}\index{gridLoads.cpp@{gridLoads.cpp}!gridLoadsInit@{gridLoadsInit}}
+\index{gridLoadsInit@{gridLoadsInit}!gridLoads.cpp@{gridLoads.cpp}}
+\doxysubsubsection{\texorpdfstring{gridLoadsInit()}{gridLoadsInit()}}
+{\footnotesize\ttfamily \label{gridLoads_8cpp_ae7969bf295c2525912112581bc26c028} 
+bool grid\+Loads\+Init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Registriert die MQTT-\/\+Statusrückmeldungen der Lasten. 
+
+\begin{DoxyReturn}{Returns}
+Wahr bei erfolgreicher Registrierung. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=159pt]{gridLoads_8cpp_ae7969bf295c2525912112581bc26c028_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gridLoads_8cpp_ae7969bf295c2525912112581bc26c028_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gridLoads_8cpp_a44ea0f0da0727e055aa9d7849fddfdde}\index{gridLoads.cpp@{gridLoads.cpp}!gridLoadsNextEvuCommand@{gridLoadsNextEvuCommand}}
+\index{gridLoadsNextEvuCommand@{gridLoadsNextEvuCommand}!gridLoads.cpp@{gridLoads.cpp}}
+\doxysubsubsection{\texorpdfstring{gridLoadsNextEvuCommand()}{gridLoadsNextEvuCommand()}}
+{\footnotesize\ttfamily \label{gridLoads_8cpp_a44ea0f0da0727e055aa9d7849fddfdde} 
+bool grid\+Loads\+Next\+Evu\+Command (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} \&}]{topic}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{size\+\_\+t}]{payload\+Size}{, }\item[{unsigned \&}]{index}{, }\item[{uint32\+\_\+t \&}]{revision}{}\end{DoxyParamCaption})}
+
+
+
+Holt den nächsten noch nicht publizierten EVU-\/\+Befehl. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{out}}  & {\em topic} & MQTT-\/\+Thema des Befehls. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em payload} & Zielpuffer für die Payload. \\
+\hline
+ & {\em payload\+Size} & Größe des Zielpuffers in Byte. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em index} & Index der betroffenen Last. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em revision} & Versionsnummer der Anforderung. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr, wenn ein Befehl bereitsteht. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Nur von der MQTT-\/\+Task aufzurufen. 
+\end{DoxyNote}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{gridLoads_8cpp_a44ea0f0da0727e055aa9d7849fddfdde_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=235pt]{gridLoads_8cpp_a44ea0f0da0727e055aa9d7849fddfdde_icgraph}
+\end{center}
+\end{figure}

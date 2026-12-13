@@ -1,0 +1,106 @@
+\doxysection{include/\+modbus/\+modbus\+Reader.h File Reference}
+\hypertarget{modbusReader_8h}{}\label{modbusReader_8h}\index{include/modbus/modbusReader.h@{include/modbus/modbusReader.h}}
+{\ttfamily \+\#include "{}defines.\+h"{}}\newline
+Include dependency graph for modbus\+Reader.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{modbusReader_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=259pt]{modbusReader_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{modbusReader_8h_a93c069a2a6cc73875c79f6dfdbcbdb10}{mb\+\_\+init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup)
+\begin{DoxyCompactList}\small\item\em Initialisiert die Modbus/\+\+TCP-\/\+Verbindung zum Fronius-\/\+Inverter. Liest die Inverter-\/\+IP aus \texorpdfstring{$<$}{<}\doxylink{structSetup}{Setup}\texorpdfstring{$>$}{>} und verbindet. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{modbusReader_8h_acd6f6f95daeea5a073dcb3842665ea43}{mb\+\_\+read\+Inverter}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup, \doxymbox{\hyperlink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\+\_\+\+CONTAINER}} \&container)
+\begin{DoxyCompactList}\small\item\em Liest die Inverter-\/\+Summary-\/\+Werte per Modbus/\+\+TCP: \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{modbusReader_8h_doc-func-members}
+\Hypertarget{modbusReader_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{modbusReader_8h_a93c069a2a6cc73875c79f6dfdbcbdb10}\index{modbusReader.h@{modbusReader.h}!mb\_init@{mb\_init}}
+\index{mb\_init@{mb\_init}!modbusReader.h@{modbusReader.h}}
+\doxysubsubsection{\texorpdfstring{mb\_init()}{mb\_init()}}
+{\footnotesize\ttfamily \label{modbusReader_8h_a93c069a2a6cc73875c79f6dfdbcbdb10} 
+bool mb\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{}\end{DoxyParamCaption})}
+
+
+
+Initialisiert die Modbus/\+\+TCP-\/\+Verbindung zum Fronius-\/\+Inverter. Liest die Inverter-\/\+IP aus \texorpdfstring{$<$}{<}\doxylink{structSetup}{Setup}\texorpdfstring{$>$}{>} und verbindet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em setup} & Setup-\/\+Struktur mit Inverter-\/\+IP-\/\+Adresse \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true bei erfolgreicher Verbindung 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{modbusReader_8h_a93c069a2a6cc73875c79f6dfdbcbdb10_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=133pt]{modbusReader_8h_a93c069a2a6cc73875c79f6dfdbcbdb10_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{modbusReader_8h_acd6f6f95daeea5a073dcb3842665ea43}\index{modbusReader.h@{modbusReader.h}!mb\_readInverter@{mb\_readInverter}}
+\index{mb\_readInverter@{mb\_readInverter}!modbusReader.h@{modbusReader.h}}
+\doxysubsubsection{\texorpdfstring{mb\_readInverter()}{mb\_readInverter()}}
+{\footnotesize\ttfamily \label{modbusReader_8h_acd6f6f95daeea5a073dcb3842665ea43} 
+bool mb\+\_\+read\+Inverter (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{, }\item[{\doxymbox{\hyperlink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\+\_\+\+CONTAINER}} \&}]{container}{}\end{DoxyParamCaption})}
+
+
+
+Liest die Inverter-\/\+Summary-\/\+Werte per Modbus/\+\+TCP: 
+
+
+\begin{DoxyItemize}
+\item AC current power (kW)
+\item AC total energy
+\item DC current power 
+\begin{DoxyParams}{Parameters}
+{\em setup} & Setup-\/\+Struktur mit Inverter-\/\+IP \\
+\hline
+{\em container} & \doxylink{defines_8h_aaa0dade13449e09398c1b7745200dc5d}{MB\+\_\+\+CONTAINER}, in den die Resultate geschrieben werden \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true bei erfolgreichem Read + Scale 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{modbusReader_8h_acd6f6f95daeea5a073dcb3842665ea43_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=177pt]{modbusReader_8h_acd6f6f95daeea5a073dcb3842665ea43_icgraph}
+\end{center}
+\end{figure}

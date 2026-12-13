@@ -1,0 +1,37 @@
+\doxysection{weather.\+h}
+\hypertarget{weather_8h_source}{}\label{weather_8h_source}\index{include/weather/weather.h@{include/weather/weather.h}}
+\doxymbox{\hyperlink{weather_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{comment}{//\ Common\ limits\ also\ apply\ when\ WEATHER\_API\ is\ disabled.}}
+\DoxyCodeLine{00006\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{weather_8h_a20c0815d454b67b8194f424822bf7251}{WEATHER\_PREHEAT\_MAX\_BONUS}}\ =\ 20;}
+\DoxyCodeLine{00007\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{weather_8h_a46b1aa910f3c367624cbd9dce8873b1e}{WEATHER\_PREHEAT\_MAX\_SAFE}}\ =\ 80;}
+\DoxyCodeLine{00008\ \textcolor{keyword}{constexpr}\ time\_t\ \doxymbox{\hyperlink{weather_8h_add8eb8d98c9d26610f17713f8a6b1d4d}{WEATHER\_DATA\_MAX\_AGE\_SEC}}\ =\ 6\ *\ 3600;}
+\DoxyCodeLine{00009\ \textcolor{keyword}{constexpr}\ uint32\_t\ \doxymbox{\hyperlink{weather_8h_adc072e01f931b5aa51aa6b32230a4143}{WEATHER\_FETCH\_INTERVAL\_MS}}\ =\ 6UL\ *\ 3600\ *\ 1000;}
+\DoxyCodeLine{00010\ \textcolor{keyword}{constexpr}\ uint32\_t\ \doxymbox{\hyperlink{weather_8h_a40ed5687346306fbb90a118c538a9aff}{WEATHER\_RETRY\_INTERVAL\_MS}}\ =\ 5UL\ *\ 60\ *\ 1000;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structPROGNOSE}{PROGNOSE}}\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structPROGNOSE_a7ec9839be19ddb961e8ec789b5ae13bf}{preheatBonus}}\ =\ 0;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structPROGNOSE_a3c5a0a7ec2981f6f29b6bb4de43fcb40}{forecastToday}}\ =\ 0;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Full\ local\ day,\ Wh;\ used\ only\ for\ trend}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structPROGNOSE_af3078528797db1999611b9ea496f6403}{forecastRemainingToday}}\ =\ 0;\ \textcolor{comment}{//\ Only\ future\ part\ of\ today's\ intervals,\ Wh}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structPROGNOSE_a00998073c6e6ca9c49362d2fab1c1621}{forecastTomorrow}}\ =\ 0;}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structPROGNOSE_a3aaf0e837d738e55ecb5cd144399cb03}{forecastDayAfterTomorrow}}\ =\ 0;}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structPROGNOSE_a5703d8bed701d4de0ad5bf05a5c72c62}{valid}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00019\ \ \ \ \ time\_t\ \doxymbox{\hyperlink{structPROGNOSE_a86bb2b1abe8d860ca1d24ea2b30881b2}{validUntil}}\ =\ 0;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structPROGNOSE_ab23935e8dcc43e5111734bdcf13f1ee8}{cloudAverage}}\ =\ 0.5f;\ \ \ \ \ \ \textcolor{comment}{//\ Tomorrow\ +\ day\ after\ tomorrow,\ [0,1]}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structPROGNOSE_a7708a52751b7f373835fe8b173a48c88}{tempOutside}}\ =\ 20.0f;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structPROGNOSE_a0b55069d4f58847191dabefc0842cd28}{pvRatio}}\ =\ 1.0f;\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Today\ /\ weaker\ of\ next\ two\ days,\ [0,4]}}
+\DoxyCodeLine{00023\ \};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ Pure\ parser/model,\ independent\ of\ network\ and\ GPIO;\ uses\ local\ timezone.}}
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{weather_8h_ac9a3803302d0d53db36d46041e0e56de}{weather\_parse}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *payload,\ time\_t\ now,\ \doxymbox{\hyperlink{structPROGNOSE}{PROGNOSE}}\ \&forecast);}
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{weather_8h_aeb227464eedf07cd72ff0f5e6bac7058}{weather\_preheatBonus}}(\textcolor{keywordtype}{int}\ today,\ \textcolor{keywordtype}{int}\ remaining,\ \textcolor{keywordtype}{int}\ tomorrow,\ \textcolor{keywordtype}{int}\ dayAfter,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \&ratio);}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#ifdef\ WEATHER\_API}}
+\DoxyCodeLine{00030\ \textcolor{keywordtype}{bool}\ weather\_fetch(\doxymbox{\hyperlink{structPROGNOSE}{PROGNOSE}}\ \&forecast);}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,31 @@
+\doxysection{app\+\_\+sync.\+h}
+\hypertarget{app__sync_8h_source}{}\label{app__sync_8h_source}\index{include/mainLoop/app\_sync.h@{include/mainLoop/app\_sync.h}}
+\doxymbox{\hyperlink{app__sync_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}freertos/FreeRTOS.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}freertos/semphr.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_a515a39b09a1ad1f1982fe40cd5589866}{g\_appMutex}};}
+\DoxyCodeLine{00007\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_a466a31f4d02b2c199f2debc7d31293d1}{g\_tftMutex}};}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ Modul-\/weit\ exportierte\ Mutex-\/Handles\ (zentral\ durch\ appSyncInit()\ erstellt)}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_aebe26846ad706fc7a91cebd3862a3387}{g\_ajaxMutex}};}
+\DoxyCodeLine{00011\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_ab2187f22e7666702b4f8f0687d926bf9}{g\_shellyMutex}};}
+\DoxyCodeLine{00012\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_a8de999e7f8332d1e367492192c54bd53}{g\_jsonMutex}};}
+\DoxyCodeLine{00013\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_a14b84087cc74779c503b660bab022d80}{g\_jsonResultMutex}};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ KR-\/2:\ Fine-\/grained\ mutexes\ per\ data\ domain}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ guard\ webSockData\ telemetry\ (states,\ temp,\ pid,\ log,\ mb,\ amis,\ fronius)}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_a1afc90184a016c16c169730dba61c608}{g\_dataMutex}};}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ guard\ webSockData.setupData\ (config\ +\ prefs)}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_aadf22d76767275ecfe4b945eddf81055}{g\_configMutex}};}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ guard\ pinManager\ +\ alarmContainer\ (PID\ output\ state)}}
+\DoxyCodeLine{00021\ \textcolor{keyword}{extern}\ SemaphoreHandle\_t\ \doxymbox{\hyperlink{app__sync_8h_a809f5cbdb0db27cf9b41922b200c67a0}{g\_pidOutMutex}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{app__sync_8h_a6a220ebd3bf040d45cad27caa0088449}{appSyncInit}}();}
+\DoxyCodeLine{00024\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{app__sync_8h_a91e6e631f13e4c3f6f4e4835856673da}{appSyncCleanup}}();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mutexes\ bei\ tiefstem\ Reset\ freigeben}}
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{bool}\ \ \doxymbox{\hyperlink{app__sync_8h_a6d76c9e86e5c8d6ef803629e701a60fc}{appSyncMutexReady}}();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Alle\ Mutexes\ auf\ !=\ nullptr\ prüfen}}
+
+\end{DoxyCode}

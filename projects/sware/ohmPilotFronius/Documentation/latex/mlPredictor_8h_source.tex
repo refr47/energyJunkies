@@ -1,0 +1,29 @@
+\doxysection{ml\+Predictor.\+h}
+\hypertarget{mlPredictor_8h_source}{}\label{mlPredictor_8h_source}\index{include/pid/mlPredictor.h@{include/pid/mlPredictor.h}}
+\doxymbox{\hyperlink{mlPredictor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifdef\ TINYNN\_ENABLE}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{TinyNN_8h}{TinyNN.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classMlPredictor}{MlPredictor}}\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifdef\ TINYNN\_ENABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{void}\ setTinyNN(\doxymbox{\hyperlink{classTinyNN}{TinyNN}}\ *nn)\ \{\ m\_tinyNN\ =\ nn;\ \}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classMlPredictor_a23886acb7298d78ff32de70e0ef21a0d}{temperatureBonus}}(\textcolor{keywordtype}{int}\ ruleBonus,\ \textcolor{keywordtype}{bool}\ forecastValid,\ \textcolor{keywordtype}{int}\ temperature,}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ normalMax,\ \textcolor{keywordtype}{int}\ tempMin,\ \textcolor{keywordtype}{float}\ pvRatio,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ cloud,\ \textcolor{keywordtype}{float}\ outside,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ now,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \&preheat,\ \textcolor{keywordtype}{float}\ \&buffer);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classMlPredictor_a9ea26ce26127d82b6d479d0b16287171}{clampRampDown}}(\textcolor{keywordtype}{float}\ targetPower,\ \textcolor{keywordtype}{float}\ lastSmoothedPower);}
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#ifdef\ TINYNN\_ENABLE}}
+\DoxyCodeLine{00042\ \ \ \ \ \doxymbox{\hyperlink{classTinyNN}{TinyNN}}\ *m\_tinyNN\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classMlPredictor_a93b3a3638875deef4d5fe6ea17ea472e}{m\_haveTrainingSample}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{classMlPredictor_a830b4d6b4a4d5a70c6756fc715bf3314}{m\_lastTraining}}\ =\ 0;}
+\DoxyCodeLine{00046\ \};}
+
+\end{DoxyCode}

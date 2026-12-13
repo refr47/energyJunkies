@@ -1,0 +1,7 @@
+<map id="printHWInfo" name="printHWInfo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="154,29,253,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="226,13,219,10,203,8,188,10,180,14,178,20,182,30,177,28,173,20,176,11,187,5,203,3,221,5,232,14"/>
+<area shape="rect" id="Node000002" href="$utils_8h.html#a88654fb9de1ba6def58a9b2874f58fc9" title=" " alt="" coords="5,29,106,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="135,43,106,46,106,41,141,43"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="79,14,71,10,55,8,41,10,33,14,30,20,34,29,29,29,25,20,28,11,39,5,56,3,73,5,84,13"/>
+</map>

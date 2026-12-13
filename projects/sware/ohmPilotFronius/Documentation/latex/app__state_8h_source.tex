@@ -1,0 +1,77 @@
+\doxysection{app\+\_\+state.\+h}
+\hypertarget{app__state_8h_source}{}\label{app__state_8h_source}\index{include/mainLoop/app\_state.h@{include/mainLoop/app\_state.h}}
+\doxymbox{\hyperlink{app__state_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{app__sync_8h}{app\_sync.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pin__config_8h}{pin\_config.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{pinManager_8h}{pinManager.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{webSockets_8h}{webSockets.h}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{temp_8h}{temp.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{system_8h}{system.h}}"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ GLOBAL\_STRING\_BUFFER\_LEN\ 150}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ FORMAT\_CHAR\_BUFFER\_LEN\ 50}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ SECONDS\_PER\_DAY\ 86400}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ NUM\_RECORDS\ 100}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__ALARM__TEMPERATURE}{\_ALARM\_TEMPERATURE}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__ALARM__TEMPERATURE_a26470a75fd71a5244af3de98f8c7ad05}{alarmTemp}};}
+\DoxyCodeLine{00020\ \ \ \ \ time\_t\ \doxymbox{\hyperlink{struct__ALARM__TEMPERATURE_af9066a34d878f9922d4a3f0540dfca71}{overFlowHappenedAt}};}
+\DoxyCodeLine{00021\ \}\ \doxymbox{\hyperlink{app__state_8h_a285e8e0ad5738846053184942592a91e}{ALARM\_TEMPERATURE}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__ALARM__MODBUS}{\_ALARM\_MODBUS}}}
+\DoxyCodeLine{00024\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__ALARM__MODBUS_ac04ec9b3e1d8ce85a541922c0337e430}{avaiilable}};}
+\DoxyCodeLine{00026\ \ \ \ \ time\_t\ \doxymbox{\hyperlink{struct__ALARM__MODBUS_ab133ce45e4a05122575fb09ce21f1088}{notAvailableAt}};}
+\DoxyCodeLine{00027\ \}\ \doxymbox{\hyperlink{struct__ALARM__MODBUS}{\_ALARM\_MODBUS}};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__ALARM}{\_ALARM}}}
+\DoxyCodeLine{00030\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a285e8e0ad5738846053184942592a91e}{ALARM\_TEMPERATURE}}\ \doxymbox{\hyperlink{struct__ALARM_a211640014534ce0237d910a775b40e69}{alarmTemp}};}
+\DoxyCodeLine{00032\ \ \ \ \ \doxymbox{\hyperlink{struct__ALARM__MODBUS}{\_ALARM\_MODBUS}}\ \doxymbox{\hyperlink{struct__ALARM_ae02339117b0fcb9c98c464ed0d84969a}{alarmModbus}};}
+\DoxyCodeLine{00033\ \}\ \doxymbox{\hyperlink{app__state_8h_a96d12639807755b37e6ff6579195d510}{ALARM\_CONTAINER}};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__HEAP__SIZE}{\_HEAP\_SIZE}}}
+\DoxyCodeLine{00036\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct__HEAP__SIZE_a794504f897e4cfd20bdfcf27ae4298bb}{heapSize}};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct__HEAP__SIZE_a8b4661ec8c51ecba1946d5b790e7b81d}{heapSizeMax}};}
+\DoxyCodeLine{00039\ \}\ \doxymbox{\hyperlink{app__state_8h_a412cbf217fa7d7fc8ae14083ee56ae44}{HEAP\_SIZE}};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct__APP__RUNTIME}{\_APP\_RUNTIME}}}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a63b5d5bfc36963522eddeeafb49102f1}{globalStringBuffer}}[\doxymbox{\hyperlink{app__state_8h_aa5693ed5e451e4dd0ae1a1329c75f30b}{GLOBAL\_STRING\_BUFFER\_LEN}}];}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a903a15c3ad0abdec1b7de90a7d3f9531}{formatBuffer}}[\doxymbox{\hyperlink{app__state_8h_a42bac859aeed9e7e97c6f4539544a809}{FORMAT\_CHAR\_BUFFER\_LEN}}];}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a7315cd1206326579c8481dab4a3c863d}{networkCredentialsInEEprom}};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a7076cecfabcc292b66777f3ac5c7e1c8}{webSockData}};}
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a96d12639807755b37e6ff6579195d510}{ALARM\_CONTAINER}}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a382f7bb1ec6410cce2b3b49bb0a955f3}{alarmContainer}};}
+\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{classPinManager}{PinManager}}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a177d560839aecd31453760748fd9e8c5}{pinManager}};}
+\DoxyCodeLine{00051\ \ \ \ \ \doxymbox{\hyperlink{app__state_8h_a412cbf217fa7d7fc8ae14083ee56ae44}{HEAP\_SIZE}}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_adc0bb342685a963ab0da8f77c10b0c78}{heapSize}}[2];}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \doxymbox{\hyperlink{struct__APP__RUNTIME_a6376c7e7041cf4fde76b09341f221574}{secondsCounter}};}
+\DoxyCodeLine{00053\ \}\ \doxymbox{\hyperlink{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}{APP\_RUNTIME}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{extern}\ \doxymbox{\hyperlink{app__state_8h_a47c0dfec7c8c1ebe7751300759ad095f}{APP\_RUNTIME}}\ \doxymbox{\hyperlink{app__state_8h_a20f8e450557f9f63c672390c609fe959}{g\_app}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{app__state_8h_a5ccc2dc82f1e83762822865b7a8fe79b}{appStateInit}}();}
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{app__state_8h_aeeee907d252dcfea3321a13fcab03517}{appLock}}(uint32\_t\ timeout\_ms=100);}
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{app__state_8h_af0181af9b844885c9f7914b0c688c033}{appUnlock}}();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{comment}{//\ KR-\/2:\ Fine-\/grained\ domain\ locks\ for\ g\_app\ sub-\/structures}}
+\DoxyCodeLine{00062\ \textcolor{comment}{//\ Lock\ ordering:\ g\_dataMutex\ >\ g\_configMutex\ >\ g\_pidOutMutex\ (always\ acquire\ in\ this\ order)}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{app__state_8h_a5e79c18f9d1496c02d6a85e67aea1c1d}{appLockData}}(uint32\_t\ timeout\_ms=100);\ \ \ \textcolor{comment}{//\ webSockData\ telemetry}}
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{app__state_8h_aec2032a129e290949c73df3472a861f0}{appUnlockData}}();}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{app__state_8h_aeb084703b8187eacf3b327f19fe4ea5f}{appLockConfig}}(uint32\_t\ timeout\_ms=100);\ \textcolor{comment}{//\ webSockData.setupData}}
+\DoxyCodeLine{00068\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{app__state_8h_ac6d2c5fd37ccf570e304538cce7d76ae}{appUnlockConfig}}();}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{app__state_8h_ab1645cc1faf0576c4e481068b2b399d5}{appLockPidOut}}(uint32\_t\ timeout\_ms=100);\ \textcolor{comment}{//\ pinManager\ +\ alarmContainer}}
+\DoxyCodeLine{00071\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{app__state_8h_a8287520c38764e71f8393da1ad954d3b}{appUnlockPidOut}}();}
+
+\end{DoxyCode}

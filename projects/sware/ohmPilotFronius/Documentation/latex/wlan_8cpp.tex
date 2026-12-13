@@ -1,0 +1,368 @@
+\doxysection{src/\+devices/\+wlan.cpp File Reference}
+\hypertarget{wlan_8cpp}{}\label{wlan_8cpp}\index{src/devices/wlan.cpp@{src/devices/wlan.cpp}}
+{\ttfamily \+\#include $<$Wi\+Fi.\+h$>$}\newline
+{\ttfamily \+\#include $<$freertos/\+\+Free\+RTOS.\+h$>$}\newline
+{\ttfamily \+\#include $<$freertos/\+task.\+h$>$}\newline
+{\ttfamily \+\#include $<$tft.\+h$>$}\newline
+{\ttfamily \+\#include "{}wlan.\+h"{}}\newline
+{\ttfamily \+\#include "{}defines.\+h"{}}\newline
+Include dependency graph for wlan.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{wlan_8cpp_ab820e7b235d11344c3f934ae6e13e6d1}{\+\_\+\+WIFI\+\_\+\+CPP}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{wlan_8cpp_a0ff06c53a030e5ca84cdf962cd07687f}{Get\+\_\+\+Wi\+Fi\+Status}} (int status)
+\item 
+static void \doxymbox{\hyperlink{wlan_8cpp_a203fadf31cdc550e5a951b5c9581f6db}{init\+Diagnostics\+Locked}} ()
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_a01eb1a28801e15187557d4dccdf3b5f5}{wifi\+\_\+record\+Ap\+Fallback}} ()
+\item 
+\doxymbox{\hyperlink{structWifiDiagnostics}{Wifi\+Diagnostics}} \doxymbox{\hyperlink{wlan_8cpp_adc7223b21dc965548f27240086d84f82}{wifi\+\_\+get\+Diagnostics}} ()
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_adab60d283392cc411ff96f096fdf0290}{Wi\+Fi\+Station\+Connected}} (Wi\+Fi\+Event\+\_\+t event, Wi\+Fi\+Event\+Info\+\_\+t info)
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_a470b66d582a0c2e3ed0c897d24f23f69}{Wi\+Fi\+Got\+IP}} (Wi\+Fi\+Event\+\_\+t event, Wi\+Fi\+Event\+Info\+\_\+t info)
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_ac2fd4a1fc6267e645e7e2e32190f6af6}{wifi\+\_\+log\+Connection}} (const char \texorpdfstring{$\ast$}{*}source)
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_ad1eb4e157c7939f402f3fd2544a8a3e9}{Wi\+Fi\+Station\+Disconnected}} (Wi\+Fi\+Event\+\_\+t event, Wi\+Fi\+Event\+Info\+\_\+t info)
+\item 
+bool \doxymbox{\hyperlink{wlan_8cpp_aa6d2e85492c4c79df56347ca3d62ac4f}{wifi\+\_\+init}} (\doxymbox{\hyperlink{structSetup}{Setup}} \&setup)
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_a0def6fc53b23edd7ad47421c3fff3aac}{wifi\+\_\+scan\+\_\+network}} (const char \texorpdfstring{$\ast$}{*}configured\+Ssid)
+\item 
+void \doxymbox{\hyperlink{wlan_8cpp_a86e99c05bb29b243adbe3124ebd8e055}{wifi\+\_\+get\+Local\+IP}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}p\+Buffer16)
+\item 
+bool \doxymbox{\hyperlink{wlan_8cpp_ac84c6710cfc5f01346f7cc90f14a34da}{wifi\+\_\+is\+Still\+Connected}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static port\+MUX\+\_\+\+TYPE \doxymbox{\hyperlink{wlan_8cpp_ae196201f24c0c892789e62fa78820e24}{diagnostic\+Mux}} = port\+MUX\+\_\+\+INITIALIZER\+\_\+\+UNLOCKED
+\item 
+static RTC\+\_\+\+DATA\+\_\+\+ATTR uint32\+\_\+t \doxymbox{\hyperlink{wlan_8cpp_a19a8e0f4a9df7f2fde85af2d5cdbaaaa}{diagnostic\+Magic}} = 0
+\item 
+static RTC\+\_\+\+DATA\+\_\+\+ATTR \doxymbox{\hyperlink{structWifiDiagnostics}{Wifi\+Diagnostics}} \doxymbox{\hyperlink{wlan_8cpp_a674e6ed30204c79331325eae1bcf9b26}{diagnostics}} \{\}
+\item 
+static constexpr uint32\+\_\+t \doxymbox{\hyperlink{wlan_8cpp_af8726de55616f4e3a8a56e90704d77fd}{WIFI\+\_\+\+DIAGNOSTIC\+\_\+\+MAGIC}} = 0x57494649
+\end{DoxyCompactItemize}
+
+
+\label{wlan_8cpp_doc-define-members}
+\Hypertarget{wlan_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{wlan_8cpp_ab820e7b235d11344c3f934ae6e13e6d1}\index{wlan.cpp@{wlan.cpp}!\_WIFI\_CPP@{\_WIFI\_CPP}}
+\index{\_WIFI\_CPP@{\_WIFI\_CPP}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{\_WIFI\_CPP}{\_WIFI\_CPP}}
+{\footnotesize\ttfamily \label{wlan_8cpp_ab820e7b235d11344c3f934ae6e13e6d1} 
+\+\#define \+\_\+\+WIFI\+\_\+\+CPP}
+
+
+
+\label{wlan_8cpp_doc-func-members}
+\Hypertarget{wlan_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{wlan_8cpp_a0ff06c53a030e5ca84cdf962cd07687f}\index{wlan.cpp@{wlan.cpp}!Get\_WiFiStatus@{Get\_WiFiStatus}}
+\index{Get\_WiFiStatus@{Get\_WiFiStatus}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{Get\_WiFiStatus()}{Get\_WiFiStatus()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a0ff06c53a030e5ca84cdf962cd07687f} 
+const char \texorpdfstring{$\ast$}{*} Get\+\_\+\+Wi\+Fi\+Status (\begin{DoxyParamCaption}\item[{int}]{status}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=170pt]{wlan_8cpp_a0ff06c53a030e5ca84cdf962cd07687f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a0ff06c53a030e5ca84cdf962cd07687f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_a203fadf31cdc550e5a951b5c9581f6db}\index{wlan.cpp@{wlan.cpp}!initDiagnosticsLocked@{initDiagnosticsLocked}}
+\index{initDiagnosticsLocked@{initDiagnosticsLocked}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{initDiagnosticsLocked()}{initDiagnosticsLocked()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a203fadf31cdc550e5a951b5c9581f6db} 
+void init\+Diagnostics\+Locked (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{wlan_8cpp_a203fadf31cdc550e5a951b5c9581f6db_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a203fadf31cdc550e5a951b5c9581f6db_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_adc7223b21dc965548f27240086d84f82}\index{wlan.cpp@{wlan.cpp}!wifi\_getDiagnostics@{wifi\_getDiagnostics}}
+\index{wifi\_getDiagnostics@{wifi\_getDiagnostics}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_getDiagnostics()}{wifi\_getDiagnostics()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_adc7223b21dc965548f27240086d84f82} 
+\doxymbox{\hyperlink{structWifiDiagnostics}{Wifi\+Diagnostics}} wifi\+\_\+get\+Diagnostics (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_adc7223b21dc965548f27240086d84f82_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_adc7223b21dc965548f27240086d84f82_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_a86e99c05bb29b243adbe3124ebd8e055}\index{wlan.cpp@{wlan.cpp}!wifi\_getLocalIP@{wifi\_getLocalIP}}
+\index{wifi\_getLocalIP@{wifi\_getLocalIP}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_getLocalIP()}{wifi\_getLocalIP()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a86e99c05bb29b243adbe3124ebd8e055} 
+void wifi\+\_\+get\+Local\+IP (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{p\+Buffer16}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=170pt]{wlan_8cpp_a86e99c05bb29b243adbe3124ebd8e055_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a86e99c05bb29b243adbe3124ebd8e055_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_aa6d2e85492c4c79df56347ca3d62ac4f}\index{wlan.cpp@{wlan.cpp}!wifi\_init@{wifi\_init}}
+\index{wifi\_init@{wifi\_init}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_init()}{wifi\_init()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_aa6d2e85492c4c79df56347ca3d62ac4f} 
+bool wifi\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structSetup}{Setup}} \&}]{setup}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{wlan_8cpp_aa6d2e85492c4c79df56347ca3d62ac4f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_aa6d2e85492c4c79df56347ca3d62ac4f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_ac84c6710cfc5f01346f7cc90f14a34da}\index{wlan.cpp@{wlan.cpp}!wifi\_isStillConnected@{wifi\_isStillConnected}}
+\index{wifi\_isStillConnected@{wifi\_isStillConnected}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_isStillConnected()}{wifi\_isStillConnected()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_ac84c6710cfc5f01346f7cc90f14a34da} 
+bool wifi\+\_\+is\+Still\+Connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{wlan_8cpp_ac84c6710cfc5f01346f7cc90f14a34da_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_ac84c6710cfc5f01346f7cc90f14a34da_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_ac2fd4a1fc6267e645e7e2e32190f6af6}\index{wlan.cpp@{wlan.cpp}!wifi\_logConnection@{wifi\_logConnection}}
+\index{wifi\_logConnection@{wifi\_logConnection}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_logConnection()}{wifi\_logConnection()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_ac2fd4a1fc6267e645e7e2e32190f6af6} 
+void wifi\+\_\+log\+Connection (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{source}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=189pt]{wlan_8cpp_ac2fd4a1fc6267e645e7e2e32190f6af6_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_ac2fd4a1fc6267e645e7e2e32190f6af6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_a01eb1a28801e15187557d4dccdf3b5f5}\index{wlan.cpp@{wlan.cpp}!wifi\_recordApFallback@{wifi\_recordApFallback}}
+\index{wifi\_recordApFallback@{wifi\_recordApFallback}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_recordApFallback()}{wifi\_recordApFallback()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a01eb1a28801e15187557d4dccdf3b5f5} 
+void wifi\+\_\+record\+Ap\+Fallback (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a01eb1a28801e15187557d4dccdf3b5f5_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a01eb1a28801e15187557d4dccdf3b5f5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_a0def6fc53b23edd7ad47421c3fff3aac}\index{wlan.cpp@{wlan.cpp}!wifi\_scan\_network@{wifi\_scan\_network}}
+\index{wifi\_scan\_network@{wifi\_scan\_network}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{wifi\_scan\_network()}{wifi\_scan\_network()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a0def6fc53b23edd7ad47421c3fff3aac} 
+void wifi\+\_\+scan\+\_\+network (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{configured\+Ssid}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=187pt]{wlan_8cpp_a0def6fc53b23edd7ad47421c3fff3aac_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a0def6fc53b23edd7ad47421c3fff3aac_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_a470b66d582a0c2e3ed0c897d24f23f69}\index{wlan.cpp@{wlan.cpp}!WiFiGotIP@{WiFiGotIP}}
+\index{WiFiGotIP@{WiFiGotIP}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{WiFiGotIP()}{WiFiGotIP()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a470b66d582a0c2e3ed0c897d24f23f69} 
+void Wi\+Fi\+Got\+IP (\begin{DoxyParamCaption}\item[{Wi\+Fi\+Event\+\_\+t}]{event}{, }\item[{Wi\+Fi\+Event\+Info\+\_\+t}]{info}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{wlan_8cpp_a470b66d582a0c2e3ed0c897d24f23f69_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_a470b66d582a0c2e3ed0c897d24f23f69_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_adab60d283392cc411ff96f096fdf0290}\index{wlan.cpp@{wlan.cpp}!WiFiStationConnected@{WiFiStationConnected}}
+\index{WiFiStationConnected@{WiFiStationConnected}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{WiFiStationConnected()}{WiFiStationConnected()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_adab60d283392cc411ff96f096fdf0290} 
+void Wi\+Fi\+Station\+Connected (\begin{DoxyParamCaption}\item[{Wi\+Fi\+Event\+\_\+t}]{event}{, }\item[{Wi\+Fi\+Event\+Info\+\_\+t}]{info}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=203pt]{wlan_8cpp_adab60d283392cc411ff96f096fdf0290_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_adab60d283392cc411ff96f096fdf0290_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wlan_8cpp_ad1eb4e157c7939f402f3fd2544a8a3e9}\index{wlan.cpp@{wlan.cpp}!WiFiStationDisconnected@{WiFiStationDisconnected}}
+\index{WiFiStationDisconnected@{WiFiStationDisconnected}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{WiFiStationDisconnected()}{WiFiStationDisconnected()}}
+{\footnotesize\ttfamily \label{wlan_8cpp_ad1eb4e157c7939f402f3fd2544a8a3e9} 
+void Wi\+Fi\+Station\+Disconnected (\begin{DoxyParamCaption}\item[{Wi\+Fi\+Event\+\_\+t}]{event}{, }\item[{Wi\+Fi\+Event\+Info\+\_\+t}]{info}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_ad1eb4e157c7939f402f3fd2544a8a3e9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wlan_8cpp_ad1eb4e157c7939f402f3fd2544a8a3e9_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{wlan_8cpp_doc-var-members}
+\Hypertarget{wlan_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{wlan_8cpp_a19a8e0f4a9df7f2fde85af2d5cdbaaaa}\index{wlan.cpp@{wlan.cpp}!diagnosticMagic@{diagnosticMagic}}
+\index{diagnosticMagic@{diagnosticMagic}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{diagnosticMagic}{diagnosticMagic}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a19a8e0f4a9df7f2fde85af2d5cdbaaaa} 
+RTC\+\_\+\+DATA\+\_\+\+ATTR uint32\+\_\+t diagnostic\+Magic = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{wlan_8cpp_ae196201f24c0c892789e62fa78820e24}\index{wlan.cpp@{wlan.cpp}!diagnosticMux@{diagnosticMux}}
+\index{diagnosticMux@{diagnosticMux}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{diagnosticMux}{diagnosticMux}}
+{\footnotesize\ttfamily \label{wlan_8cpp_ae196201f24c0c892789e62fa78820e24} 
+port\+MUX\+\_\+\+TYPE diagnostic\+Mux = port\+MUX\+\_\+\+INITIALIZER\+\_\+\+UNLOCKED\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{wlan_8cpp_a674e6ed30204c79331325eae1bcf9b26}\index{wlan.cpp@{wlan.cpp}!diagnostics@{diagnostics}}
+\index{diagnostics@{diagnostics}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{diagnostics}{diagnostics}}
+{\footnotesize\ttfamily \label{wlan_8cpp_a674e6ed30204c79331325eae1bcf9b26} 
+RTC\+\_\+\+DATA\+\_\+\+ATTR \doxymbox{\hyperlink{structWifiDiagnostics}{Wifi\+Diagnostics}} diagnostics \{\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{wlan_8cpp_af8726de55616f4e3a8a56e90704d77fd}\index{wlan.cpp@{wlan.cpp}!WIFI\_DIAGNOSTIC\_MAGIC@{WIFI\_DIAGNOSTIC\_MAGIC}}
+\index{WIFI\_DIAGNOSTIC\_MAGIC@{WIFI\_DIAGNOSTIC\_MAGIC}!wlan.cpp@{wlan.cpp}}
+\doxysubsubsection{\texorpdfstring{WIFI\_DIAGNOSTIC\_MAGIC}{WIFI\_DIAGNOSTIC\_MAGIC}}
+{\footnotesize\ttfamily \label{wlan_8cpp_af8726de55616f4e3a8a56e90704d77fd} 
+uint32\+\_\+t WIFI\+\_\+\+DIAGNOSTIC\+\_\+\+MAGIC = 0x57494649\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+

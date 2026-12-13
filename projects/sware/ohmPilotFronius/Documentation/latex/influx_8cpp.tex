@@ -1,0 +1,412 @@
+\doxysection{src/\+devices/\+influx.cpp File Reference}
+\hypertarget{influx_8cpp}{}\label{influx_8cpp}\index{src/devices/influx.cpp@{src/devices/influx.cpp}}
+{\ttfamily \+\#include $<$Influx\+Db\+Client.\+h$>$}\newline
+{\ttfamily \+\#include $<$Influx\+Db\+Cloud.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$time.\+h$>$}\newline
+{\ttfamily \+\#include "{}influx.\+h"{}}\newline
+{\ttfamily \+\#include "{}eprom.\+h"{}}\newline
+{\ttfamily \+\#include "{}app\+\_\+state.\+h"{}}\newline
+{\ttfamily \+\#include "{}hot\+Update.\+h"{}}\newline
+{\ttfamily \+\#include $<$atomic$>$}\newline
+{\ttfamily \+\#include "{}debug\+Console.\+h"{}}\newline
+Include dependency graph for influx.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{influx_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static Point \doxymbox{\hyperlink{influx_8cpp_a377990f9dd8ebc0e8f1c14e4a9575dce}{energy}} ("{}energy"{})
+\item 
+static Point \doxymbox{\hyperlink{influx_8cpp_a199826c405098c0f73dd7f5994508105}{boiler}} ("{}boiler"{})
+\item 
+static Point \doxymbox{\hyperlink{influx_8cpp_a43b927f0ff739bd8ae9887ab374ecf32}{simulation}} ("{}monitor"{})
+\item 
+static Point \doxymbox{\hyperlink{influx_8cpp_a4f7d11c38515db6f18a2f07cdb3a144e}{inverter}} ("{}inverter"{})
+\item 
+static Point \doxymbox{\hyperlink{influx_8cpp_a34aad11c68b237d4328806ac1dcee82d}{means}} ("{}means"{})
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{influx_8cpp_af5b78cb3c10692c460e2c0cfef8cd556}{influx\+\_\+applied\+Revision}} ()
+\item 
+bool \doxymbox{\hyperlink{influx_8cpp_a30a8b523a7ef05cea55a429582d521a0}{influx\+\_\+init}} (\doxymbox{\hyperlink{defines_8h_abafe364fe0b65ef9f21af17bfc7833e3}{CALLBACK\+\_\+\+GET\+\_\+\+DATA}} get\+Data)
+\item 
+void \doxymbox{\hyperlink{influx_8cpp_a4f51e65e2840270402f785d297e8d179}{influx\+\_\+service}} ()
+\item 
+bool \doxymbox{\hyperlink{influx_8cpp_ab55b022b59596a33fdf09ee54e6ea656}{influx\+\_\+write}} (\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&web\+Sock\+Data)
+\item 
+bool \doxymbox{\hyperlink{influx_8cpp_ac3e61e24034ffe9156685537245aa46e}{influx\+\_\+write\+\_\+test}} (double boiler\+Data, double available\+Watt)
+\item 
+bool \doxymbox{\hyperlink{influx_8cpp_a2753da589e4410d7c0a38dc766353fed}{influx\+\_\+write\+\_\+production}} (double pv, double akku, double load)
+\item 
+bool \doxymbox{\hyperlink{influx_8cpp_a35c25f5ebfa4995966387ef9745d9fb2}{influx\+\_\+write\+\_\+mean\+\_\+val}} (double watt)
+\item 
+bool \doxymbox{\hyperlink{influx_8cpp_adb5ae6c8ef353df4edef612dee83e36e}{influx\+\_\+write\+\_\+mean}} (double mean)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static Influx\+DBClient \doxymbox{\hyperlink{influx_8cpp_aaea70fb5d7543dcda3e70d0a8f106c3a}{client}}
+\item 
+static bool \doxymbox{\hyperlink{influx_8cpp_aa31aa501f777b49c10eb531504f7312d}{influx\+Enabled}} = false
+\item 
+static \doxymbox{\hyperlink{defines_8h_abafe364fe0b65ef9f21af17bfc7833e3}{CALLBACK\+\_\+\+GET\+\_\+\+DATA}} \doxymbox{\hyperlink{influx_8cpp_a263362c88d015e8193f9fcba1c672509}{web\+Sock\+Data}}
+\item 
+static \doxymbox{\hyperlink{structINFLUX__SETUP}{INFLUX\+\_\+\+SETUP}} \doxymbox{\hyperlink{influx_8cpp_a10c488963d6af43fa8059c6986cafbe7}{influx\+Config}} \{\}
+\item 
+static bool \doxymbox{\hyperlink{influx_8cpp_ab36823025f12a809217f7771125658c2}{connected}} = false
+\item 
+static bool \doxymbox{\hyperlink{influx_8cpp_a57ea9ef9c056b2d5e31bc4ebe5fea1c7}{attempted}} = false
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{influx_8cpp_a07deef1dd991c025cf7c85faf031accc}{last\+Attempt}} = 0
+\item 
+static std::\+atomic$<$ uint32\+\_\+t $>$ \doxymbox{\hyperlink{influx_8cpp_adb12230c179d139bc49ce40bb6dd2cb9}{applied}} \{0\}
+\end{DoxyCompactItemize}
+
+
+\label{influx_8cpp_doc-func-members}
+\Hypertarget{influx_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{influx_8cpp_a199826c405098c0f73dd7f5994508105}\index{influx.cpp@{influx.cpp}!boiler@{boiler}}
+\index{boiler@{boiler}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{boiler()}{boiler()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a199826c405098c0f73dd7f5994508105} 
+Point boiler (\begin{DoxyParamCaption}\item[{"{}boiler"{}}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=124pt]{influx_8cpp_a199826c405098c0f73dd7f5994508105_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=234pt]{influx_8cpp_a199826c405098c0f73dd7f5994508105_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a377990f9dd8ebc0e8f1c14e4a9575dce}\index{influx.cpp@{influx.cpp}!energy@{energy}}
+\index{energy@{energy}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{energy()}{energy()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a377990f9dd8ebc0e8f1c14e4a9575dce} 
+Point energy (\begin{DoxyParamCaption}\item[{"{}energy"{}}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=130pt]{influx_8cpp_a377990f9dd8ebc0e8f1c14e4a9575dce_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=254pt]{influx_8cpp_a377990f9dd8ebc0e8f1c14e4a9575dce_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_af5b78cb3c10692c460e2c0cfef8cd556}\index{influx.cpp@{influx.cpp}!influx\_appliedRevision@{influx\_appliedRevision}}
+\index{influx\_appliedRevision@{influx\_appliedRevision}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_appliedRevision()}{influx\_appliedRevision()}}
+{\footnotesize\ttfamily \label{influx_8cpp_af5b78cb3c10692c460e2c0cfef8cd556} 
+uint32\+\_\+t influx\+\_\+applied\+Revision (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{influx_8cpp_af5b78cb3c10692c460e2c0cfef8cd556_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{influx_8cpp_af5b78cb3c10692c460e2c0cfef8cd556_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a30a8b523a7ef05cea55a429582d521a0}\index{influx.cpp@{influx.cpp}!influx\_init@{influx\_init}}
+\index{influx\_init@{influx\_init}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_init()}{influx\_init()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a30a8b523a7ef05cea55a429582d521a0} 
+bool influx\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_abafe364fe0b65ef9f21af17bfc7833e3}{CALLBACK\+\_\+\+GET\+\_\+\+DATA}}}]{get\+Data}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=145pt]{influx_8cpp_a30a8b523a7ef05cea55a429582d521a0_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{influx_8cpp_a30a8b523a7ef05cea55a429582d521a0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a4f51e65e2840270402f785d297e8d179}\index{influx.cpp@{influx.cpp}!influx\_service@{influx\_service}}
+\index{influx\_service@{influx\_service}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_service()}{influx\_service()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a4f51e65e2840270402f785d297e8d179} 
+void influx\+\_\+service (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=322pt]{influx_8cpp_a4f51e65e2840270402f785d297e8d179_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{influx_8cpp_a4f51e65e2840270402f785d297e8d179_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_ab55b022b59596a33fdf09ee54e6ea656}\index{influx.cpp@{influx.cpp}!influx\_write@{influx\_write}}
+\index{influx\_write@{influx\_write}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_write()}{influx\_write()}}
+{\footnotesize\ttfamily \label{influx_8cpp_ab55b022b59596a33fdf09ee54e6ea656} 
+bool influx\+\_\+write (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\+\_\+\+DATA}} \&}]{web\+Sock\+Data}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=240pt]{influx_8cpp_ab55b022b59596a33fdf09ee54e6ea656_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{influx_8cpp_ab55b022b59596a33fdf09ee54e6ea656_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_adb5ae6c8ef353df4edef612dee83e36e}\index{influx.cpp@{influx.cpp}!influx\_write\_mean@{influx\_write\_mean}}
+\index{influx\_write\_mean@{influx\_write\_mean}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_write\_mean()}{influx\_write\_mean()}}
+{\footnotesize\ttfamily \label{influx_8cpp_adb5ae6c8ef353df4edef612dee83e36e} 
+bool influx\+\_\+write\+\_\+mean (\begin{DoxyParamCaption}\item[{double}]{mean}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=272pt]{influx_8cpp_adb5ae6c8ef353df4edef612dee83e36e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=187pt]{influx_8cpp_adb5ae6c8ef353df4edef612dee83e36e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a35c25f5ebfa4995966387ef9745d9fb2}\index{influx.cpp@{influx.cpp}!influx\_write\_mean\_val@{influx\_write\_mean\_val}}
+\index{influx\_write\_mean\_val@{influx\_write\_mean\_val}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_write\_mean\_val()}{influx\_write\_mean\_val()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a35c25f5ebfa4995966387ef9745d9fb2} 
+bool influx\+\_\+write\+\_\+mean\+\_\+val (\begin{DoxyParamCaption}\item[{double}]{watt}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=292pt]{influx_8cpp_a35c25f5ebfa4995966387ef9745d9fb2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=207pt]{influx_8cpp_a35c25f5ebfa4995966387ef9745d9fb2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a2753da589e4410d7c0a38dc766353fed}\index{influx.cpp@{influx.cpp}!influx\_write\_production@{influx\_write\_production}}
+\index{influx\_write\_production@{influx\_write\_production}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_write\_production()}{influx\_write\_production()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a2753da589e4410d7c0a38dc766353fed} 
+bool influx\+\_\+write\+\_\+production (\begin{DoxyParamCaption}\item[{double}]{pv}{, }\item[{double}]{akku}{, }\item[{double}]{load}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=301pt]{influx_8cpp_a2753da589e4410d7c0a38dc766353fed_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=211pt]{influx_8cpp_a2753da589e4410d7c0a38dc766353fed_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_ac3e61e24034ffe9156685537245aa46e}\index{influx.cpp@{influx.cpp}!influx\_write\_test@{influx\_write\_test}}
+\index{influx\_write\_test@{influx\_write\_test}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influx\_write\_test()}{influx\_write\_test()}}
+{\footnotesize\ttfamily \label{influx_8cpp_ac3e61e24034ffe9156685537245aa46e} 
+bool influx\+\_\+write\+\_\+test (\begin{DoxyParamCaption}\item[{double}]{boiler\+Data}{, }\item[{double}]{available\+Watt}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=282pt]{influx_8cpp_ac3e61e24034ffe9156685537245aa46e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=178pt]{influx_8cpp_ac3e61e24034ffe9156685537245aa46e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a4f7d11c38515db6f18a2f07cdb3a144e}\index{influx.cpp@{influx.cpp}!inverter@{inverter}}
+\index{inverter@{inverter}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{inverter()}{inverter()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a4f7d11c38515db6f18a2f07cdb3a144e} 
+Point inverter (\begin{DoxyParamCaption}\item[{"{}inverter"{}}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=134pt]{influx_8cpp_a4f7d11c38515db6f18a2f07cdb3a144e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{influx_8cpp_a4f7d11c38515db6f18a2f07cdb3a144e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a34aad11c68b237d4328806ac1dcee82d}\index{influx.cpp@{influx.cpp}!means@{means}}
+\index{means@{means}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{means()}{means()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a34aad11c68b237d4328806ac1dcee82d} 
+Point means (\begin{DoxyParamCaption}\item[{"{}means"{}}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=129pt]{influx_8cpp_a34aad11c68b237d4328806ac1dcee82d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=292pt]{influx_8cpp_a34aad11c68b237d4328806ac1dcee82d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{influx_8cpp_a43b927f0ff739bd8ae9887ab374ecf32}\index{influx.cpp@{influx.cpp}!simulation@{simulation}}
+\index{simulation@{simulation}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{simulation()}{simulation()}}
+{\footnotesize\ttfamily \label{influx_8cpp_a43b927f0ff739bd8ae9887ab374ecf32} 
+Point simulation (\begin{DoxyParamCaption}\item[{"{}monitor"{}}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=148pt]{influx_8cpp_a43b927f0ff739bd8ae9887ab374ecf32_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=282pt]{influx_8cpp_a43b927f0ff739bd8ae9887ab374ecf32_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{influx_8cpp_doc-var-members}
+\Hypertarget{influx_8cpp_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{influx_8cpp_adb12230c179d139bc49ce40bb6dd2cb9}\index{influx.cpp@{influx.cpp}!applied@{applied}}
+\index{applied@{applied}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{applied}{applied}}
+{\footnotesize\ttfamily \label{influx_8cpp_adb12230c179d139bc49ce40bb6dd2cb9} 
+std::\+atomic$<$uint32\+\_\+t$>$ applied \{0\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_a57ea9ef9c056b2d5e31bc4ebe5fea1c7}\index{influx.cpp@{influx.cpp}!attempted@{attempted}}
+\index{attempted@{attempted}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{attempted}{attempted}}
+{\footnotesize\ttfamily \label{influx_8cpp_a57ea9ef9c056b2d5e31bc4ebe5fea1c7} 
+bool attempted = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_aaea70fb5d7543dcda3e70d0a8f106c3a}\index{influx.cpp@{influx.cpp}!client@{client}}
+\index{client@{client}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{client}{client}}
+{\footnotesize\ttfamily \label{influx_8cpp_aaea70fb5d7543dcda3e70d0a8f106c3a} 
+Influx\+DBClient client\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_ab36823025f12a809217f7771125658c2}\index{influx.cpp@{influx.cpp}!connected@{connected}}
+\index{connected@{connected}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{connected}{connected}}
+{\footnotesize\ttfamily \label{influx_8cpp_ab36823025f12a809217f7771125658c2} 
+bool connected = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_a10c488963d6af43fa8059c6986cafbe7}\index{influx.cpp@{influx.cpp}!influxConfig@{influxConfig}}
+\index{influxConfig@{influxConfig}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influxConfig}{influxConfig}}
+{\footnotesize\ttfamily \label{influx_8cpp_a10c488963d6af43fa8059c6986cafbe7} 
+\doxymbox{\hyperlink{structINFLUX__SETUP}{INFLUX\+\_\+\+SETUP}} influx\+Config \{\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_aa31aa501f777b49c10eb531504f7312d}\index{influx.cpp@{influx.cpp}!influxEnabled@{influxEnabled}}
+\index{influxEnabled@{influxEnabled}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{influxEnabled}{influxEnabled}}
+{\footnotesize\ttfamily \label{influx_8cpp_aa31aa501f777b49c10eb531504f7312d} 
+bool influx\+Enabled = false\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_a07deef1dd991c025cf7c85faf031accc}\index{influx.cpp@{influx.cpp}!lastAttempt@{lastAttempt}}
+\index{lastAttempt@{lastAttempt}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{lastAttempt}{lastAttempt}}
+{\footnotesize\ttfamily \label{influx_8cpp_a07deef1dd991c025cf7c85faf031accc} 
+uint32\+\_\+t last\+Attempt = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{influx_8cpp_a263362c88d015e8193f9fcba1c672509}\index{influx.cpp@{influx.cpp}!webSockData@{webSockData}}
+\index{webSockData@{webSockData}!influx.cpp@{influx.cpp}}
+\doxysubsubsection{\texorpdfstring{webSockData}{webSockData}}
+{\footnotesize\ttfamily \label{influx_8cpp_a263362c88d015e8193f9fcba1c672509} 
+\doxymbox{\hyperlink{defines_8h_abafe364fe0b65ef9f21af17bfc7833e3}{CALLBACK\+\_\+\+GET\+\_\+\+DATA}} web\+Sock\+Data\hspace{0.3cm}{\ttfamily [static]}}
+

@@ -1,0 +1,10 @@
+<map id="ws_setModbusOK" name="ws_setModbusOK">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,142,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="45,68,41,59,44,50,55,43,74,41,93,44,105,52,99,53,91,49,73,47,57,49,48,53,46,59,50,67"/>
+<area shape="rect" id="Node000002" href="$app__state_8cpp.html#ac755bd34d4a149f1007e75a527b456fa" title=" " alt="" coords="197,29,272,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,65,185,55,180,57,135,70"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#af0181af9b844885c9f7914b0c688c033" title=" " alt="" coords="190,105,280,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="136,94,177,105,172,106,136,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="206,28,202,20,206,11,217,5,235,3,254,5,266,14,261,14,252,10,235,8,218,10,210,15,207,20,211,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="206,104,202,96,206,87,217,81,235,79,254,81,266,90,261,90,252,86,235,84,218,86,210,91,207,96,211,106"/>
+</map>

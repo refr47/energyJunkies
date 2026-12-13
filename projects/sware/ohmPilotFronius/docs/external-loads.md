@@ -22,7 +22,8 @@ Die feste Tabelle steht in `src/pid/gridLoads.cpp`. Ein Eintrag hat die Form:
 
 ```cpp
 {"wp", "Wärmepumpe", 3600, 1, GridLoadControl::EvuBlock, 900,
- "wp/on", "wp/off", "evu/on", "evu/off"},
+ MqttTopicId::HeatPumpOn, MqttTopicId::HeatPumpOff,
+ MqttTopicId::EvuOn, MqttTopicId::EvuOff},
 ```
 
 | Feld | Bedeutung |
@@ -33,7 +34,7 @@ Die feste Tabelle steht in `src/pid/gridLoads.cpp`. Ein Eintrag hat die Form:
 | `priority` | Kleinere Zahl wird zuerst gesperrt; Wiederfreigabe in umgekehrter Reihenfolge. |
 | `control` | `EvuBlock` für einen EVU-Sperreingang; `Switch` und `Adjustable` gehören zum bisherigen Modell. |
 | `minBlockSeconds` | Früheste Freigabe nach erfolgreicher Veröffentlichung der Sperre am MQTT-Broker; bei der Wärmepumpe 900 Sekunden. Die physische Verriegelung muss Loxone unabhängig absichern. |
-| vier MQTT-Themen | Meldungen für laufend/stehend und Befehle für Sperre/Freigabe in dieser Reihenfolge. |
+| vier MQTT-Topic-IDs | Meldungen für laufend/stehend und Befehle für Sperre/Freigabe in dieser Reihenfolge. Die Namen stehen zentral in `src/devices/mqttTopics.cpp`. |
 
 `load2` bis `load4` sind noch Platzhalter. Vor ihrer Verwendung müssen ID,
 Name, Priorität, Steuerart und eine passende Mindestdauer festgelegt werden.
@@ -82,4 +83,5 @@ dessen eigene Mindestzeit sind für den realen Schutz weiterhin erforderlich.
 
 Für `Switch`-Einträge gilt weiterhin das bisherige JSON-Protokoll auf
 `energy/loads/<id>/state` und `energy/loads/<id>/set`. Zusätzliche
-EVU-Verbraucher brauchen je eigene MQTT-Themen und passende Tabelleneinträge.
+EVU-Verbraucher brauchen je eigene MQTT-Topic-IDs im Katalog und passende
+Tabelleneinträge.

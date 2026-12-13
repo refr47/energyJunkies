@@ -1,0 +1,269 @@
+\doxysection{src/\+devices/\+mqtt\+Topics.cpp File Reference}
+\hypertarget{mqttTopics_8cpp}{}\label{mqttTopics_8cpp}\index{src/devices/mqttTopics.cpp@{src/devices/mqttTopics.cpp}}
+{\ttfamily \+\#include "{}mqtt\+Topics.\+h"{}}\newline
+{\ttfamily \+\#include $<$cstdio$>$}\newline
+{\ttfamily \+\#include $<$cstring$>$}\newline
+Include dependency graph for mqtt\+Topics.\+cpp:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=313pt]{mqttTopics_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a3f46b9a4eb52efd3d7bf0759e5acf0c6}{LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+GRID}}~"{}fronius/p\+\_\+grid\+\_\+watt"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_ad47b15f075513b9d1baa54ed4f0e4965}{LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+LOAD}}~"{}fronius/p\+\_\+load\+\_\+watt"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a607826edaf3ea2b73497666c0cb2fa2d}{LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+PV}}~"{}fronius/p\+\_\+pv\+\_\+watt"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_ace7efa8083f8e095ee294922d91ec62b}{LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+AKKU}}~"{}fronius/p\+\_\+batt\+\_\+watt"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a68596f9d73829adc30adb79a16e0a173}{LOXONE\+\_\+\+TOPIC\+\_\+\+SOC}}~"{}fronius/p\+\_\+socc\+\_\+prozent"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_aa57999b8a6b43704122a1c7366ed8849}{ESP\+\_\+\+HEAT\+\_\+\+PUMP\+\_\+\+TOPIC\+\_\+\+ON}}~"{}wp/on"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a70c91fdc2e4b602431d69438939d19eb}{ESP\+\_\+\+HEAT\+\_\+\+PUMP\+\_\+\+TOPIC\+\_\+\+OFF}}~"{}wp/off"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a1338130dc18cef5990665d0059812d5e}{ESP\+\_\+\+EVU\+\_\+\+TOPIC\+\_\+\+ON}}~"{}evu/on"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a6d7efbd96e7a8e61a759635793a935c6}{ESP\+\_\+\+EVU\+\_\+\+TOPIC\+\_\+\+OFF}}~"{}evu/off"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_aeaf73de8eefcc742235537cd98c656f9}{ESP\+\_\+\+BOILER\+\_\+\+TOPIC\+\_\+\+POWER}}~"{}boiler/watt"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a17002fa1fb6e96d27990d5c2e7c5e5c8}{ESP\+\_\+\+BOILER\+\_\+\+TOPIC\+\_\+\+TEMP}}~"{}boiler/temp"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a570598a2e542f55508afa5b5660115c3}{ESP\+\_\+\+ALARM\+\_\+\+SENSOR1\+\_\+\+TOPIC}}~"{}alarm/sensor/s1"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_adebc37817cf64417ebe33f88bb56b232}{ESP\+\_\+\+ALARM\+\_\+\+SENSOR2\+\_\+\+TOPIC}}~"{}alarm/sensor/s2"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_a5b3b4aae334821a88216c12fb6a4d490}{ESP\+\_\+\+ALARM\+\_\+\+SENSOR3\+\_\+\+TOPIC}}~"{}alarm/sensor/s3"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_adac3178824e7c2c2416a9714d4b999b3}{ESP\+\_\+\+MODBUS\+\_\+\+RECONNECT\+\_\+\+TOPIC}}~"{}modbus/connection/reconnect"{}
+\item 
+\+\#define \doxymbox{\hyperlink{mqttTopics_8cpp_ab6bd91a6195afdadff3ce00cfd74cf6e}{ESP\+\_\+\+MODBUS\+\_\+\+WRONG\+\_\+\+PRODUCTION\+\_\+\+TOPIC}}~"{}modbus/error/current\+Production"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const \doxymbox{\hyperlink{structMqttTopicSpec}{Mqtt\+Topic\+Spec}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{mqttTopics_8cpp_ac2ce1d2cbc47f8659ff5ae563fd86263}{mqtt\+Topic\+Spec}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} id)
+\begin{DoxyCompactList}\small\item\em Sucht die Spezifikation einer Themenkennung. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{mqttTopics_8cpp_adf888cd11e5bbd47cb55d99da9b6f991}{mqtt\+Topic\+Path}} (\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}} id)
+\begin{DoxyCompactList}\small\item\em Liefert den Pfad eines Themas ohne Platzhalter. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{mqttTopics_8cpp_a7f30b438d1b155c2375676ff72e9450d}{mqtt\+Topic\+Format}} (\doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}} ref, char \texorpdfstring{$\ast$}{*}out, size\+\_\+t out\+Size)
+\begin{DoxyCompactList}\small\item\em Formatiert einen festen oder lastbezogenen MQTT-\/\+Pfad. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{mqttTopics_8cpp_doc-define-members}
+\Hypertarget{mqttTopics_8cpp_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{mqttTopics_8cpp_a570598a2e542f55508afa5b5660115c3}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_ALARM\_SENSOR1\_TOPIC@{ESP\_ALARM\_SENSOR1\_TOPIC}}
+\index{ESP\_ALARM\_SENSOR1\_TOPIC@{ESP\_ALARM\_SENSOR1\_TOPIC}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_ALARM\_SENSOR1\_TOPIC}{ESP\_ALARM\_SENSOR1\_TOPIC}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a570598a2e542f55508afa5b5660115c3} 
+\+\#define ESP\+\_\+\+ALARM\+\_\+\+SENSOR1\+\_\+\+TOPIC~"{}alarm/sensor/s1"{}}
+
+\Hypertarget{mqttTopics_8cpp_adebc37817cf64417ebe33f88bb56b232}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_ALARM\_SENSOR2\_TOPIC@{ESP\_ALARM\_SENSOR2\_TOPIC}}
+\index{ESP\_ALARM\_SENSOR2\_TOPIC@{ESP\_ALARM\_SENSOR2\_TOPIC}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_ALARM\_SENSOR2\_TOPIC}{ESP\_ALARM\_SENSOR2\_TOPIC}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_adebc37817cf64417ebe33f88bb56b232} 
+\+\#define ESP\+\_\+\+ALARM\+\_\+\+SENSOR2\+\_\+\+TOPIC~"{}alarm/sensor/s2"{}}
+
+\Hypertarget{mqttTopics_8cpp_a5b3b4aae334821a88216c12fb6a4d490}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_ALARM\_SENSOR3\_TOPIC@{ESP\_ALARM\_SENSOR3\_TOPIC}}
+\index{ESP\_ALARM\_SENSOR3\_TOPIC@{ESP\_ALARM\_SENSOR3\_TOPIC}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_ALARM\_SENSOR3\_TOPIC}{ESP\_ALARM\_SENSOR3\_TOPIC}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a5b3b4aae334821a88216c12fb6a4d490} 
+\+\#define ESP\+\_\+\+ALARM\+\_\+\+SENSOR3\+\_\+\+TOPIC~"{}alarm/sensor/s3"{}}
+
+\Hypertarget{mqttTopics_8cpp_aeaf73de8eefcc742235537cd98c656f9}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_BOILER\_TOPIC\_POWER@{ESP\_BOILER\_TOPIC\_POWER}}
+\index{ESP\_BOILER\_TOPIC\_POWER@{ESP\_BOILER\_TOPIC\_POWER}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_BOILER\_TOPIC\_POWER}{ESP\_BOILER\_TOPIC\_POWER}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_aeaf73de8eefcc742235537cd98c656f9} 
+\+\#define ESP\+\_\+\+BOILER\+\_\+\+TOPIC\+\_\+\+POWER~"{}boiler/watt"{}}
+
+\Hypertarget{mqttTopics_8cpp_a17002fa1fb6e96d27990d5c2e7c5e5c8}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_BOILER\_TOPIC\_TEMP@{ESP\_BOILER\_TOPIC\_TEMP}}
+\index{ESP\_BOILER\_TOPIC\_TEMP@{ESP\_BOILER\_TOPIC\_TEMP}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_BOILER\_TOPIC\_TEMP}{ESP\_BOILER\_TOPIC\_TEMP}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a17002fa1fb6e96d27990d5c2e7c5e5c8} 
+\+\#define ESP\+\_\+\+BOILER\+\_\+\+TOPIC\+\_\+\+TEMP~"{}boiler/temp"{}}
+
+\Hypertarget{mqttTopics_8cpp_a6d7efbd96e7a8e61a759635793a935c6}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_EVU\_TOPIC\_OFF@{ESP\_EVU\_TOPIC\_OFF}}
+\index{ESP\_EVU\_TOPIC\_OFF@{ESP\_EVU\_TOPIC\_OFF}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_EVU\_TOPIC\_OFF}{ESP\_EVU\_TOPIC\_OFF}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a6d7efbd96e7a8e61a759635793a935c6} 
+\+\#define ESP\+\_\+\+EVU\+\_\+\+TOPIC\+\_\+\+OFF~"{}evu/off"{}}
+
+\Hypertarget{mqttTopics_8cpp_a1338130dc18cef5990665d0059812d5e}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_EVU\_TOPIC\_ON@{ESP\_EVU\_TOPIC\_ON}}
+\index{ESP\_EVU\_TOPIC\_ON@{ESP\_EVU\_TOPIC\_ON}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_EVU\_TOPIC\_ON}{ESP\_EVU\_TOPIC\_ON}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a1338130dc18cef5990665d0059812d5e} 
+\+\#define ESP\+\_\+\+EVU\+\_\+\+TOPIC\+\_\+\+ON~"{}evu/on"{}}
+
+\Hypertarget{mqttTopics_8cpp_a70c91fdc2e4b602431d69438939d19eb}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_HEAT\_PUMP\_TOPIC\_OFF@{ESP\_HEAT\_PUMP\_TOPIC\_OFF}}
+\index{ESP\_HEAT\_PUMP\_TOPIC\_OFF@{ESP\_HEAT\_PUMP\_TOPIC\_OFF}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_HEAT\_PUMP\_TOPIC\_OFF}{ESP\_HEAT\_PUMP\_TOPIC\_OFF}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a70c91fdc2e4b602431d69438939d19eb} 
+\+\#define ESP\+\_\+\+HEAT\+\_\+\+PUMP\+\_\+\+TOPIC\+\_\+\+OFF~"{}wp/off"{}}
+
+\Hypertarget{mqttTopics_8cpp_aa57999b8a6b43704122a1c7366ed8849}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_HEAT\_PUMP\_TOPIC\_ON@{ESP\_HEAT\_PUMP\_TOPIC\_ON}}
+\index{ESP\_HEAT\_PUMP\_TOPIC\_ON@{ESP\_HEAT\_PUMP\_TOPIC\_ON}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_HEAT\_PUMP\_TOPIC\_ON}{ESP\_HEAT\_PUMP\_TOPIC\_ON}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_aa57999b8a6b43704122a1c7366ed8849} 
+\+\#define ESP\+\_\+\+HEAT\+\_\+\+PUMP\+\_\+\+TOPIC\+\_\+\+ON~"{}wp/on"{}}
+
+\Hypertarget{mqttTopics_8cpp_adac3178824e7c2c2416a9714d4b999b3}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_MODBUS\_RECONNECT\_TOPIC@{ESP\_MODBUS\_RECONNECT\_TOPIC}}
+\index{ESP\_MODBUS\_RECONNECT\_TOPIC@{ESP\_MODBUS\_RECONNECT\_TOPIC}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_MODBUS\_RECONNECT\_TOPIC}{ESP\_MODBUS\_RECONNECT\_TOPIC}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_adac3178824e7c2c2416a9714d4b999b3} 
+\+\#define ESP\+\_\+\+MODBUS\+\_\+\+RECONNECT\+\_\+\+TOPIC~"{}modbus/connection/reconnect"{}}
+
+\Hypertarget{mqttTopics_8cpp_ab6bd91a6195afdadff3ce00cfd74cf6e}\index{mqttTopics.cpp@{mqttTopics.cpp}!ESP\_MODBUS\_WRONG\_PRODUCTION\_TOPIC@{ESP\_MODBUS\_WRONG\_PRODUCTION\_TOPIC}}
+\index{ESP\_MODBUS\_WRONG\_PRODUCTION\_TOPIC@{ESP\_MODBUS\_WRONG\_PRODUCTION\_TOPIC}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{ESP\_MODBUS\_WRONG\_PRODUCTION\_TOPIC}{ESP\_MODBUS\_WRONG\_PRODUCTION\_TOPIC}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_ab6bd91a6195afdadff3ce00cfd74cf6e} 
+\+\#define ESP\+\_\+\+MODBUS\+\_\+\+WRONG\+\_\+\+PRODUCTION\+\_\+\+TOPIC~"{}modbus/error/current\+Production"{}}
+
+\Hypertarget{mqttTopics_8cpp_ace7efa8083f8e095ee294922d91ec62b}\index{mqttTopics.cpp@{mqttTopics.cpp}!LOXONE\_TOPIC\_P\_AKKU@{LOXONE\_TOPIC\_P\_AKKU}}
+\index{LOXONE\_TOPIC\_P\_AKKU@{LOXONE\_TOPIC\_P\_AKKU}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{LOXONE\_TOPIC\_P\_AKKU}{LOXONE\_TOPIC\_P\_AKKU}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_ace7efa8083f8e095ee294922d91ec62b} 
+\+\#define LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+AKKU~"{}fronius/p\+\_\+batt\+\_\+watt"{}}
+
+\Hypertarget{mqttTopics_8cpp_a3f46b9a4eb52efd3d7bf0759e5acf0c6}\index{mqttTopics.cpp@{mqttTopics.cpp}!LOXONE\_TOPIC\_P\_GRID@{LOXONE\_TOPIC\_P\_GRID}}
+\index{LOXONE\_TOPIC\_P\_GRID@{LOXONE\_TOPIC\_P\_GRID}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{LOXONE\_TOPIC\_P\_GRID}{LOXONE\_TOPIC\_P\_GRID}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a3f46b9a4eb52efd3d7bf0759e5acf0c6} 
+\+\#define LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+GRID~"{}fronius/p\+\_\+grid\+\_\+watt"{}}
+
+\Hypertarget{mqttTopics_8cpp_ad47b15f075513b9d1baa54ed4f0e4965}\index{mqttTopics.cpp@{mqttTopics.cpp}!LOXONE\_TOPIC\_P\_LOAD@{LOXONE\_TOPIC\_P\_LOAD}}
+\index{LOXONE\_TOPIC\_P\_LOAD@{LOXONE\_TOPIC\_P\_LOAD}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{LOXONE\_TOPIC\_P\_LOAD}{LOXONE\_TOPIC\_P\_LOAD}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_ad47b15f075513b9d1baa54ed4f0e4965} 
+\+\#define LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+LOAD~"{}fronius/p\+\_\+load\+\_\+watt"{}}
+
+\Hypertarget{mqttTopics_8cpp_a607826edaf3ea2b73497666c0cb2fa2d}\index{mqttTopics.cpp@{mqttTopics.cpp}!LOXONE\_TOPIC\_P\_PV@{LOXONE\_TOPIC\_P\_PV}}
+\index{LOXONE\_TOPIC\_P\_PV@{LOXONE\_TOPIC\_P\_PV}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{LOXONE\_TOPIC\_P\_PV}{LOXONE\_TOPIC\_P\_PV}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a607826edaf3ea2b73497666c0cb2fa2d} 
+\+\#define LOXONE\+\_\+\+TOPIC\+\_\+\+P\+\_\+\+PV~"{}fronius/p\+\_\+pv\+\_\+watt"{}}
+
+\Hypertarget{mqttTopics_8cpp_a68596f9d73829adc30adb79a16e0a173}\index{mqttTopics.cpp@{mqttTopics.cpp}!LOXONE\_TOPIC\_SOC@{LOXONE\_TOPIC\_SOC}}
+\index{LOXONE\_TOPIC\_SOC@{LOXONE\_TOPIC\_SOC}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{LOXONE\_TOPIC\_SOC}{LOXONE\_TOPIC\_SOC}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a68596f9d73829adc30adb79a16e0a173} 
+\+\#define LOXONE\+\_\+\+TOPIC\+\_\+\+SOC~"{}fronius/p\+\_\+socc\+\_\+prozent"{}}
+
+
+
+\label{mqttTopics_8cpp_doc-func-members}
+\Hypertarget{mqttTopics_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{mqttTopics_8cpp_a7f30b438d1b155c2375676ff72e9450d}\index{mqttTopics.cpp@{mqttTopics.cpp}!mqttTopicFormat@{mqttTopicFormat}}
+\index{mqttTopicFormat@{mqttTopicFormat}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{mqttTopicFormat()}{mqttTopicFormat()}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_a7f30b438d1b155c2375676ff72e9450d} 
+bool mqtt\+Topic\+Format (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structMqttTopicRef}{Mqtt\+Topic\+Ref}}}]{ref}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{out\+Size}{}\end{DoxyParamCaption})}
+
+
+
+Formatiert einen festen oder lastbezogenen MQTT-\/\+Pfad. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em ref} & Themenkennung und gegebenenfalls Lastkennung. \\
+\hline
+\doxymbox{\texttt{out}}  & {\em out} & Zielpuffer für den nullterminierten Pfad. \\
+\hline
+ & {\em out\+Size} & Größe des Zielpuffers in Byte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wahr bei gültigem Verweis und ausreichend großem Puffer. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=302pt]{mqttTopics_8cpp_a7f30b438d1b155c2375676ff72e9450d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=179pt]{mqttTopics_8cpp_a7f30b438d1b155c2375676ff72e9450d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{mqttTopics_8cpp_adf888cd11e5bbd47cb55d99da9b6f991}\index{mqttTopics.cpp@{mqttTopics.cpp}!mqttTopicPath@{mqttTopicPath}}
+\index{mqttTopicPath@{mqttTopicPath}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{mqttTopicPath()}{mqttTopicPath()}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_adf888cd11e5bbd47cb55d99da9b6f991} 
+const char \texorpdfstring{$\ast$}{*} mqtt\+Topic\+Path (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Liefert den Pfad eines Themas ohne Platzhalter. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Themenkennung. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Fester Pfad oder nullptr bei unbekanntem oder parametrisiertem Thema. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=289pt]{mqttTopics_8cpp_adf888cd11e5bbd47cb55d99da9b6f991_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=166pt]{mqttTopics_8cpp_adf888cd11e5bbd47cb55d99da9b6f991_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{mqttTopics_8cpp_ac2ce1d2cbc47f8659ff5ae563fd86263}\index{mqttTopics.cpp@{mqttTopics.cpp}!mqttTopicSpec@{mqttTopicSpec}}
+\index{mqttTopicSpec@{mqttTopicSpec}!mqttTopics.cpp@{mqttTopics.cpp}}
+\doxysubsubsection{\texorpdfstring{mqttTopicSpec()}{mqttTopicSpec()}}
+{\footnotesize\ttfamily \label{mqttTopics_8cpp_ac2ce1d2cbc47f8659ff5ae563fd86263} 
+const \doxymbox{\hyperlink{structMqttTopicSpec}{Mqtt\+Topic\+Spec}} \texorpdfstring{$\ast$}{*} mqtt\+Topic\+Spec (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{mqttTopics_8h_a4d3ad51f9498d1079ac220703887e076}{Mqtt\+Topic\+Id}}}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Sucht die Spezifikation einer Themenkennung. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Themenkennung. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Zeiger auf die Spezifikation oder nullptr bei unbekannter Kennung. 
+\end{DoxyReturn}
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{mqttTopics_8cpp_ac2ce1d2cbc47f8659ff5ae563fd86263_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=302pt]{mqttTopics_8cpp_ac2ce1d2cbc47f8659ff5ae563fd86263_icgraph}
+\end{center}
+\end{figure}

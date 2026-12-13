@@ -1,0 +1,109 @@
+\doxysection{include/\+heating\+Plan.h File Reference}
+\hypertarget{heatingPlan_8h}{}\label{heatingPlan_8h}\index{include/heatingPlan.h@{include/heatingPlan.h}}
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$time.\+h$>$}\newline
+Include dependency graph for heating\+Plan.\+h:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=344pt]{heatingPlan_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{heatingPlan_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}}
+\item 
+struct \doxymbox{\hyperlink{structHeatingPlanState}{Heating\+Plan\+State}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49}{heating\+Window}} (const \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \&c, time\+\_\+t now, time\+\_\+t \texorpdfstring{$\ast$}{*}end\+At=nullptr)
+\item 
+bool \doxymbox{\hyperlink{heatingPlan_8h_a050289dd40d05b9b202c613609d9eefc}{heating\+Plan\+Needs\+Polling}} (const \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \&c, time\+\_\+t now, int tempC, bool demand\+Enforced, int immediate\+MinC=-\/1)
+\item 
+\doxymbox{\hyperlink{structHeatingPlanState}{Heating\+Plan\+State}} \doxymbox{\hyperlink{heatingPlan_8h_a47ceb8d45c00e9b6373cb5ac883e5fb3}{evaluate\+Heating\+Plan}} (const \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \&c, time\+\_\+t now, int tempC, int targetC, int heaterW, int availableW, bool measurement\+Valid)
+\end{DoxyCompactItemize}
+
+
+\label{heatingPlan_8h_doc-func-members}
+\Hypertarget{heatingPlan_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{heatingPlan_8h_a47ceb8d45c00e9b6373cb5ac883e5fb3}\index{heatingPlan.h@{heatingPlan.h}!evaluateHeatingPlan@{evaluateHeatingPlan}}
+\index{evaluateHeatingPlan@{evaluateHeatingPlan}!heatingPlan.h@{heatingPlan.h}}
+\doxysubsubsection{\texorpdfstring{evaluateHeatingPlan()}{evaluateHeatingPlan()}}
+{\footnotesize\ttfamily \label{heatingPlan_8h_a47ceb8d45c00e9b6373cb5ac883e5fb3} 
+\doxymbox{\hyperlink{structHeatingPlanState}{Heating\+Plan\+State}} evaluate\+Heating\+Plan (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \&}]{c}{, }\item[{time\+\_\+t}]{now}{, }\item[{int}]{tempC}{, }\item[{int}]{targetC}{, }\item[{int}]{heaterW}{, }\item[{int}]{availableW}{, }\item[{bool}]{measurement\+Valid}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=326pt]{heatingPlan_8h_a47ceb8d45c00e9b6373cb5ac883e5fb3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{heatingPlan_8h_a47ceb8d45c00e9b6373cb5ac883e5fb3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{heatingPlan_8h_a050289dd40d05b9b202c613609d9eefc}\index{heatingPlan.h@{heatingPlan.h}!heatingPlanNeedsPolling@{heatingPlanNeedsPolling}}
+\index{heatingPlanNeedsPolling@{heatingPlanNeedsPolling}!heatingPlan.h@{heatingPlan.h}}
+\doxysubsubsection{\texorpdfstring{heatingPlanNeedsPolling()}{heatingPlanNeedsPolling()}}
+{\footnotesize\ttfamily \label{heatingPlan_8h_a050289dd40d05b9b202c613609d9eefc} 
+bool heating\+Plan\+Needs\+Polling (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \&}]{c}{, }\item[{time\+\_\+t}]{now}{, }\item[{int}]{tempC}{, }\item[{bool}]{demand\+Enforced}{, }\item[{int}]{immediate\+MinC}{ = {\ttfamily -\/1}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{heatingPlan_8h_a050289dd40d05b9b202c613609d9eefc_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{heatingPlan_8h_a050289dd40d05b9b202c613609d9eefc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49}\index{heatingPlan.h@{heatingPlan.h}!heatingWindow@{heatingWindow}}
+\index{heatingWindow@{heatingWindow}!heatingPlan.h@{heatingPlan.h}}
+\doxysubsubsection{\texorpdfstring{heatingWindow()}{heatingWindow()}}
+{\footnotesize\ttfamily \label{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49} 
+bool heating\+Window (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structHeatingPlanConfig}{Heating\+Plan\+Config}} \&}]{c}{, }\item[{time\+\_\+t}]{now}{, }\item[{time\+\_\+t \texorpdfstring{$\ast$}{*}}]{end\+At}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=172pt]{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{heatingPlan_8h_accacf8347ace27edaeca5b1df48e3d49_icgraph}
+\end{center}
+\end{figure}

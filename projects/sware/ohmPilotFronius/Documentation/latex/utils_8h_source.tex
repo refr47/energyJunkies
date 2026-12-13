@@ -1,0 +1,53 @@
+\doxysection{utils.\+h}
+\hypertarget{utils_8h_source}{}\label{utils_8h_source}\index{include/utils/utils.h@{include/utils/utils.h}}
+\doxymbox{\hyperlink{utils_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <Arduino.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <AsyncJson.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{debugConsole_8h}{debugConsole.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{defines_8h}{defines.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{utils_8h_a88654fb9de1ba6def58a9b2874f58fc9}{Serialprintln}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *input...);}
+\DoxyCodeLine{00009\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{utils_8h_aad66b8f9dc85eecb7cbce237e9547831}{printHWInfo}}();}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a68772d50f68d8e605faf6e81224bcc9c}{isNumber}}(\textcolor{keywordtype}{char}\ s[]);}
+\DoxyCodeLine{00012\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_ab133a701d89b09ffe25f561a8eca5c26}{floatNum}}(\textcolor{keywordtype}{char}\ *s);}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{utils_8h_a7d530052a28de33bbed67532eb6242c7}{ipv4\_int\_to\_string}}(\textcolor{keywordtype}{char}\ *outIP,\ uint32\_t\ in,\ \textcolor{keywordtype}{bool}\ *\textcolor{keyword}{const}\ success\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00015\ uint32\_t\ \doxymbox{\hyperlink{utils_8h_a0971e9beeb8e92c45a3fa99b0e4a309f}{ipv4\_string\_to\_int}}(\textcolor{keywordtype}{char}\ *in,\ \textcolor{keywordtype}{bool}\ *\textcolor{keyword}{const}\ success\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a940abd9e7e0c6bce58545935ffe7ff17}{util\_checkParamFloat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *key,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *argument,\ DynamicJsonDocument\ \&data,\ \textcolor{keywordtype}{float}\ *result);}
+\DoxyCodeLine{00018\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a277fbdac7f0c0816be6a76396029ad8f}{util\_checkParamInt}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *key,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *argument,\ DynamicJsonDocument\ \&data,\ \textcolor{keywordtype}{int}\ *result);}
+\DoxyCodeLine{00019\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a133cd32256629040c277bccfa05d1c84}{util\_isFieldFilled}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *key,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *argument,\ DynamicJsonDocument\ \&data);}
+\DoxyCodeLine{00020\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{utils_8h_a3f7c7c2ee042bf128c8f03bb6217914e}{util\_pHW}}();}
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{utils_8h_a15852d60ede906aab35ed878e82429de}{util\_format\_Watt\_kWatt}}(\textcolor{keywordtype}{double}\ val,\ \textcolor{keywordtype}{char}\ *formatBuf);}
+\DoxyCodeLine{00022\ String\ \doxymbox{\hyperlink{utils_8h_ae9dfdf50a4ff2cf099c1c6c927f27716}{util\_GET\_Request}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *url,\ \textcolor{keywordtype}{int}\ *httpResponseCode);}
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_ae7d0d87fc5f78025092cc81f7fb4a95f}{utils\_sock\_initRestTargets}}(\doxymbox{\hyperlink{structSetup}{Setup}}\ \&setupData,\ \textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00024\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a59f5a48d3945e627e150316b02e9a39c}{utils\_sock\_readRestTarget}}(\doxymbox{\hyperlink{defines_8h_a7af013f0fe73e999d18fb7b9be782083}{WEBSOCK\_DATA}}\ \&,\ \textcolor{keywordtype}{int}\ index,\ \doxymbox{\hyperlink{defines_8h_ae6c7ef36d83fcd71c25cb4bc96b32fad}{GET\_JSON\_DATA}}\ getJson);}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ Initialisierung\ (einmalig\ aufrufen!)}}
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{utils_8h_adba3e10c1e91ff8872c3a264fe1f2b8f}{utils\_logInit}}(\doxymbox{\hyperlink{structRingBuffer}{RingBuffer}}\ \&rb);}
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{utils_8h_a0c2a6805cb4dcd7439469352ac47c027}{utils\_logWrite}}(\doxymbox{\hyperlink{structRingBuffer}{RingBuffer}}\ \&rb,\ \textcolor{keyword}{const}\ LogEntry\ \&e);}
+\DoxyCodeLine{00028\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{utils_8h_a8ec96ab872812a111d1865a3ebc9892a}{utils\_logRead}}(\doxymbox{\hyperlink{structRingBuffer}{RingBuffer}}\ \&rb,\ JsonDocument\ \&doc);}
+\DoxyCodeLine{00029\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a4259b62bd708109c731a03791a99f6dc}{utils\_shouldLog}}(\textcolor{keywordtype}{bool}\ l1,\ \textcolor{keywordtype}{bool}\ l2,\ uint8\_t\ pwm,\ \textcolor{keywordtype}{bool}\ legionella,\ \textcolor{keywordtype}{bool}\ minTemp);}
+\DoxyCodeLine{00030\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a5571715d75696a7ca666a34d938eefb9}{isStreamingAllowed}}(\textcolor{keywordtype}{bool}\ \&isHeartbeatDue);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_a22655c7cc90cb64884fb077f7f09a528}{isEnergyNight}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structEnergyPollingConfig}{EnergyPollingConfig}}\ \&config);}
+\DoxyCodeLine{00039\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{utils_8h_ae961f06a8573b4d7a5289326aeec6fd3}{isEnergyNightForSetup}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structSetup}{Setup}}\ \&\doxymbox{\hyperlink{main_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}},\ \textcolor{keywordtype}{int}\ tempC);}
+\DoxyCodeLine{00040\ uint32\_t\ \doxymbox{\hyperlink{utils_8h_ae36fe29a170d560445b25c00fdc7a197}{getAdaptiveEnergyInterval}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00041\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{utils_8h_a2e09dd04e0ad0125783b98296dd14e43}{utils\_floatToString}}(\textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{utils_8h_a7bd70930ad1fb2fc4dfbdfed0fa53957}{fToStr}}(\textcolor{keywordtype}{double}\ val,\ \textcolor{keywordtype}{signed}\ \textcolor{keywordtype}{char}\ width,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ precision,\ \textcolor{keywordtype}{char}\ *buf)}
+\DoxyCodeLine{00052\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ Falls\ der\ Wert\ ungültig\ ist\ (NaN/Inf),\ fangen\ wir\ das\ ab}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordflow}{if}\ (isnan(val))}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{char}\ *)\textcolor{stringliteral}{"{}NaN"{}};}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordflow}{if}\ (isinf(val))}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{char}\ *)\textcolor{stringliteral}{"{}Inf"{}};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ dtostrf\ ist\ auf\ dem\ ESP32\ viel\ schneller/stack-\/schonender\ als\ sprintf}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordflow}{return}\ dtostrf(val,\ width,\ precision,\ buf);}
+\DoxyCodeLine{00061\ \}}
+
+\end{DoxyCode}
