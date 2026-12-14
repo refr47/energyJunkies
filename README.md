@@ -53,7 +53,7 @@ Daher wird eine hybride Architektur gewählt, welche komplexe Regeln durch spezi
 # GUI
 Der Lebenszyklus lässt sich gut an der Entwicklung des GUIs ablesen; es ist eine VUE-Realisierung, welche mit Unterstützung von **codex** erstellt worden ist.
 
-[Dashboard]( 
+[Dashboard](projects/sware/ohmPilotFronius/images/guiDashEnergie.png)
 
 
 ## Installation /InBetriebnahme / Fehler
