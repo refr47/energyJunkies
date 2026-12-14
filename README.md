@@ -12,7 +12,10 @@ Die notwendige Platine ist eine Eigenentwicklung mit einem kleinen Microcontorll
 
 ## Ausdehnung der Funktionalität
 
-Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde.  
+Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde. Die CodingAgents wie **codex** oder **claude** wurden sparsam eingesetzt und die Architektur war klassisch - also rein regelbasiert. Realisiert wurde dies in C/C++.
+
+Wie eingangs beschrieben, änderten sich die Anforderungen, da ein Energiemanagement hilfreich ist, den Anforderungen der Netzwerkbetreiber (Aufteilung der Lasten, Einhaltung des genehmigten Bezugslimits, Änderung der Berechnung der Netzentgelte (1/4 Stunde Wert) gerecht zu werden. 
+
 
 
 , Verbrauchsüberwachung (neue Netzentgeltregelung), Ab-/Einschalten von Großverbrauchern, Berücksichtigung der Wetterprognosen, Visualisierung, Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku) usw.  Als Steuerzentrale wird ein uController - [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) - herangezogen. Dieser ESP ist mit WLAN und Bluetooth ausgestattet. Als Energiequellen stehen einstellbar zur Verfüung:
