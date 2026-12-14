@@ -69,6 +69,10 @@ Das Dashboard glieder sich in 4 Abschnitte:
  - [Energie Tagesplan](projects/sware/ohmPilotFronius/images/guiEnergieTagesplan.png)
 
 
+## Documentation
+Die [Documentation](./projects/sware/ohmPilotFronius/Documentation)  wurde per **doxygen** und **graphviz** generiert, wobei die Aufbereitung der Dokumentation teilweise durch **codex** erfolgte.  
+
+
 ## Installation /InBetriebnahme / Fehler
 Unter [https://github.com/refr47/energyJunkies/blob/main/projects/sware/ohmPilotFronius/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
 Es können natürlich noch Fehler oder seltsames Verhalten auftreten. Diese könnten unter [projects/sware/ohmPilotFronius/doc/install.md] dokumentiert werden und werden dann behoben. 
