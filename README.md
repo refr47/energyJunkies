@@ -37,6 +37,7 @@ Die Datenquellen (also jene Geräe, welche die notwendigen Daten liefern) sollen
 Die Hinzunahme von Geräten wie Shelly oder Loxone bedingt die Verwendung von
 
 - MQTT
+- Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immter fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen. Die gesamte Task-Verwaltung wird recht sauber von RTOS realisiert, wo u.a. auch die Stackverwaltung berücksichtigt ist. 
 
   
 
