@@ -65,7 +65,7 @@ private:
 
     TaskHandle_t taskHandle = nullptr;
     bool running = false; // Protected by g_shellyMutex.
-    char jsonCache[SHELLY_JSON_BUFFER_LEN]{};
+    char jsonCache[SHELLY_JSON_BUFFER_LEN] = "{\"done\":0,\"error\":\"scan not started\",\"DATA\":[]}";
 };
 
 static ShellyScanner shellyScanner;
@@ -139,6 +139,7 @@ static void fillShellyJsonObj(const ALL_SHELLY_DEVICES &result, JsonArray &array
     object1["IP"] = result.shellyDevice->ip;
     object1["PORT"] = result.shellyDevice->port;
     object1["NAME"] = result.shellyDevice->name;
+    object1["MAC"] = result.shellyDevice->mac;
 }
 
 static void fillShellyJsonObjWithErrorMsg(const ALL_SHELLY_DEVICES &result, JsonArray &array)
@@ -168,6 +169,14 @@ bool ShellyScanner::trigger()
     {
         ajaxCalls_unlock(g_shellyMutex);
         LOG_INFO(TAG_AJAX, "ajaxCalls_triggerShellyScan - scan already running");
+        return false;
+    }
+
+    if (WiFi.status() != WL_CONNECTED)
+    {
+        safeCopy(jsonCache, sizeof(jsonCache),
+                 "{\"done\":0,\"error\":\"WiFi not connected\",\"DATA\":[]}");
+        ajaxCalls_unlock(g_shellyMutex);
         return false;
     }
 
@@ -216,7 +225,7 @@ void ShellyScanner::scan()
         String response;
         serializeJson(doc, response);
 
-        if (ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
+        if (ajaxCalls_lock(g_shellyMutex, portMAX_DELAY))
         {
             finish(response);
             ajaxCalls_unlock(g_shellyMutex);
@@ -241,7 +250,7 @@ void ShellyScanner::scan()
 
         free(allDevices);
 
-        if (ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
+        if (ajaxCalls_lock(g_shellyMutex, portMAX_DELAY))
         {
             finish(response);
             ajaxCalls_unlock(g_shellyMutex);
@@ -282,16 +291,24 @@ void ShellyScanner::scan()
 
     free(allDevices);
 
-    doc["done"] = 1;
+    doc["done"] = listResult ? 1 : 0;
     if (!listResult)
     {
-        doc["error"] = "scan finished with warnings";
+        doc["error"] = "scan stopped: invalid range or insufficient memory";
+    }
+
+    if (doc.overflowed() || measureJson(doc) >= SHELLY_JSON_BUFFER_LEN)
+    {
+        doc.clear();
+        doc["done"] = 0;
+        doc["error"] = "scan result exceeds response buffer";
+        doc["DATA"].to<JsonArray>();
     }
 
     String response;
     serializeJson(doc, response);
 
-    if (ajaxCalls_lock(g_shellyMutex, pdMS_TO_TICKS(AJAX_MUTEX_TIMEOUT_MS)))
+    if (ajaxCalls_lock(g_shellyMutex, portMAX_DELAY))
     {
         finish(response);
         ajaxCalls_unlock(g_shellyMutex);

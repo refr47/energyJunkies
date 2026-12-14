@@ -243,6 +243,16 @@ bool www_init(Setup &setupData, char *ipAddr, char *wlanAsClientSSID, CALLBACK_G
     server.on("/getSetup", HTTP_GET, ajaxCalls_handleGetSetup);
     server.on("/clearLogs", HTTP_POST, ajaxCalls_handleClearLogs);
     server.on("/storeSetup", HTTP_POST, handleStoreSetupRequest, nullptr, collectStoreSetupBody);
+#ifdef SHELLY
+    server.on("/shelly/scan", HTTP_POST, [](AsyncWebServerRequest *request)
+              {
+                  if (ajaxCalls_triggerShellyScan())
+                      request->send(202, "application/json", "{\"done\":0,\"error\":\"scan running\",\"DATA\":[]}");
+                  else
+                      ajaxCalls_handleBuildAndGetShelly(request);
+              });
+    server.on("/shelly/scan", HTTP_GET, ajaxCalls_handleBuildAndGetShelly);
+#endif
 
     // --- API-Handler VOR serveStatic registrieren! ---
     // ESPAsyncWebServer evaluiert Routen in Registrierungsreihenfolge.

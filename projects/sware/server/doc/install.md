@@ -5,15 +5,13 @@ Anleitung für das Flashen des Projekts (EnergieJunkies/Ohmpilot) mit Hilfe von 
 ## Versionen
 
 v0.9  Erste Version
-
-## Fehler-Dokumentation
-
-Auftretende Fehler oder seltsames Verhalten soll unter "Fehler" - wie im Readme beschrieben - in der entsprechenden Versionssektion dokumentiert werden. Nach der Behebung des Fehlers  wird die Version erhöht und steht im Default-Branch (main) zur Verfügung.
+v2.5  Umsellung GUI auf VUE, Erweiterung der Funktionalität
+.
 
 ## Voraussetzungen /  PlatformIO als IDE / VsCode / PlugIns
 
 - PlatformIO
-  Das Plugin für VSCode sollte vorinstalliert sein und funktioniert an und für sich ganz gut. Problematisch ist, dass es ab und zu relativ selbstständig irgend etwas unternimmt und dies in einer unverständlichen Fehlermeldung endet.
+  Das Plugin für VSCode sollte vorinstalliert sein und funktioniert recht gut. 
 - C/C++ Plugin
 - Beautifier für Syntaxhilighting
 - esp-idf (PlatformIO Plugin)
@@ -22,13 +20,18 @@ Auftretende Fehler oder seltsames Verhalten soll unter "Fehler" - wie im Readme 
 
 Das Projekt via Github clonen; PlattformIO wird die gesamte Toolchain des esp32 installieren; zusätzlich werden die Abhängigkeiten (Libs) aufgelöst und heruntergeladen. Dies kann - je nach Internetverbindung - schon eine Zeit dauern. PlattformIO installiert sämtliche Tools und abhängige Bibliotheken im Home-Verzeichnis.
 
-**Hinweis**: PlatformIO ist in Phyton realisiert und benötigt daher eine lauffähige Version in der aktuellen Version.
+**Hinweis**: 
+- PlatformIO reagiert besonders empfindlich bei knappen Ressourcen (z.B. kleines /tmp-Verzeichnis); hier lohnt sich dann das Umlegen auf ein Filesystem-Directory
+- PlatformIO ist in Phyton realisiert und benötigt daher eine lauffähige Version in der aktuellen Version.
 
 ## Implementierung
 
-Der ESP32 läuft prinzipiell auf RTOS und kann auch in diesem Modus programmiert werden ([https://tutoduino.fr/en/discover-freertos-on-an-esp32-with-platformio/]()). Die Anzahl der verfügbaren Bibliotheken ist überschaubar, daher werden die meisten Projekte im "Arduino"-Modus betrieben. Man kann dann alle für Arduino geschriebenen Bibliotheken verwenden und auch die Programmstruktur ist analog aufgebaut (*setup() und loop()*). Da jeder Arduino-Bibliotheken erzeugen und veröffentlichen kann, gibt es keine Qualitätskontrolle. Prinzipiell kann C bzw. C++ eingesetzt werden, wobei aber bei bestimmten Objekten (z.B. String) Vorsicht geboten ist, da die dynamische Speicherverwaltung teilweise Probleme aufwirft, die dann zum Absturz des Programmes führen und es zu einem Neustart kommt. Im ungünstigen Fall kommt es zu einer Loop (Fehler, booten). Die Bibliotheken weisen teilweise eine geringe Qualität auf und können aufgrund auftretender Seiteneffekte zu Problemen führen. Das Hauptproblem ist jedoch die schleißige Toolchain, sodass beispielsweise ein Debugging fast nicht möglich ist. Die JTAG-Untersützung wird zwar in der Doku erwähnt, aber wie man dann tatsächlich einen JTAG-Debugger anschließt, ist ein gut gehütetes Geheimnis.  Dazu kommt die Vielfalt an esp32-Modellen mit teilweise falsch dokumentierter PIN-Belegung und einer Minimal-Dokumentation. Grundsätzlich ist der ESP32 ein reichlich ausgestatteter µController, der am besten mit RTOS betrieben wird - aber dann fallen alle Arduino-Libs weg.
+Der ESP32 läuft prinzipiell auf RTOS und kann auch in diesem Modus programmiert werden ([https://tutoduino.fr/en/discover-freertos-on-an-esp32-with-platformio/]()). Die Anzahl der verfügbaren Bibliotheken ist überschaubar, daher werden die meisten Projekte im "Arduino"-Modus betrieben (Arduino Framework). Man kann dann alle für Arduino geschriebenen Bibliotheken verwenden und auch die Programmstruktur ist analog aufgebaut (*setup() und loop()*). Da jeder Arduino-Bibliotheken erzeugen und veröffentlichen kann, gibt es keine Qualitätskontrolle. Prinzipiell kann C bzw. C++ eingesetzt werden, wobei aber bei bestimmten Objekten (z.B. String) Vorsicht geboten ist, da die dynamische Speicherverwaltung teilweise Probleme aufwirft, die dann zum Absturz des Programmes führen und es zu einem Neustart kommt. Im ungünstigen Fall kommt es zu einer Loop (Fehler, booten). Die Bibliotheken weisen teilweise eine geringe Qualität auf und können aufgrund auftretender Seiteneffekte zu Problemen führen. Das Hauptproblem ist jedoch die schleißige Toolchain, sodass beispielsweise ein Debugging fast nicht möglich ist. Die JTAG-Untersützung wird zwar in der Doku erwähnt, aber wie man dann tatsächlich einen JTAG-Debugger anschließt, ist ein gut gehütetes Geheimnis.  Dazu kommt die Vielfalt an esp32-Modellen mit teilweise falsch dokumentierter PIN-Belegung und einer Minimal-Dokumentation. Grundsätzlich ist der ESP32 ein reichlich ausgestatteter µController, der am besten mit RTOS betrieben wird - aber dann fallen alle Arduino-Libs weg.
 
 Problematisch ist auch die Programmiersprache C mit der nicht vorhandenen Speicherverwaltung. Da es quasi keinen Debugger gibt, sucht man oft stundenlang einen Fehler, da nur der "Poor Man Debuger" in Form von printf zur Verfügung steht.
+
+Recht nützlich ist jedoch das RTOS-API für die gesamte TaskVerwaltung, die es im Arduino Framework nicht gibit.
+
 
 ## Display Configuration
 
@@ -51,11 +54,13 @@ mqttTopcis](./
 - MQTT (z.B. Loxone stellt diese via MQTT zur Verfügung); die verwendeten Topics sind unter [mqttTopics.cpp][def] zu finden.ste
 
 Die Auswertung hängt eng mit der gewählten Energiequelle zusammen, denn je mehr Daten zur Verfügung stehen, desto besser kann der Regler dann das System steuern.
-Amis Reader stellt nur die aktuelle Einspeisung/Bezug vom öffentlichen Netzwerk zur Verfügung. Alle restlichen Energiequellen liefern zusätzliche Informationen über einen optionalen Akku (Laden/Entladen, Ladezustand), aktueller Verbrauch, Aufteilung zwischen Akku und öffentliches Netz usw. Damit wird auch das GUI relativ umfangreich, da es dann zusätzliche Aufgaben wie Miteinbeziehung der Wetterprognose, eine kleine KI zur Verbesserung der Prognose, Legionellenüberwachung, Verteilung der Heizperioden über eine einstellbare Periode, Überwachung des Leistungsbezuges (für künftige Netzgeldabrechnung), usw. 
+Amis Reader stellt nur die aktuelle Einspeisung/Bezug vom öffentlichen Netzwerk zur Verfügung. Alle restlichen Energiequellen liefern zusätzliche Informationen über einen optionalen Akku (Laden/Entladen, Ladezustand), aktueller Verbrauch, Aufteilung zwischen Akku und öffentliches Netz usw. 
+
+Damit wird auch das GUI relativ umfangreich, da es dann zusätzliche Aufgaben wie Miteinbeziehung der Wetterprognose, eine kleine KI zur Verbesserung der Prognose, Legionellenüberwachung, Verteilung der Heizperioden über eine einstellbare Periode, Überwachung des Leistungsbezuges (für künftige Netzgeldabrechnung), usw. 
 
 ## Flashen
 
-Prinzipiell gibt es 2 unterschiedliche Wege, den ESP32 zu flashen bzw. dann die Log-Meldungen via serielle Kommunikaiton (UART) auszuwerten:
+Prinzipiell gibt es 2 unterschiedliche Wege, den ESP32 zu flashen bzw. die Log-Meldungen via serielle Kommunikaiton (UART) auszuwerten:
 
 - via USB - ESP ist via USB mit Device verbunden
 - via OTA (Over The Air) Flashen und Ausertung via WLAN
@@ -71,16 +76,16 @@ upload_port = 10.0.0.214
 upload_flags = --host_port=3233
 monitor_port = socket://10.0.0.214:4444
 ```
-**Upload_port** und **Socket** muss entsprechend eingestellt werden
+!! **Upload_port** und **Socket** muss entsprechend eingestellt werden
 
 
 
 ## Verschiedene Flash-Bereiche
 
 
-
 Der ESP32 stellt intern ein FlashFilesystem (LittleFS) zur Verfügung, welche vom FlashSpeicher für das Programmimage getrennt ist und von diesem quasi "gemounted" werden kann. Das LittleFS-System wird in diesem Projekt für die Speicherung des WebClients (also der html-files und allen dazugehörigen Ressourcen) verwendet. Diese liegen im Projekt im Ordner "data".
 
+Der data-Bereich enthält den WebClient. Bei eienm VUE-Projekt müssen die *.vue-Files zuerst transpiliert werden und dann in den data-Bereich kopiert werden.
 
 
 ##### Dementsprechend gibt es 2 verschiedene Flashvorgänge.
@@ -110,6 +115,7 @@ pio run --target erase
 Dazu den Reset-Button drücken und dann unmittelbar darauf das Erase-KOmmando absetzen.
 
 **HINWEIS:** Falls ein schwerwiegender Fehler den ESP32 in einen undefinierten Zustand versetzt, wird dies in einem Stacktrace angezeigt und der ESP32 bootet neu. Dieser Stacktrace kann im OTA-Modus naturgemäß nicht angezeigt werden.
+
 
 ## Einstellen diversers Flags (z.B. Log-Level) in ***platformio.ini***
 
@@ -147,15 +153,7 @@ Sodann kann VSCode gestartet werden im ``energiejunkies``-Ordner. Hier kann es p
 
 ## Compile/Flash
 
-Zuerst muss das Projekt fehlerfrei übersetzt (kleines Häckchen in der unteren Menüleiste, neben dem kleinen Häuschen) werden können und ein Image für den esp32 erzeugt werden. Es kommen noch einige Warnings, aber die sind eher bedeutungslos und kommen größtenteils von den verwendeten Libs.
-
-Nach dem Übersetzen kann nun mit dem Flash begonnen werden. Dazu ist folgendes zu beachten
-
-- Der Energie-Harvester ist mit einer REST-Schnittstelle ausgestattet, wobei der Client im "data"-Ordner liegt. Dieser Ordner enthält alle notwendigen Ressourcen für die WWW-Anbindung und wird vom Client (Browser) geladen. Die REST-Schnittstelle steht immer zur Verfügung und MUSS extra geflasht werden.
-- Dazu muss auf der linken Seite im VS-Code Editor das PlattformIO Symbol ausgewählt werden und dann in den "Project Tasks" das Projekt "lilygo-t-display-s3" ausgewählt werden. Unter "Plattform" sieht man dann die Menüpunkte "Build Filesystem Image" und "Upload Filesystem Image".
-- Zuerst ist das FilesystemImage zu erstellen und dann zu flashen.
-- Für die Ablage dieser Ressourcen wird das vom ESP-IF zur Verfügung gestellte Filesystem (LittlEfs) verwendet. Daher auch die Aufspaltung in 2 Flash-Vorgänge.
-- Sodann kann das compilierte Image geflasht werden und der esp32 startet.
+Der Compile-/Flashvorgang kann per GUI (z.B. VSCode mit PlatformIO-Plugin) oder mit den pio-Befehlen durchgeführt werden, die oben beschrieben worden sind.
 
 ## Inbetriebnahme
 
@@ -185,6 +183,7 @@ Es gibt da Stammdaten und Mobilitätsdaten und die Logfiles
   - Logging-Ressourcen (bedingt gültigen CARD-Reader)
   - Temperatur-Sensorik
   - Modbus
+  - Energiequellen
 
 * Sämtliche Schritte werden am Display angezeigt und bei einem Fehler wird dies rot gekenntzeichnet.
 

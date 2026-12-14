@@ -5,8 +5,6 @@
 // Uses ModbusIP_ESP8266 library — konsistent zum Fronius Modbus-Reader.
 // =============================================================================
 
-#include "huaweiModbus.h"
-#include "debugConsole.h"
 
 #ifdef ESP8266
 #include <ESP8266WiFi.h>
@@ -18,6 +16,9 @@
 #include <Arduino.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+
+#include "huaweiModbus.h"
+#include "debugConsole.h"
 
 // ------------------------------------------------------------------
 // ModbusIP-Instanz (getrennt vom Fronius-Reader)
@@ -104,7 +105,7 @@ bool HuaweiModbus::readBatch(uint16_t startAddr, uint16_t quantity, uint16_t* bu
         return false;
     }
     return false;
-}
+} 
 
 uint8_t HuaweiModbus::readBatchOnce(uint16_t startAddr, uint16_t quantity, uint16_t* buf)
 {

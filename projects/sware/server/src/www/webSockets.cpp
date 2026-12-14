@@ -549,7 +549,7 @@ void WebSocketPublisher::eventCallback(AsyncWebSocket *server, AsyncWebSocketCli
     (void)server;
     publisher.onEvent(client, type, arg, data, len);
 }
-
+  
 void WebSocketPublisher::onEvent(AsyncWebSocketClient *client, AwsEventType type,
              void *arg, uint8_t *data, size_t len)
 {

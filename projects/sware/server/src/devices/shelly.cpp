@@ -2,6 +2,7 @@
 #ifdef SHELLY
 
 #include <WiFiUdp.h>
+#include <HTTPClient.h>
 #include <ArduinoJson.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -103,7 +104,7 @@ bool ShellyRpcClient::reset(unsigned int sIndex)
 {
     shellyIndex = sIndex;
     LOG_INFO(TAG_SHELLY, "shelly::resetShelly::\n");
-    pShellyObjArray[shellyIndex].received == false;
+    pShellyObjArray[shellyIndex].received = false;
     sendWithoutParm(SHELLY_RESET_METHOD);
     LOG_INFO(TAG_SHELLY, "shelly::resetShelly - after sending, index: %d, retVal: %x\n", shellyIndex, pShellyObjArray[shellyIndex].received);
     if (!pShellyObjArray[shellyIndex].received)
@@ -135,7 +136,7 @@ bool ShellyRpcClient::switchOnOff(bool on, unsigned int ind)
         params["on"] = true;
     }
 
-    pShellyObjArray[shellyIndex].received == false;
+    pShellyObjArray[shellyIndex].received = false;
     sendWithParm(SHELLY_SWITCH_METHOD, params);
     LOG_INFO(TAG_SHELLY, "shelly::switchOnOff - after sending, index: %d, retVal: %x, doListen: %x\n", shellyIndex, pShellyObjArray[shellyIndex].received, doListen);
 
@@ -156,7 +157,7 @@ bool ShellyRpcClient::getStatus(unsigned int sIndex)
         return false;
     }
 
-    pShellyObjArray[shellyIndex].received == false;
+    pShellyObjArray[shellyIndex].received = false;
     sendWithoutParm(SHELLY_STATUS_METHOD);
     LOG_INFO(TAG_SHELLY, "shelly::getStatus - after sending, index: %d, retVal: %x\n", shellyIndex, pShellyObjArray[shellyIndex].received);
     if (!pShellyObjArray[shellyIndex].received)
@@ -275,13 +276,12 @@ void ShellyRpcClient::listen()
         {
             packetBuffer[0] = 0;
             counter = 0;
-            int len = udp.read(packetBuffer, RECEIVE_BUFFER_LEN);
+            int len = udp.read(packetBuffer, RECEIVE_BUFFER_LEN - 1);
             if (len > 0)
             {
                 packetBuffer[len] = 0; // Null-terminate the string
             }
             // Serial.printf("Received packet: %s\n", packetBuffer);
-            pShellyObjArray[shellyIndex].received = true;
             // Parse the JSON payload
 
             doc.clear();
@@ -299,12 +299,22 @@ void ShellyRpcClient::listen()
                 pShellyObjArray[shellyIndex].errorContainer = &errorContainer;
                 vTaskDelay(pdMS_TO_TICKS(500));
                 xSemaphoreGive(package_received_semaphore); // Notify t
+                continue;
             }
             const char *src = doc["src"];
             // Serial.printf("Source: %s\n", src);
             unsigned int id = doc["id"];
             // Serial.printf("ID: %u\n", id);
-            const char *method = doc["dst"];
+            const char *method = doc["dst"] | "";
+
+            if (id != pShellyObjArray[shellyIndex].id ||
+                udp.remoteIP().toString() != pShellyObjArray[shellyIndex].ip ||
+                (strcmp(method, SHELLY_RESET_METHOD) != 0 &&
+                 strcmp(method, SHELLY_SWITCH_METHOD) != 0 &&
+                 strcmp(method, SHELLY_STATUS_METHOD) != 0))
+            {
+                continue;
+            }
 
             const char *err = doc["error"]["message"];
             if (err != NULL)
@@ -313,7 +323,7 @@ void ShellyRpcClient::listen()
                 memset(&errorContainer, 0, sizeof(errorContainer));
                 errorContainer.errorHappend = true;
                 strncpy(errorContainer.errorMessage, err, SHELLY_ERROR_CONTAINER_LEN);
-                strncpy(errorContainer.usedMethod, method, SHELLY_METHODE_LEN);
+                strncpy(errorContainer.usedMethod, method, SHELLY_METHODE_LEN - 1);
                 errorContainer.id = id;
                 pShellyObjArray[shellyIndex].errorContainer = &errorContainer;
                 pShellyObjArray[shellyIndex].received = false;
@@ -376,73 +386,66 @@ void ShellyRpcClient::listen()
 
 bool ShellyRpcClient::listAllDevices(ALL_SHELLY_DEVICES *allDevices, char *ipRange, unsigned upperLimit)
 {
-    shellyIndex = 0;
-    LOG_INFO(TAG_SHELLY, "shelly::listAllDevices\n");
-    LOG_INFO(TAG_SHELLY, "shelly::listAllDevices\n");
-    MAX_COUNTER = 5;
-    for (int i = 1; i <= upperLimit; i++)
+    if (!allDevices || !ipRange || upperLimit > 254) return false;
+
+    // Shelly Gen2+ disables UDP RPC by default. Discovery uses a separate
+    // HTTP client and never changes the configured relay targets.
+    for (unsigned host = 1; host <= upperLimit; ++host)
     {
-        String ip = ipRange + String(".") + String(i);
-        strcpy(pShellyObjArray[shellyIndex].ip, ip.c_str());
-        // Serial.print("getSysInfo ");
-        // Serial.print(ip);
-        DBGf("shelly::listAllDevices for ip: %s\n", ip.c_str());
-        pShellyObjArray[shellyIndex].received = false;
-        pShellyObjArray[shellyIndex].errorContainer = NULL;
-
-        pShellyObjArray[shellyIndex].id = i;
-        sendWithoutParm(SHELLY_GET_CONFIG);
-        allDevices[i].errorContainer = NULL;
-        allDevices[i].shellyDevice = NULL;
-        allDevices[i].valid = true;
-
-        if (!pShellyObjArray[shellyIndex].received)
+        ALL_SHELLY_DEVICES &entry = allDevices[host - 1];
+        entry = {};
+        String ip = String(ipRange) + "." + String(host);
+        WiFiClient client;
+        HTTPClient http;
+        http.setConnectTimeout(250);
+        http.setTimeout(750);
+        if (!http.begin(client, "http://" + ip + "/rpc/Shelly.GetDeviceInfo")) continue;
+        int status = http.GET();
+        if (status != HTTP_CODE_OK)
         {
-            allDevices[i].valid = false;
-            // NO_RESPONSE is'nt an error here!
-            if (pShellyObjArray[shellyIndex].errorContainer && strcmp(pShellyObjArray[shellyIndex].errorContainer->errorMessage, NO_RESPONSE) != 0)
-            {
-                allDevices[i].errorContainer = (ERROR_CONTAINER *)calloc(1, sizeof(ERROR_CONTAINER));
-                if (allDevices[i].errorContainer)
-                {
-                    memcpy(allDevices[i].errorContainer, pShellyObjArray[shellyIndex].errorContainer, sizeof(ERROR_CONTAINER));
-                }
-                else
-                {
-                    LOG_ERROR(TAG_SHELLY, "shelly::shelly_listAllDevices:: No memory available for errorContainer");
-                }
-            }
-            else
-            {
-                allDevices[i].errorContainer = NULL;
-
-                // Serial.printf("shelly_listAllDevices :: no device found at : %s\n", pShellyObjArray[shellyIndex].ip);
-                //  Serial.println("Error: " + String(pShellyObjArray[shellyIndex].errorContainer->errorMessage));
-            }
-            // Serial.printf("switchOnOff::Waiting for response from %s did not come\n", pShellyObjArray[shellyIdebug ndex].ip);
+            http.end();
+            continue;
         }
-        else
+
+        StaticJsonDocument<512> info;
+        DeserializationError parseError = deserializeJson(info, http.getStream());
+        http.end();
+        const char *mac = info["mac"];
+        const char *model = info["model"];
+        if (parseError || !mac || !model || strlen(mac) != 12) continue;
+
+        entry.shellyDevice = static_cast<SHELLY_DEVICE *>(calloc(1, sizeof(SHELLY_DEVICE)));
+        if (!entry.shellyDevice) return false;
+        SHELLY_DEVICE &device = *entry.shellyDevice;
+        strlcpy(device.ip, ip.c_str(), sizeof(device.ip));
+        strlcpy(device.mac, mac, sizeof(device.mac));
+        strlcpy(device.name, model, sizeof(device.name));
+        device.port = 80;
+        entry.valid = true;
+
+        // The user-defined name is stored in Sys.GetConfig.
+        WiFiClient configClient;
+        HTTPClient configHttp;
+        configHttp.setConnectTimeout(250);
+        configHttp.setTimeout(750);
+        if (configHttp.begin(configClient, "http://" + ip + "/rpc/Sys.GetConfig"))
         {
-
-            allDevices[i].shellyDevice = (SHELLY_DEVICE *)calloc(1, SHELLY_DEVICE_LEN);
-            if (allDevices[i].shellyDevice != NULL)
+            if (configHttp.GET() == HTTP_CODE_OK)
             {
-                memcpy(allDevices[i].shellyDevice, &pShellyObjArray[shellyIndex].shellyDevice, SHELLY_DEVICE_LEN);
+                StaticJsonDocument<64> filter;
+                filter["device"]["name"] = true;
+                StaticJsonDocument<128> config;
+                if (!deserializeJson(config, configHttp.getStream(), DeserializationOption::Filter(filter)))
+                {
+                    const char *name = config["device"]["name"];
+                    if (name && name[0]) strlcpy(device.name, name, sizeof(device.name));
+                }
             }
-            else
-            {
-                LOG_ERROR(TAG_SHELLY, "shelly::shelly_listAllDevices (2) -  No memory available for shelly device object");
-            }
-
-            /*   Serial.printf("Device IP::%s Port: %d Name: %s\n", allDevices[i].shellyDevice->ip, allDevices[i].shellyDevice->port, allDevices[i].shellyDevice->name); */
-
-            // strcpy(allDevices[i].ip, pShellyObjArray[shellyIndex].ip);
+            configHttp.end();
         }
     }
-    MAX_COUNTER = MAX_UDP_TASKS;
     return true;
 }
-
 
 /*
  if (!shelly_listAllDevices(&allDevices[0], range, 254))
