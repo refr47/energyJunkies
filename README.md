@@ -16,12 +16,29 @@ Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID R
 
 Wie eingangs beschrieben, änderten sich die Anforderungen, da ein Energiemanagement hilfreich ist, den Anforderungen der Netzwerkbetreiber (Aufteilung der Lasten, Einhaltung des genehmigten Bezugslimits, Änderung der Berechnung der Netzentgelte (1/4 Stunde Wert) gerecht zu werden. Dazu kam die Anforderung, unterschiedliche Bezugsquellen der Daten (z.B.  (Fronius) Wechselrichter oder AMIS-Reader zu berücksichtigen. Auch Loxone oder die Shelly-Palette wurden virulent. 
 
-##### Zusätzliche Anforderungen:
+##### Zusätzliche (funktionale) Anforderungen:
 - Verbrauchsüberwachung (neue Netzentgeltregelung),
 - Ab-/Einschalten von Großverbrauchern,
 - Berücksichtigung der Wetterprognosen,
 - Visualisierung der Abläufe am GUI,
-- Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku) usw.
+- Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku)
+- Legionellenüberwachung
+- Inaktive Zeiten (Nachmodus)
+
+##### Zusätzliche (nicht funktionale) Anforderungen:
+
+Die Datenquellen (also jene Geräe, welche die notwendigen Daten liefern) sollen ausgeweitet werden auf
+
+- AMIS Reader
+- Fronius Solar API
+- Huawei (Modbus)
+- Modbus Support (AKKU Konfiguration)
+
+Die Hinzunahme von Geräten wie Shelly oder Loxone bedingt die Verwendung von
+
+- MQTT
+
+  
 
 
   Als Steuerzentrale wird ein uController - [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) - herangezogen. Dieser ESP ist mit WLAN und Bluetooth ausgestattet. Als Energiequellen stehen einstellbar zur Verfüung:
