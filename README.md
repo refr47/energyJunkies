@@ -55,25 +55,25 @@ Der Lebenszyklus lässt sich gut an der Entwicklung des GUIs ablesen; es ist ein
 
 ### Dashboard
 Das Dashboard glieder sich in 4 Abschnitte:
- - [Dashboard Uebersicht](projects/sware/ohmPilotFronius/images/guiDashUebersicht.png)
- - [Dashboard Energie](projects/sware/ohmPilotFronius/images/guiDashEnergie.png)
- - [Dashboard Heizung](projects/sware/ohmPilotFronius/images/guiDashHeizung.png)
- - [Dashboard System](projects/sware/ohmPilotFronius/images/guiDashSystem.png)
+ - [Dashboard Uebersicht](projects/sware/server/images/guiDashUebersicht.png)
+ - [Dashboard Energie](projects/sware/server/images/guiDashEnergie.png)
+ - [Dashboard Heizung](projects/sware/server/images/guiDashHeizung.png)
+ - [Dashboard System](projects/sware/server/images/guiDashSystem.png)
 
 ### Setup
- - [Setup](projects/sware/ohmPilotFronius/images/guiSetup.png)
+ - [Setup](projects/sware/server/images/guiSetup.png)
 
 ### Energie(management)
- - [Energie Tagesplan](projects/sware/ohmPilotFronius/images/guiEnergieTagesplan.png)
- - [Energie Lokale Viertelstunde](projects/sware/ohmPilotFronius/images/guiEnergieLokaleViertelstunde.png)
- - [Energie Tagesplan](projects/sware/ohmPilotFronius/images/guiEnergieTagesplan.png)
+ - [Energie Tagesplan](projects/sware/server/images/guiEnergieTagesplan.png)
+ - [Energie Lokale Viertelstunde](projects/sware/server/images/guiEnergieLokaleViertelstunde.png)
+ - [Energie Tagesplan](projects/sware/server/images/guiEnergieTagesplan.png)
 
 
 ## Documentation
-Die [Documentation](./projects/sware/ohmPilotFronius/Documentation)  wurde per **doxygen** und **graphviz** generiert, wobei die Aufbereitung der Dokumentation teilweise durch **codex** erfolgte.  
+Die [Documentation](./projects/sware/server/Documentation)  wurde per **doxygen** und **graphviz** generiert, wobei die Aufbereitung der Dokumentation teilweise durch **codex** erfolgte.  
 
 
-## Installation /InBetriebnahme / Fehler
+## Installation /InBetriebnahme 
 Unter [https://github.com/refr47/energyJunkies/blob/main/projects/sware/ohmPilotFronius/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
 Es können natürlich noch Fehler oder seltsames Verhalten auftreten. Diese könnten unter [projects/sware/ohmPilotFronius/doc/install.md] dokumentiert werden und werden dann behoben. 
 
