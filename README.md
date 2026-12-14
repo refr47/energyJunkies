@@ -1,6 +1,21 @@
 # Content
 
-Es soll ein Produkt (HW, SW) geschaffen werden, welches als Überstromregler einen Teil des Energiemangements übernimmt. Damit soll überschüssiger PV-Strom hausintern verbraucht werden (z.B. Warmwasseraufbereitung, Verbrauchsüberwachung (neue Netzentgeltregelung), Ab-/Einschalten von Großverbrauchern, Berücksichtigung der Wetterprognosen, Visualisierung, Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku) usw.  Als Steuerzentrale wird ein uController - [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) - herangezogen. Dieser ESP ist mit WLAN und Bluetooth ausgestattet. Als Energiequellen stehen einstellbar zur Verfüung:
+Die Stromindustrie ist - nichtzuletzt der Zunahme der erneuerbaren Energien wie Windkraft oder PV - aufgewacht und lässt sich da immer neue Ideen "einfallen", die Problematik der Netzlast in den Griff zu bekommen. Die durch PV verursachte Netzlast ist für die bestehende Leitungsinfrastruktur eine Herausforderung, da das Stromnetz auf Ebene 7 nur zwischen 49.5 und 50.5 Hz schwanken darf. Die Grenzwerte werden durch die EControl überwacht.
+
+Aus dieser Entwicklung entstand anfangs die Idee einer Überstromregelung für die Heißwasseraufbereitung (3-phasige Heizpatrone mit ausgeführter Sternschaltung), wobei im Zuge der Entwicklung die Funktionalität immer mehr ausgedehnt wurde und Richtigung Energiemanagement wandert.
+
+## Ursprungsidee:
+
+Es soll ein Produkt (Hardware, Software) geschaffen werden, welches als Überstromregler einen Teil des Energiemangements übernimmt. Damit soll überschüssiger PV-Strom - so umfangreich wie möglich - hausintern verbraucht werden für die Warmwasseraufbereitung. Als Frontend soll ein webbasiertes GUI zur Verfügung stehen, dass sowohl die Konfiguration als auch das Monitoring erlaubt. 
+
+Die notwendige Platine ist eine Eigenentwicklung mit einem kleinen Microcontorller (ESP32). 
+
+## Ausdehnung der Funktionalität
+
+Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde.  
+
+
+, Verbrauchsüberwachung (neue Netzentgeltregelung), Ab-/Einschalten von Großverbrauchern, Berücksichtigung der Wetterprognosen, Visualisierung, Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku) usw.  Als Steuerzentrale wird ein uController - [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) - herangezogen. Dieser ESP ist mit WLAN und Bluetooth ausgestattet. Als Energiequellen stehen einstellbar zur Verfüung:
 - AMIS-Reader
 - Fronius Solar WEB API
 - Huawei
