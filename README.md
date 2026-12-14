@@ -4,13 +4,13 @@ Die Stromindustrie ist - nichtzuletzt der Zunahme der erneuerbaren Energien wie 
 
 Aus dieser Entwicklung entstand anfangs die Idee einer Überstromregelung für die Heißwasseraufbereitung (3-phasige Heizpatrone mit ausgeführter Sternschaltung), wobei im Zuge der Entwicklung die Funktionalität immer mehr ausgedehnt wurde und Richtigung Energiemanagement wandert.
 
-### Ursprungsidee:
+#### Ursprungsidee:
 
 Es soll ein Produkt (Hardware, Software) geschaffen werden, welches als Überstromregler einen Teil des Energiemangements übernimmt. Damit soll überschüssiger PV-Strom - so umfangreich wie möglich - hausintern verbraucht werden für die Warmwasseraufbereitung. Als Frontend soll ein webbasiertes GUI zur Verfügung stehen, dass sowohl die Konfiguration als auch das Monitoring erlaubt. 
 
 Die notwendige Platine ist eine Eigenentwicklung mit einem kleinen Microcontroller [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) . 
 
-### Ausdehnung der Funktionalität
+#### Ausdehnung der Funktionalität
 
 Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde. Die CodingAgents wie **codex** oder **claude** wurden sparsam eingesetzt und die Architektur war klassisch - also rein regelbasiert. Realisiert wurde dies in C/C++.
 
@@ -33,18 +33,23 @@ Die Datenquellen (also jene Geräe, welche die notwendigen Daten liefern) sollen
 - Fronius Solar API
 - Huawei (Modbus)
 - Modbus Support (AKKU Konfiguration)
-
-Die Hinzunahme von Geräten wie Shelly oder Loxone bedingt die Verwendung von
-
 - MQTT
-- Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immer fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen. Die gesamte Task-Verwaltung wird recht sauber von RTOS realisiert, wo u.a. auch die Stackverwaltung berücksichtigt ist. 
 
-##### Weiterentwicklung
+Unterschiedliche Energiequellen stellen unterschiedliche Daten zur Verfügung und für ein Energiemanagement sind naturgemäß mehr Daten notwendig als für eine bloße Ansteuerung einer Heizpatrone. Daher auch die Variante mit MQTT, da damit auf recht einfache Art und Weise ein stabiles Kommunikaitonsnetzwerk zur Verfügung steht, welches auch programmatisch relativ einfach beherrschbar wird. 
+
+
+#### MQTT
+Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immer fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen. Die gesamte Task-Verwaltung wird recht sauber von RTOS realisiert, wo u.a. auch die Stackverwaltung berücksichtigt ist. 
+
+# Weiterentwicklung
 Ein klassicher Code-Agent schreibt u.a. Logik für abzuarbeitende Regeln, wobei genau zu spezifizieren ist, was genau zu lösen ist. Dies stößt an Grenzen beispielsweise bei komplexen Mehrgrößen-OPtimierung (PV-Prognosen, dynamische, Tarife, Batterie-SoC, Wärmepumpe, Wallbox, Lastspitzen). Der klassische Code ist hier komplex und fehleranfüllig.
 Reine neuronale Netze garantieren keine harten Sicherheitsgrenzen (z.B. Mindeslaufzeiten, Netzvorgaben, ...)
 
 Daher wird eine hybride Architektur gewählt, welche komplexe Regeln durch spezialisierte Modelle ersetzt.
-  
+
+
+# GUI
+
 
 ## Installation /InBetriebnahme / Fehler
 Unter [https://github.com/refr47/energyJunkies/blob/main/projects/sware/ohmPilotFronius/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
