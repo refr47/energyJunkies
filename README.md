@@ -35,10 +35,12 @@ Die Datenquellen (also jene Geräe, welche die notwendigen Daten liefern) sollen
 - Modbus Support (AKKU Konfiguration)
 - MQTT
 
+**MQTT**
+
 Unterschiedliche Energiequellen stellen unterschiedliche Daten zur Verfügung und für ein Energiemanagement sind naturgemäß mehr Daten notwendig als für eine bloße Ansteuerung einer Heizpatrone. Daher auch die Variante mit MQTT, da damit auf recht einfache Art und Weise ein stabiles Kommunikaitonsnetzwerk zur Verfügung steht, welches auch programmatisch relativ einfach beherrschbar wird. 
 
 
-#### MQTT
+#### RTOS (Basisssystem ESP32)
 Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immer fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen. Die gesamte Task-Verwaltung wird recht sauber von RTOS realisiert, wo u.a. auch die Stackverwaltung berücksichtigt ist. 
 
 # Weiterentwicklung
