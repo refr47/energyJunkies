@@ -46,7 +46,7 @@
       <h1
         class="text-xl font-black tracking-tight text-slate-800 uppercase"
       >
-        Power Hub
+        EnergyJunkies 
       </h1>
       <div class="flex items-center gap-2">
         <span

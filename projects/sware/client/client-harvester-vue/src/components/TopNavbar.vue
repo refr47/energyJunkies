@@ -21,7 +21,7 @@
           </div>
           <div class="flex flex-col">
             <span class="font-bold text-white tracking-tight text-lg leading-none">Harvester</span>
-            <span class="text-emerald-400 text-[10px] font-black tracking-[0.3em] uppercase">v3.0 System</span>
+            <span class="text-emerald-400 text-[10px] font-black tracking-[0.3em] uppercase">Version 3.0</span>
           </div>
         </div>
 
