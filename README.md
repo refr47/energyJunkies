@@ -53,7 +53,20 @@ Daher wird eine hybride Architektur gewählt, welche komplexe Regeln durch spezi
 # GUI
 Der Lebenszyklus lässt sich gut an der Entwicklung des GUIs ablesen; es ist eine VUE-Realisierung, welche mit Unterstützung von **codex** erstellt worden ist.
 
-[Dashboard](projects/sware/ohmPilotFronius/images/guiDashEnergie.png)
+### Dashboard
+Das Dashboard glieder sich in 4 Abschnitte:
+ - [Dashboard Uebersicht](projects/sware/ohmPilotFronius/images/guiDashUebersicht.png)
+ - [Dashboard Energie](projects/sware/ohmPilotFronius/images/guiDashEnergie.png)
+ - [Dashboard Heizung](projects/sware/ohmPilotFronius/images/guiDashHeizung.png)
+ - [Dashboard System](projects/sware/ohmPilotFronius/images/guiDashSystem.png)
+
+### Setup
+ - [Setup](projects/sware/ohmPilotFronius/images/guiSetup.png)
+
+### Energie(management)
+ - [Energie Tagesplan](projects/sware/ohmPilotFronius/images/guiEnergieTagesplan.png)
+ - [Energie Lokale Viertelstunde](projects/sware/ohmPilotFronius/images/guiEnergieLokaleViertelstunde.png)
+ - [Energie Tagesplan](projects/sware/ohmPilotFronius/images/guiEnergieTagesplan.png)
 
 
 ## Installation /InBetriebnahme / Fehler
