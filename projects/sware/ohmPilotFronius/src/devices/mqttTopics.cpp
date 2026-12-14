@@ -84,6 +84,7 @@ constexpr MqttTopicSpec topics[] = {
     {MqttTopicId::LoadState, "energy/loads/%s/state", MqttDirection::Subscribe, MqttOwner::GridLoads, MqttPayload::Json, MqttDelivery::Queue, false, 0},
     {MqttTopicId::LoadSet, "energy/loads/%s/set", MqttDirection::Publish, MqttOwner::GridLoads, MqttPayload::Json, MqttDelivery::LoadCommand, false, 10000},
 };
+
 static_assert(sizeof(topics) / sizeof(topics[0]) == static_cast<unsigned>(MqttTopicId::Count),
               "MQTT topic table must match MqttTopicId");
 
