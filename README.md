@@ -14,7 +14,7 @@ Die notwendige Platine ist eine Eigenentwicklung mit einem kleinen Microcontroll
 
 Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde. Die CodingAgents wie **codex** oder **claude** wurden sparsam eingesetzt und die Architektur war klassisch - also rein regelbasiert. Realisiert wurde dies in C/C++.
 
-Wie eingangs beschrieben, änderten sich die Anforderungen, da ein Energiemanagement hilfreich ist, den Anforderungen der Netzwerkbetreiber (Aufteilung der Lasten, Einhaltung des genehmigten Bezugslimits, Änderung der Berechnung der Netzentgelte (1/4 Stunde Wert) gerecht zu werden. Dazu kam die Anforderung, unterschiedliche Bezugsquellen der Daten (z.B.  (Fronius) Wechselrichter oder AMIS-Reader zu berücksichtigen. Auch die Unterstützung von Systemen wie Loxone oder die Shelly-Palette wurden virulent. 
+Wie eingangs beschrieben, änderten sich die Anforderungen, da ein Energiemanagement hilfreich ist, den Anforderungen der Netzwerkbetreiber (Aufteilung der Lasten, Einhaltung des genehmigten Bezugslimits, Änderung der Berechnung der Netzentgelte (1/4 Stunde Wert) gerecht zu werden. Dazu kam die Anforderung, unterschiedliche Bezugsquellen der Daten (z.B.  (Fronius) Wechselrichter oder AMIS-Reader zu berücksichtigen. Auch die Unterstützung von Systemen wie Loxone oder die Shelly-Palette wurde virulent. 
 
 ##### Zusätzliche (funktionale) Anforderungen:
 - Verbrauchsüberwachung (neue Netzentgeltregelung),
@@ -41,10 +41,10 @@ Unterschiedliche Energiequellen stellen unterschiedliche Daten zur Verfügung un
 
 
 #### RTOS (Basisssystem ESP32)
-Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immer fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen. Die gesamte Task-Verwaltung wird recht sauber von RTOS realisiert, wo u.a. auch die Stackverwaltung berücksichtigt ist. 
+Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immer fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft bzw. nicht vorhanden. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen, d.h. es werden API-Funktionen des RTOS aufgerufen. Dies betrifft insbesondere die gesamte Task-Verwaltung, Stackverwaltung, Semaphoren ... 
 
 # Weiterentwicklung
-Ein klassicher Code-Agent schreibt u.a. Logik für abzuarbeitende Regeln, wobei genau zu spezifizieren ist, was genau zu lösen ist. Dies stößt an Grenzen beispielsweise bei komplexen Mehrgrößen-OPtimierung (PV-Prognosen, dynamische, Tarife, Batterie-SoC, Wärmepumpe, Wallbox, Lastspitzen). Der klassische Code ist hier komplex und fehleranfüllig.
+Ein klassicher **Code-Agent** schreibt u.a. Logik für abzuarbeitende Regeln, wobei genau zu spezifizieren ist, was genau zu lösen ist. Dies stößt an Grenzen, beispielsweise bei komplexen Mehrgrößen-OPtimierungen (PV-Prognosen, dynamische, Tarife, Batterie-SoC, Wärmepumpe, Wallbox, Lastspitzen). Der klassische Code ist hier komplex und fehleranfällig.
 Reine neuronale Netze garantieren keine harten Sicherheitsgrenzen (z.B. Mindeslaufzeiten, Netzvorgaben, ...)
 
 Daher wird eine hybride Architektur gewählt, welche komplexe Regeln durch spezialisierte Modelle ersetzt.
@@ -70,19 +70,16 @@ Das Dashboard glieder sich in 4 Abschnitte:
 
 
 ## Documentation
-Die [Documentation](./projects/sware/server/Documentation)  wurde per **doxygen** und **graphviz** generiert, wobei die Aufbereitung der Dokumentation teilweise durch **codex** erfolgte.  
+Die [Documentation](./projects/sware/server/Documentation/html/index.hml)  wurde per **doxygen** und **graphviz** generiert, wobei die Aufbereitung der Dokumentation teilweise durch **codex** erfolgte.  
 
 
 ## Installation /InBetriebnahme 
-Unter [https://github.com/refr47/energyJunkies/blob/main/projects/sware/ohmPilotFronius/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
-Es können natürlich noch Fehler oder seltsames Verhalten auftreten. Diese könnten unter [projects/sware/ohmPilotFronius/doc/install.md] dokumentiert werden und werden dann behoben. 
+Unter [https://github.com/refr47/energyJunkies/blob/main/projects/sware/server/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
+
 
 ## Versionsverwaltung per GIT
-Die installierbaren Versionen werden im "main"-Branch verwaltet und die Erweiterungen in einem separaten Branch. 
+Die installierbaren Versionen werden im "main"-Branch verwaltet und die Entwicklungen in einem separaten Branch. 
 
-## Anforderungen
-
-Das Produkt wird in einen hardware- und softwareabhängigen Teil aufgespaltet. Es ist ein "Hobby"-Projekt, aber dennoch sollten die wesentlichen Anforderungen erfasst werden. Prinzipiell wird davon ausgegangen, dass die zu betreibenden Heiz/Lade -elemente einen 3-phasigen Anschluß haben, die dann einzeln angesteuert werden.
 
 ### HW
 
@@ -96,37 +93,6 @@ Das Produkt wird in einen hardware- und softwareabhängigen Teil aufgespaltet. E
 -  EJ-Power Unit2 (PWM Endstufe, eventuell Schülerprojekt 23/24, große EMV Probleme)
 -  EJ-Power Unit3 (Pulspakete, eventuell Schülerprojekt 23/24, wenig EMV Probleme, AMIS Zähler?)
 -  EJ-Power Unit4 (eine Art 7 Takt Schaltung wie bei den alten E-Herd Platten, sehr wenig EMV Probleme, keine stufenlose Regelung)
-
-
-### SW
-
-* Setup: Folgende Parameter sind benutzer- bzw. analagenabhängig:
-  - Einstellung der WLAN-Zugangsdaten (SSID,Password)
-  - IP-Adresse Modbus
-  - Heizstableistung (für die rechnerische Festlegung der in das Heizsystem geleiteten Energie)
-  - Einspeisebeschränkung (wieviel kW dürfen eingespeist werden)
- -  <del>PI-Regler für den 0-100 % Ausgang (Proportional(P),Integral(I),Differenzial(D)) - Default: P=1, I=0.5, D=0 (FLoat)</del>
-  - <del>Regelbereich Hysterese für die PWM-Steuerung (z.B. 5.900, 5.800 - Hysterese: 100) - oder von Einspeisebeschränkung 100 Watt abziehen und Hysteresewert </del>
-  - Für die Eingabe ist eine WebSite zu verwenden, wobei der uController (ESP32) bei der Erst-Inbetriebnahme oder Wechsel des Wlan-Einwählpunktes als AccessPoint fungiert. Die notwendigen Informationen (SSID,IP-Adresse) sind per Display anzuzeigen.
-  - Die Setup-Basisdaten sind per EEProm zu sichern, die bei einem Restart dann herangezogen werden können. 
-* Auf dem Display sollten die wichtigsten Informationen angezeigt werden können:
-  - aktive Netzwerkverbindung
-  - IP-Adresse
-  - aktuelle Produktion, davon Überschuss
-  - Zuteilung an die 3 Phasen
-  - aktuelle Temperatur des Wasses, gemessen durch die 2 TempSensoren
-  - Fehler
-  - ?
-* Die Kommunikation wird per WLAN durchgeführt, wobei regelmäßig zu prüfen ist, ob die WLAN-Verbindung noch funktioniert
-  - ?? hat nur tagsüber Sinn
-  - was passiert, wenn die Kommunikation nicht mehr funktioniert - Fehlermeldung am Display ( ! ), Abschalten des Reglers für den Heizstab
-- Der WR wird per Modbus (TCP) angesteuert & setzt eine funktionierende WLAN-Verbindung voraus.
-- Alternativ kann auch der AmisReader verwendet werden, wobei hier weniger Informationen zur Verfügung stehen.
-   
-- kleines REST-API, wo die wichtigsten Daten per Web verfügbar sind, die IP-Adresse steht ja auf dem DIsplay.
-- Benachrichtigung per Email, dass irgend etwas passiert ist ( ? )
-- Der Regler muss bei Erreichen des Temperaturlimits (per Setup-Dialog einstellbar) sämtliche Kanäle abschalten.
-- Sofern ein Akku vorhanden ist, soll die Priorisierung einstellbar sein (d.h. wird zuerst der Boiler oder der Akku geladen).
 
 
 
