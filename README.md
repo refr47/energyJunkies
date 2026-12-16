@@ -12,7 +12,7 @@ Die notwendige Platine ist eine Eigenentwicklung mit einem kleinen Microcontroll
 
 #### Ausdehnung der Funktionalität
 
-Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde. Die CodingAgents wie **codex** oder **claude** wurden sparsam eingesetzt und die Architektur war klassisch - also rein regelbasiert. Realisiert wurde dies in C/C++.
+Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde. Die CodingAgents wie **codex** oder **claude** waren noch nicht in dem Umfang funktionsfähig  und die Architektur war klassisch - also rein regelbasiert aufgebaut. Realisiert wurde dies in C/C++.
 
 Wie eingangs beschrieben, änderten sich die Anforderungen, da ein Energiemanagement hilfreich ist, den Anforderungen der Netzwerkbetreiber (Aufteilung der Lasten, Einhaltung des genehmigten Bezugslimits, Änderung der Berechnung der Netzentgelte (1/4 Stunde Wert) gerecht zu werden. Dazu kam die Anforderung, unterschiedliche Bezugsquellen der Daten (z.B.  (Fronius) Wechselrichter oder AMIS-Reader zu berücksichtigen. Auch die Unterstützung von Systemen wie Loxone oder die Shelly-Palette wurde virulent. 
 
@@ -34,6 +34,26 @@ Die Datenquellen (also jene Geräe, welche die notwendigen Daten liefern) sollen
 - Huawei (Modbus)
 - Modbus Support (AKKU Konfiguration)
 - MQTT
+
+Die Auswertung bzw. die Anforderungen an ein Eneregiemanagementsystem können nur bei VOrhandensein von einigen Daten -  wobei einige obligarotisch sind - erfüllt werden. Der AMIS Reader stellt die kleinste Menge, nämlich den aktuellen Verbrauch/Einspeisung zur Verfügung. Da der Akku und der SmartMeter über das API des Wechselrichters angesprochen werden, hat das System keine entsprechenden Informationen und kann daher viele Anforderungen nicht erfüllen.
+
+Basisanforderung an eine EnergieDatenquelle:
+
+- PV-Ertrag
+- AKKU:
+  - SOCC (Ladezustand)
+  - Laden / Entladen
+- Einspeisen/Bezug (öffentliches Netz)
+
+Zusätzliche Information
+- Wetterprognose
+- Verbrauchsdaten/Kommunikation der bedeutensten Verbraucher
+- EVU
+- Statistiken, bisherige Verbrauchsdaten
+
+Weitere Infos: [Weiterentwicklung](#Weiterentwicklung)
+
+
 
 **MQTT**
 
