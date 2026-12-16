@@ -1,133 +1,116 @@
 # Content
-
-Die Stromindustrie ist - nichtzuletzt der Zunahme der erneuerbaren Energien wie Windkraft oder PV - aufgewacht und lässt sich da immer neue Ideen "einfallen", die Problematik der Netzlast in den Griff zu bekommen. Die durch PV verursachte Netzlast ist für die bestehende Leitungsinfrastruktur eine Herausforderung, da das Stromnetz auf Ebene 7 nur zwischen 49.5 und 50.5 Hz schwanken darf. Die Grenzwerte werden durch die EControl überwacht.
-
-Aus dieser Entwicklung entstand anfangs die Idee einer Überstromregelung für die Heißwasseraufbereitung (3-phasige Heizpatrone mit ausgeführter Sternschaltung), wobei im Zuge der Entwicklung die Funktionalität immer mehr ausgedehnt wurde und Richtigung Energiemanagement wandert.
-
-#### Ursprungsidee:
-
-Es soll ein Produkt (Hardware, Software) geschaffen werden, welches als Überstromregler einen Teil des Energiemangements übernimmt. Damit soll überschüssiger PV-Strom - so umfangreich wie möglich - hausintern verbraucht werden für die Warmwasseraufbereitung. Als Frontend soll ein webbasiertes GUI zur Verfügung stehen, dass sowohl die Konfiguration als auch das Monitoring erlaubt. 
-
-Die notwendige Platine ist eine Eigenentwicklung mit einem kleinen Microcontroller [esp32 mit kleinem Display](https://www.lilygo.cc/products/lilygo%C2%AE-ttgo-t-display-1-14-inch-lcd-esp32-control-board) . 
-
-#### Ausdehnung der Funktionalität
-
-Anfangs war es eine klassische Entwicklung, wobei der Regler sich an einem PID Regler orientierte und sukzessive abgewandelt wurde. Die CodingAgents wie **codex** oder **claude** waren noch nicht in dem Umfang funktionsfähig  und die Architektur war klassisch - also rein regelbasiert aufgebaut. Realisiert wurde dies in C/C++.
-
-Wie eingangs beschrieben, änderten sich die Anforderungen, da ein Energiemanagement hilfreich ist, den Anforderungen der Netzwerkbetreiber (Aufteilung der Lasten, Einhaltung des genehmigten Bezugslimits, Änderung der Berechnung der Netzentgelte (1/4 Stunde Wert) gerecht zu werden. Dazu kam die Anforderung, unterschiedliche Bezugsquellen der Daten (z.B.  (Fronius) Wechselrichter oder AMIS-Reader zu berücksichtigen. Auch die Unterstützung von Systemen wie Loxone oder die Shelly-Palette wurde virulent. 
-
-##### Zusätzliche (funktionale) Anforderungen:
-- Verbrauchsüberwachung (neue Netzentgeltregelung),
-- Ab-/Einschalten von Großverbrauchern,
-- Berücksichtigung der Wetterprognosen,
-- Visualisierung der Abläufe am GUI,
-- Ausnutzen von Tarifangeboten (z.B. Nachttarif - Laden Akku)
-- Legionellenüberwachung
-- Inaktive Zeiten (Nachmodus)
-
-##### Zusätzliche (nicht funktionale) Anforderungen:
-
-Die Datenquellen (also jene Geräe, welche die notwendigen Daten liefern) sollen ausgeweitet werden auf
-
-- AMIS Reader
-- Fronius Solar API
-- Huawei (Modbus)
-- Modbus Support (AKKU Konfiguration)
-- MQTT
-
-Die Auswertung bzw. die Anforderungen an ein Eneregiemanagementsystem können nur bei VOrhandensein von einigen Daten -  wobei einige obligarotisch sind - erfüllt werden. Der AMIS Reader stellt die kleinste Menge, nämlich den aktuellen Verbrauch/Einspeisung zur Verfügung. Da der Akku und der SmartMeter über das API des Wechselrichters angesprochen werden, hat das System keine entsprechenden Informationen und kann daher viele Anforderungen nicht erfüllen.
-
-Basisanforderung an eine EnergieDatenquelle:
-
-- PV-Ertrag
-- AKKU:
-  - SOCC (Ladezustand)
-  - Laden / Entladen
-- Einspeisen/Bezug (öffentliches Netz)
-
-Zusätzliche Information
-- Wetterprognose
-- Verbrauchsdaten/Kommunikation der bedeutensten Verbraucher
-- EVU
-- Statistiken, bisherige Verbrauchsdaten
-
-Weitere Infos: [Weiterentwicklung](#Weiterentwicklung)
+PV-Überstromregelung & Energiemanagement
 
 
+1. Hintergrund & Motivation
 
-**MQTT**
+Durch die Zunahme erneuerbarer Energien (Windkraft, Photovoltaik) steht die bestehende Leitungsinfrastruktur vor großen Herausforderungen. Auf Netzebene 7 darf die Netzfrequenz nur zwischen 49,5 Hz und 50,5 Hz schwanken (überwacht durch die E-Control).
+Daraus entstand die ursprüngliche Idee einer Überstromregelung für die Heißwasseraufbereitung (3-phasige Heizpatrone in Sternschaltung). Im Laufe der Entwicklung wuchs der Funktionsumfang jedoch stetig in Richtung eines umfassenden Energiemanagementsystems (EMS).
 
-Unterschiedliche Energiequellen stellen unterschiedliche Daten zur Verfügung und für ein Energiemanagement sind naturgemäß mehr Daten notwendig als für eine bloße Ansteuerung einer Heizpatrone. Daher auch die Variante mit MQTT, da damit auf recht einfache Art und Weise ein stabiles Kommunikaitonsnetzwerk zur Verfügung steht, welches auch programmatisch relativ einfach beherrschbar wird. 
-
-
-#### RTOS (Basisssystem ESP32)
-Aus Erfahrungen bei der Umsetzung/Realisierung der Ursprungsidee hat sich herausgestellt, dass das verwendete Arduino-Framework, welches für die Programmierung der Logik am ESP32 verwendet wurde, nur bedingt tauglich ist. Bibliotheken sind nicht immer fehlerfrei und insbesondere die Task-Verwaltung ist mangelhaft bzw. nicht vorhanden. Daher wurde zusätzlich das RTOS-System, auf dem das Arduino-Framework aufsetzt - hinzugezogen, d.h. es werden API-Funktionen des RTOS aufgerufen. Dies betrifft insbesondere die gesamte Task-Verwaltung, Stackverwaltung, Semaphoren ... 
-
-# Weiterentwicklung
-Ein klassicher **Code-Agent** schreibt u.a. Logik für abzuarbeitende Regeln, wobei genau zu spezifizieren ist, was genau zu lösen ist. Dies stößt an Grenzen, beispielsweise bei komplexen Mehrgrößen-OPtimierungen (PV-Prognosen, dynamische, Tarife, Batterie-SoC, Wärmepumpe, Wallbox, Lastspitzen). Der klassische Code ist hier komplex und fehleranfällig.
-Reine neuronale Netze garantieren keine harten Sicherheitsgrenzen (z.B. Mindeslaufzeiten, Netzvorgaben, ...)
-
-Daher wird eine hybride Architektur gewählt, welche komplexe Regeln durch spezialisierte Modelle ersetzt.
+2. Projektentwicklung
 
 
-# GUI
-Der Lebenszyklus lässt sich gut an der Entwicklung des GUIs ablesen; es ist eine VUE-Realisierung, welche mit Unterstützung von **codex** erstellt worden ist.
+Ursprungsidee (Phase 1)
 
-### Dashboard
-Das Dashboard glieder sich in 4 Abschnitte:
- - [Dashboard Uebersicht](projects/sware/server/images/guiDashUebersicht.png)
- - [Dashboard Energie](projects/sware/server/images/guiDashEnergie.png)
- - [Dashboard Heizung](projects/sware/server/images/guiDashHeizung.png)
- - [Dashboard System](projects/sware/server/images/guiDashSystem.png)
+• Ziel: Überschüssigen PV-Strom möglichst vollständig hausintern für die Warmwasseraufbereitung nutzen.
+• Hardware: Eigenentwickelte Platine mit einem ESP32-Mikrocontroller und kleinem Display.
+• Software: Klassische, regelbasierte Architektur in C/C++ (angelehnt an einen abgewandelten PID-Regler).
+• Frontend: Webbasiertes GUI für Konfiguration und Monitoring.
 
-### Setup
- - [Setup](projects/sware/server/images/guiSetup.png)
+Erweiterung zum Energiemanagement (Phase 2)
 
-### Energie(management)
- - [Energie Tagesplan](projects/sware/server/images/guiEnergieTagesplan.png)
- - [Energie Lokale Viertelstunde](projects/sware/server/images/guiEnergieLokaleViertelstunde.png)
- - [Energie Tagesplan](projects/sware/server/images/guiEnergieTagesplan.png)
+Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung.
+Architektur-Wechsel (Hybrid-Ansatz):
+• Rein regelbasierter Code stößt bei Mehrgrößen-Optimierungen (PV-Prognose, dynamische Tarife, Batterie-SoC, Wärmepumpe, Wallbox) an seine Grenzen und wird fehleranfällig.
+• Da reine neuronale Netze keine harten Sicherheitsgrenzen (z. B. Mindestlaufzeiten, Netzvorgaben) garantieren, wird eine hybride Architektur gewählt: Harte Regeln bleiben bestehen, komplexe Optimierungen übernehmen spezialisierte Modelle.
+
+3. Anforderungen
 
 
-## Documentation
-Die [Documentation](./projects/sware/server/Documentation/html/index.hml)  wurde per **doxygen** und **graphviz** generiert, wobei die Aufbereitung der Dokumentation teilweise durch **codex** erfolgte.  
+Funktionale Anforderungen
+
+• Verbrauchsüberwachung: Anpassung an die neue Netzentgeltregelung (1/4-Stunden-Werte).
+• Lastmanagement: Gezieltes Ein- und Ausschalten von Großverbrauchern (z. B. Poolpumpe, Wärmepumpe).
+• Tarif- & Wetteroptimierung: Einbindung von Wetterprognosen sowie Ausnutzung dynamischer Stromtarife (z. B. Akku-Ladung zum Nachttarif).
+• Sicherheit & Komfort: Legionellenüberwachung und konfigurierbarer Nachtmodus (inaktive Zeiten).
+• Visualisierung: Darstellung aller Abläufe im Web-GUI.
+
+Nicht-funktionale Anforderungen & Datenquellen
+
+Damit das EMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorliegen. Der AMIS-Reader liefert beispielsweise nur den aktuellen Netzbezug/-einspeisung – ohne Wechselrichter-API fehlen Informationen zu Akku und PV-Ertrag, was den Funktionsumfang einschränkt.
+
+Kategorie	Benötigte Daten / Schnittstellen
+Basisdaten (Obligatorisch)
+	• PV-Ertrag
+• Akku: Ladezustand (SoC), Laden/Entladen
+• Öffentliches Netz: Einspeisung / Bezug
+Zusatzinformationen
+	• Wetterprognose & Verbrauchsstatistiken
+• Verbrauchsdaten der Hauptverbraucher
+• EVU-Vorgaben / Tarifdaten
+Unterstützte Protokolle / APIs
+	• AMIS Reader
+• Fronius Solar API
+• Huawei (Modbus) & allgemeiner Modbus-Support (Akku)
+• MQTT
 
 
-## Installation /InBetriebnahme 
-Unter [https://github.com/refr47/energyJunkies/blob/main/projects/sware/server/doc/install.md] ist eine Installationsanleitung zu finden, welche die einzelnen Schritte für eine erfolgreiche Installation Schritt für Schritt erläutert.
+4. Software-Architektur & Infrastruktur
 
 
-## Versionsverwaltung per GIT
-Die installierbaren Versionen werden im "main"-Branch verwaltet und die Entwicklungen in einem separaten Branch. 
+Firmware (ESP32 & RTOS)
+
+Das reine Arduino-Framework erwies sich für komplexe Aufgaben als unzureichend (mangelhafte Task-Verwaltung, fehleranfällige Bibliotheken). Daher nutzt das System direkt die darunterliegenden FreeRTOS-APIs für:
+• Task- und Stack-Verwaltung
+• Semaphoren und Thread-Sicherheit
+
+Kommunikation (MQTT)
+
+Für das Zusammenspiel vieler verschiedener Datenquellen und Verbraucher wird MQTT eingesetzt. Es bietet ein stabiles, leichtgewichtigeres Kommunikationsnetzwerk, das programmatisch sauber beherrschbar bleibt.
+
+Web-GUI (Vue.js)
+
+Das Frontend wurde mit Vue (unterstützt durch Codex) entwickelt und gliedert sich in folgende Bereiche:
+• Dashboard: Übersicht, Energie, Heizung, System
+• Energiemanagement: Energie-Tagesplan, Lokale Viertelstunde
+• Setup: Systemkonfiguration
+
+Dokumentation & Versionsverwaltung
+
+• Code-Doku: Automatisiert generiert via Doxygen und Graphviz (teilweise aufbereitet mit Codex).
+• Installation: Schritt-für-Schritt-Anleitung im Repository unter projects/sware/server/doc/install.md.
+• Git-Workflow: Produktive, installierbare Releases liegen im main-Branch; die laufende Entwicklung findet in separaten Feature-Branches statt.
+
+5. Hardware-Konzept
 
 
-### HW
+Sicherheit & Peripherie
 
-* Die GPIOs des ESP32 werden mit 3.3 V betrieben. Über eine entsprechende TransistorSchaltung kann je Phase dann per Relais durchgeschaltet werden. Alternativ könnte ein Pegelwandler 3.3V auf 5V genutzt werdenererer
-* 2 Temperatursensoren sorgen für einen "Not-Aus", d.h. wenn beispielsweise das Wasser schon 85° hat, darf nicht mehr geheizt werden. Sicherheitshalber werden 2 Sensoren verwendet für den Fall, dass einer ausfällt. Die gesteuerte Last könnte auch indirekt über ein Sicherheitsthermostat indirekt angeschlossen werden.
-* Lage des Displays (vertikal | horizontal) ?
-* Vorschläge von Ej - Blockschaltbilder liegen in **projects/ohmPilotFronius/**
-* EJ-EMV Filter (Elektromagnetischer Filtervorsatz, auf diesen wird in der ersten Phase verzichtet bzw. Vorversuche gestartet)
--  EJ-Control Board (ESP32 TTGO, Eingabe, Ausgabe Schnittstellen, Versorgt über die Power Unit)
--  EJ-Power Unit1 (Phasenanschnitt mit Modul 2-10V vom Armin bzw. Modul 0-20mA vom Oliver, sehr große EMV Probleme, erste Hardware für Versuche)
--  EJ-Power Unit2 (PWM Endstufe, eventuell Schülerprojekt 23/24, große EMV Probleme)
--  EJ-Power Unit3 (Pulspakete, eventuell Schülerprojekt 23/24, wenig EMV Probleme, AMIS Zähler?)
--  EJ-Power Unit4 (eine Art 7 Takt Schaltung wie bei den alten E-Herd Platten, sehr wenig EMV Probleme, keine stufenlose Regelung)
+• Schaltausgänge: Die 3,3V-GPIOs des ESP32 steuern über Transistorschaltungen (oder 3,3V-zu-5V-Pegelwandler) die Relais der einzelnen Phasen.
+• Temperatur-Not-Aus: Zwei redundante Temperatursensoren schalten das System bei Überschreiten einer Grenztemperatur (z. B. 85 °C) ab. Optional kann ein zusätzliches Sicherheitsthermostat vorgeschaltet werden.
+• Offene Punkte: Display-Ausrichtung (vertikal vs. horizontal) sowie Belegung der 4 Taster am Prototyp.
+• Schaltpläne: Blockschaltbilder liegen im Verzeichnis projects/ohmPilotFronius/.
 
+Baugruppen & Leistungseinheiten (Evaluierung)
 
+• EJ-Control Board: ESP32 TTGO mit Ein-/Ausgabeschnittstellen (Versorgung über Power Unit).
+• EJ-EMV-Filter: Elektromagnetischer Filtervorsatz (in Phase 1 zurückgestellt bzw. in Vorversuchen).
 
-## Was einem sonst noch so einfällt
-
-* Bezüglich Tag/Nacht-Betrieb: Prinzipiell macht die Steuerung nur dann Sinn, wenn Strom produziert wird -also tagsüber. Wahrscheinlich werden künftig unterschiedliche h-Strompreise angeboten werden, d.h. bei schönem Wetter ist mehr Solarstrom da und daher günstiger ( ? ) oder der Strom ist dann teuerer, wenn mehr gebraucht wird (z.B. vormittags). Einen Boiler muss man immer betreiben und hier könnte es Sinn machen, auch einen Nachtbetrieb einzuführen, da hier der Strom wahrscheilich günstiger ist.
-* Es wäre für die Optimierung der Energiekosten (welcher Tarif ist für das Aufheizen/Aufladen am günstigsten) günstig, wenn man den Wetterbericht kennt, denn dann weiß man ja, ob genug Solarstrom vorhanden ist, den Task durchzuführen (z.B. Aufladen).
-* Künftig werden wahrscheinlich variable Einspeistarife vorgegeben werden, variable Stromkosten für den Einkauf gibt es ja schon. Hier kann dann optimiert werden in Abstimmung mit einem eventuell vorhandenen Akku, wann wer wie geladen / in das Netz gespeist wird.
-* Poolpumpe bzw. Poolwärmepumpe: Poolpumpe wälzt das Wasser im Becken um, egal welche Qualität das Wasser hat. Hier könnte in Verbindung mit einem Frequenzumformer die Leistung der Pumpe reduziert werden, wenn man weiß, welche Qualität das Wasser dzt. hat. Die Wärmepumpe kann ebenfalls in Abhängigkeit von Überstrom gesteuert werden (Ein- bzw. Ausschalten per TCP?)
-* Setup: Jeder hat ja seine eigen Zugangsdaten - wie sollen diese am Besten berücksichtigt werden. Der geringste Aufwand ist die Erstellung eines eigenen setup.h-Files, in der sämtliche spezifische Daten eingetragen werden. Elegant wäre natürlich das Setup per Handy, wobei der ESP im Setup-Modus bootet und einen eigenen AP zur Verfügung stellt, in der sich eine App einwählt und dann die Zugangsdaten einstellt. Diese Daten werden dann ins Eprom verfrachtet - ``Ẁird so durchgeführt``
-* Im Prototyp sind ja 4 zusätzliche Taster vorgesehen - es ist hier zu definieren, welche Funktionalität hier hinterlegt wird.
-* Thema WLAN/Setup: ich hab bereits ein Projekt mit einem ESP2866 am Start und genau diese Problematik. Ich hab 2 Bibliotheken im Einsatz: 
-  - [WIFI-Manager](https://github.com/tzapu/WiFiManager) Hotspot + Webserver für WLAN Konfiguration + eigenes Setup möglich (ums Speichern des eigenen Setups muss man sich selbst kümmern)
-  * [WebConfig](https://github.com/GerLech/WebConfig)eigener Webserver ausschließlich für Konfiguration, Daten werden am FS gespeichert
-* HomeKit Integration: ich hab bereits etliche Geräte mit Apple HomeKit im Einsatz und auch schon eigene Geräte HomeKit tauglich gemacht. Meine Idee wäre, einfach einen Schalter mit einem ESP zu simulieren (z.B. Stromüberproduktion-> Schalter ist ON, ...) Dieser Schalter lässt sich easy in die bestehende Infrastruktur einbinden und dank Homekit können dann eigene Abläufe konfiguriert werden -> "Schalter Stromüberproduktion" = ON -> schalte über einen Shelly (ebenfalls mit Homekit Firmware geflasht) den Warmwasserboiler ein. ```Zum Verständnis: HomeKit frägt die Steuerung periodisch ab und gibt dann - je nach vorhandenem Strom - ein "On" oder "Off" zurück - Schwelle für "On" (also wieviel (k)Watt) ist einstellbar```
-* Shelly-Support: Die Shelly-Infrastruktur ist bezüglich Wachstum recht viral und Shelly bietet neben einer funktionierenden App auch ein REST- und MQTT-Interface an. Shelly brauchen eine intakte WLAN-Verbindung und schalten ab, wenn kein Netzwerk verfügbar ist (z.B. Abschalten während der Nachtstunden). Man muss Shelly dann manuell per App einschalten - ein Reconnect wird dzt. nicht unterstützt. 
+Variante	Technologie	Status / Bewertung
+EJ-Power Unit 1
+	Phasenanschnitt (2–10V / 0–20mA Modul)	Erste Versuchshardware; sehr große EMV-Probleme
+EJ-Power Unit 2
+	PWM-Endstufe (Schülerprojekt 23/24)	Große EMV-Probleme
+EJ-Power Unit 3
+	Pulspakete (Schülerprojekt 23/24)	Wenig EMV-Probleme (Kompatibilität mit AMIS-Zähler prüfen)
+EJ-Power Unit 4
+	7-Takt-Schaltung (wie E-Herd-Platten)	Sehr wenig EMV-Probleme, aber keine stufenlose Regelung
 
 
+6. Offene Ideen & Notizen zur Weiterentwicklung
+
+• WLAN & Erst-Setup: Statt einer statischen setup.h-Datei bootet der ESP32 im Setup-Modus als eigener Access Point (AP). Zugangsdaten werden per Web-Oberfläche/App eingegeben und im EEPROM/Flash gespeichert (bekannte Ansätze: WiFiManager oder WebConfig).
+• Dynamische Tarife & Nachtbetrieb: Nutzung günstiger Nacht- oder Börsenstromtarife zum Laden des Akkus bzw. Aufheizen des Boilers, falls die Wetterprognose wenig PV-Ertrag vorhersagt. Perspektivisch auch Abstimmung auf variable Einspeisetarife.
+• Pool-Steuerung: Drehzahlregelung der Poolpumpe über Frequenzumformer je nach Wasserqualität; Schalten der Pool-Wärmepumpe bei PV-Überschuss (z. B. per TCP).
+• Apple HomeKit: Simulation eines virtuellen Schalters am ESP32 („PV-Überschuss = ON“ ab einstellbarer Watt-Schwelle), um bestehende HomeKit-Geräte (z. B. geflashte Shellys) ohne komplexe Logik anzusteuern.
+• Shelly-Besonderheit: Shellys lassen sich gut per REST/MQTT einbinden, schalten sich aber bei WLAN-Verlust (z. B. Nachtabschaltung des Routers) ab und erfordern aktuell ein manuelles Wiedereinschalten per App.
