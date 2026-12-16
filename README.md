@@ -29,10 +29,12 @@ Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **
 
 ## 3. Anforderungen
 
-### Funktionale Anforderungen
+### Funktionale Anforderungen (Ursprung)
+* **Heizpatronensteuerung (3-phasig):** Boilerheizung mit nach aussen geführter Sternschaltung, damit jede einzelne Phase einzeln angesteuert werden kann
+### Funktionale Anforderungen (Erweiterung)
+* **Tarif- & Wetteroptimierung:** Einbindung von Wetterprognosen sowie Ausnutzung dynamischer Stromtarife (z. B. Akku-Ladung zum Nachttarif oder "Vorheizen" des Boilerwassers, wenn nächsten Tag die Sonne nicht scheint)
 * **Verbrauchsüberwachung:** Anpassung an die neue Netzentgeltregelung (1/4-Stunden-Werte).
 * **Lastmanagement:** Gezieltes Ein- und Ausschalten von Großverbrauchern (z. B. Poolpumpe, Wärmepumpe).
-* **Tarif- & Wetteroptimierung:** Einbindung von Wetterprognosen sowie Ausnutzung dynamischer Stromtarife (z. B. Akku-Ladung zum Nachttarif).
 * **Sicherheit & Komfort:** Legionellenüberwachung und konfigurierbarer Nachtmodus (inaktive Zeiten).
 * **Visualisierung:** Darstellung aller Abläufe im Web-GUI.
 
