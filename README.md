@@ -35,6 +35,8 @@ Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **
 * **Tarif- & Wetteroptimierung:** Einbindung von Wetterprognosen sowie Ausnutzung dynamischer Stromtarife (z. B. Akku-Ladung zum Nachttarif oder "Vorheizen" des Boilerwassers, wenn nächsten Tag die Sonne nicht scheint)
 * **Verbrauchsüberwachung:** Anpassung an die neue Netzentgeltregelung (1/4-Stunden-Werte).
 * **Lastmanagement:** Gezieltes Ein- und Ausschalten von Großverbrauchern (z. B. Poolpumpe, Wärmepumpe).
+* **Dynamische Verteilung** Verteilung der Heizzeiten auf ein einstellbares Zeitfenster  (ist insbesondere bei schlechtem Wetter hilfreich, damit wird schon bei einem möglichen Erreichen der Mindesttemperatur geheizt und je nach Wetterprognose getrachtet, möglichst "sanft" während des Zeitfensters zu agieren.
+* **Daten Sammlung** Für den späteren hybriden Ansatz sind dafür wichtige Datenpunkte zu archivieren
 * **Sicherheit & Komfort:** Legionellenüberwachung und konfigurierbarer Nachtmodus (inaktive Zeiten).
 * **Visualisierung:** Darstellung aller Abläufe im Web-GUI.
 
