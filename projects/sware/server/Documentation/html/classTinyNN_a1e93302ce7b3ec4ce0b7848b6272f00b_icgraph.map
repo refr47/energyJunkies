@@ -1,9 +1,0 @@
-<map id="TinyNN::forward" name="TinyNN::forward">
-<area shape="rect" id="Node000001" title=" " alt="" coords="374,32,500,60"/>
-<area shape="rect" id="Node000002" href="$classTinyNN.html#a5e0478bde2d7f54a56e2dee40f455430" title=" " alt="" coords="205,5,326,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,34,326,31,326,26,361,34"/>
-<area shape="rect" id="Node000003" href="$classTinyNN.html#a3d0de8808a254ab7132b14193f05eae1" title=" " alt="" coords="212,57,318,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="361,57,319,66,318,61,356,58"/>
-<area shape="rect" id="Node000004" href="$classTinyNN.html#a3d99f40c98db2d413f00d05168d12f9e" title=" " alt="" coords="5,57,157,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="194,71,157,74,157,69,199,71"/>
-</map>

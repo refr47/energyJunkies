@@ -1,6 +1,0 @@
-<map id="eprom_store_shelly" name="eprom_store_shelly">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,155,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="45,29,39,20,44,11,58,5,80,3,104,5,118,14,113,14,103,10,80,8,59,10,47,15,45,20,50,29"/>
-<area shape="rect" id="Node000002" href="$classNvsStore.html#a2618fbf5bf0819c135fa139f94212df4" title=" " alt="" coords="203,29,364,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="155,41,190,43,184,43,155,46"/>
-</map>

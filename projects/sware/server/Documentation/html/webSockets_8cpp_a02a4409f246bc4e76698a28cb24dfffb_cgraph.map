@@ -1,6 +1,0 @@
-<map id="buildLiveEnergyData" name="buildLiveEnergyData">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,162,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="48,29,43,20,47,11,61,5,84,3,108,5,122,14,117,14,106,10,83,8,62,10,51,15,48,20,53,29"/>
-<area shape="rect" id="Node000002" href="$classEnergySource.html#acae7155fb5ec822bf0a1c274e14c3d94" title=" " alt="" coords="210,29,365,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="162,41,197,43,192,43,162,46"/>
-</map>

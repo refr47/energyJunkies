@@ -1,7 +1,0 @@
-<map id="getLogColor" name="getLogColor">
-<area shape="rect" id="Node000001" title=" " alt="" coords="167,29,266,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="241,13,233,10,216,8,201,10,192,14,190,20,194,30,189,28,185,20,188,11,199,5,216,3,235,5,246,14"/>
-<area shape="rect" id="Node000002" href="$debugConsole_8cpp.html#aa6366c28e4d9aaf87b3f2bab3b43f99e" title=" " alt="" coords="5,29,119,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="148,43,119,46,119,41,154,43"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="86,14,78,10,62,8,46,10,38,14,36,20,40,29,34,29,30,20,34,11,45,5,62,3,80,5,91,13"/>
-</map>

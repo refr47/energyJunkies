@@ -1,9 +1,0 @@
-<map id="ShellyScanner::respond" name="ShellyScanner::respond">
-<area shape="rect" id="Node000001" title=" " alt="" coords="470,38,643,66"/>
-<area shape="rect" id="Node000002" href="$ajaxCalls_8cpp.html#ab0ad7c7430b86d34cb19bfbc53bc8910" title=" " alt="" coords="232,29,422,74"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,52,423,54,422,49,457,52"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="363,14,350,10,327,8,305,10,292,15,287,21,288,30,283,27,282,19,289,10,304,5,327,3,352,5,368,14"/>
-<area shape="rect" id="Node000003" href="$ajaxCalls_8h.html#ac91a3a77994a960b8a01c2df93fcaab6" title=" " alt="" coords="5,38,184,66"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="214,52,184,54,184,49,219,51"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="133,23,120,19,94,16,70,18,57,23,54,29,60,37,54,37,48,29,53,19,69,13,95,11,122,14,138,22"/>
-</map>

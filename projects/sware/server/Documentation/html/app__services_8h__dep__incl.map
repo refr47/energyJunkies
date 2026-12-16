@@ -1,7 +1,0 @@
-<map id="include/mainLoop/app_services.h" name="include/mainLoop/app_services.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="154,5,318,50"/>
-<area shape="rect" id="Node000002" href="$app__services_8cpp.html" title=" " alt="" coords="5,98,230,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,58,138,100,135,95,190,59"/>
-<area shape="rect" id="Node000003" href="$app__tasks_8cpp.html" title=" " alt="" coords="254,98,459,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="281,56,340,98,334,97,279,61"/>
-</map>

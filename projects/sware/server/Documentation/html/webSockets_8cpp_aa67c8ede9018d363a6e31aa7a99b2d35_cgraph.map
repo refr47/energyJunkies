@@ -1,7 +1,0 @@
-<map id="buildGridLoads" name="buildGridLoads">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,124,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="34,29,30,20,34,11,46,5,65,3,85,5,97,14,92,14,83,10,64,8,47,10,38,15,35,20,40,29"/>
-<area shape="rect" id="Node000002" href="$gridLoads_8cpp.html#a4e09ff43d7006b1b7e0266f56da6d769" title="Liefert die Konfiguration der externen Lasten." alt="" coords="172,29,298,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="124,41,159,43,154,43,124,46"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="205,28,200,20,204,11,216,5,235,3,255,5,267,14,262,14,253,10,235,8,217,10,208,15,206,20,210,30"/>
-</map>

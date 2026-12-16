@@ -1,9 +1,0 @@
-<map id="include/ai/TinyNN.h" name="include/ai/TinyNN.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="57,5,205,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,73,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,33,69,73,65,69,112,34"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="96,81,166,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="133,32,133,66,129,64,129,36"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="189,81,300,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="152,31,214,72,209,73,150,36"/>
-</map>

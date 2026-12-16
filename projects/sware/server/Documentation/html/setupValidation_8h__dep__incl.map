@@ -1,9 +1,0 @@
-<map id="include/www/setupValidation.h" name="include/www/setupValidation.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="186,5,410,33"/>
-<area shape="rect" id="Node000002" href="$ajaxCalls_8cpp.html" title=" " alt="" coords="5,81,191,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,39,135,83,133,78,246,38"/>
-<area shape="rect" id="Node000003" href="$eprom_8cpp.html" title=" " alt="" coords="214,81,382,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="300,47,300,82,296,79,296,51"/>
-<area shape="rect" id="Node000004" href="$setupValidation_8cpp.html" title=" " alt="" coords="406,81,616,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="351,36,476,80,471,81,350,41"/>
-</map>

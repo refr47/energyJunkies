@@ -1,5 +1,0 @@
-<map id="PinManager::reset" name="PinManager::reset">
-<area shape="rect" id="Node000001" title="Schaltet den Heizstab aus und setzt lokale Regelzustände zurück." alt="" coords="5,5,145,33"/>
-<area shape="rect" id="Node000002" href="$classPhaseController.html#a50a9a6c1fbad8135c3b52aff1cf5487a" title="Schaltet beide Relais und die PWM&#45;Phase unmittelbar aus." alt="" coords="193,5,361,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,17,179,19,174,19,145,22"/>
-</map>

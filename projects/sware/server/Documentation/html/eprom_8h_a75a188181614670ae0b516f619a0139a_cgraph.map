@@ -1,6 +1,0 @@
-<map id="eprom_legionellaSuccess" name="eprom_legionellaSuccess">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,192,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="57,29,50,20,56,11,72,5,99,3,127,5,144,14,139,14,126,10,98,8,73,10,59,15,56,20,62,29"/>
-<area shape="rect" id="Node000002" href="$classNvsStore.html#aeedc84103ce3616eaec416f5e97e518c" title=" " alt="" coords="240,29,444,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="192,41,227,43,221,43,192,46"/>
-</map>

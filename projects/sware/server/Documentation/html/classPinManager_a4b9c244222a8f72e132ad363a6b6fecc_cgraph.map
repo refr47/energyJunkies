@@ -1,5 +1,0 @@
-<map id="PinManager::allOff" name="PinManager::allOff">
-<area shape="rect" id="Node000001" title="Schaltet alle Heizphasen unmittelbar aus." alt="" coords="5,5,148,33"/>
-<area shape="rect" id="Node000002" href="$classPhaseController.html#a50a9a6c1fbad8135c3b52aff1cf5487a" title="Schaltet beide Relais und die PWM&#45;Phase unmittelbar aus." alt="" coords="196,5,364,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,17,183,19,177,19,148,22"/>
-</map>

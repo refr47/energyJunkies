@@ -1,7 +1,0 @@
-<map id="include/devices/shelly.h" name="include/devices/shelly.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="94,5,270,33"/>
-<area shape="rect" id="Node000002" href="$ajaxCalls_8cpp.html" title=" " alt="" coords="5,81,191,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,43,114,83,111,78,153,44"/>
-<area shape="rect" id="Node000003" href="$main_8cpp.html" title=" " alt="" coords="215,81,320,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,41,255,81,250,80,208,46"/>
-</map>

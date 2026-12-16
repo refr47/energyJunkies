@@ -1,7 +1,0 @@
-<map id="weather_preheatBonus" name="weather_preheatBonus">
-<area shape="rect" id="Node000001" title=" " alt="" coords="171,29,342,57"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="288,14,278,10,256,8,236,10,226,15,223,20,228,30,223,28,218,20,222,11,235,5,256,3,279,5,293,14"/>
-<area shape="rect" id="Node000002" href="$weatherModel_8cpp.html#ac9a3803302d0d53db36d46041e0e56de" title=" " alt="" coords="5,29,123,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,43,123,46,123,41,158,43"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="95,14,85,10,64,8,44,10,33,15,31,20,36,29,30,29,25,20,30,11,43,5,64,3,87,5,100,14"/>
-</map>

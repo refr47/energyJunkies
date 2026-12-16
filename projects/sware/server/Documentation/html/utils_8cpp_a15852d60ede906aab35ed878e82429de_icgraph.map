@@ -1,7 +1,0 @@
-<map id="util_format_Watt_kWatt" name="util_format_Watt_kWatt">
-<area shape="rect" id="Node000001" title=" " alt="" coords="154,29,331,57"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="273,14,263,10,242,8,223,10,213,15,210,20,215,30,210,28,205,20,209,11,222,5,242,3,265,5,278,14"/>
-<area shape="rect" id="Node000002" href="$utils_8h.html#a88654fb9de1ba6def58a9b2874f58fc9" title=" " alt="" coords="5,29,106,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,43,106,46,106,41,141,43"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="86,14,76,10,55,8,36,10,26,15,23,20,28,28,23,29,18,20,22,11,35,5,56,3,78,5,91,14"/>
-</map>

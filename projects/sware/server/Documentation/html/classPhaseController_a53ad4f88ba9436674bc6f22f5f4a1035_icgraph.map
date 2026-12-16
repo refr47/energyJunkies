@@ -1,5 +1,0 @@
-<map id="PhaseController::testPins" name="PhaseController::testPins">
-<area shape="rect" id="Node000001" title="Testet PWM und Relais nacheinander mit kurzen Impulsen." alt="" coords="212,5,396,33"/>
-<area shape="rect" id="Node000002" href="$classPinManager.html#a2ceee0bb02549d270af6e82657f382a9" title="Testet die konfigurierten Ausgänge; die drei Argumente werden ignoriert." alt="" coords="5,5,164,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,19,164,22,164,17,199,19"/>
-</map>

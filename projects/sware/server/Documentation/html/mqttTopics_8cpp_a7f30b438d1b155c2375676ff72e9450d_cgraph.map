@@ -1,7 +1,0 @@
-<map id="mqttTopicFormat" name="mqttTopicFormat">
-<area shape="rect" id="Node000001" title="Formatiert einen festen oder lastbezogenen MQTT&#45;Pfad." alt="" coords="5,29,137,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="41,29,36,20,40,11,52,5,71,3,92,5,104,14,99,14,90,10,71,8,53,10,44,15,41,20,46,29"/>
-<area shape="rect" id="Node000002" href="$mqttTopics_8cpp.html#ac2ce1d2cbc47f8659ff5ae563fd86263" title="Sucht die Spezifikation einer Themenkennung." alt="" coords="185,29,301,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="137,41,172,43,166,43,137,46"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="213,28,208,20,212,11,224,5,243,3,263,5,276,14,270,14,262,10,243,8,225,10,216,15,213,20,218,30"/>
-</map>

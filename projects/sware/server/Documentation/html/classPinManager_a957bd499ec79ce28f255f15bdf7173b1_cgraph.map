@@ -1,5 +1,0 @@
-<map id="PinManager::pidLockRead" name="PinManager::pidLockRead">
-<area shape="rect" id="Node000001" title="Kopiert gesperrte Eingabedaten in die lokalen Regelzustände." alt="" coords="5,5,195,33"/>
-<area shape="rect" id="Node000002" href="$classBatteryMonitor.html#af03a3148eb62743a292c68a38bc2f2c2" title="Übernimmt eine Messprobe und die aktuelle Batteriekonfiguration." alt="" coords="243,5,415,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,17,230,19,224,19,195,22"/>
-</map>

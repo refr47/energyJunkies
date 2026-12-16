@@ -1,5 +1,0 @@
-<map id="PhaseController::~PhaseController" name="PhaseController::~PhaseController">
-<area shape="rect" id="Node000001" title="Gibt die Steuerung frei." alt="" coords="5,5,252,33"/>
-<area shape="rect" id="Node000002" href="$classPhaseController.html#a1a38520ace71cb5fb9c4c08ec575b66f" title="Ordnet die GPIO&#45;Pins zu und konfiguriert sie als Ausgänge." alt="" coords="300,5,480,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,17,287,19,281,19,252,22"/>
-</map>

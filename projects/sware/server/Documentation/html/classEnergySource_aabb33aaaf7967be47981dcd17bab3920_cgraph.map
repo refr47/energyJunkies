@@ -1,9 +1,0 @@
-<map id="EnergySource::publishSample" name="EnergySource::publishSample">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,220,96"/>
-<area shape="rect" id="Node000002" href="$app__state_8cpp.html#abfe296959cf2c062859ed6e0ddbb8f77" title=" " alt="" coords="275,29,382,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,65,262,55,257,56,194,70"/>
-<area shape="rect" id="Node000003" href="$app__state_8cpp.html#aec2032a129e290949c73df3472a861f0" title=" " alt="" coords="268,105,389,133"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="196,94,255,106,250,106,196,99"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="291,28,285,20,290,11,305,5,328,3,354,5,369,14,364,14,352,10,328,8,306,10,294,15,291,20,296,30"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="291,104,285,96,290,87,305,81,328,79,354,81,369,90,364,90,352,86,328,84,306,86,294,91,291,96,296,106"/>
-</map>

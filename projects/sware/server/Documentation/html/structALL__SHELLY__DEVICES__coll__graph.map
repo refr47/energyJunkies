@@ -1,7 +1,0 @@
-<map id="ALL_SHELLY_DEVICES" name="ALL_SHELLY_DEVICES">
-<area shape="rect" id="Node000001" title=" " alt="" coords="61,218,212,290"/>
-<area shape="rect" id="Node000002" href="$structSHELLY__DEVICE.html" title=" " alt="" coords="5,5,118,145"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,142,73,169,82,193,89,204,84,204,78,195,68,170,65,147"/>
-<area shape="rect" id="Node000003" href="$structERROR__CONTAINER.html" title=" " alt="" coords="142,5,282,145"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,143,185,195,179,206,175,202,181,193,199,146"/>
-</map>

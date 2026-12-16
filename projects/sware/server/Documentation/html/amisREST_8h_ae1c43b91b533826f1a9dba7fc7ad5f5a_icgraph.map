@@ -1,8 +1,0 @@
-<map id="amisReader_readRestTarget" name="amisReader_readRestTarget">
-<area shape="rect" id="Node000001" title=" " alt="" coords="396,29,600,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="533,14,522,10,498,8,476,10,464,15,461,20,466,30,462,28,456,20,461,11,475,5,498,3,523,5,538,14"/>
-<area shape="rect" id="Node000002" href="$classAmisREST.html#a12d75fac0fed215d00b595ebc181e567" title=" " alt="" coords="225,29,348,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="378,43,348,46,348,41,383,43"/>
-<area shape="rect" id="Node000003" href="$classAmisREST.html#a9c7212ea42547414ab6da50ff39cd2c3" title=" " alt="" coords="5,29,177,57"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="206,43,177,46,177,41,212,43"/>
-</map>

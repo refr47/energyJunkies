@@ -1,5 +1,0 @@
-<map id="GridLoadRuntime" name="GridLoadRuntime">
-<area shape="rect" id="Node000001" title="Mess&#45;, Befehls&#45; und EVU&#45;Zustand einer externen Last." alt="" coords="22,307,159,603"/>
-<area shape="rect" id="Node000002" href="$structGridLoadEvuRuntime.html" title="Laufzustand einer EVU&#45;Sperranforderung. Eine publizierte Sperre wurde vom MQTT&#45;Broker angenommen; der..." alt="" coords="5,5,175,234"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,231,93,291,88,290,90,236"/>
-</map>

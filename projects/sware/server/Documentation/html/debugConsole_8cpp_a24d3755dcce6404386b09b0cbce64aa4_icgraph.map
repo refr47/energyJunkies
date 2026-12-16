@@ -1,7 +1,0 @@
-<map id="shouldLogSmart" name="shouldLogSmart">
-<area shape="rect" id="Node000001" title=" " alt="" coords="167,29,293,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="257,14,248,10,230,8,213,10,203,15,201,20,205,30,200,28,196,20,199,11,211,5,230,3,250,5,262,14"/>
-<area shape="rect" id="Node000002" href="$debugConsole_8cpp.html#aa6366c28e4d9aaf87b3f2bab3b43f99e" title=" " alt="" coords="5,29,119,57"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="148,43,119,46,119,41,154,43"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="89,14,80,10,62,8,45,10,36,15,33,20,38,29,32,29,28,20,32,11,43,5,62,3,82,5,94,14"/>
-</map>
