@@ -1,4 +1,3 @@
-# Content
 # PV-Überstromregelung & Energiemanagement
 
 ## 1. Hintergrund & Motivation
@@ -83,8 +82,8 @@ Das Frontend wurde mit **Vue** (unterstützt durch *Codex*) entwickelt und glied
 | Variante | Technologie | Status / Bewertung |
 | :--- | :--- | :--- |
 | **EJ-Power Unit 1** | Phasenanschnitt (2–10V / 0–20mA Modul) | Erste Versuchshardware; **sehr große EMV-Probleme** |
-| **EJ-Power Unit 2** | PWM-Endstufe (Schülerprojekt 23/24) | **Große EMV-Probleme** |
-| **EJ-Power Unit 3** | Pulspakete (Schülerprojekt 23/24) | **Wenig EMV-Probleme** (Kompatibilität mit AMIS-Zähler prüfen) |
+| **EJ-Power Unit 2** | PWM-Endstufe  | **Große EMV-Probleme** |
+| **EJ-Power Unit 3** | Pulspakete  | **Wenig EMV-Probleme** (Kompatibilität mit AMIS-Zähler prüfen) |
 | **EJ-Power Unit 4** | 7-Takt-Schaltung (wie E-Herd-Platten) | **Sehr wenig EMV-Probleme**, aber keine stufenlose Regelung |
 
 ---
