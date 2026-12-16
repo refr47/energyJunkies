@@ -49,6 +49,29 @@ Damit das EMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorlieg
 | **Zusatzinformationen** | • Wetterprognose & Verbrauchsstatistiken<br>• Verbrauchsdaten der Hauptverbraucher<br>• EVU-Vorgaben / Tarifdaten |
 | **Unterstützte Protokolle / APIs** | • AMIS Reader<br>• Fronius Solar API<br>• Huawei (Modbus) & allgemeiner Modbus-Support (Akku)<br>• MQTT |
 
+### Welche Daten werden archiviert:
+#### Netzanschluss & Hausverbrauch (Die Basis)
+- Saldierende Wirkleistung (in Watt). Ein positiver Wert bedeutet Netzbezug, ein negativer Wert Netzeinspeisung.
+- Zählerstände (in kWh). Bezug  und Einspeisung  zur Bilanzierung von Autarkiegrad und Eigenverbrauchsquote.
+- Phasenströme (L1, L2, L3). Wichtig als Überlastschutz (Lastmanagement), besonders wenn gleichzeitig gekocht und das E-Auto mit 11 kW geladen wird.
+
+#### Erzeugung & Batteriespeicher
+- Aktuelle PV-Leistung (in Watt). 
+- Batterie-Ladezustand (SoC in %). Zeigt, wie viel Energie noch als Puffer für die Nacht oder Spitzenlasten verfügbar ist.
+- Lade- und Entladeleistung (in Watt). Ermöglicht es beispielsweise das Entladen des Heimspeichers ins E-Auto zu verhindern (Stichwort: Umladeverluste vermeiden).
+
+
+####  Große Verbraucher & Steuerbarkeit
+
+- Wallbox / E-Auto. Aktuelle Ladeleistung, Mindestladestrom (meist 6 A pro Phase), Phasenumschaltung (1-phasig vs. 3-phasig für PV-Überschussladen) sowie Fahrzeug-SoC und gewünschte Abfahrtszeit.
+- Wärmepumpe & Warmwasser. Aktuelle elektrische Leistungsaufnahme, Pufferspeicher-/Warmwassertemperatur 
+- Großgeräte (Wärmepumpe - EVU). Restlaufzeit und Startbereitschaft () für Geschirrspüler, Waschmaschine und Trockner.
+
+####   Externe Prognose- & Tarifdaten
+
+- PV-Ertragsprognose. Stündliche Vorhersage basierend auf Dachausrichtung, Neigung und Wetterdaten – entscheidend, um den Speicher bei viel angekündigter Sonne erst mittags zu laden (Vermeidung der Mittagsabregelung).
+- Dynamische Strompreise & Netzentgelte. Stündliche bzw. viertelstündliche Börsenpreise sowie zeitvariable Netztarife, um bei geringem Solarertrag (im Winter) den Speicher oder das E-Auto in den billigsten Nachtstunden zu laden.
+
 ---
 
 ## 4. Software-Architektur & Infrastruktur
