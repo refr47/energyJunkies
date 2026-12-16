@@ -1,3 +1,0 @@
-/tmp/tmp.Dxqq4XAh46/cmake-build-debug/CMakeFiles/rebuild_cache.dir
-/tmp/tmp.Dxqq4XAh46/cmake-build-debug/CMakeFiles/energy_logger.dir
-/tmp/tmp.Dxqq4XAh46/cmake-build-debug/CMakeFiles/edit_cache.dir
