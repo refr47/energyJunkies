@@ -1,0 +1,13 @@
+<map id="PinManager::config" name="PinManager::config">
+<area shape="rect" id="Node000001" title="Konfiguriert Ausgänge und die Leistung pro Phase." alt="" coords="5,57,152,85"/>
+<area shape="rect" id="Node000002" href="$classPhaseController.html#a1a38520ace71cb5fb9c4c08ec575b66f" title="Ordnet die GPIO&#45;Pins zu und konfiguriert sie als Ausgänge." alt="" coords="218,5,398,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,54,231,36,227,38,144,59"/>
+<area shape="rect" id="Node000003" href="$classPhaseController.html#a08f2361a1824c90d4e2643d4f807f90d" title="Setzt die Nennleistung einer Phase." alt="" coords="200,57,417,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,69,187,70,181,72,152,74"/>
+<area shape="rect" id="Node000004" href="$classTinyNN.html#a3daa6b407aa425c57d43451ead31e0f1" title=" " alt="" coords="247,109,370,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="143,83,234,105,229,107,143,88"/>
+<area shape="rect" id="Node000005" href="$classTinyNN.html#af90d9751c360b1fd292b22319d0fb06d" title=" " alt="" coords="465,109,569,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="370,121,452,123,447,123,370,126"/>
+<area shape="rect" id="Node000006" href="$classTinyNN.html#ab480bf0ceed89cf186e5f4d939c4d9a6" title=" " alt="" coords="617,109,765,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="570,121,604,123,599,123,570,126"/>
+</map>

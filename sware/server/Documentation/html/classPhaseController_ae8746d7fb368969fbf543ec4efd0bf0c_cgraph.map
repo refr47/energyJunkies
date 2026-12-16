@@ -1,0 +1,5 @@
+<map id="PhaseController::toggleRelay" name="PhaseController::toggleRelay">
+<area shape="rect" id="Node000001" title="Schaltet ein Relais unter Berücksichtigung der Mindestverweildauer." alt="" coords="5,5,216,33"/>
+<area shape="rect" id="Node000002" href="$classPhaseController.html#a05a4b355e3a6ae64cedd0120fe02062f" title="Liest, ob ein gültiger GPIO&#45;Pin auf HIGH steht." alt="" coords="264,5,457,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,17,251,19,245,19,216,22"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="PinManager::execModeOff" name="PinManager::execModeOff">
+<area shape="rect" id="Node000001" title="Schaltet die Heizung aus und setzt den Logzustand." alt="" coords="5,5,199,33"/>
+<area shape="rect" id="Node000002" href="$classPinManager.html#a4b9c244222a8f72e132ad363a6b6fecc" title="Schaltet alle Heizphasen unmittelbar aus." alt="" coords="247,5,389,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,17,234,19,229,19,199,22"/>
+<area shape="rect" id="Node000003" href="$classPhaseController.html#a50a9a6c1fbad8135c3b52aff1cf5487a" title="Schaltet beide Relais und die PWM&#45;Phase unmittelbar aus." alt="" coords="437,5,605,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,17,424,19,419,19,389,22"/>
+</map>

@@ -1,0 +1,26 @@
+var modbusRegister_8h =
+[
+    [ "inverterSumValue", "unioninverterSumValue.html", "unioninverterSumValue" ],
+    [ "inverterSumValue::inverterSumData", "structinverterSumValue_1_1inverterSumData.html", "structinverterSumValue_1_1inverterSumData" ],
+    [ "meterValue", "unionmeterValue.html", "unionmeterValue" ],
+    [ "meterValue::meterData", "structmeterValue_1_1meterData.html", "structmeterValue_1_1meterData" ],
+    [ "akkuStateValue", "unionakkuStateValue.html", "unionakkuStateValue" ],
+    [ "akkuStateValue::inverterStateData", "structakkuStateValue_1_1inverterStateData.html", "structakkuStateValue_1_1inverterStateData" ],
+    [ "akkuStrgValue", "unionakkuStrgValue.html", "unionakkuStrgValue" ],
+    [ "akkuStrgValue::akkuStrgData", "structakkuStrgValue_1_1akkuStrgData.html", "structakkuStrgValue_1_1akkuStrgData" ],
+    [ "regValue32", "unionregValue32.html", "unionregValue32" ],
+    [ "regValue64", "unionregValue64.html", "unionregValue64" ],
+    [ "scaleIndex", "structscaleIndex.html", "structscaleIndex" ],
+    [ "INVERTER_STATE_VALUE_LEN", "modbusRegister_8h.html#a29e7db15226410e671e5aa9c294e4c4a", null ],
+    [ "INVERTER_STRG_VALUE_LEN", "modbusRegister_8h.html#a7a2ad9b784feed408b649899887f5e7c", null ],
+    [ "INVERTER_SUM_VALUE_LEN", "modbusRegister_8h.html#a73f1d45932c97771ad49f2de24b0d09c", null ],
+    [ "METER_VALUE_LEN", "modbusRegister_8h.html#ad63a543777bdd9d1ddcab4526ee45deb", null ],
+    [ "AKKU_STATE_VALUE_t", "modbusRegister_8h.html#ae8515e12ea778cfe2ae7551cbdd19757", null ],
+    [ "AKKU_STRG_VALUE_t", "modbusRegister_8h.html#a5ee9853245fc82c75921c6ea3d2b378d", null ],
+    [ "INVERTER_SUM_VALUE_t", "modbusRegister_8h.html#a1f79ac4e61055de41eb6bcb7903d5406", null ],
+    [ "METER_VALUE_t", "modbusRegister_8h.html#abeec7b1a7d0f8f8f1149b7120d3daf51", null ],
+    [ "REG_VALUE32_t", "modbusRegister_8h.html#adc63e775ba4530b4d5f821f333197140", null ],
+    [ "REG_VALUE64_t", "modbusRegister_8h.html#a3ff5f72885e50d5511c0c28b373eeeb9", null ],
+    [ "SCALE_INDEX_t", "modbusRegister_8h.html#aa73259c4a882145a3edea240dcb6fcd8", null ],
+    [ "scaleValues", "modbusRegister_8h.html#a5865ee4273ad77b632355aa435266d3b", null ]
+];

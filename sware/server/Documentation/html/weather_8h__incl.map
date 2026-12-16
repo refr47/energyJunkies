@@ -1,0 +1,7 @@
+<map id="include/weather/weather.h" name="include/weather/weather.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,200,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,81,89,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,32,77,69,73,66,93,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="112,81,178,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,31,133,68,127,67,109,36"/>
+</map>

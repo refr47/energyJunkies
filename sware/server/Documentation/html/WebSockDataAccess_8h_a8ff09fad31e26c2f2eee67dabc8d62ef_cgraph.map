@@ -1,0 +1,10 @@
+<map id="ws_getInflux" name="ws_getInflux">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,110,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="31,68,28,59,31,50,41,44,58,41,75,44,85,52,80,53,73,49,57,47,43,49,35,53,33,59,37,67"/>
+<area shape="rect" id="Node000002" href="$app__state_8cpp.html#ac755bd34d4a149f1007e75a527b456fa" title=" " alt="" coords="165,29,240,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,65,152,56,148,58,111,70"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#af0181af9b844885c9f7914b0c688c033" title=" " alt="" coords="158,105,248,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="110,93,145,103,140,104,110,98"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="177,28,173,20,176,11,186,5,203,3,220,5,231,14,225,14,218,10,203,8,188,10,180,14,178,20,182,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="177,104,173,96,176,87,186,81,203,79,220,81,231,90,225,89,218,86,203,84,188,86,180,90,178,96,182,106"/>
+</map>

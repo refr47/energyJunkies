@@ -1,0 +1,7 @@
+<map id="GridLoadsState" name="GridLoadsState">
+<area shape="rect" id="Node000001" title="Gemeinsamer Laufzustand aller konfigurierten externen Lasten." alt="" coords="36,676,145,748"/>
+<area shape="rect" id="Node000002" href="$structGridLoadRuntime.html" title="Mess&#45;, Befehls&#45; und EVU&#45;Zustand einer externen Last." alt="" coords="22,307,159,603"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,600,93,659,88,658,89,605"/>
+<area shape="rect" id="Node000003" href="$structGridLoadEvuRuntime.html" title="Laufzustand einer EVU&#45;Sperranforderung. Eine publizierte Sperre wurde vom MQTT&#45;Broker angenommen; der..." alt="" coords="5,5,175,234"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="91,231,93,291,88,290,90,236"/>
+</map>

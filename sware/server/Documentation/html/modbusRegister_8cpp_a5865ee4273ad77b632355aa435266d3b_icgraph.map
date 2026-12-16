@@ -1,0 +1,7 @@
+<map id="scaleValues" name="scaleValues">
+<area shape="rect" id="Node000001" title="Kombiniert 16&#45;Bit&#45;Modbus&#45;Registern zu 32/64&#45;Bit integers, wendet optional Skalierungsfaktor an und sc..." alt="" coords="183,29,282,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="258,14,250,10,232,8,216,10,207,15,205,20,209,30,204,28,199,20,203,11,214,5,232,3,252,5,264,14"/>
+<area shape="rect" id="Node000002" href="$modbusReader_8cpp.html#acd6f6f95daeea5a073dcb3842665ea43" title="Liest die Inverter&#45;Summary&#45;Werte per Modbus/TCP:" alt="" coords="5,29,135,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,43,135,46,135,41,170,43"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="96,14,88,10,70,8,53,10,45,15,42,20,47,29,41,29,37,20,41,11,52,5,70,3,89,5,101,14"/>
+</map>

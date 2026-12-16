@@ -1,0 +1,10 @@
+<map id="mb_connect" name="mb_connect">
+<area shape="rect" id="Node000001" title=" " alt="" coords="183,68,283,96"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="259,52,251,49,233,47,216,49,207,53,205,59,209,68,204,67,200,59,203,50,215,43,233,41,252,44,264,53"/>
+<area shape="rect" id="Node000002" href="$modbusReader_8cpp.html#a93c069a2a6cc73875c79f6dfdbcbdb10" title="Initialisiert die Modbus/TCP&#45;Verbindung zum Fronius&#45;Inverter. Liest die Inverter&#45;IP aus &lt;Setup&gt; und v..." alt="" coords="35,29,105,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="165,68,106,54,106,49,170,65"/>
+<area shape="rect" id="Node000003" href="$modbusReader_8cpp.html#acd6f6f95daeea5a073dcb3842665ea43" title="Liest die Inverter&#45;Summary&#45;Werte per Modbus/TCP:" alt="" coords="5,105,135,133"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="170,96,134,107,133,102,165,97"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="96,15,88,10,70,8,53,10,44,15,42,20,46,29,41,29,37,20,40,11,52,5,70,3,90,5,101,13"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="96,90,88,86,70,84,53,86,44,91,42,96,46,105,41,105,37,96,40,87,52,81,70,79,90,81,101,90"/>
+</map>

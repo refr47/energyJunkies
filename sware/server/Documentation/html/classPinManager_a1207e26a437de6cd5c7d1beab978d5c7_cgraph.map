@@ -1,0 +1,38 @@
+<map id="PinManager::stepForceOff" name="PinManager::stepForceOff">
+<area shape="rect" id="Node000001" title="Behandelt die manuelle Heizsperre unter Beachtung des Frostschutzes." alt="" coords="5,297,195,325"/>
+<area shape="rect" id="Node000002" href="$classPinManager.html#ae6affe0f3861a8a07afb7a30be0d7f46" title="Schaltet die Heizung aus und setzt den Logzustand." alt="" coords="243,113,436,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,295,309,148,307,153,122,299"/>
+<area shape="rect" id="Node000005" href="$classPinManager.html#ad55fa6d41df27151cf5fe1d05ce66ab4" title="Schreibt lokale Ausgänge in den gesperrten gemeinsamen Zustand." alt="" coords="244,297,435,325"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="194,309,230,310,225,313,196,314"/>
+<area shape="rect" id="Node000016" href="$classLogCommitter.html#ac3c18ab16b35f16e784b1f33d152eb38" title="Schreibt einen Eintrag in den Log&#45;Ringpuffer." alt="" coords="243,447,436,474"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="125,323,304,436,300,439,123,328"/>
+<area shape="rect" id="Node000003" href="$classPinManager.html#a4b9c244222a8f72e132ad363a6b6fecc" title="Schaltet alle Heizphasen unmittelbar aus." alt="" coords="524,5,666,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,111,414,77,483,43,511,36,507,39,485,48,417,82,363,115"/>
+<area shape="rect" id="Node000004" href="$classPhaseController.html#a50a9a6c1fbad8135c3b52aff1cf5487a" title="Schaltet beide Relais und die PWM&#45;Phase unmittelbar aus." alt="" coords="770,5,938,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="666,17,757,18,752,20,668,22"/>
+<area shape="rect" id="Node000006" href="$legionellaPlan_8h.html#a367baad4f09d951ce3bc15543860f5f3" title=" " alt="" coords="493,81,697,109"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="345,295,363,260,393,211,433,161,457,138,483,118,494,114,490,118,485,123,460,142,437,164,397,214,368,262,349,299"/>
+<area shape="rect" id="Node000008" href="$classPhaseController.html#a253ba63cf7ce1e57cc69495515ecd378" title="Liefert die Zahl der momentan eingeschalteten Relaisphasen." alt="" coords="498,133,692,178"/>
+<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="352,295,406,243,443,213,483,188,497,183,493,186,485,192,446,218,409,247,356,299"/>
+<area shape="rect" id="Node000009" href="$classPhaseController.html#a321e932d3698ed277b9485a8040bdd7d" title="Berechnet die momentan ausgegebene Heizleistung in W." alt="" coords="496,202,694,247"/>
+<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="378,294,483,257,508,251,503,253,485,262,380,299"/>
+<area shape="rect" id="Node000010" href="$classPhaseController.html#a1d55fb5fd5048fef0a6c4ea02582edd0" title="Liefert die konfigurierte Leistung einer Phase in W." alt="" coords="486,271,704,298"/>
+<area shape="poly" id="edge11_Node000005_Node000010" title=" " alt="" coords="435,299,473,297,468,298,437,304"/>
+<area shape="rect" id="Node000011" href="$classPhaseController.html#a2b5f06786ade7bd38f37d9559919220c" title="Liefert den letzten PWM&#45;Wert von 0 bis 255." alt="" coords="502,323,688,350"/>
+<area shape="poly" id="edge12_Node000005_Node000011" title=" " alt="" coords="435,318,490,325,485,327,436,323"/>
+<area shape="rect" id="Node000012" href="$classThermalController.html#ab247440c9560c0c378909228cc35a07b" title="Prüft Sensorfehler und absolute Sicherheitsgrenze." alt="" coords="522,374,669,419"/>
+<area shape="poly" id="edge13_Node000005_Node000012" title=" " alt="" coords="380,323,485,359,509,369,504,369,483,364,380,328"/>
+<area shape="rect" id="Node000013" href="$classPinManager.html#a6ec2e506cf42061c9e1a248016f668d1" title="Ermittelt die aktuelle Temperatur aus den lokalen Sensorwerten." alt="" coords="484,443,706,470"/>
+<area shape="poly" id="edge14_Node000005_Node000013" title=" " alt="" coords="354,323,408,376,445,404,485,429,500,437,495,437,483,434,442,409,405,380,353,328"/>
+<area shape="rect" id="Node000015" href="$classGridDemandAspect.html#a81eade34effc985f23ec3f3be57cb814" title=" " alt="" coords="501,495,689,522"/>
+<area shape="poly" id="edge16_Node000005_Node000015" title=" " alt="" coords="353,323,425,412,462,457,486,480,499,489,494,488,482,484,458,460,421,416,351,328"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="551,81,545,72,550,63,567,57,595,55,625,57,643,66,638,66,624,62,595,60,568,62,554,67,550,72,557,81"/>
+<area shape="rect" id="Node000007" href="$legionellaPlan_8h.html#a31ee3182381b27be21f623fc5642ded2" title=" " alt="" coords="754,81,954,109"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="697,93,741,94,736,96,699,98"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="810,80,803,72,809,63,826,57,854,55,884,57,902,66,897,66,883,62,854,60,827,62,812,67,808,72,815,81"/>
+<area shape="rect" id="Node000014" href="$classThermalController.html#aaa3a1e0c7a4b7784a4c5d453c84f81c7" title="Ermittelt die Temperatur aus den verfügbaren Sensoren." alt="" coords="780,434,928,479"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="707,454,767,456,762,457,707,459"/>
+<area shape="rect" id="Node000017" href="$utils_8cpp.html#a0c2a6805cb4dcd7439469352ac47c027" title=" " alt="" coords="540,571,651,598"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="369,472,485,531,551,564,546,564,483,536,367,477"/>
+<area shape="poly" id="edge19_Node000017_Node000017" title=" " alt="" coords="551,569,545,562,550,552,567,546,595,544,625,546,643,556,638,555,624,552,595,549,568,551,554,556,550,561,556,571"/>
+</map>

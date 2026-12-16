@@ -1,0 +1,279 @@
+compilation_database_dir: .
+output_directory: Documentation/uml
+
+remove_compile_flags:
+  - -Werror
+  - -mlongcalls
+  - -fstrict-volatile-bitfields
+  - -fno-tree-switch-conversion
+
+add_compile_flags:
+  - -Wno-everything
+  - -Wno-unknown-warning-option
+  - -ferror-limit=0
+
+diagrams:
+  # ---------------------------------------------------------
+  # 1A. Gesamtarchitektur: Nur Haupt-Manager & Controller (ohne Hilfs-Structs)
+  # ---------------------------------------------------------
+  architektur_kompakt:
+    type: class
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+      elements:
+        - "EnergySourceManager"
+        - "GridLoadController"
+        - "GridLoadControl"
+        - "PhaseController"
+        - "ThermalController"
+        - "BatteryMonitor"
+        - "LegionellaSchedule"
+        - "MlPredictor"
+        - "TinyNN"
+        - "MqttService"
+        - "WebSocketPublisher"
+        - "WiFiConnectionManager"
+        - "NvsStore"
+        - "PinManager"
+        - "ShellyScanner"
+        - "ShellyRpcClient"
+        - "LoxoneAsProvider"
+        - "AmisREST"
+        - "FroniusHTTP"
+        - "HuaweiModbus"
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      access: [public, protected, private]
+
+  # ---------------------------------------------------------
+  # 1B. Detail: Energiequellen, Wechselrichter & Zähler
+  # ---------------------------------------------------------
+  klassen_energie_quellen:
+    type: class
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+      elements:
+        - "EnergySource.*"
+        - "EnergyPolling.*"
+        - "AmisREST"
+        - "FroniusHTTP"
+        - "HuaweiModbus"
+        - "LoxoneAsProvider"
+        - "BatteryMonitor"
+        - "inverterSumValue.*"
+        - "meterValue.*"
+        - "akku.*"
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      access: [private, protected]
+    generate_method_arguments: none
+
+  # ---------------------------------------------------------
+  # 1C. Detail: Lastregelung, Heizung & KI-Prognose
+  # ---------------------------------------------------------
+  klassen_regelung_ki:
+    type: class
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+      elements:
+        - "GridLoad.*"
+        - "GridDemand.*"
+        - "PhaseController"
+        - "ThermalController"
+        - "HeatingPlan.*"
+        - "LegionellaSchedule"
+        - "MlPredictor"
+        - "TinyNN.*"
+        - "ControlMode"
+        - "TempFilter"
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      access: [private, protected]
+    generate_method_arguments: none
+
+  # ---------------------------------------------------------
+  # 1D. Detail: Kommunikation (MQTT, Shelly, WebSocket, WiFi, Storage)
+  # ---------------------------------------------------------
+  klassen_kommunikation_system:
+    type: class
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+      elements:
+        - "Mqtt.*"
+        - "Shelly.*"
+        - "WebSocketPublisher"
+        - "WiFiConnectionManager"
+        - "WifiDiagnostics"
+        - "NvsStore"
+        - "PinManager"
+        - "TaskWatchdogEntry"
+        - "LogCommitter"
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      access: [private, protected]
+    generate_method_arguments: none
+
+  # ---------------------------------------------------------
+  # 1E. Header-Abhängigkeiten
+  # ---------------------------------------------------------
+  include_struktur:
+    type: include
+    glob:
+      - src/*.cpp
+      - src/**/*.cpp
+      - include/*.h
+      - include/**/*.h
+    include:
+      paths:
+        - src
+        - include
+    exclude:
+      paths:
+        - .pio
+        - /tmp/.platformio
+        - /usr
+
+  # ---------------------------------------------------------
+  # 2. Kern-Tasks: Regelung & Energiemanagement
+  # ---------------------------------------------------------
+  seq_energy:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskEnergy(void *)"
+
+  seq_pid:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskPid(void *)"
+
+  seq_phasenschnitt_blink:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskPhasenSchnittBlink(void *)"
+
+  # ---------------------------------------------------------
+  # 3. Netzwerk, Web & WebSocket
+  # ---------------------------------------------------------
+  seq_web:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskWeb(void *)"
+
+  seq_network:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskNetwork(void *)"
+
+  seq_wifi:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskWiFi(void *)"
+
+  seq_websocket:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "WebSocketPublisher::onEvent(AsyncWebSocketClient *,AwsEventType,void *,uint8_t *,size_t)"
+
+  # ---------------------------------------------------------
+  # 4. System, Speicher & Überwachung
+  # ---------------------------------------------------------
+  seq_eprom_writer:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskEpromWriter(void *)"
+
+  seq_maintenance:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskMaintenance(void *)"
+
+  seq_watchdog:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskWatchdog(void *)"
+
+  seq_clock:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskClock(void *)"
+
+  seq_simple_monitor:
+    type: sequence
+    glob: [src/*.cpp, src/**/*.cpp]
+    include:
+      paths: [src, include]
+    exclude:
+      paths: [.pio, /tmp/.platformio, /usr]
+      namespaces: [std, arduino, fs]
+    start_from:
+      - function: "taskSimpleMonitor(void *)"

@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$structFieldBase.html" title=" " alt="" coords="5,169,157,197"/>
+<area shape="rect" id="Node000001" href="$structBooleanField.html" title=" " alt="" coords="214,5,386,33"/>
+<area shape="poly" id="edge5_Node000000_Node000001" title=" " alt="" coords="97,155,140,98,170,68,203,42,229,32,225,35,206,47,173,72,144,101,101,158"/>
+<area shape="rect" id="Node000002" href="$structLambdaBooleanField.html" title=" " alt="" coords="222,57,378,102"/>
+<area shape="poly" id="edge6_Node000000_Node000002" title=" " alt="" coords="117,159,204,111,234,100,230,104,206,116,120,163"/>
+<area shape="rect" id="Node000003" href="$structLambdaNumericField.html" title=" " alt="" coords="221,126,379,171"/>
+<area shape="poly" id="edge7_Node000000_Node000003" title=" " alt="" coords="171,166,223,160,218,162,173,171"/>
+<area shape="rect" id="Node000004" href="$structLambdaStringField.html" title=" " alt="" coords="224,196,376,240"/>
+<area shape="poly" id="edge8_Node000000_Node000004" title=" " alt="" coords="172,195,226,205,221,207,172,200"/>
+<area shape="rect" id="Node000005" href="$structNumericField.html" title=" " alt="" coords="205,264,395,292"/>
+<area shape="poly" id="edge9_Node000000_Node000005" title=" " alt="" coords="117,203,159,228,206,250,239,263,234,264,204,255,157,232,116,208"/>
+<area shape="rect" id="Node000006" href="$structStringField.html" title=" " alt="" coords="212,316,388,344"/>
+<area shape="poly" id="edge10_Node000000_Node000006" title=" " alt="" coords="103,206,148,255,176,280,206,301,234,316,229,315,203,305,172,284,144,259,101,212"/>
+</map>

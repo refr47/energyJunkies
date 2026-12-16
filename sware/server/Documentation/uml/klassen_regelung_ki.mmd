@@ -1,0 +1,60 @@
+classDiagram
+    class C_0004124671477141002731["ControlMode"]
+    class C_0004124671477141002731 {
+        <<enumeration>>
+        MODE_OFF
+        MODE_LEGIONELLA
+        MODE_MIN_TEMP
+        MODE_MANUAL
+        MODE_AUTO
+        MODE_PLAN
+    }
+    class C_0005136233099891475436["PhaseController"]
+    class C_0005136233099891475436 {
+        +PhaseController() void
+        +~PhaseController() void
+        +allOff() void
+        +allOn() void
+        +apply() void
+        +getActivePhases() [const] int
+        +getHeaterPower() [const] int
+        +getOnePhase() [const] int
+        +getPwm() [const] int
+        +initPins() void
+        +setOnePhase() void
+        +testPins() void
+    }
+    class C_0006374378339795034076["MlPredictor"]
+    class C_0006374378339795034076 {
+        +clampRampDown() int
+        +setTinyNN() void
+        +temperatureBonus() int
+    }
+    class C_0010055831527675213767["ThermalController"]
+    class C_0010055831527675213767 {
+        +evaluateMode() void$
+        +isTempAboveMax() bool$
+        +isTempBelowMin() bool$
+        +mustStopHeating() bool$
+        +resolveInputTemp() int$
+    }
+    class C_0009313974983727280680["LegionellaSchedule"]
+    class C_0009313974983727280680 {
+        +due : bool
+        +dueAt : int64_t
+        +estimatedSeconds : uint32_t
+        +startAt : int64_t
+        +startNow : bool
+        +status : const char *
+    }
+    class C_0017536613868483338553["TempFilter"]
+    class C_0017536613868483338553 {
+        +add() float
+        +filled : bool
+        +index : int
+        +values : float[5]
+    }
+    C_0010055831527675213767 ..> C_0004124671477141002731 : 
+
+%% Generated with clang-uml, version 0.7.0
+%% LLVM version clang version 23.1.7

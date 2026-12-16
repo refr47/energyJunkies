@@ -1,0 +1,20 @@
+<map id="util_GET_Request" name="util_GET_Request">
+<area shape="rect" id="Node000001" title=" " alt="" coords="647,105,783,133"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="746,90,736,86,715,84,695,86,684,91,681,96,686,106,681,104,676,96,680,87,694,81,715,79,738,81,752,90"/>
+<area shape="rect" id="Node000002" href="$utils_8h.html#a88654fb9de1ba6def58a9b2874f58fc9" title=" " alt="" coords="471,29,571,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="666,99,598,72,566,60,566,55,600,67,671,99"/>
+<area shape="rect" id="Node000003" href="$froniusSolarAPI_8cpp.html#abda10c8e66140e0a0e95555812518918" title=" " alt="" coords="443,105,599,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="629,119,600,122,599,117,634,119"/>
+<area shape="rect" id="Node000006" href="$froniusSolarAPI_8cpp.html#ae89de133bcb217921fed58c7aac8f946" title=" " alt="" coords="476,181,566,209"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="666,139,559,183,558,178,661,140"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="553,14,543,10,521,8,501,10,490,15,488,20,492,30,487,28,482,20,487,11,500,5,521,3,544,5,558,14"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="553,90,543,86,521,84,501,86,490,91,488,96,492,106,487,104,482,96,487,87,500,81,521,79,544,81,558,90"/>
+<area shape="rect" id="Node000004" href="$classFroniusHTTP.html#a441be6d97630c65e6755f9edad41e7e2" title=" " alt="" coords="256,112,395,140"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="425,123,396,126,395,121,430,122"/>
+<area shape="rect" id="Node000005" href="$classFroniusHTTP.html#a2d4caef4c348ddc9946437dde100103d" title=" " alt="" coords="5,144,208,172"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="237,139,206,146,205,141,243,138"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="553,166,543,162,521,160,501,162,490,167,488,172,492,182,488,180,482,172,487,163,500,157,521,155,544,157,558,167"/>
+<area shape="rect" id="Node000007" href="$classFroniusHTTP.html#af8a30ca9774282208764e238ad9e67a5" title=" " alt="" coords="260,169,391,197"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="458,192,392,190,392,185,463,191"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="241,174,208,172,208,167,247,174"/>
+</map>

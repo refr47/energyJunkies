@@ -1,0 +1,18 @@
+<map id="averageTemp" name="averageTemp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,115,96"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="31,68,27,59,31,50,42,43,60,41,79,44,91,52,86,53,78,49,60,47,43,49,35,53,32,59,36,67"/>
+<area shape="rect" id="Node000002" href="$WebSockDataAccess_8h.html#ada7da03eaa3d1af518877025ffa47ad1" title=" " alt="" coords="163,29,282,57"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="114,66,150,60,145,62,116,71"/>
+<area shape="rect" id="Node000005" href="$WebSockDataAccess_8h.html#afd1cf70f89a7f9aa12411aa5dd84ec0e" title=" " alt="" coords="163,105,282,133"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="115,92,150,102,145,102,115,97"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="195,28,191,20,194,11,205,5,222,3,240,5,252,14,246,14,239,10,222,8,207,10,199,14,196,20,200,30"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#ac755bd34d4a149f1007e75a527b456fa" title=" " alt="" coords="338,29,413,57"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="282,41,325,43,320,44,283,46"/>
+<area shape="rect" id="Node000004" href="$app__state_8cpp.html#af0181af9b844885c9f7914b0c688c033" title=" " alt="" coords="330,105,420,133"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="256,55,283,67,337,97,332,97,281,72,256,60"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="348,28,344,20,347,11,358,5,375,3,393,5,404,14,399,13,391,10,375,8,360,10,351,14,349,20,353,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="348,104,344,96,347,87,358,81,375,79,393,81,404,90,399,89,391,86,375,84,360,86,351,90,349,96,353,106"/>
+<area shape="poly" id="edge9_Node000005_Node000003" title=" " alt="" coords="251,102,329,65,335,64,253,107"/>
+<area shape="poly" id="edge10_Node000005_Node000004" title=" " alt="" coords="283,117,317,119,311,119,283,122"/>
+<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="195,104,191,96,194,87,205,81,222,79,240,81,252,90,246,89,239,86,222,84,207,86,199,90,196,96,200,106"/>
+</map>

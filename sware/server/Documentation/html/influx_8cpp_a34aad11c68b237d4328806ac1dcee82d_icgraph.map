@@ -1,0 +1,10 @@
+<map id="means" name="means">
+<area shape="rect" id="Node000001" title=" " alt="" coords="223,68,288,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="282,52,273,49,255,47,238,49,229,53,227,59,231,68,226,67,222,59,225,50,237,43,255,41,275,44,287,53"/>
+<area shape="rect" id="Node000002" href="$influx_8cpp.html#adb5ae6c8ef353df4edef612dee83e36e" title=" " alt="" coords="19,29,161,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,72,152,60,152,55,210,70"/>
+<area shape="rect" id="Node000003" href="$influx_8cpp.html#a35c25f5ebfa4995966387ef9745d9fb2" title=" " alt="" coords="5,105,175,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="210,92,155,107,153,102,205,93"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="116,15,108,10,90,8,73,10,64,15,62,20,66,29,61,29,56,20,60,11,72,5,90,3,110,5,122,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="116,90,108,86,90,84,73,86,64,91,62,96,66,105,61,104,56,96,60,87,72,81,90,79,110,81,122,90"/>
+</map>

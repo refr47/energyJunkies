@@ -1,0 +1,5 @@
+<map id="WiFiConnectionManager" name="WiFiConnectionManager">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,195,199,335"/>
+<area shape="rect" id="Node000002" href="$struct__WifiCredentials.html" title=" " alt="" coords="30,5,175,122"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,120,105,179,100,178,101,125"/>
+</map>

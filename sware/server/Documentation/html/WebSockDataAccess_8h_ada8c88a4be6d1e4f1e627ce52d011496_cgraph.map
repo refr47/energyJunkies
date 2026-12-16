@@ -1,0 +1,10 @@
+<map id="ws_getTempSensorOK" name="ws_getTempSensorOK">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,68,171,96"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="57,67,52,59,56,50,68,43,88,41,109,44,122,52,116,53,107,49,88,47,70,49,60,53,58,59,62,67"/>
+<area shape="rect" id="Node000002" href="$app__state_8cpp.html#ac755bd34d4a149f1007e75a527b456fa" title=" " alt="" coords="226,29,302,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,65,214,54,209,56,155,70"/>
+<area shape="rect" id="Node000003" href="$app__state_8cpp.html#af0181af9b844885c9f7914b0c688c033" title=" " alt="" coords="219,105,309,133"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="156,94,206,106,201,107,156,99"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="233,28,228,20,232,11,244,5,264,3,285,5,297,14,292,14,283,10,264,8,246,10,236,15,234,20,238,30"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="233,104,228,96,232,87,244,81,264,79,285,81,297,90,292,90,283,86,264,84,246,86,236,91,234,96,238,106"/>
+</map>

@@ -1,0 +1,41 @@
+<map id="_WEBSOCK" name="_WEBSOCK">
+<area shape="rect" id="Node000001" title=" " alt="" coords="895,1111,978,1184"/>
+<area shape="rect" id="Node000002" href="$structenergyState.html" title=" " alt="" coords="5,720,177,1016"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,1013,190,1036,213,1051,243,1065,319,1089,412,1107,514,1120,719,1137,881,1145,875,1145,719,1142,514,1126,411,1112,318,1094,241,1070,211,1056,187,1040,165,1018"/>
+<area shape="rect" id="Node000003" href="$structGridDemandState.html" title=" " alt="" coords="201,709,405,1027"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="395,1024,432,1059,473,1085,506,1096,551,1106,661,1122,880,1143,875,1143,661,1128,550,1111,505,1101,471,1090,429,1063,394,1029"/>
+<area shape="rect" id="Node000004" href="$structGridDemandInterval.html" title=" " alt="" coords="232,385,375,524"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="304,522,306,693,301,692,302,527"/>
+<area shape="rect" id="Node000005" href="$structGridLoadsState.html" title="Gemeinsamer Laufzustand aller konfigurierten externen Lasten." alt="" coords="430,832,540,904"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="493,902,508,949,531,1001,564,1050,586,1070,610,1085,680,1111,752,1128,820,1137,881,1145,876,1145,820,1143,751,1133,678,1116,608,1090,582,1074,560,1054,526,1004,503,951,490,907"/>
+<area shape="rect" id="Node000006" href="$structGridLoadRuntime.html" title="Mess&#45;, Befehls&#45; und EVU&#45;Zustand einer externen Last." alt="" coords="416,307,553,603"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="486,600,487,816,482,814,483,604"/>
+<area shape="rect" id="Node000007" href="$structGridLoadEvuRuntime.html" title="Laufzustand einer EVU&#45;Sperranforderung. Eine publizierte Sperre wurde vom MQTT&#45;Broker angenommen; der..." alt="" coords="400,5,570,234"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="485,231,487,291,482,290,484,236"/>
+<area shape="rect" id="Node000008" href="$structHeatingPlanState.html" title=" " alt="" coords="563,720,710,1016"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="670,1013,692,1053,720,1085,756,1110,797,1127,839,1137,881,1145,876,1145,838,1142,795,1132,753,1115,716,1089,688,1056,668,1018"/>
+<area shape="rect" id="Node000009" href="$structTEMPERATURE.html" title=" " alt="" coords="734,810,841,927"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="788,924,792,965,799,1007,813,1048,833,1086,855,1107,882,1126,877,1125,852,1111,829,1089,808,1050,794,1008,787,965,785,929"/>
+<area shape="rect" id="Node000010" href="$structpidContaienr.html" title=" " alt="" coords="865,720,1008,1016"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="939,1014,939,1096,935,1093,935,1018"/>
+<area shape="rect" id="Node000011" href="$struct__STATES.html" title=" " alt="" coords="1032,698,1162,1038"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1074,1036,1062,1065,1047,1089,1023,1112,994,1129,993,1124,1020,1108,1043,1086,1058,1062,1070,1039"/>
+<area shape="rect" id="Node000012" href="$structSetup.html" title=" " alt="" coords="1185,720,1381,1016"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1203,1015,1166,1057,1123,1090,1059,1119,995,1137,994,1132,1057,1114,1121,1085,1163,1053,1198,1017"/>
+<area shape="rect" id="Node000013" href="$structINFLUX__SETUP.html" title=" " alt="" coords="959,385,1067,524"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="1017,522,1025,562,1037,602,1055,640,1080,672,1091,680,1102,684,1125,685,1149,685,1175,696,1190,709,1185,708,1173,700,1148,690,1125,690,1101,690,1089,685,1076,676,1050,642,1032,604,1020,563,1015,527"/>
+<area shape="rect" id="Node000014" href="$structMQTT__SETUP.html" title=" " alt="" coords="1090,396,1188,513"/>
+<area shape="poly" id="edge13_Node000012_Node000014" title=" " alt="" coords="1151,511,1169,590,1194,673,1205,706,1200,704,1188,675,1164,591,1148,515"/>
+<area shape="rect" id="Node000015" href="$structEnergyPollingConfig.html" title=" " alt="" coords="1212,340,1354,569"/>
+<area shape="poly" id="edge14_Node000012_Node000015" title=" " alt="" coords="1285,567,1286,705,1281,702,1282,571"/>
+<area shape="rect" id="Node000016" href="$structGridDemandConfig.html" title=" " alt="" coords="1379,396,1513,513"/>
+<area shape="poly" id="edge15_Node000012_Node000016" title=" " alt="" coords="1440,511,1425,591,1399,675,1385,707,1381,704,1394,673,1420,590,1436,515"/>
+<area shape="rect" id="Node000017" href="$structHeatingPlanConfig.html" title=" " alt="" coords="1537,352,1672,558"/>
+<area shape="poly" id="edge16_Node000012_Node000017" title=" " alt="" coords="1588,556,1577,591,1562,622,1543,651,1518,676,1502,686,1486,691,1456,690,1426,689,1410,692,1394,700,1380,711,1377,706,1391,696,1409,687,1425,683,1456,685,1485,686,1500,682,1515,672,1538,648,1557,619,1572,589,1584,560"/>
+<area shape="rect" id="Node000018" href="$struct__FRONIUS__SOLAR__POWERFLOW.html" title=" " alt="" coords="1405,743,1626,994"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="1443,992,1420,1019,1396,1040,1347,1071,1294,1095,1240,1113,1184,1127,1080,1144,995,1149,995,1144,1079,1138,1183,1122,1238,1108,1293,1090,1345,1066,1392,1036,1417,1015,1439,994"/>
+<area shape="rect" id="Node000019" href="$structRingBuffer.html" title=" " alt="" coords="1650,754,1776,982"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="1676,981,1660,1013,1640,1040,1607,1071,1566,1090,1516,1103,1451,1114,1292,1131,1127,1141,996,1147,995,1142,1127,1136,1292,1125,1450,1109,1515,1098,1564,1085,1604,1067,1636,1037,1655,1010,1671,984"/>
+<area shape="rect" id="Node000020" href="$struct__AMIS__READER.html" title=" " alt="" coords="1800,787,1959,949"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="1850,947,1824,997,1789,1040,1768,1060,1749,1072,1700,1090,1638,1104,1556,1115,1356,1132,1152,1142,995,1148,995,1142,1152,1137,1356,1127,1555,1110,1637,1098,1699,1085,1746,1068,1765,1055,1785,1037,1819,994,1845,950"/>
+</map>

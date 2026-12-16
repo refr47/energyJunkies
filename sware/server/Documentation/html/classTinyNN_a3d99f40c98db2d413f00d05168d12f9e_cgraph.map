@@ -1,0 +1,9 @@
+<map id="TinyNN::trainReplay" name="TinyNN::trainReplay">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,157,60"/>
+<area shape="rect" id="Node000002" href="$classTinyNN.html#a64b4f7423b3e4264616177be31fa22b1" title=" " alt="" coords="205,5,312,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,32,192,29,187,30,157,37"/>
+<area shape="rect" id="Node000003" href="$classTinyNN.html#a3d0de8808a254ab7132b14193f05eae1" title=" " alt="" coords="205,57,312,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,54,193,61,187,62,157,59"/>
+<area shape="rect" id="Node000004" href="$classTinyNN.html#a1e93302ce7b3ec4ce0b7848b6272f00b" title=" " alt="" coords="360,57,486,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="312,69,347,71,342,71,312,74"/>
+</map>

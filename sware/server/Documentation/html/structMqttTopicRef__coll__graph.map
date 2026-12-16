@@ -1,0 +1,3 @@
+<map id="MqttTopicRef" name="MqttTopicRef">
+<area shape="rect" id="Node000001" title="Verweis auf ein MQTT&#45;Thema mit optionaler Lastkennung. Bei LoadState und LoadSet ersetzt instance den..." alt="" coords="5,5,101,100"/>
+</map>
