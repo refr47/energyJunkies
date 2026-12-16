@@ -1,0 +1,51 @@
+classDiagram
+    class C_0011623353943847839131["BatteryMonitor"]
+    class C_0011623353943847839131 {
+        +BatteryMonitor() void
+        +getAvailablePower() int
+        +isBatteryCharging() [const] bool
+        +isBatteryOK() [const] bool
+        +update() void
+    }
+    class C_0003002679120809888973["LoxoneAsProvider"]
+    class C_0003002679120809888973 {
+        +hasBattery() [const] bool
+        +hasPendingSample() [const] bool
+        +init() bool
+        +name() [const] const char *
+        +read() bool
+        +type() [const] EnergySourceType
+    }
+    class C_0001410217355049834863["AmisREST"]
+    class C_0001410217355049834863 {
+        +AmisREST() [default] void
+        +~AmisREST() [default,constexpr] void
+        +hasBattery() [const] bool
+        +init() bool
+        +name() [const] const char *
+        +read() bool
+        +type() [const] EnergySourceType
+    }
+    class C_0016634853052861653680["FroniusHTTP"]
+    class C_0016634853052861653680 {
+        +FroniusHTTP() [default] void
+        +~FroniusHTTP() [default,constexpr] void
+        +hasBattery() [const] bool
+        +init() bool
+        +name() [const] const char *
+        +read() bool
+        +type() [const] EnergySourceType
+    }
+    class C_0014340754463421508168["HuaweiModbus"]
+    class C_0014340754463421508168 {
+        +HuaweiModbus() [default] void
+        +~HuaweiModbus() [default] void
+        +hasBattery() [const] bool
+        +init() bool
+        +name() [const] const char *
+        +read() bool
+        +type() [const] EnergySourceType
+    }
+
+%% Generated with clang-uml, version 0.7.0
+%% LLVM version clang version 23.1.7
