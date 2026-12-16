@@ -49,7 +49,7 @@ Damit das EMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorlieg
 | **Zusatzinformationen** | • Wetterprognose & Verbrauchsstatistiken<br>• Verbrauchsdaten der Hauptverbraucher<br>• EVU-Vorgaben / Tarifdaten |
 | **Unterstützte Protokolle / APIs** | • AMIS Reader<br>• Fronius Solar API<br>• Huawei (Modbus) & allgemeiner Modbus-Support (Akku)<br>• MQTT |
 
-### Welche Daten werden archiviert:
+### Zu archivierende Daten:
 #### Netzanschluss & Hausverbrauch (Die Basis)
 - Saldierende Wirkleistung (in Watt). Ein positiver Wert bedeutet Netzbezug, ein negativer Wert Netzeinspeisung.
 - Zählerstände (in kWh). Bezug  und Einspeisung  zur Bilanzierung von Autarkiegrad und Eigenverbrauchsquote.
