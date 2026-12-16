@@ -18,9 +18,12 @@ Daraus entstand die ursprüngliche Idee einer **Überstromregelung für die Hei�
 ### Erweiterung zum Energiemanagement (Phase 2)
 Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung.
 
-**Architektur-Wechsel (Hybrid-Ansatz):**
+**Architektur / Programmierparadigma -Wechsel (Hybrid-Ansatz):**
+Durch den Einzug von leistungsfähigen KI-basierten Agents wie **codex** oder **claude** hat sich das geamte Software-Engineerung-Umfeld drastisch geändert, wobei die Agents immer mehr die Codierung übernehmen. Dies reduziert die Fehleranfälligkeit und erhöht die Produktivität enorm. Es verbleibt die Aufgabe der Spezifikation, d.h. die formale Beschreibung, welcher Code zu generieren ist. Dies kann recht schnell dazu führen, dass dieser relativ schnell wächst und die Komplexität ziemlich schnell zunimmt, sodass der "menschliche Programmierer" schnell die Übersicht verliert.
+
 * Rein regelbasierter Code stößt bei Mehrgrößen-Optimierungen (PV-Prognose, dynamische Tarife, Batterie-SoC, Wärmepumpe, Wallbox) an seine Grenzen und wird fehleranfällig.
 * Da reine neuronale Netze keine harten Sicherheitsgrenzen (z. B. Mindestlaufzeiten, Netzvorgaben) garantieren, wird eine **hybride Architektur** gewählt: Harte Regeln bleiben bestehen, komplexe Optimierungen übernehmen spezialisierte Modelle.
+* Das nächste Release wird diesen Hybridansatz verfolgen. 
 
 ---
 
