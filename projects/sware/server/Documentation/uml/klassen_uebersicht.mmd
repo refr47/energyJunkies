@@ -1,14 +1,5 @@
 classDiagram
-    class C_0000030196052979713400["std::atomic&lt;bool&gt;"]
-    class C_0000030196052979713400 {
-    }
-    class C_0005023926362104673576["std::atomic&lt;uint32_t&gt;"]
-    class C_0005023926362104673576 {
-    }
-    class C_0000702251958958739941["std::unique_ptr&lt;EnergySource&gt;"]
-    class C_0000702251958958739941 {
-    }
-    class C_0015994664162729064242["EnergyPollingConfig"]
+    class C_0015994664162729064242["::EnergyPollingConfig"]
     class C_0015994664162729064242 {
         +daySeconds : uint32_t
         +holdSeconds : uint32_t
@@ -19,31 +10,31 @@ classDiagram
         +savingSeconds : uint32_t
         +wakePvWatts : double
     }
-    class C_0007295351632324811739["EnergyPollingPolicy"]
+    class C_0007295351632324811739["::EnergyPollingPolicy"]
     class C_0007295351632324811739 {
-        +configure(const EnergyPollingConfig & next) bool
+        +configure(const Energy...) bool
         +isSaving() [const] bool
-        +update(uint32_t now, bool night, bool valid, uint32_t sequence, double pv) uint32_t
+        +update(uint32_t now...) uint32_t
         -config : EnergyPollingConfig
         -lastSequence : uint32_t
         -lowSince : uint32_t
         -saving : bool
         -trackingLow : bool
     }
-    class C_0006070050291955682456["GridDemandConfig"]
+    class C_0006070050291955682456["::GridDemandConfig"]
     class C_0006070050291955682456 {
         +enabled : bool
         +enforceLimit : bool
         +limitW : uint32_t
     }
-    class C_0011591885641734610711["GridDemandInterval"]
+    class C_0011591885641734610711["::GridDemandInterval"]
     class C_0011591885641734610711 {
         +complete : bool
         +importEnergyWh : double
         +observedSeconds : double
         +start : int64_t
     }
-    class C_0009786378093111220371["GridDemandState"]
+    class C_0009786378093111220371["::GridDemandState"]
     class C_0009786378093111220371 {
         +allowedRemainingImportW : double
         +current : GridDemandInterval
@@ -60,11 +51,11 @@ classDiagram
         +remainingEnergyWh : double
         +status : const char *
     }
-    class C_0011135337714010660796["GridDemandAspect"]
+    class C_0011135337714010660796["::GridDemandAspect"]
     class C_0011135337714010660796 {
         +limitHeating(int requested) int
         +state() [const] const GridDemandState &
-        +update(const GridDemandConfig & c, int64_t wall, uint32_t tick, bool night, bool valid, uint32_t seq, uint32_t sampledAt, double gridW, int heaterAtSample, uint32_t maxAgeMs) void
+        +update(const GridDe...) void
         -grid : double
         -heater : int
         -heldCap : int
@@ -76,7 +67,7 @@ classDiagram
         -state_ : GridDemandState
         -usable : bool
     }
-    class C_0000694781141733025214["MqttTopicId"]
+    class C_0000694781141733025214["::MqttTopicId"]
     class C_0000694781141733025214 {
         <<enumeration>>
         FroniusGridW
@@ -106,13 +97,13 @@ classDiagram
         Count
         None
     }
-    class C_0016864579775056386647["MqttDirection"]
+    class C_0016864579775056386647["::MqttDirection"]
     class C_0016864579775056386647 {
         <<enumeration>>
         Subscribe
         Publish
     }
-    class C_0014586267030688078308["MqttOwner"]
+    class C_0014586267030688078308["::MqttOwner"]
     class C_0014586267030688078308 {
         <<enumeration>>
         Energy
@@ -120,7 +111,7 @@ classDiagram
         Heating
         Diagnostics
     }
-    class C_0010792584573000949996["MqttPayload"]
+    class C_0010792584573000949996["::MqttPayload"]
     class C_0010792584573000949996 {
         <<enumeration>>
         Number
@@ -128,7 +119,7 @@ classDiagram
         Json
         Text
     }
-    class C_0016174205521370527363["MqttDelivery"]
+    class C_0016174205521370527363["::MqttDelivery"]
     class C_0016174205521370527363 {
         <<enumeration>>
         Queue
@@ -136,7 +127,7 @@ classDiagram
         LoadCommand
         EvuSnapshot
     }
-    class C_0009379258158725025575["MqttTopicSpec"]
+    class C_0009379258158725025575["::MqttTopicSpec"]
     class C_0009379258158725025575 {
         +delivery : MqttDelivery
         +direction : MqttDirection
@@ -147,19 +138,19 @@ classDiagram
         +payload : MqttPayload
         +retained : bool
     }
-    class C_0018206728376337312395["MqttTopicRef"]
+    class C_0018206728376337312395["::MqttTopicRef"]
     class C_0018206728376337312395 {
         +id : MqttTopicId
         +instance : const char *
     }
-    class C_0003882822247482482287["GridLoadControl"]
+    class C_0003882822247482482287["::GridLoadControl"]
     class C_0003882822247482482287 {
         <<enumeration>>
         Switch
         Adjustable
         EvuBlock
     }
-    class C_0013658926497585433487["GridLoadConfig"]
+    class C_0013658926497585433487["::GridLoadConfig"]
     class C_0013658926497585433487 {
         +blockOffTopic : MqttTopicId
         +blockOnTopic : MqttTopicId
@@ -172,14 +163,14 @@ classDiagram
         +runningOffTopic : MqttTopicId
         +runningOnTopic : MqttTopicId
     }
-    class C_0014217047120193560385["GridLoadEvuFeedback"]
+    class C_0014217047120193560385["::GridLoadEvuFeedback"]
     class C_0014217047120193560385 {
         <<enumeration>>
         Unknown
         Released
         Blocked
     }
-    class C_0009033380421241859005["GridLoadEvuRuntime"]
+    class C_0009033380421241859005["::GridLoadEvuRuntime"]
     class C_0009033380421241859005 {
         +blockPublished : bool
         +blockRequested : bool
@@ -190,7 +181,7 @@ classDiagram
         +releaseReadySinceMs : uint32_t
         +revision : uint32_t
     }
-    class C_0006258378267385299538["GridLoadRuntime"]
+    class C_0006258378267385299538["::GridLoadRuntime"]
     class C_0006258378267385299538 {
         +actualW : uint32_t
         +available : bool
@@ -205,11 +196,11 @@ classDiagram
         +shedByUs : bool
         +shedPowerW : uint32_t
     }
-    class C_0000016085678392663920["GridLoadsState"]
+    class C_0000016085678392663920["::GridLoadsState"]
     class C_0000016085678392663920 {
         +loads : GridLoadRuntime[4]
     }
-    class C_0012358009659918640652["HeatingPlanConfig"]
+    class C_0012358009659918640652["::HeatingPlanConfig"]
     class C_0012358009659918640652 {
         +boilerLiters : uint16_t
         +emergencyC : uint16_t
@@ -219,7 +210,7 @@ classDiagram
         +maxPowerW : uint32_t
         +startMinute : uint16_t
     }
-    class C_0008821119397338981867["HeatingPlanState"]
+    class C_0008821119397338981867["::HeatingPlanState"]
     class C_0008821119397338981867 {
         +emergency : bool
         +estimatedSeconds : uint32_t
@@ -242,46 +233,46 @@ classDiagram
         +windowActive : bool
         +windowEnd : int64_t
     }
-    class C_0000139750622349657084["inverterSumValue"]
+    class C_0000139750622349657084["::inverterSumValue"]
     class C_0000139750622349657084 {
         +data : struct inverterSumData
         +value : double[3]
     }
-    class C_0006352548662967994396["inverterSumValue::inverterSumData"]
+    class C_0006352548662967994396["::inverterSumValue::inverterSumData"]
     class C_0006352548662967994396 {
         +acCurrentPower : double
         +acTotalEnergy : double
         +dcCurrentPower : double
     }
-    class C_0015902947266029812230["meterValue"]
+    class C_0015902947266029812230["::meterValue"]
     class C_0015902947266029812230 {
         +data : struct meterData
         +value : double[3]
     }
-    class C_0014070376662900996631["meterValue::meterData"]
+    class C_0014070376662900996631["::meterValue::meterData"]
     class C_0014070376662900996631 {
         +acCurrentPower : double
         +acTotalEnergyExp : double
         +acTotalEnergyImp : double
     }
-    class C_0004904372920905170143["akkuStateValue"]
+    class C_0004904372920905170143["::akkuStateValue"]
     class C_0004904372920905170143 {
         +data : struct inverterStateData
         +value : double[4]
     }
-    class C_0016196040177348989260["akkuStateValue::inverterStateData"]
+    class C_0016196040177348989260["::akkuStateValue::inverterStateData"]
     class C_0016196040177348989260 {
         +capacity : double
         +chargeRateLimit : double
         +dischargeRateLimit : double
         +lifetimeEnergy : double
     }
-    class C_0004173830020390945740["akkuStrgValue"]
+    class C_0004173830020390945740["::akkuStrgValue"]
     class C_0004173830020390945740 {
         +data : struct akkuStrgData
         +value : double[7]
     }
-    class C_0017168754949740929132["akkuStrgValue::akkuStrgData"]
+    class C_0017168754949740929132["::akkuStrgValue::akkuStrgData"]
     class C_0017168754949740929132 {
         +chargeRate : double
         +dischargeRate : double
@@ -291,27 +282,27 @@ classDiagram
         +minReservePct : double
         +stateOfCharge : double
     }
-    class C_0017130628212665577780["regValue32"]
+    class C_0017130628212665577780["::regValue32"]
     class C_0017130628212665577780 {
         +bytes : byte[4]
         +regs : uint16_t[2]
         +value32 : uint32_t
     }
-    class C_0017569822054913760111["regValue64"]
+    class C_0017569822054913760111["::regValue64"]
     class C_0017569822054913760111 {
         +bytes : byte[8]
         +regs : uint16_t[4]
         +value32 : uint32_t[2]
         +value64 : uint64_t
     }
-    class C_0015165892177489546115["scaleIndex"]
+    class C_0015165892177489546115["::scaleIndex"]
     class C_0015165892177489546115 {
         +regCount : int
         +scaleIndex : int
         +sourceIndex : int
         +targetIndex : int
     }
-    class C_0004124671477141002731["ControlMode"]
+    class C_0004124671477141002731["::ControlMode"]
     class C_0004124671477141002731 {
         <<enumeration>>
         MODE_OFF
@@ -321,20 +312,20 @@ classDiagram
         MODE_AUTO
         MODE_PLAN
     }
-    class C_0006485393120730208969["&lpar;anonymous_3990395&rpar;"]
+    class C_0006485393120730208969["::&lpar;anonymous_3990395&rpar;"]
     class C_0006485393120730208969 {
         +influxBucket : char[31]
         +influxHost : char[51]
         +influxOrg : char[31]
         +influxToken : char[96]
     }
-    class C_0010721609779122201970["&lpar;anonymous_3990593&rpar;"]
+    class C_0010721609779122201970["::&lpar;anonymous_3990593&rpar;"]
     class C_0010721609779122201970 {
         +mqttHost : char[51]
         +mqttPass : char[26]
         +mqttUser : char[26]
     }
-    class C_0002989541129625997093["&lpar;anonymous_3990753&rpar;"]
+    class C_0002989541129625997093["::&lpar;anonymous_3990753&rpar;"]
     class C_0002989541129625997093 {
         +akku : bool
         +akkuPriori : short
@@ -364,13 +355,13 @@ classDiagram
         +tempMinInGrad : unsigned int
         +wattSetupForTest : unsigned int
     }
-    class C_0009965014120735614735["&lpar;anonymous_3991305&rpar;"]
+    class C_0009965014120735614735["::&lpar;anonymous_3991305&rpar;"]
     class C_0009965014120735614735 {
         +alarm : bool
         +sensor1 : int
         +sensor2 : int
     }
-    class C_0009658702876516949103["energyState"]
+    class C_0009658702876516949103["::energyState"]
     class C_0009658702876516949103 {
         +heaterPowerAtSample : int
         +night : bool
@@ -384,14 +375,14 @@ classDiagram
         +soc : double
         +valid : bool
     }
-    class C_0006303917319094235015["mbContainer"]
+    class C_0006303917319094235015["::mbContainer"]
     class C_0006303917319094235015 {
         +akkuState : AKKU_STATE_VALUE_t
         +akkuStr : AKKU_STRG_VALUE_t
         +inverterSumValues : INVERTER_SUM_VALUE_t
         +meterValues : METER_VALUE_t
     }
-    class C_0014088776619205175222["pidContaienr"]
+    class C_0014088776619205175222["::pidContaienr"]
     class C_0014088776619205175222 {
         +PID_PIN1 : int
         +PID_PIN2 : int
@@ -412,12 +403,12 @@ classDiagram
         +weatherOutTemp : float
         +weatherPvRatio : float
     }
-    class C_0000266776635561141783["_LIFE_DATA"]
+    class C_0000266776635561141783["::_LIFE_DATA"]
     class C_0000266776635561141783 {
         +heatingLastTime : long
         +tempLimitReached : long
     }
-    class C_0004021763083627265894["_STATES"]
+    class C_0004021763083627265894["::_STATES"]
     class C_0004021763083627265894 {
         +boilerHeating : bool
         +cardWriterOK : bool
@@ -433,7 +424,7 @@ classDiagram
         +timeServer : bool
         +wattBiasForTest : bool
     }
-    class C_0004898555459851592539["_FRONIUS_SOLAR_POWERFLOW"]
+    class C_0004898555459851592539["::_FRONIUS_SOLAR_POWERFLOW"]
     class C_0004898555459851592539 {
         +e_day : double
         +e_total : double
@@ -445,7 +436,7 @@ classDiagram
         +rel_SelfConsumption : unsigned int
         +soc : double
     }
-    class C_0013969813129149451377["_AMIS_READER"]
+    class C_0013969813129149451377["::_AMIS_READER"]
     class C_0013969813129149451377 {
         +absolutExportInkWh : long
         +absolutImportInkWh : long
@@ -453,36 +444,36 @@ classDiagram
         +exportInWatt : long
         +saldo : long
     }
-    class C_0006745318573719244964["&lpar;anonymous_3992937&rpar;"]
+    class C_0006745318573719244964["::&lpar;anonymous_3992937&rpar;"]
     class C_0006745318573719244964 {
         +wasOn : bool
     }
-    class C_0002413919386267286133["&lpar;anonymous_3993017&rpar;"]
+    class C_0002413919386267286133["::&lpar;anonymous_3993017&rpar;"]
     class C_0002413919386267286133 {
         +errorHappend : bool
         +errorMessage : char[128]
         +id : unsigned int
         +usedMethod : char[64]
     }
-    class C_0012800117195151194172["&lpar;anonymous_3993157&rpar;"]
+    class C_0012800117195151194172["::&lpar;anonymous_3993157&rpar;"]
     class C_0012800117195151194172 {
         +collectedConsumption : double
         +currentAmpere : double
         +currentConsumption : double
     }
-    class C_0011321004422471762278["&lpar;anonymous_3993267&rpar;"]
+    class C_0011321004422471762278["::&lpar;anonymous_3993267&rpar;"]
     class C_0011321004422471762278 {
         +status : SHELLY_STATUS
         +switchStatus : SHELLY_SWITCH
     }
-    class C_0011126910822195103102["&lpar;anonymous_3993371&rpar;"]
+    class C_0011126910822195103102["::&lpar;anonymous_3993371&rpar;"]
     class C_0011126910822195103102 {
         +ip : char[16]
         +mac : char[13]
         +name : char[40]
         +port : unsigned int
     }
-    class C_0012873711586340244238["&lpar;anonymous_3993521&rpar;"]
+    class C_0012873711586340244238["::&lpar;anonymous_3993521&rpar;"]
     class C_0012873711586340244238 {
         +errorContainer : ERROR_CONTAINER *
         +id : unsigned int
@@ -493,13 +484,13 @@ classDiagram
         +shellyDevice : SHELLY_DEVICE
         +timestamp64Sent : long long
     }
-    class C_0017142635301381130004["&lpar;anonymous_3993737&rpar;"]
+    class C_0017142635301381130004["::&lpar;anonymous_3993737&rpar;"]
     class C_0017142635301381130004 {
         +errorContainer : ERROR_CONTAINER *
         +shellyDevice : SHELLY_DEVICE *
         +valid : bool
     }
-    class C_0002879197298622828597["LogEntry"]
+    class C_0002879197298622828597["::LogEntry"]
     class C_0002879197298622828597 {
         +power : int16_t
         +pwm : uint8_t
@@ -507,7 +498,7 @@ classDiagram
         +temp : int16_t
         +ts : uint32_t
     }
-    class C_0015297611206646501662["RingBuffer"]
+    class C_0015297611206646501662["::RingBuffer"]
     class C_0015297611206646501662 {
         +active : volatile bool
         +buffer : LogEntry[60]
@@ -518,7 +509,7 @@ classDiagram
         +readIndex : volatile uint16_t
         +writeIndex : volatile uint16_t
     }
-    class C_0004220435528114500307["_WEBSOCK"]
+    class C_0004220435528114500307["::_WEBSOCK"]
     class C_0004220435528114500307 {
         +amisReader : AMIS_READER
         +energyState : ENERGY_STATE
@@ -533,12 +524,12 @@ classDiagram
         +states : STATES
         +temperature : TEMPERATURE
     }
-    class C_0012952861538441515548["&lpar;anonymous_3994865&rpar;"]
+    class C_0012952861538441515548["::&lpar;anonymous_3994865&rpar;"]
     class C_0012952861538441515548 {
         +key : char[32]
         +valueIndex : int
     }
-    class C_0011238881851590477056["&lpar;anonymous_3994969&rpar;"]
+    class C_0011238881851590477056["::&lpar;anonymous_3994969&rpar;"]
     class C_0011238881851590477056 {
         +hostname : char[64]
         +localClient : WiFiClient
@@ -551,7 +542,7 @@ classDiagram
         +text : char[24]
         +valueCount : int
     }
-    class C_0011421868081671915606["_WHEATER_DATA"]
+    class C_0011421868081671915606["::_WHEATER_DATA"]
     class C_0011421868081671915606 {
         +daylight : double[100]
         +sunrise : time_t[100]
@@ -559,13 +550,13 @@ classDiagram
         +temperature : double[100]
         +uvIndex : double[100]
     }
-    class C_0007542988375943984948["WifiDiagnostics"]
+    class C_0007542988375943984948["::WifiDiagnostics"]
     class C_0007542988375943984948 {
         +apFallbackCount : uint32_t
         +disconnectCount : uint32_t
         +lastDisconnectReason : int
     }
-    class C_0017964607543909975788["EnergySourceType"]
+    class C_0017964607543909975788["::EnergySourceType"]
     class C_0017964607543909975788 {
         <<enumeration>>
         SOURCE_NONE
@@ -574,18 +565,18 @@ classDiagram
         SOURCE_HUAWEI
         SOURCE_LOXONE
     }
-    class C_0001281826213002334844["EnergySource"]
+    class C_0001281826213002334844["::EnergySource"]
     class C_0001281826213002334844 {
         <<abstract>>
         +~EnergySource() [default,constexpr] void
         +hasBattery() [const] bool
-        +init(Setup & setupData, WEBSOCK_DATA & webSockData) bool*
+        +init(Setup & setu...) bool*
         +name() [const] const char **
-        #publishSample(WEBSOCK_DATA & data, ENERGY_STATE sample) bool$
-        +read(WEBSOCK_DATA & webSockData) bool*
+        #publishSample(WEBSOCK_DATA...) bool$
+        +read(WEBSOCK_DATA...) bool*
         +type() [const] EnergySourceType*
     }
-    class C_0003206821745953815579["TinyNNExperience"]
+    class C_0003206821745953815579["::TinyNNExperience"]
     class C_0003206821745953815579 {
         +cloud_avg : float
         +pv_ratio : float
@@ -594,22 +585,22 @@ classDiagram
         +temp : float
         +temp_outside : float
     }
-    class C_0009224214347665992107["TinyNNPrediction"]
+    class C_0009224214347665992107["::TinyNNPrediction"]
     class C_0009224214347665992107 {
         +buffer_pct : float
         +preheat_score : float
     }
-    class C_0005627321896886503055["TinyNN"]
+    class C_0005627321896886503055["::TinyNN"]
     class C_0005627321896886503055 {
-        +TinyNN(float MAX_POWER, float MIN_Temperature, float MAX_Temperature) void
+        +TinyNN(float MAX_PO...) void
         -forward(float * in) void
         +load() void
-        +predict(float temp, float pv_ratio, float cloud_avg, float temp_outside) TinyNNPrediction
+        +predict(float temp, ...) TinyNNPrediction
         -randomInit() void
-        +remember(const TinyNNExperience & exp) void
+        +remember(const TinyNN...) void
         +sampleCount() [const] unsigned int
         +save() void
-        -train(float * in, float * target) void
+        -train(float * in, ...) void
         +trainReplay() void
         -MAX_Temp : float
         -MIN_Temp : float
@@ -627,22 +618,22 @@ classDiagram
         -w1 : float[4][8]
         -w2 : float[8][2]
     }
-    class C_0005136233099891475436["PhaseController"]
+    class C_0005136233099891475436["::PhaseController"]
     class C_0005136233099891475436 {
         +PhaseController() void
         +~PhaseController() void
         +allOff() void
         +allOn() void
-        +apply(int targetPower, LogEntry & logEntry) void
+        +apply(int targetPo...) void
         +getActivePhases() [const] int
         +getHeaterPower() [const] int
         +getOnePhase() [const] int
         +getPwm() [const] int
-        +initPins(int l1, int l2, int pwm) void
+        +initPins(int l1, int ...) void
         -isPinHigh(int pin) bool
         +setOnePhase(int w) void
-        +testPins(int testDurationMs = 3000) void
-        -toggleRelay(int pin, bool wantOn, bool keepOn, unsigned long & lastSwitch, unsigned long minSwitch, unsigned long now) bool
+        +testPins(int testDura...) void
+        -toggleRelay(int pin, boo...) bool
         -MIN_SWITCH_L1 : const unsigned long
         -MIN_SWITCH_L2 : const unsigned long
         -MIN_SWITCH_PWM : const unsigned long
@@ -657,13 +648,13 @@ classDiagram
         -pinL2 : int
         -pwmPin : int
     }
-    class C_0011623353943847839131["BatteryMonitor"]
+    class C_0011623353943847839131["::BatteryMonitor"]
     class C_0011623353943847839131 {
         +BatteryMonitor() void
-        +getAvailablePower(bool & outWattBiasForTest) int
+        +getAvailablePower(bool & outWa...) int
         +isBatteryCharging() [const] bool
         +isBatteryOK() [const] bool
-        +update(float gridPower, float battPower, float soc, int akkuPriori, int wattSetupForTest, uint32_t sampleSequence, int heaterPowerAtSample) void
+        +update(float gridPo...) void
         -DISCHARGE_RELEASE_SAMPLES : const unsigned int
         -EMA_ALPHA : const float
         -SOC_BLOCK : const int
@@ -683,24 +674,24 @@ classDiagram
         -m_socReleased : bool
         -m_wattSetupForTest : int
     }
-    class C_0006374378339795034076["MlPredictor"]
+    class C_0006374378339795034076["::MlPredictor"]
     class C_0006374378339795034076 {
-        +clampRampDown(float targetPower, float lastSmoothedPower) int
+        +clampRampDown(float target...) int
         +setTinyNN(TinyNN * nn) void
-        +temperatureBonus(int ruleBonus, bool forecastValid, int temperature, int normalMax, int tempMin, float pvRatio, float cloud, float outside, unsigned long now, float & preheat, float & buffer) int
+        +temperatureBonus(int ruleBonu...) int
         -m_haveTrainingSample : bool
         -m_lastTraining : unsigned long
         -m_tinyNN : TinyNN *
     }
-    class C_0010055831527675213767["ThermalController"]
+    class C_0010055831527675213767["::ThermalController"]
     class C_0010055831527675213767 {
-        +evaluateMode(int temp, int effectiveMax, int tempMin, int legionellenMaxTemp, unsigned long legionellenDelta, unsigned long nowMS, bool & legionellaCycleActive, unsigned long & lastLegionellaMs, ControlMode & mode, bool & doML) void$
-        +isTempAboveMax(int temp, int effectiveMax) bool$
-        +isTempBelowMin(int temp, int tempMin) bool$
-        +mustStopHeating(int sensor1, int sensor2) bool$
-        +resolveInputTemp(int sensor1, int sensor2, int tempMaxAllowed, int tempMin) int$
+        +evaluateMode(int temp, in...) void$
+        +isTempAboveMax(int temp, in...) bool$
+        +isTempBelowMin(int temp, in...) bool$
+        +mustStopHeating(int sensor1,...) bool$
+        +resolveInputTemp(int sensor1,...) int$
     }
-    class C_0009313974983727280680["LegionellaSchedule"]
+    class C_0009313974983727280680["::LegionellaSchedule"]
     class C_0009313974983727280680 {
         +due : bool
         +dueAt : int64_t
@@ -709,39 +700,39 @@ classDiagram
         +startNow : bool
         +status : const char *
     }
-    class C_0013631318768295578377["LogCommitter"]
+    class C_0013631318768295578377["::LogCommitter"]
     class C_0013631318768295578377 {
-        +commit(unsigned long now, uint8_t state, int power, uint8_t pwm, int temp, WEBSOCK_DATA & webSockData) void$
-        +fillEntry(LogEntry & le, unsigned long now, uint8_t state, int power, uint8_t pwm, int temp) void$
-        +writeToLog(const LogEntry & le, WEBSOCK_DATA & webSockData) void$
+        +commit(unsigned lon...) void$
+        +fillEntry(LogEntry & l...) void$
+        +writeToLog(const LogEnt...) void$
     }
-    class C_0005432146030900840096["PinManager"]
+    class C_0005432146030900840096["::PinManager"]
     class C_0005432146030900840096 {
         +PinManager() void
         +~PinManager() void
         +allOff() void
         +allOn() void
-        -applyDemandPower(int requested, LogEntry & entry, WEBSOCK_DATA & data) void
-        -applyFullPower(uint8_t mode, int temp, unsigned long now, WEBSOCK_DATA & data) void
-        +config(WEBSOCK_DATA & data, int l1, int l2, int pwm) void
-        -execModeAuto(int temp, unsigned long now, bool doML, int effectiveMax, WEBSOCK_DATA & webSockData) void
-        -execModeLegionella(int temp, unsigned long now, WEBSOCK_DATA & webSockData) void
-        -execModeMinTemp(int temp, unsigned long now, WEBSOCK_DATA & webSockData) void
-        -execModeOff(LogEntry & logEntry) void
-        -execModePlan(int temp, unsigned long now, WEBSOCK_DATA & data) void
+        -applyDemandPower(int requeste...) void
+        -applyFullPower(uint8_t mode...) void
+        +config(WEBSOCK_DATA...) void
+        -execModeAuto(int temp, un...) void
+        -execModeLegionella(int temp, un...) void
+        -execModeMinTemp(int temp, un...) void
+        -execModeOff(LogEntry & l...) void
+        -execModePlan(int temp, un...) void
         +getStateOfAnaPin() int
         +getStateOfDigPin(short pin) int
-        -pidLockRead(WEBSOCK_DATA & webSockData) void
-        -pidLockWrite(WEBSOCK_DATA & webSockData) void
-        -preCheck(int temp, unsigned long nowMS, ControlMode & mode, bool & doML) void
+        -pidLockRead(WEBSOCK_DATA...) void
+        -pidLockWrite(WEBSOCK_DATA...) void
+        -preCheck(int temp, un...) void
         +reset() void
         -resolveInputTemp() [const] int
-        -stepControlMode(int temp, int effectiveMax, unsigned long now, WEBSOCK_DATA & webSockData) void
-        -stepForceHeat(int temp, int effectiveMax, unsigned long now, WEBSOCK_DATA & webSockData) bool
-        -stepForceOff(int temp, unsigned long now, WEBSOCK_DATA & webSockData) bool
-        -stepPrepare(WEBSOCK_DATA & webSockData, int tempMaxBonusC, float pvRatio, float cloudAvg, float tempOutside, bool forecastValid) void
+        -stepControlMode(int temp, in...) void
+        -stepForceHeat(int temp, in...) bool
+        -stepForceOff(int temp, un...) bool
+        -stepPrepare(WEBSOCK_DATA...) void
         +testPins(int, int, int) void
-        +update(WEBSOCK_DATA & webSockData, int tempMaxBonusC, float pvRatio, float cloudAvg, float tempOutside, bool forecastValid) void
+        +update(WEBSOCK_DATA...) void
         -batteryMon : BatteryMonitor
         -gridDemand : GridDemandAspect
         -lastLegionella : unsigned long
@@ -772,7 +763,7 @@ classDiagram
         -tinyNN : TinyNN *
         -wallNow : time_t
     }
-    class C_0003644770556560254596["PROGNOSE"]
+    class C_0003644770556560254596["::PROGNOSE"]
     class C_0003644770556560254596 {
         +cloudAverage : float
         +forecastDayAfterTomorrow : int
@@ -785,7 +776,7 @@ classDiagram
         +valid : bool
         +validUntil : time_t
     }
-    class C_0018366833902447855858["SetupApplyResult"]
+    class C_0018366833902447855858["::SetupApplyResult"]
     class C_0018366833902447855858 {
         <<enumeration>>
         Unchanged
@@ -793,27 +784,27 @@ classDiagram
         Retry
         RestartRequired
     }
-    class C_0006925844392092488381["_ALARM_TEMPERATURE"]
+    class C_0006925844392092488381["::_ALARM_TEMPERATURE"]
     class C_0006925844392092488381 {
         +alarmTemp : bool
         +overFlowHappenedAt : time_t
     }
-    class C_0002917933777909381866["_ALARM_MODBUS"]
+    class C_0002917933777909381866["::_ALARM_MODBUS"]
     class C_0002917933777909381866 {
         +avaiilable : bool
         +notAvailableAt : time_t
     }
-    class C_0009014029949884739005["_ALARM"]
+    class C_0009014029949884739005["::_ALARM"]
     class C_0009014029949884739005 {
         +alarmModbus : _ALARM_MODBUS
         +alarmTemp : ALARM_TEMPERATURE
     }
-    class C_0016932642191273524270["_HEAP_SIZE"]
+    class C_0016932642191273524270["::_HEAP_SIZE"]
     class C_0016932642191273524270 {
         +heapSize : unsigned int
         +heapSizeMax : unsigned int
     }
-    class C_0007770039185045338635["_APP_RUNTIME"]
+    class C_0007770039185045338635["::_APP_RUNTIME"]
     class C_0007770039185045338635 {
         +alarmContainer : ALARM_CONTAINER
         +formatBuffer : char[50]
@@ -824,97 +815,97 @@ classDiagram
         +secondsCounter : unsigned long
         +webSockData : WEBSOCK_DATA
     }
-    class C_0007591238278311252357["_WifiCredentials"]
+    class C_0007591238278311252357["::_WifiCredentials"]
     class C_0007591238278311252357 {
         +hasStaCredentials : bool
         +password : char[31]
         +ssid : char[31]
     }
-    class C_0001502407228903771443["FieldBase&lt;Struct&gt;"]
+    class C_0001502407228903771443["::FieldBase&lt;Struct&gt;"]
     class C_0001502407228903771443 {
         <<abstract>>
         +~FieldBase() void
         +getKey() [const] const char **
         +maxLength() [const] size_t
-        +serialize(const Struct & obj, JsonObject & json) [const] void*
-        +update(Struct & obj, JsonVariant value) [const] bool*
+        +serialize(const Struct...) [const] void*
+        +update(Struct & obj...) [const] bool*
         +validationMessage() [const] const char *
     }
-    class C_0012283631040417286941["BooleanField&lt;Struct&gt;"]
+    class C_0012283631040417286941["::BooleanField&lt;Struct&gt;"]
     class C_0012283631040417286941 {
-        +BooleanField(const char * k, bool Struct::* t) void
+        +BooleanField(const char *...) void
         +getKey() [const] const char *
-        +serialize(const Struct & obj, JsonObject & json) [const] void
-        +update(Struct & obj, JsonVariant value) [const] bool
+        +serialize(const Struct...) [const] void
+        +update(Struct & obj...) [const] bool
         +key : const char *
         +target : bool Struct::*
     }
-    class C_0016409858507807769035["NumericField&lt;T,Struct&gt;"]
+    class C_0016409858507807769035["::NumericField&lt;T,Struct&gt;"]
     class C_0016409858507807769035 {
-        +NumericField(const char * k, T Struct::* t) void
+        +NumericField(const char *...) void
         +getKey() [const] const char *
-        +serialize(const Struct & obj, JsonObject & json) [const] void
-        +update(Struct & obj, JsonVariant value) [const] bool
+        +serialize(const Struct...) [const] void
+        +update(Struct & obj...) [const] bool
         +key : const char *
         +target : T Struct::*
     }
-    class C_0005087691672868982996["StringField&lt;Struct,size_t N&gt;"]
+    class C_0005087691672868982996["::StringField&lt;Struct,size_t N&gt;"]
     class C_0005087691672868982996 {
-        +StringField(const char * k, char &lpar;Struct::*&rpar;[N] t) void
+        +StringField(const char *...) void
         +getKey() [const] const char *
         +maxLength() [const] size_t
-        +serialize(const Struct & obj, JsonObject & json) [const] void
-        +update(Struct & obj, JsonVariant value) [const] bool
+        +serialize(const Struct...) [const] void
+        +update(Struct & obj...) [const] bool
         +validationMessage() [const] const char *
         +key : const char *
         +target : char &lpar;Struct::*&rpar;[N]
     }
-    class C_0003798726304889661086["LambdaStringField&lt;Struct,size_t N&gt;"]
+    class C_0003798726304889661086["::LambdaStringField&lt;Struct,size_t N&gt;"]
     class C_0003798726304889661086 {
-        +LambdaStringField(const char * k, const char *&lpar;*&rpar;&lpar;const Struct &&rpar; g, void &lpar;*&rpar;&lpar;Struct &,const char *&rpar; s) void
+        +LambdaStringField(const char *...) void
         +getKey() [const] const char *
         +maxLength() [const] size_t
-        +serialize(const Struct & obj, JsonObject & json) [const] void
-        +update(Struct & obj, JsonVariant value) [const] bool
+        +serialize(const Struct...) [const] void
+        +update(Struct & obj...) [const] bool
         +validationMessage() [const] const char *
         +_get : const char *&lpar;*&rpar;&lpar;const Struct &&rpar;
         +_set : void &lpar;*&rpar;&lpar;Struct &,const char *&rpar;
         +key : const char *
     }
-    class C_0006771746476553026216["LambdaNumericField&lt;T,Struct&gt;"]
+    class C_0006771746476553026216["::LambdaNumericField&lt;T,Struct&gt;"]
     class C_0006771746476553026216 {
-        +LambdaNumericField(const char * k, T &lpar;*&rpar;&lpar;const Struct &&rpar; g, void &lpar;*&rpar;&lpar;Struct &,T&rpar; s) void
+        +LambdaNumericField(const char *...) void
         +getKey() [const] const char *
-        +serialize(const Struct & obj, JsonObject & json) [const] void
-        +update(Struct & obj, JsonVariant value) [const] bool
+        +serialize(const Struct...) [const] void
+        +update(Struct & obj...) [const] bool
         +_get : T &lpar;*&rpar;&lpar;const Struct &&rpar;
         +_set : void &lpar;*&rpar;&lpar;Struct &,T&rpar;
         +key : const char *
     }
-    class C_0007114663172355246137["LambdaBooleanField&lt;Struct&gt;"]
+    class C_0007114663172355246137["::LambdaBooleanField&lt;Struct&gt;"]
     class C_0007114663172355246137 {
-        +LambdaBooleanField(const char * k, bool &lpar;*&rpar;&lpar;const Struct &&rpar; g, void &lpar;*&rpar;&lpar;Struct &,bool&rpar; s) void
+        +LambdaBooleanField(const char *...) void
         +getKey() [const] const char *
-        +serialize(const Struct & obj, JsonObject & json) [const] void
-        +update(Struct & obj, JsonVariant value) [const] bool
+        +serialize(const Struct...) [const] void
+        +update(Struct & obj...) [const] bool
         +_get : bool &lpar;*&rpar;&lpar;const Struct &&rpar;
         +_set : void &lpar;*&rpar;&lpar;Struct &,bool&rpar;
         +key : const char *
     }
-    class C_0005658298820141752988["&lpar;anonymous_6109845&rpar;"]
+    class C_0005658298820141752988["::&lpar;anonymous_6109845&rpar;"]
     class C_0005658298820141752988 {
         +influxBucket : char[31]
         +influxHost : char[51]
         +influxOrg : char[31]
         +influxToken : char[96]
     }
-    class C_0015750764019553431423["&lpar;anonymous_6110005&rpar;"]
+    class C_0015750764019553431423["::&lpar;anonymous_6110005&rpar;"]
     class C_0015750764019553431423 {
         +mqttHost : char[51]
         +mqttPass : char[26]
         +mqttUser : char[26]
     }
-    class C_0001356384499555470675["&lpar;anonymous_6110141&rpar;"]
+    class C_0001356384499555470675["::&lpar;anonymous_6110141&rpar;"]
     class C_0001356384499555470675 {
         +akku : bool
         +akkuPriori : short
@@ -938,43 +929,43 @@ classDiagram
         +tempMinInGrad : unsigned int
         +wattSetupForTest : unsigned int
     }
-    class C_0002635181458121902652["NvsStore"]
+    class C_0002635181458121902652["::NvsStore"]
     class C_0002635181458121902652 {
         +clearLifeData() void
-        +getLifeData(LIFE_DATA & data) void
-        +getSetup(Setup & setup, uint32_t * revision) bool
+        +getLifeData(LIFE_DATA & ...) void
+        +getSetup(Setup & setu...) bool
         +isInit() void
         +legionellaSuccess() int64_t
         +setupRevision() [const] uint32_t
         +stammDataUpdate() bool
         +stammDataUpdateReset() void
-        +storeLegionellaSuccess(int64_t epochSeconds) bool
-        +storeSetup(Setup & setup, uint32_t * savedRevision) bool
-        +storeShelly(ALL_SHELLY_DEVICES * allDevices, unsigned int upperLimit) void
-        -mutex : std::mutex
+        +storeLegionellaSuccess(int64_t epoc...) bool
+        +storeSetup(Setup & setu...) bool
+        +storeShelly(ALL_SHELLY_D...) void
+        -mutex : mutex
         -preferences : Preferences
-        -revision : std::atomic&lt;uint32_t&gt;
-        -updateWatch : std::atomic&lt;bool&gt;
+        -revision : atomic&lt;uint32_t&gt;
+        -updateWatch : atomic&lt;bool&gt;
     }
-    class C_0002403039527400230824["MqttService"]
+    class C_0002403039527400230824["::MqttService"]
     class C_0002403039527400230824 {
         +MqttService() void
         +appliedRevision() [const] uint32_t
         -applyConfiguration() bool
         -connectIfDue() bool
         +connectionCount() [const] uint32_t
-        -drainQueue(unsigned int limit, bool skipHeatingOnConnect, bool nightRest) void
-        +enqueue(MqttTopicId id, const char * payload, const char * instance) bool
+        -drainQueue(unsigned int...) void
+        +enqueue(MqttTopicId ...) bool
         +init() bool
-        -notifyDisconnected(bool brokerChanged) void
-        -onMessage(char * topic, uint8_t * payload, unsigned int length) void
+        -notifyDisconnected(bool brokerC...) void
+        -onMessage(char * topic...) void
         -publishEvu() void
-        -publishQueued(const Message & message, bool skipHeatingOnConnect, bool nightRest) void
-        +registerReceiver(const MqttTopicRef * topics, unsigned int count, void * context, MqttMessageHandler onMessage, MqttConnectionHandler onConnection) bool
+        -publishQueued(const Messag...) void
+        +registerReceiver(const MqttTo...) bool
         -subscribeMissing() void
         +tick() bool
         -MAX_RECEIVERS : const unsigned int
-        -applied_ : std::atomic&lt;uint32_t&gt;
+        -applied_ : atomic&lt;uint32_t&gt;
         -attempted_ : bool
         -client_ : PubSubClient
         -config_ : MQTT_SETUP
@@ -985,11 +976,11 @@ classDiagram
         -lastFailureState_ : int
         -messages_ : QueueHandle_t
         -port_ : unsigned short
-        -receiverCount_ : std::atomic&lt;unsigned int&gt;
+        -receiverCount_ : atomic&lt;unsigned int&gt;
         -receivers_ : Receiver[4]
         -transport_ : WiFiClient
     }
-    class C_0003626729147913866390["MqttService::Message"]
+    class C_0003626729147913866390["::MqttService::Message"]
     class C_0003626729147913866390 {
         +id : MqttTopicId
         +instance : char[16]
@@ -997,7 +988,7 @@ classDiagram
         +queuedAt : uint32_t
         +topic : char[64]
     }
-    class C_0004246657641143334569["MqttService::Receiver"]
+    class C_0004246657641143334569["::MqttService::Receiver"]
     class C_0004246657641143334569 {
         +MAX_TOPICS : const unsigned int
         +context : void *
@@ -1008,7 +999,7 @@ classDiagram
         +topicCount : unsigned int
         +topics : MqttTopicRef[8]
     }
-    class C_0014364590587674099944["MqttActivityEvent"]
+    class C_0014364590587674099944["::MqttActivityEvent"]
     class C_0014364590587674099944 {
         +payload : char[33]
         +received : bool
@@ -1016,7 +1007,7 @@ classDiagram
         +sequence : uint32_t
         +topic : char[49]
     }
-    class C_0016560583271871582481["MqttActivitySnapshot"]
+    class C_0016560583271871582481["::MqttActivitySnapshot"]
     class C_0016560583271871582481 {
         +count : unsigned int
         +events : MqttActivityEvent[8]
@@ -1025,19 +1016,19 @@ classDiagram
         +lastPublished : MqttActivityEvent
         +lastReceived : MqttActivityEvent
     }
-    class C_0018182895628528628149["ShellyRpcClient"]
+    class C_0018182895628528628149["::ShellyRpcClient"]
     class C_0018182895628528628149 {
         -clearListenFlag() bool
-        +getStatus(unsigned int sIndex) bool
-        +init(SHELLY_OBJ * shellyObj) void
-        +listAllDevices(ALL_SHELLY_DEVICES * allDevices, char * ipRange, unsigned int upperLimit) bool
+        +getStatus(unsigned int...) bool
+        +init(SHELLY_OBJ *...) void
+        +listAllDevices(ALL_SHELLY_D...) bool
         -listen() void
-        -listenTask(void * parameter) void$
-        +reset(unsigned int sIndex) bool
-        -sendWithParm(const char * method, JsonObject & params) bool
-        -sendWithoutParm(const char * method) bool
+        -listenTask(void * param...) void$
+        +reset(unsigned int...) bool
+        -sendWithParm(const char *...) bool
+        -sendWithoutParm(const char *...) bool
         -setListenFlag() bool
-        +switchOnOff(bool on, unsigned int ind) bool
+        +switchOnOff(bool on, uns...) bool
         -MAX_COUNTER : unsigned int
         -counter : unsigned int
         -doListen : bool
@@ -1051,123 +1042,123 @@ classDiagram
         -shellyIndex : unsigned int
         -udp : WiFiUDP
     }
-    class C_0017536613868483338553["TempFilter"]
+    class C_0017536613868483338553["::TempFilter"]
     class C_0017536613868483338553 {
         +add(float newValue) float
         +filled : bool
         +index : int
         +values : float[5]
     }
-    class C_0000583923523447333859["TaskWatchdogEntry"]
+    class C_0000583923523447333859["::TaskWatchdogEntry"]
     class C_0000583923523447333859 {
         +lastKick : uint32_t
         +name : const char *
         +timeoutMs : uint32_t
     }
-    class C_0015781748830753933859["_TaskEntry"]
+    class C_0015781748830753933859["::_TaskEntry"]
     class C_0015781748830753933859 {
         +handle : TaskHandle_t
         +name : const char *
     }
-    class C_0003002679120809888973["LoxoneAsProvider"]
+    class C_0003002679120809888973["::LoxoneAsProvider"]
     class C_0003002679120809888973 {
         +hasBattery() [const] bool
         +hasPendingSample() [const] bool
-        +init(Setup & setupData, WEBSOCK_DATA & webSockData) bool
-        -mqttConnection(void * context, bool connected, bool brokerChanged) void$
-        -mqttMessage(void * context, MqttTopicRef topic, const uint8_t * payload, unsigned int length) void$
+        +init(Setup & setu...) bool
+        -mqttConnection(void * conte...) void$
+        -mqttMessage(void * conte...) void$
         +name() [const] const char *
-        +read(WEBSOCK_DATA & webSockData) bool
-        -receive(MqttTopicId topic, const uint8_t * payload, unsigned int length) void
+        +read(WEBSOCK_DATA...) bool
+        -receive(MqttTopicId ...) void
         +type() [const] EnergySourceType
-        -connected_ : std::atomic&lt;bool&gt;
-        -publishedRevision_ : std::atomic&lt;uint32_t&gt;
+        -connected_ : atomic&lt;bool&gt;
+        -publishedRevision_ : atomic&lt;uint32_t&gt;
         -receivedMask_ : uint8_t
-        -receivedRevision_ : std::atomic&lt;uint32_t&gt;
+        -receivedRevision_ : atomic&lt;uint32_t&gt;
         -valuesMutex_ : SemaphoreHandle_t
         -values_ : ENERGY_STATE
     }
-    class C_0018070173421163439061["EnergySourceManager"]
+    class C_0018070173421163439061["::EnergySourceManager"]
     class C_0018070173421163439061 {
         +ensure() bool
         +fetch() bool
-        +markUnavailable(const char * reason) void
+        +markUnavailable(const char *...) void
         +registerEarly() void
-        -active : std::unique_ptr&lt;EnergySource&gt;
+        -active : unique_ptr&lt;EnergySource&gt;
         -attempted : bool
         -lastAttempt : uint32_t
-        -pending : std::unique_ptr&lt;EnergySource&gt;
+        -pending : unique_ptr&lt;EnergySource&gt;
     }
-    class C_0002978847792612336625["WiFiConnectionManager"]
+    class C_0002978847792612336625["::WiFiConnectionManager"]
     class C_0002978847792612336625 {
-        +WiFiConnectionManager(WifiCredentials * credentials) void
+        +WiFiConnectionManager(WifiCredenti...) void
         -connect() bool
         -publishConnectedState() void
         +run() void
         -creds : WifiCredentials *
         -lastScanMs : uint32_t
     }
-    class C_0009098963663718001972["GridLoadController"]
+    class C_0009098963663718001972["::GridLoadController"]
     class C_0009098963663718001972 {
         +GridLoadController() void
-        -cancelQueuedRelease(WEBSOCK_DATA & data) bool
-        +commandCurrent(MqttTopicId topic, const char * instance, const char * payload) bool
+        -cancelQueuedRelease(WEBSOCK_DATA...) bool
+        +commandCurrent(MqttTopicId ...) bool
         +configs() [const] const GridLoadConfig *
-        -connectionCallback(void * context, bool connected, bool brokerChanged) void$
+        -connectionCallback(void * conte...) void$
         +evaluate() void
-        +evuPublished(unsigned int index, uint32_t revision, bool blocked) void
-        -expireFreshness(WEBSOCK_DATA & data, uint32_t now) void
+        +evuPublished(unsigned int...) void
+        -expireFreshness(WEBSOCK_DATA...) void
         +init() bool
-        +nextEvuCommand(MqttTopicId & topic, char * payload, size_t payloadSize, unsigned int & index, uint32_t & revision) bool
+        +nextEvuCommand(MqttTopicId ...) bool
         -onConnection(bool connected) void
-        -onStatus(MqttTopicRef topic, const uint8_t * payload, unsigned int length) void
-        -remainingReduction(const WEBSOCK_DATA & data) int
-        -requestEvu(GridLoadRuntime & state, bool block) void
-        -restore(WEBSOCK_DATA & data, uint32_t now) void
-        -restoreWhenInactive(WEBSOCK_DATA & data, uint32_t now) void
-        -retryPending(WEBSOCK_DATA & data, uint32_t now) void
-        -sendCommand(unsigned int i, GridLoadRuntime & state, bool on, bool retry = false) bool
-        -shed(WEBSOCK_DATA & data, int needed, uint32_t now) void
-        -statusCallback(void * context, MqttTopicRef topic, const uint8_t * payload, unsigned int length) void$
+        -onStatus(MqttTopicRef...) void
+        -remainingReduction(const WEBSOC...) int
+        -requestEvu(GridLoadRunt...) void
+        -restore(WEBSOCK_DATA...) void
+        -restoreWhenInactive(WEBSOCK_DATA...) void
+        -retryPending(WEBSOCK_DATA...) void
+        -sendCommand(unsigned int...) bool
+        -shed(WEBSOCK_DATA...) void
+        -statusCallback(void * conte...) void$
         -lastShedAt_ : uint32_t
         -loads_ : const GridLoadConfig[4]
         -nextCommandId_ : uint32_t
         -statusTopicCount_ : unsigned int
         -statusTopics_ : MqttTopicRef[8]
     }
-    class C_0001410217355049834863["AmisREST"]
+    class C_0001410217355049834863["::AmisREST"]
     class C_0001410217355049834863 {
         +AmisREST() [default] void
         +~AmisREST() [default,constexpr] void
         +hasBattery() [const] bool
-        +init(Setup & setupData, WEBSOCK_DATA & webSockData) bool
+        +init(Setup & setu...) bool
         +name() [const] const char *
-        +read(WEBSOCK_DATA & webSockData) bool
+        +read(WEBSOCK_DATA...) bool
         +type() [const] EnergySourceType
     }
-    class C_0016634853052861653680["FroniusHTTP"]
+    class C_0016634853052861653680["::FroniusHTTP"]
     class C_0016634853052861653680 {
         +FroniusHTTP() [default] void
         +~FroniusHTTP() [default,constexpr] void
         +hasBattery() [const] bool
-        +init(Setup & setupData, WEBSOCK_DATA & webSockData) bool
+        +init(Setup & setu...) bool
         +name() [const] const char *
-        +read(WEBSOCK_DATA & webSockData) bool
+        +read(WEBSOCK_DATA...) bool
         +type() [const] EnergySourceType
         -m_akkuAvailable : bool
     }
-    class C_0014340754463421508168["HuaweiModbus"]
+    class C_0014340754463421508168["::HuaweiModbus"]
     class C_0014340754463421508168 {
         +HuaweiModbus() [default] void
         +~HuaweiModbus() [default] void
-        -connect(Setup & setupData) bool
+        -connect(Setup & setu...) bool
         +hasBattery() [const] bool
-        +init(Setup & setupData, WEBSOCK_DATA & webSockData) bool
+        +init(Setup & setu...) bool
         +name() [const] const char *
-        -parseInt32(uint16_t hi, uint16_t lo) int32_t$
-        +read(WEBSOCK_DATA & webSockData) bool
-        -readBatch(uint16_t startAddr, uint16_t quantity, uint16_t * buf) bool
-        -readBatchOnce(uint16_t startAddr, uint16_t quantity, uint16_t * buf) uint8_t
+        -parseInt32(uint16_t hi,...) int32_t$
+        +read(WEBSOCK_DATA...) bool
+        -readBatch(uint16_t sta...) bool
+        -readBatchOnce(uint16_t sta...) uint8_t
         +type() [const] EnergySourceType
         -HUAWAI_REG_ACTIVE_POWER : const uint16_t
         -HUAWAI_REG_BATT_POWER : const uint16_t
@@ -1178,18 +1169,18 @@ classDiagram
         -m_connected : bool
         -m_ip : IPAddress
     }
-    class C_0003123883903602281743["TopicField"]
+    class C_0003123883903602281743["::TopicField"]
     class C_0003123883903602281743 {
         +field : double ENERGY_STATE::*
         +topic : MqttTopicId
     }
-    class C_0012498476460071941718["&lpar;anonymous_4026883&rpar;"]
+    class C_0012498476460071941718["::&lpar;anonymous_4026883&rpar;"]
     class C_0012498476460071941718 {
         +hourFrom : short
         +hourTo : short
         +month : short
     }
-    class C_0009826306516133004313["SmartLogEntry"]
+    class C_0009826306516133004313["::SmartLogEntry"]
     class C_0009826306516133004313 {
         +count : int
         +file : const char *
@@ -1197,39 +1188,38 @@ classDiagram
         +line : int
         +msgHash : uint32_t
     }
-    class C_0008224310419690008399["WebSocketPublisher"]
+    class C_0008224310419690008399["::WebSocketPublisher"]
     class C_0008224310419690008399 {
         +cleanup() void
-        -eventCallback(AsyncWebSocket * server, AsyncWebSocketClient * client, AwsEventType type, void * arg, uint8_t * data, size_t len) void$
-        -handleMessage(void * arg, uint8_t * data, size_t len) void
-        +init(CALLBACK_GET_DATA getData) AsyncWebSocket *
+        -eventCallback(AsyncWebSock...) void$
+        -handleMessage(void * arg, ...) void
+        +init(CALLBACK_GET...) AsyncWebSocket *
         +notify() void
-        -onEvent(AsyncWebSocketClient * client, AwsEventType type, void * arg, uint8_t * data, size_t len) void
-        -sendPacket(const char * name, const String & packet) AsyncWebSocket::SendStatus
+        -onEvent(AsyncWebSock...) void
+        -sendPacket(const char *...) AsyncWebSocket::SendStatus
         -lastMqttCount : unsigned int
         -lastMqttSequence : uint32_t
-        -mqttSnapshotNeeded : std::atomic&lt;bool&gt;
+        -mqttSnapshotNeeded : atomic&lt;bool&gt;
         -webSockData : CALLBACK_GET_DATA
         -ws : AsyncWebSocket
     }
-    class C_0007345871190533522496["StoreSetupBody"]
+    class C_0007345871190533522496["::StoreSetupBody"]
     class C_0007345871190533522496 {
         +expected : size_t
         +invalid : bool
         +received : size_t
     }
-    class C_0008867256903690665083["ShellyScanner"]
+    class C_0008867256903690665083["::ShellyScanner"]
     class C_0008867256903690665083 {
-        -finish(const String & json) void
-        +respond(AsyncWebServerRequest * request) void
+        -finish(const String...) void
+        +respond(AsyncWebServ...) void
         -scan() void
-        -scanTask(void * parameter) void$
+        -scanTask(void * param...) void$
         +trigger() bool
         -jsonCache : char[8192]
         -running : bool
         -taskHandle : TaskHandle_t
     }
-    C_0000702251958958739941 ..> C_0001281826213002334844 : 
     C_0007295351632324811739 o-- C_0015994664162729064242 : -config
     C_0009786378093111220371 o-- C_0011591885641734610711 : +current
     C_0009786378093111220371 o-- C_0011591885641734610711 : +lastCompleted
@@ -1313,14 +1303,10 @@ classDiagram
     C_0002635181458121902652 ..> C_0002989541129625997093 : 
     C_0002635181458121902652 ..> C_0017142635301381130004 : 
     C_0002635181458121902652 ..> C_0000266776635561141783 : 
-    C_0002635181458121902652 o-- C_0000030196052979713400 : -updateWatch
-    C_0002635181458121902652 o-- C_0005023926362104673576 : -revision
     C_0002403039527400230824 ..> C_0000694781141733025214 : 
     C_0002403039527400230824 ..> C_0018206728376337312395 : 
     C_0002403039527400230824 ..> C_0003626729147913866390 : 
     C_0002403039527400230824 o-- "4" C_0004246657641143334569 : -receivers_
-    C_0002403039527400230824 o-- C_0005023926362104673576 : -receiverCount_
-    C_0002403039527400230824 o-- C_0005023926362104673576 : -applied_
     C_0002403039527400230824 ()-- C_0003626729147913866390 : 
     C_0003626729147913866390 o-- C_0000694781141733025214 : +id
     C_0002403039527400230824 ()-- C_0004246657641143334569 : 
@@ -1336,12 +1322,9 @@ classDiagram
     C_0003002679120809888973 ..> C_0018206728376337312395 : 
     C_0003002679120809888973 ..> C_0000694781141733025214 : 
     C_0003002679120809888973 o-- C_0009658702876516949103 : -values_
-    C_0003002679120809888973 o-- C_0005023926362104673576 : -receivedRevision_
-    C_0003002679120809888973 o-- C_0005023926362104673576 : -publishedRevision_
-    C_0003002679120809888973 o-- C_0000030196052979713400 : -connected_
     C_0001281826213002334844 <|-- C_0003002679120809888973 : 
-    C_0018070173421163439061 o-- C_0000702251958958739941 : -pending
-    C_0018070173421163439061 o-- C_0000702251958958739941 : -active
+    C_0018070173421163439061 o-- C_0001281826213002334844 : -pending
+    C_0018070173421163439061 o-- C_0001281826213002334844 : -active
     C_0002978847792612336625 --> C_0007591238278311252357 : -creds
     C_0009098963663718001972 ..> C_0000694781141733025214 : 
     C_0009098963663718001972 ..> C_0006258378267385299538 : 
@@ -1361,7 +1344,6 @@ classDiagram
     C_0014340754463421508168 ..> C_0017964607543909975788 : 
     C_0001281826213002334844 <|-- C_0014340754463421508168 : 
     C_0003123883903602281743 o-- C_0000694781141733025214 : +topic
-    C_0008224310419690008399 o-- C_0000030196052979713400 : -mqttSnapshotNeeded
 
 %% Generated with clang-uml, version 0.7.0
 %% LLVM version clang version 23.1.7
