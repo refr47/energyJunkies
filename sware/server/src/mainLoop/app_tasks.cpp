@@ -17,6 +17,9 @@
 #include "www.h"
 #include "utils.h"
 #include "energySource.h"
+#if defined(FEATURE_MQTT) && defined(LOXONE_API)
+#include "froniusMeter.h"
+#endif
 #ifdef LOXONE_API
 #include "loxoneAsProvider.h"
 #endif
@@ -37,6 +40,7 @@ static TaskHandle_t hTaskClock = NULL;
 static TaskHandle_t hTaskNetwork = NULL;
 static TaskHandle_t hTaskTemperature = NULL;
 static TaskHandle_t hTaskEnergy = NULL;
+static TaskHandle_t hTaskFroniusMeter = NULL;
 static TaskHandle_t hTaskPid = NULL;
 static TaskHandle_t hTaskWeb = NULL;
 static TaskHandle_t hTaskMaintenance = NULL;
@@ -177,6 +181,30 @@ static void taskEnergy(void* pvParameters)
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
+
+#if defined(FEATURE_MQTT) && defined(LOXONE_API)
+static void taskFroniusMeter(void *pvParameters)
+{
+    (void)pvParameters;
+    const int wdId = watchdogRegister("FroniusMeter", 120000);
+    constexpr uint32_t intervalMs = 60000;
+    uint32_t lastPoll = 0;
+    uint32_t lastRevision = 0;
+    bool attempted = false;
+    for (;;) {
+        watchdogKick(wdId);
+        const uint32_t now = millis();
+        const uint32_t revision = setupAppliedRevision();
+        if (!attempted || revision != lastRevision || uint32_t(now - lastPoll) >= intervalMs) {
+            froniusMeterPoll();
+            lastPoll = millis();
+            lastRevision = revision;
+            attempted = true;
+        }
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+#endif
 
 static void taskPid(void* pvParameters)
 {
@@ -536,6 +564,9 @@ void createAppTasks(WifiCredentials& credentials)
         createTask("Network",       taskNetwork,            "taskNetwork",             8192, nullptr, 2, &hTaskNetwork, 0);
         createTask("Temperature",   taskTemperature,        "taskTemperature",         6144, nullptr, 2, &hTaskTemperature, 1);
         createTask("Energy",        taskEnergy,             "taskEnergy",              8192, nullptr, 2, &hTaskEnergy, 1);
+#if defined(FEATURE_MQTT) && defined(LOXONE_API)
+        createTask("FroniusMeter", taskFroniusMeter, "taskFroniusMeter", 8192, nullptr, 1, &hTaskFroniusMeter, 1);
+#endif
         createTask("PID",           taskPid,                "taskPid",                16384, nullptr, 2, &hTaskPid, 1);
 
         // ── Blink-Tasks ───────────────────────────────────────────────────

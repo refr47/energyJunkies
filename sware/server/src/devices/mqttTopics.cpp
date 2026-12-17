@@ -83,6 +83,7 @@ constexpr MqttTopicSpec topics[] = {
     {MqttTopicId::LogInfo, "log/logi", MqttDirection::Publish, MqttOwner::Diagnostics, MqttPayload::Text, MqttDelivery::Queue, false, 0},
     {MqttTopicId::LoadState, "energy/loads/%s/state", MqttDirection::Subscribe, MqttOwner::GridLoads, MqttPayload::Json, MqttDelivery::Queue, false, 0},
     {MqttTopicId::LoadSet, "energy/loads/%s/set", MqttDirection::Publish, MqttOwner::GridLoads, MqttPayload::Json, MqttDelivery::LoadCommand, false, 10000},
+    {MqttTopicId::FroniusTelemetry, "energy/fronius/telemetry", MqttDirection::Publish, MqttOwner::Energy, MqttPayload::Json, MqttDelivery::Queue, false, 120000},
 };
 
 static_assert(sizeof(topics) / sizeof(topics[0]) == static_cast<unsigned>(MqttTopicId::Count),

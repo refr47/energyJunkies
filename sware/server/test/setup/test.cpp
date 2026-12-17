@@ -20,6 +20,7 @@ int main()
     Setup s; setupDefaults(s);
     assert(s.legionellenDelta == 168 && s.phasen_leistung_in_watt == 1500);
     assert(s.akkuPriori == 1);
+    assert(!s.froniusModbusEnabled);
     assert(!s.gridDemand.enabled && !s.gridDemand.enforceLimit && s.gridDemand.limitW == 10000);
     assert(!s.heatingPlan.enabled && s.heatingPlan.boilerLiters == 200);
     assert(s.heatingPlan.startMinute == 600 && s.heatingPlan.endMinute == 960 && s.heatingPlan.evenDistribution);
@@ -35,6 +36,9 @@ int main()
     assert(patch(s, R"({"akku_priori":0})"));
     assert(patch(s, R"({"akku_priori":1})"));
     assert(patch(s, "{}"));
+    assert(!patch(s, R"({"fronius_modbus_enabled":true})", 1));
+    assert(patch(s, R"({"ip_wechselrichter":"192.168.1.10","fronius_modbus_enabled":true})"));
+    assert(s.froniusModbusEnabled);
     assert(patch(s, R"({"mqtt_server_ip":null,"influx_server_ip":"","influx_token":null})"));
     Setup before = s;
     assert(!patch(s, R"({"mqtt_server_ip":42,"influx_org":[],"pid_epsilon":0,"unknown":true})", 4));
@@ -80,11 +84,13 @@ int main()
     oldDemand["settings"].remove("heating_plan_boiler_liters");
     oldDemand["settings"].remove("heating_plan_even_distribution");
     oldDemand["settings"].remove("heating_plan_max_power_w");
+    oldDemand["settings"].remove("fronius_modbus_enabled");
     std::string oldPayload;
     serializeJson(oldDemand, oldPayload);
     Preferences::blobs["setup_v2"].assign(oldPayload.begin(), oldPayload.end());
     assert(eprom_getSetup(loaded) && !loaded.gridDemand.enabled && loaded.gridDemand.limitW == 10000);
     assert(!loaded.heatingPlan.enabled && loaded.heatingPlan.boilerLiters == 200);
+    assert(!loaded.froniusModbusEnabled);
     assert(loaded.heatingPlan.evenDistribution && loaded.heatingPlan.maxPowerW == 0);
     Preferences::blobs["setup_v2"] = saved;
     assert(eprom_getSetup(loaded) && loaded.gridDemand.enabled && loaded.gridDemand.enforceLimit && loaded.gridDemand.limitW == 9000);

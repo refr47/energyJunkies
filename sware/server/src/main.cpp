@@ -11,7 +11,6 @@
 #include "wlan.h"
 #include "energySource.h"
 #ifdef FRONIUS_IV
-#include "modbusReader.h"
 #include "froniusSolarAPI.h"
 #include "froniusHTTP.h"
 #endif
@@ -188,10 +187,6 @@ void setup()
         {
             g_app.secondsCounter = time_getOffset();
         }
-        // g_app.webSockData.states.modbusOK = false;
-#ifdef FRONIUS_IV
-        // g_app.webSockData.states.modbusOK = mb_init(g_app.webSockData.setupData);
-#endif
 #ifdef FEATURE_MQTT
         g_app.webSockData.states.mqtt = mqtt_init();
         if (!gridLoadsInit()) LOG_ERROR(TAG_MQTT, "External load MQTT receiver registration failed");

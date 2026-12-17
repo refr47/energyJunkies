@@ -31,6 +31,7 @@ enum class MqttTopicId : uint8_t {
     LogInfo,
     LoadState,
     LoadSet,
+    FroniusTelemetry,
     Count,
     None = 255
 };

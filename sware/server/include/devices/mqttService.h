@@ -54,7 +54,7 @@ private:
         MqttTopicId id;
         char topic[64];
         char instance[16];
-        char payload[192];
+        char payload[384];
         uint32_t queuedAt;
     };
     /** @brief Rückrufe und Abonnementpfade eines registrierten Empfängers. */

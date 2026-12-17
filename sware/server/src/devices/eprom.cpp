@@ -151,6 +151,7 @@ bool NvsStore::getSetup(Setup &setup, uint32_t *savedRevision)
         }
         if (!fields.containsKey("heating_plan_even_distribution")) fields["heating_plan_even_distribution"] = true;
         if (!fields.containsKey("heating_plan_max_power_w")) fields["heating_plan_max_power_w"] = 0;
+        if (!fields.containsKey("fronius_modbus_enabled")) fields["fronius_modbus_enabled"] = false;
         // Stored documents are full snapshots, not partial HTTP patches.
         for (size_t i = 0; i < setupFieldsCount; ++i)
             if (fields[setupFields[i]->getKey()].isNull()) return false;

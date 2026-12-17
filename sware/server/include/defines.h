@@ -18,7 +18,6 @@
 #define NET_HOSTNAME "E-Junkies.at"
 
 #define LEN_WLAN 30
-#define MODBUS_PORT "502"   
 #define LEN_INVERTER 16
 
 #define AMIS_KEY_LEN 35
@@ -45,10 +44,7 @@
 
 #define JSON_OBJECT_SETUP_LEN 1024 /// www.cpp,
 
-/* ── Legacy-Defines (MB_CONTAINER entfaellt, EnergyState direkt) ──
-   INVERTER_DATA, METER_DATA, AKKU_STATE, AKKU_STRG sind entfaellt.
-   Direkt: g_app.webSockData.energyState.p_grid, .p_pv, .soc, .p_akku  ── */
-   // #define FRONIUS webSockData.fronius_SOLAR_POWERFLOW
+/* The active control path uses ENERGY_STATE directly. */
 
    /* ****************** SOCKETS *****************/
    // length of ip address string
@@ -83,7 +79,6 @@
 #define MY_ESP_LOG_LEVEL ESP_DEBUG
 
 #include "debugConsole.h"
-#include "modbusRegister.h"
 
 #define DEFAULT_IP_ACCESS_POINT "192.168.4.1"
 
@@ -175,6 +170,7 @@ typedef struct
     unsigned int wattSetupForTest;
     bool setupChanged;
     bool mqttEnabled;
+    bool froniusModbusEnabled; // Additional Fronius meter telemetry; MQTT remains the energy source.
     unsigned short mqttPort;
     bool influxEnabled;
     EnergyPollingConfig energyPolling;
@@ -204,19 +200,6 @@ typedef struct energyState
     uint32_t sampleSequence = 0; // 0 = no successful measurement yet
     int heaterPowerAtSample = 0; // Applied heater output when sample was received
 } ENERGY_STATE;
-
-// ── MB_CONTAINER: nur fuer Modbus-Infrastruktur (mb_readInverter)
-//     Der aktive Pfad (PID/WebSocket/Influx/TFT) nutzt ENERGY_STATE.
-//     MB_CONTAINER bleibt als Modbus-Interface, wird aber nicht mehr
-//     in WEBSOCK_DATA eingebettet.
-// ────────────────────────────────────────────────────────────────────
-typedef struct mbContainer
-{
-    INVERTER_SUM_VALUE_t inverterSumValues;
-    METER_VALUE_t meterValues;
-    AKKU_STATE_VALUE_t akkuState;
-    AKKU_STRG_VALUE_t akkuStr;
-} MB_CONTAINER;
 
 typedef struct pidContaienr
 {

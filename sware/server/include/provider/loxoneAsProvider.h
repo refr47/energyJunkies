@@ -26,6 +26,8 @@ public:
     bool read(WEBSOCK_DATA &webSockData) override;
     /** @brief Prüft, ob seit dem letzten Lesen ein Wert empfangen wurde. */
     bool hasPendingSample() const { return receivedRevision_.load() != publishedRevision_.load(); }
+    // Returns a copy of MQTT fields and a bit mask of values received within maxAgeMs.
+    bool freshSnapshot(ENERGY_STATE &sample, uint8_t &freshMask, uint32_t maxAgeMs);
 
     /** @brief Liefert den Providernamen "loxone". */
     const char *name() const override { return "loxone"; }
@@ -45,6 +47,7 @@ private:
     SemaphoreHandle_t valuesMutex_ = nullptr;
     ENERGY_STATE values_{};
     uint8_t receivedMask_ = 0;
+    uint32_t receivedAt_[5]{};
     std::atomic<uint32_t> receivedRevision_{0};
     std::atomic<uint32_t> publishedRevision_{0};
     std::atomic<bool> connected_{false};

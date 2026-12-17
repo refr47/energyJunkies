@@ -52,9 +52,6 @@
 #ifdef CARD_READER
 #include "cardRW.h"
 #endif
-#ifdef FRONIUS_IV
-#include "modbusReader.h"
-#endif
 
 static constexpr uint32_t TEMPERATURE_OVERHEATED_WAIT_IN_SECS = 300;
 static constexpr uint32_t NETWORK_RECOVERY_GRACE_CYCLES   = 2;

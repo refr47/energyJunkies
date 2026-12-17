@@ -32,6 +32,7 @@ namespace Fields
     static const LambdaBooleanField<Setup> planEven("heating_plan_even_distribution", [](const Setup &s) { return s.heatingPlan.evenDistribution; }, [](Setup &s, bool v) { s.heatingPlan.evenDistribution = v; });
     static const LambdaNumericField<uint32_t, Setup> planMaxPower("heating_plan_max_power_w", [](const Setup &s) { return s.heatingPlan.maxPowerW; }, [](Setup &s, uint32_t v) { s.heatingPlan.maxPowerW = v; });
     static const BooleanField<Setup> mqttEnabled("mqtt_enabled", &Setup::mqttEnabled);
+    static const BooleanField<Setup> froniusModbusEnabled("fronius_modbus_enabled", &Setup::froniusModbusEnabled);
     static const NumericField<unsigned short, Setup> mqttPort("mqtt_port", &Setup::mqttPort);
     static const BooleanField<Setup> influxEnabled("influx_enabled", &Setup::influxEnabled);
     static const LambdaNumericField<uint32_t, Setup> daySeconds("energy_day_seconds", [](const Setup &s) { return s.energyPolling.daySeconds; }, [](Setup &s, uint32_t v) { s.energyPolling.daySeconds = v; });
@@ -75,7 +76,7 @@ const FieldBase<Setup> *setupFields[] = {
     &Fields::demandEnabled, &Fields::demandEnforce, &Fields::demandLimit,
     &Fields::planEnabled, &Fields::planStart, &Fields::planEnd,
     &Fields::planEmergency, &Fields::planLiters, &Fields::planEven, &Fields::planMaxPower,
-    &Fields::mqttEnabled, &Fields::mqttPort, &Fields::influxEnabled,
+    &Fields::mqttEnabled, &Fields::froniusModbusEnabled, &Fields::mqttPort, &Fields::influxEnabled,
     &Fields::daySeconds,
     &Fields::savingSeconds,
     &Fields::nightEnabled,

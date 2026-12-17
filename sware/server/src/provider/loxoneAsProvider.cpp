@@ -112,6 +112,21 @@ bool LoxoneAsProvider::read(WEBSOCK_DATA& webSockData)
     return success;
 }
 
+bool LoxoneAsProvider::freshSnapshot(ENERGY_STATE &sample, uint8_t &freshMask, uint32_t maxAgeMs)
+{
+    sample = {};
+    freshMask = 0;
+    if (!connected_.load() || !valuesMutex_) return false;
+    if (xSemaphoreTake(valuesMutex_, pdMS_TO_TICKS(50)) != pdTRUE) return false;
+    const uint32_t now = millis();
+    sample = values_;
+    for (unsigned i = 0; i < sizeof(receivedAt_) / sizeof(receivedAt_[0]); ++i)
+        if ((receivedMask_ & (1U << i)) && uint32_t(now - receivedAt_[i]) <= maxAgeMs)
+            freshMask |= 1U << i;
+    xSemaphoreGive(valuesMutex_);
+    return connected_.load();
+}
+
 void LoxoneAsProvider::receive(MqttTopicId topic, const uint8_t* payload, unsigned length)
 {
     const char *path = mqttTopicPath(topic);
@@ -129,6 +144,7 @@ void LoxoneAsProvider::receive(MqttTopicId topic, const uint8_t* payload, unsign
         if (xSemaphoreTake(valuesMutex_, portMAX_DELAY) == pdTRUE) {
             values_.*(topics[i].field) = value;
             receivedMask_ |= 1U << i;
+            receivedAt_[i] = millis();
             receivedRevision_.fetch_add(1);
             const uint8_t mask = receivedMask_;
             xSemaphoreGive(valuesMutex_);
@@ -159,6 +175,7 @@ void LoxoneAsProvider::mqttConnection(void* context, bool connected, bool broker
         xSemaphoreTake(self->valuesMutex_, portMAX_DELAY) == pdTRUE) {
         self->values_ = {};
         self->receivedMask_ = 0;
+        memset(self->receivedAt_, 0, sizeof(self->receivedAt_));
         self->publishedRevision_.store(self->receivedRevision_.load());
         xSemaphoreGive(self->valuesMutex_);
     }

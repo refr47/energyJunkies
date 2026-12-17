@@ -102,6 +102,8 @@ bool validateSetup(Setup &s, JsonArray errors)
     if (!strcmp(s.influxSetup.influxHost, EMPTY_VALUE_IN_SETUP)) s.influxSetup.influxHost[0] = 0;
     if (s.mqttEnabled && !hostValid(s.mqttSetup.mqttHost, strlen(s.mqttSetup.mqttHost)))
         error(errors, WWW_MQTT_HOST, "Hostname oder IPv4-Adresse ohne Protokoll/Port erwartet");
+    if (s.froniusModbusEnabled && !s.inverter[0])
+        error(errors, IP_INVERTER, "Fronius Modbus benoetigt die GEN24-IP-Adresse");
     if (s.influxEnabled) {
         if (!urlValid(s.influxSetup.influxHost)) error(errors, WWW_INFLUX_HOST, "HTTP(S)-URL mit gueltigem Host und optionalem Port erwartet");
         if (!s.influxSetup.influxOrg[0]) error(errors, WWW_INFLUX_ORG, "Bei aktiviertem Influx erforderlich");

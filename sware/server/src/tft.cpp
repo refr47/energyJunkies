@@ -391,7 +391,6 @@ void tft_drawInfoNoModbus(TEMPERATURE &temp)
     currentLine = saveCurLine;
 }
 
-// TEMPERATURE &temp, MB_CONTAINER &modb, PID_CONTAINER &pidC
 void tft_drawInfo(WEBSOCK_DATA &webSockData)
 {
     if (xSemaphoreTake(tftMutex, pdMS_TO_TICKS(100)) == pdTRUE)

@@ -29,7 +29,6 @@ void mqtt_publish_modbus_reconnect(const char *ip);
  * @param readVal Gelesener Wert.
  */
 void mqtt_publish_modbus_wrong_production_val(double readVal);
-// void mqtt_publish_modbus_current_state(MB_CONTAINER &modb);
 
 /** @brief Bearbeitet Konfiguration, Verbindung, Empfang und Versand.
  * @return Wahr, wenn am Ende des Aufrufs eine MQTT-Verbindung besteht.

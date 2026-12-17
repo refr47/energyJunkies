@@ -41,6 +41,8 @@ uint32_t MqttService::connectionCount() const
 bool MqttService::init()
 {
     if (!messages_) messages_ = xQueueCreate(16, sizeof(Message));
+    if (!client_.setBufferSize(512))
+        LOG_WARNING(TAG_MQTT, "MQTT packet buffer could not be enlarged");
     client_.setSocketTimeout(2);
     client_.setCallback([this](char *topic, uint8_t *payload, unsigned length) {
         onMessage(topic, payload, length);
@@ -203,9 +205,9 @@ void MqttService::publishQueued(const Message &message, bool skipHeatingOnConnec
 {
     const auto *spec = mqttTopicSpec(message.id);
     if (!spec) return;
+    if (spec->maxQueueAgeMs && uint32_t(millis() - message.queuedAt) > spec->maxQueueAgeMs) return;
     if (spec->delivery == MqttDelivery::LoadCommand &&
-        ((spec->maxQueueAgeMs && uint32_t(millis() - message.queuedAt) > spec->maxQueueAgeMs) ||
-         !gridLoadsCommandCurrent(message.id, message.instance, message.payload))) return;
+        !gridLoadsCommandCurrent(message.id, message.instance, message.payload)) return;
 #ifdef LOXONE_API
     if (spec->delivery == MqttDelivery::HeatingSnapshot &&
         (skipHeatingOnConnect || nightRest)) return;
