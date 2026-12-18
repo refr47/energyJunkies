@@ -17,10 +17,13 @@ int main()
     assert(std::fabs(sample.currentA[1] - 4.5) < 0.0001);
     assert(std::fabs(sample.currentA[2] - 6.7) < 0.0001);
     assert(sample.exportWh == 100000 && sample.importWh == 200000);
+    assert(sample.currentValidMask == 7);
 
     currents[0] = 0x8000;
-    assert(!decodeFroniusMeter203(currents, energy, sample));
-    currents[0] = 123;
+    currents[1] = 0xFFFE; // Signed SunSpec current: -0.2 A.
+    assert(decodeFroniusMeter203(currents, energy, sample));
+    assert(sample.currentValidMask == 6);
+    assert(std::fabs(sample.currentA[1] + 0.2) < 0.0001);
     energy[0] = energy[1] = 0xFFFF;
     assert(!decodeFroniusMeter203(currents, energy, sample));
 }

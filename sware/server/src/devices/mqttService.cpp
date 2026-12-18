@@ -205,7 +205,11 @@ void MqttService::publishQueued(const Message &message, bool skipHeatingOnConnec
 {
     const auto *spec = mqttTopicSpec(message.id);
     if (!spec) return;
-    if (spec->maxQueueAgeMs && uint32_t(millis() - message.queuedAt) > spec->maxQueueAgeMs) return;
+    if (spec->maxQueueAgeMs && uint32_t(millis() - message.queuedAt) > spec->maxQueueAgeMs) {
+        if (message.id == MqttTopicId::FroniusTelemetry)
+            LOG_WARNING(TAG_MQTT, "Fronius telemetry expired in MQTT queue");
+        return;
+    }
     if (spec->delivery == MqttDelivery::LoadCommand &&
         !gridLoadsCommandCurrent(message.id, message.instance, message.payload)) return;
 #ifdef LOXONE_API
@@ -215,8 +219,14 @@ void MqttService::publishQueued(const Message &message, bool skipHeatingOnConnec
     (void)skipHeatingOnConnect;
     (void)nightRest;
 #endif
-    if (!client_.publish(message.topic, message.payload, spec->retained)) return;
+    if (!client_.publish(message.topic, message.payload, spec->retained)) {
+        if (message.id == MqttTopicId::FroniusTelemetry)
+            LOG_WARNING(TAG_MQTT, "Fronius telemetry MQTT publish failed: %s", message.topic);
+        return;
+    }
     mqttActivity_record(false, message.topic, message.payload);
+    if (message.id == MqttTopicId::FroniusTelemetry)
+        LOG_INFO(TAG_MQTT, "Fronius telemetry sent: %s", message.topic);
 }
 
 void MqttService::drainQueue(unsigned limit, bool skipHeatingOnConnect, bool nightRest)

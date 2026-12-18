@@ -28,6 +28,7 @@ struct FroniusMeterSample {
     double importWh = 0;
     double exportWh = 0;
     double currentA[3]{};
+    uint8_t currentValidMask = 0;
 };
 
 bool decodeFroniusMeter203(const uint16_t (&currents)[FroniusSunSpec::CurrentBlockWords],

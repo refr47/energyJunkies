@@ -65,6 +65,7 @@ void debugConsole_serviceNetwork();
 #define TAG_ML      "ML_PRED"
 #define TAG_THERMAL "THERMAL"
 #define TAG_TINYNN  "TINYNN"
+#define TAG_FRONIUS_MODBUS "FRONIUS_MODBUS"
 
 
 /* ── Level-Gate: wenn MIN_LOG_LEVEL < Log-Level, wird gar nichts gemacht ──

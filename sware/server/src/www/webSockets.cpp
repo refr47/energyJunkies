@@ -407,7 +407,7 @@ static bool serializePacket(JsonDocument &doc, String &packet, const char *name)
         return false;
     }
     serializeJson(doc, packet);
-    LOG_DEBUG(TAG_WEB_SOCKETS, "%s JSON: %u bytes", name, static_cast<unsigned>(packet.length()));
+    LOG_INFO(TAG_WEB_SOCKETS, "%s JSON: %u bytes", name, static_cast<unsigned>(packet.length()));
     return true;
 }
 

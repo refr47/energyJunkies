@@ -29,13 +29,14 @@ bool decodeFroniusMeter203(const uint16_t (&currents)[FroniusSunSpec::CurrentBlo
     const uint32_t imported = acc32(energy + FroniusSunSpec::ImportWh - FroniusSunSpec::ExportWh);
     if (!scaleValid(currentSfRaw) || !scaleValid(energySfRaw) ||
         exported == UnavailableAcc32 || imported == UnavailableAcc32) return false;
-
     const double currentFactor = std::pow(10.0, static_cast<int16_t>(currentSfRaw));
     const double energyFactor = std::pow(10.0, static_cast<int16_t>(energySfRaw));
     FroniusMeterSample next{};
     for (unsigned i = 0; i < 3; ++i) {
-        if (currents[i] == UnavailableInt16 || static_cast<int16_t>(currents[i]) < 0) return false;
+        if (currents[i] == UnavailableInt16) continue;
         next.currentA[i] = static_cast<int16_t>(currents[i]) * currentFactor;
+        if (!std::isfinite(next.currentA[i])) continue;
+        next.currentValidMask |= 1U << i;
     }
     next.exportWh = exported * energyFactor;
     next.importWh = imported * energyFactor;

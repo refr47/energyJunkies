@@ -13,13 +13,13 @@
 #include "mqtt.h"
 
 namespace {
-constexpr uint32_t MqttFieldMaxAgeMs = 120000;
+    constexpr uint32_t MqttFieldMaxAgeMs = 120000;
 
-void setFresh(JsonObject object, const char *name, double value, uint8_t mask, uint8_t bit)
-{
-    if (mask & (1U << bit)) object[name] = value;
-    else object[name] = nullptr;
-}
+    void setFresh(JsonObject object, const char* name, double value, uint8_t mask, uint8_t bit)
+    {
+        if (mask & (1U << bit)) object[name] = value;
+        else object[name] = nullptr;
+    }
 }
 
 void FroniusMeterReader::close()
@@ -28,10 +28,14 @@ void FroniusMeterReader::close()
     modelBase_ = 0;
 }
 
-bool FroniusMeterReader::connect(const char *ip)
+bool FroniusMeterReader::connect(const char* ip)
 {
     IPAddress target;
-    if (!ip || !target.fromString(ip) || WiFi.status() != WL_CONNECTED) return false;
+    LOG_INFO(TAG_FRONIUS_MODBUS, "Fronius meter: connecting to IP %s", ip ? ip : "(null)");
+    if (!ip || !target.fromString(ip) || WiFi.status() != WL_CONNECTED) {
+        LOG_WARNING(TAG_FRONIUS_MODBUS, "Fronius meter: invalid IP address or not connected to WiFi");
+        return false;
+    }
     if (target != ip_) {
         close();
         ip_ = target;
@@ -39,19 +43,28 @@ bool FroniusMeterReader::connect(const char *ip)
     modbus_.task();
     if (modbus_.isConnected(ip_)) return true;
     modelBase_ = 0;
-    return modbus_.connect(ip_);
+    if (modbus_.connect(ip_)) return true;
+    LOG_WARNING(TAG_FRONIUS_MODBUS, "Fronius meter: Modbus TCP connection failed: %s", ip_.toString().c_str());
+    return false;
 }
 
-bool FroniusMeterReader::readRegisters(uint16_t address, uint16_t count, uint16_t *out)
+bool FroniusMeterReader::readRegisters(uint16_t address, uint16_t count, uint16_t* out)
 {
-    if (!modbus_.isConnected(ip_)) return false;
+    if (!modbus_.isConnected(ip_)) {
+        LOG_ERROR(TAG_FRONIUS_MODBUS, "Fronius meter: not connected to IP %s", ip_.toString().c_str());
+        return false;
+    }
+    LOG_INFO(TAG_FRONIUS_MODBUS, "Fronius meter: reading %u registers from address %u", count, address);
     Modbus::ResultCode result = Modbus::EX_TIMEOUT;
     const uint16_t tx = modbus_.readHreg(ip_, address, out, count,
-        [&result](Modbus::ResultCode code, uint16_t, void *) {
+        [&result](Modbus::ResultCode code, uint16_t, void*) {
             result = code;
             return true;
         }, FroniusSunSpec::MeterUnitId);
-    if (!tx) return false;
+    if (!tx) {
+        LOG_ERROR(TAG_FRONIUS_MODBUS, "Fronius meter: failed to initiate register read");
+        return false;
+    }
     TickType_t pause = pdMS_TO_TICKS(5);
     if (!pause) pause = 1;
     while (modbus_.isTransaction(tx)) {
@@ -59,8 +72,8 @@ bool FroniusMeterReader::readRegisters(uint16_t address, uint16_t count, uint16_
         if (modbus_.isTransaction(tx)) vTaskDelay(pause);
     }
     if (result != Modbus::EX_SUCCESS) {
-        LOG_WARNING(TAG_MODBUS, "Fronius meter: register %u, count %u failed: 0x%02x",
-                    address, count, static_cast<unsigned>(result));
+        LOG_ERROR(TAG_FRONIUS_MODBUS, "Fronius meter: register %u, count %u failed: 0x%02x",
+            address, count, static_cast<unsigned>(result));
         if (static_cast<unsigned>(result) >= 0xE0) close();
         return false;
     }
@@ -70,9 +83,12 @@ bool FroniusMeterReader::readRegisters(uint16_t address, uint16_t count, uint16_
 bool FroniusMeterReader::discoverMeter()
 {
     uint16_t header[FroniusSunSpec::ModelHeaderWords];
-    if (!readRegisters(FroniusSunSpec::BaseAddress, FroniusSunSpec::ModelHeaderWords, header) ||
-        header[0] != FroniusSunSpec::SignatureHi ||
-        header[1] != FroniusSunSpec::SignatureLo) return false;
+    if (!readRegisters(FroniusSunSpec::BaseAddress, FroniusSunSpec::ModelHeaderWords, header)) return false;
+    if (header[0] != FroniusSunSpec::SignatureHi || header[1] != FroniusSunSpec::SignatureLo) {
+        LOG_WARNING(TAG_FRONIUS_MODBUS, "Fronius meter: invalid SunSpec signature %04x %04x",
+            header[0], header[1]);
+        return false;
+    }
 
     uint32_t address = FroniusSunSpec::BaseAddress + FroniusSunSpec::ModelHeaderWords;
     for (uint16_t i = 0; i < FroniusSunSpec::MaxModels; ++i) {
@@ -81,19 +97,25 @@ bool FroniusMeterReader::discoverMeter()
         const uint16_t length = header[1];
         if (model == FroniusSunSpec::ThreePhaseIntSfModel) {
             if (address + FroniusSunSpec::EnergyScale > UINT16_MAX ||
-                length + FroniusSunSpec::ModelHeaderWords <= FroniusSunSpec::EnergyScale) return false;
+                length + FroniusSunSpec::ModelHeaderWords <= FroniusSunSpec::EnergyScale) {
+                LOG_WARNING(TAG_FRONIUS_MODBUS, "Fronius meter: model 203 at %u has invalid length %u",
+                    static_cast<unsigned>(address), length);
+                return false;
+            }
             modelBase_ = static_cast<uint16_t>(address);
+            LOG_INFO(TAG_FRONIUS_MODBUS, "Fronius meter: model 203 at %u, length %u",
+                modelBase_, length);
             return true;
         }
         if (model == FroniusSunSpec::EndModel || !length ||
             address + FroniusSunSpec::ModelHeaderWords + length > UINT16_MAX) break;
         address += FroniusSunSpec::ModelHeaderWords + length;
     }
-    LOG_WARNING(TAG_MODBUS, "Fronius meter: SunSpec model 203 not found on unit 200");
+    LOG_WARNING(TAG_FRONIUS_MODBUS, "Fronius meter: SunSpec model 203 not found on unit 200");
     return false;
 }
 
-bool FroniusMeterReader::read(const char *ip, FroniusMeterSample &sample)
+bool FroniusMeterReader::read(const char* ip, FroniusMeterSample& sample)
 {
     if (!connect(ip)) return false;
     if (!modelBase_ && !discoverMeter()) return false;
@@ -101,11 +123,19 @@ bool FroniusMeterReader::read(const char *ip, FroniusMeterSample &sample)
     uint16_t currents[FroniusSunSpec::CurrentBlockWords]{};
     uint16_t energy[FroniusSunSpec::EnergyBlockWords]{};
     if (!readRegisters(modelBase_ + FroniusSunSpec::CurrentL1,
-                       FroniusSunSpec::CurrentBlockWords, currents) ||
+        FroniusSunSpec::CurrentBlockWords, currents) ||
         !readRegisters(modelBase_ + FroniusSunSpec::ExportWh,
-                       FroniusSunSpec::EnergyBlockWords, energy)) return false;
+            FroniusSunSpec::EnergyBlockWords, energy)) return false;
 
-    return decodeFroniusMeter203(currents, energy, sample);
+    if (decodeFroniusMeter203(currents, energy, sample)) return true;
+    LOG_WARNING(TAG_FRONIUS_MODBUS,
+        "Fronius meter: invalid model 203 values: current_sf=0x%04x energy_sf=0x%04x export=0x%04x%04x import=0x%04x%04x",
+        currents[FroniusSunSpec::CurrentScale - FroniusSunSpec::CurrentL1],
+        energy[FroniusSunSpec::EnergyScale - FroniusSunSpec::ExportWh],
+        energy[0], energy[1],
+        energy[FroniusSunSpec::ImportWh - FroniusSunSpec::ExportWh],
+        energy[FroniusSunSpec::ImportWh - FroniusSunSpec::ExportWh + 1]);
+    return false;
 }
 
 void froniusMeterPoll()
@@ -114,13 +144,16 @@ void froniusMeterPoll()
     static FroniusMeterReader reader;
     char inverterIp[INET_ADDRSTRLEN + 1]{};
     bool enabled = false;
-    if (!appLockConfig(50)) return;
-    const auto &setup = g_app.webSockData.setupData;
+    if (!appLockConfig(50)) {
+        LOG_WARNING(TAG_FRONIUS_MODBUS, "Fronius meter: failed to lock config for reading inverter IP");
+        return;
+    }
+    const auto& setup = g_app.webSockData.setupData;
     enabled = setup.froniusModbusEnabled && setup.mqttEnabled;
     strlcpy(inverterIp, setup.inverter, sizeof(inverterIp));
     appUnlockConfig();
 
-    EnergySource *source = g_activeSource.load();
+    EnergySource* source = g_activeSource.load();
     if (!enabled || !source || source->type() != EnergySourceType::SOURCE_LOXONE) {
         reader.close();
         return;
@@ -131,7 +164,7 @@ void froniusMeterPoll()
 
     ENERGY_STATE mqttValues{};
     uint8_t freshMask = 0;
-    if (!static_cast<LoxoneAsProvider *>(source)->freshSnapshot(mqttValues, freshMask, MqttFieldMaxAgeMs))
+    if (!static_cast<LoxoneAsProvider*>(source)->freshSnapshot(mqttValues, freshMask, MqttFieldMaxAgeMs))
         freshMask = 0;
 
     JsonDocument doc;
@@ -140,7 +173,10 @@ void froniusMeterPoll()
     doc["import_wh"] = meter.importWh;
     doc["export_wh"] = meter.exportWh;
     JsonArray phases = doc["current_a"].to<JsonArray>();
-    for (double current : meter.currentA) phases.add(current);
+    for (unsigned i = 0; i < 3; ++i) {
+        if (meter.currentValidMask & (1U << i)) phases.add(meter.currentA[i]);
+        else phases.add(nullptr);
+    }
     doc["mqtt_mask"] = freshMask;
     JsonObject mqtt = doc["mqtt"].to<JsonObject>();
     setFresh(mqtt, "grid_w", mqttValues.p_grid, freshMask, 0);
@@ -151,7 +187,11 @@ void froniusMeterPoll()
     char payload[384];
     const size_t bytes = serializeJson(doc, payload, sizeof(payload));
     if (!bytes || bytes >= sizeof(payload) - 1 || doc.overflowed() ||
-        !mqtt_publish(MqttTopicId::FroniusTelemetry, payload))
-        LOG_WARNING(TAG_MODBUS, "Fronius meter: telemetry publish queue unavailable");
+        !mqtt_publish(MqttTopicId::FroniusTelemetry, payload)) {
+        LOG_ERROR(TAG_FRONIUS_MODBUS, "Fronius meter: telemetry publish queue unavailable");
+    } else {
+        LOG_INFO(TAG_FRONIUS_MODBUS, "Fronius meter: telemetry queued, %u bytes", static_cast<unsigned>(bytes));
+    }
+
 #endif
 }

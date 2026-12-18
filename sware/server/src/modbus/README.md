@@ -17,7 +17,9 @@ einen nicht-retained MQTT-Datensatz an energy/fronius/telemetry:
 
 ts ist die UTC-Unixzeit des Modbus-Zyklus oder null, solange die ESP32-Uhr
 nicht synchronisiert ist. import_wh und export_wh sind kumulative
-Smart-Meter-Zählerstände. current_a enthält die Ströme L1, L2, L3.
+Smart-Meter-Zählerstände. current_a enthält die Ströme L1, L2, L3;
+ein nicht verfügbarer Phasenstrom wird als null ausgegeben, ohne die
+Zählerstände zu verwerfen.
 Die MQTT-Werte werden direkt aus dem geschützten Empfangscache kopiert.
 Ein Wert, der seit mehr als 120 Sekunden nicht empfangen wurde, wird als
 null gesendet. Die Bits von mqtt_mask stehen in dieser Reihenfolge für
