@@ -3,11 +3,11 @@
 ## 1. Hintergrund & Motivation
 Durch die Zunahme erneuerbarer Energien (Windkraft, Photovoltaik) steht die bestehende Leitungsinfrastruktur vor großen Herausforderungen. Die Netzbetreiber reagieren mit unterschiedlichen Maßnahmen.
 
-Daraus entstand die ursprüngliche Idee einer **Überstromregelung für die Heißwasseraufbereitung** (3-phasige Heizpatrone in Sternschaltung). Im Laufe der Entwicklung wuchs der Funktionsumfang jedoch stetig in Richtung eines  **Energiemanagementsystems (EMS)**.
+Daraus entstand die ursprüngliche Idee einer **Überstromregelung für die Heißwasseraufbereitung** (3-phasige Heizpatrone in Sternschaltung). Im Laufe der Entwicklung wuchs der Funktionsumfang jedoch stetig in Richtung eines  **HomeEnergiemanagementsystems (HEMS)**.
 
 ---
 
-## 2. Projektentwicklung
+## 2. Projektentwicklung - AI basierte Entwicklung
 
 ### Ursprungsidee (Phase 1)
 * **Ziel:** Überschüssigen PV-Strom möglichst vollständig hausintern für die Warmwasseraufbereitung nutzen.
@@ -16,15 +16,16 @@ Daraus entstand die ursprüngliche Idee einer **Überstromregelung für die Hei�
 * **Frontend:** Webbasiertes GUI für Konfiguration und Monitoring.
 
 ### Erweiterung zum Energiemanagement (Phase 2)
-Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung mit dem Zielpunkt Home Energy Managagement System (HEMS).
+Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung.
 
-**Architektur / Programmierparadigma -Wechsel, AI-Agents  (Hybrid-Ansatz):**
+**Architektur / Programmierparadigma -Wechsel*
 Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **claude** hat sich das geamte Software-Engineerung-Umfeld drastisch geändert, wobei die Agents immer mehr die Codierung übernehmen. Dies reduziert die Fehleranfälligkeit und erhöht die Produktivität. Es verbleibt die Aufgabe der Spezifikation, d.h. die formale Beschreibung, welcher Code zu generieren ist. Dies kann recht schnell dazu führen, dass dieser relativ schnell wächst und die Komplexität ziemlich schnell zunimmt, sodass der "menschliche Programmierer" schnell die Übersicht verliert.
 
 * Rein regelbasierter Code stößt bei Mehrgrößen-Optimierungen (PV-Prognose, dynamische Tarife, Batterie-SoC, Wärmepumpe, Wallbox) an seine Grenzen und wird zu komplex und damit fehleranfällig.
 * Da reine neuronale Netze keine harten Sicherheitsgrenzen (z. B. Mindestlaufzeiten, Netzvorgaben) garantieren, wird eine **hybride Architektur** gewählt: Harte Regeln bleiben bestehen, komplexe Optimierungen übernehmen spezialisierte Modelle.
-* Das nächste Release wird diesen Hybridansatz verfolgen. 
 
+### AI-basierte Entwicklung (Phase 3)
+Wie schon erwähnt, nimmt die Komplexität - gerade bei AI erzeugtem Code - relativ rasch zu. Daher wird der komplexe Teil auf eine AI ausgelagert und die Standards werden herkömmlich realisiert (hybrider Ansatz). Dafür müssen jedoch entsprechende Daten gesammelt werden, damit eine lokale AI programmatisch eingesetzt werden kann. 
 ---
 
 ## 3. Anforderungen (Update)
