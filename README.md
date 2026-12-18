@@ -16,7 +16,7 @@ Daraus entstand die ursprüngliche Idee einer **Überstromregelung für die Hei�
 * **Frontend:** Webbasiertes GUI für Konfiguration und Monitoring.
 
 ### Erweiterung zum Energiemanagement (Phase 2)
-Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung.
+Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung mit dem Zielpunkt Home Energy Managagement System (HEMS).
 
 **Architektur / Programmierparadigma -Wechsel, AI-Agents  (Hybrid-Ansatz):**
 Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **claude** hat sich das geamte Software-Engineerung-Umfeld drastisch geändert, wobei die Agents immer mehr die Codierung übernehmen. Dies reduziert die Fehleranfälligkeit und erhöht die Produktivität. Es verbleibt die Aufgabe der Spezifikation, d.h. die formale Beschreibung, welcher Code zu generieren ist. Dies kann recht schnell dazu führen, dass dieser relativ schnell wächst und die Komplexität ziemlich schnell zunimmt, sodass der "menschliche Programmierer" schnell die Übersicht verliert.
@@ -27,7 +27,7 @@ Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **
 
 ---
 
-## 3. Anforderungen
+## 3. Anforderungen (Update)
 
 ### Funktionale Anforderungen (Ursprung)
 * **Heizpatronensteuerung (3-phasig):** Boilerheizung mit nach aussen geführter Sternschaltung, damit jede einzelne Phase einzeln angesteuert werden kann
@@ -41,7 +41,7 @@ Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **
 * **Visualisierung:** Darstellung aller Abläufe im Web-GUI.
 
 ### Nicht-funktionale Anforderungen & Datenquellen
-Damit das EMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorliegen. Der **AMIS-Reader** liefert beispielsweise nur den aktuellen Netzbezug/-einspeisung – ohne Wechselrichter-API fehlen Informationen zu Akku und PV-Ertrag, was den Funktionsumfang einschränkt.
+Damit das HEMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorliegen. Der **AMIS-Reader** liefert beispielsweise nur den aktuellen Netzbezug/-einspeisung – ohne Wechselrichter-API fehlen Informationen zu Akku und PV-Ertrag, was den Funktionsumfang einschränkt.
 
 | Kategorie | Benötigte Daten / Schnittstellen |
 | :--- | :--- |
