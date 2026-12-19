@@ -83,6 +83,11 @@ bool weather_parse(const char *payload, time_t now, PROGNOSE &forecast)
         // Radiation already contains the weather's effect, including diffuse
         // light. Do not multiply it by sunshine duration or cloud cover again.
         const float power = pvPower(g, temp);
+        if (end > now && forecast.hourCount < WEATHER_PUBLISHED_HOURS) {
+            forecast.hours[forecast.hourCount++] = {
+                end, g, cc, temp, static_cast<int>(std::lround(power))
+            };
+        }
         for (int day = 0; day < 3; ++day) {
             const time_t overlap = std::max<time_t>(0,
                 std::min(end, boundary[day + 1]) - std::max(start, boundary[day]));
@@ -103,6 +108,8 @@ bool weather_parse(const char *payload, time_t now, PROGNOSE &forecast)
     for (int day = 0; day < 3; ++day) {
         if (coverage[day] != boundary[day + 1] - boundary[day]) return false;
     }
+    if (forecast.hourCount != WEATHER_PUBLISHED_HOURS) return false;
+    forecast.issuedAt = now;
     forecast.forecastToday = std::lround(energy[0]);
     forecast.forecastRemainingToday = std::lround(remaining);
     forecast.forecastTomorrow = std::lround(energy[1]);

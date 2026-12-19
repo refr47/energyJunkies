@@ -541,18 +541,44 @@ static void refreshEnergyDisplay()
 
 // =============================================================================
 // serviceWeather – Wetter-Vorhersage → preheatBonus für PID
-//   Immediate first fetch; refresh within 6h, retry failures after 5min.
+//   Immediate first fetch; refresh hourly, retry failures after 5min.
 //   Last valid forecast is usable only until its expiry / local midnight.
 // =============================================================================
 #ifdef WEATHER_API
 // Published/read under the DATA mutex. Network and JSON work stay outside it.
 static PROGNOSE s_forecast;
+#ifdef FEATURE_MQTT
+static PROGNOSE s_pendingWeatherPublish;
+static unsigned s_pendingWeatherPart = WEATHER_PART_COUNT;
+
+static void publishPendingWeather()
+{
+    if (s_pendingWeatherPart >= WEATHER_PART_COUNT) return;
+    if (time(nullptr) - s_pendingWeatherPublish.issuedAt >= 3600) {
+        s_pendingWeatherPart = WEATHER_PART_COUNT;
+        return;
+    }
+    bool mqttEnabled = false;
+    if (appLockConfig(LOCK_TIMEOUT_CONFIG_MS)) {
+        mqttEnabled = g_app.webSockData.setupData.mqttEnabled;
+        appUnlockConfig();
+    }
+    if (!mqttEnabled) return;
+    while (s_pendingWeatherPart < WEATHER_PART_COUNT) {
+        if (!weather_publishPart(s_pendingWeatherPublish, s_pendingWeatherPart)) return;
+        ++s_pendingWeatherPart;
+    }
+}
+#endif
 
 void serviceWeather()
 {
     static uint32_t lastAttempt = 0;
     static uint32_t retryAfter = 0;
     const uint32_t now = millis();
+#ifdef FEATURE_MQTT
+    publishPendingWeather();
+#endif
     if (retryAfter && now - lastAttempt < retryAfter) return;
     if (!networkIsAvailable() || time(nullptr) < 1704067200) return;
     lastAttempt = now;
@@ -562,6 +588,11 @@ void serviceWeather()
     if (appLockData(LOCK_TIMEOUT_DATA_MS)) {
         s_forecast = forecast;
         appUnlockData();
+#ifdef FEATURE_MQTT
+        s_pendingWeatherPublish = forecast;
+        s_pendingWeatherPart = 0;
+        publishPendingWeather();
+#endif
         const time_t lifetime = forecast.validUntil - time(nullptr);
         retryAfter = lifetime > 0 ? std::min<uint32_t>(WEATHER_FETCH_INTERVAL_MS,
             static_cast<uint32_t>(lifetime) * 1000) : WEATHER_RETRY_INTERVAL_MS;

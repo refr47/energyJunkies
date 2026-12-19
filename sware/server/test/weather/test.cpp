@@ -59,6 +59,11 @@ void weatherTests() {
         PROGNOSE p;
         assert(parse(doc, day + 12 * 3600, p));
         assert(p.valid && p.preheatBonus == 20);
+        assert(p.issuedAt == day + 12 * 3600);
+        assert(p.hourCount == WEATHER_PUBLISHED_HOURS);
+        assert(p.hours[0].end > p.issuedAt);
+        for (unsigned i = 1; i < p.hourCount; ++i)
+            assert(p.hours[i].end - p.hours[i - 1].end == 3600);
         assert(p.forecastRemainingToday > 0 && p.forecastRemainingToday < p.forecastToday);
         assert(p.forecastTomorrow > 0 && p.forecastTomorrow == p.forecastDayAfterTomorrow);
         assert(std::abs(p.cloudAverage - 0.5f) < 0.001f);

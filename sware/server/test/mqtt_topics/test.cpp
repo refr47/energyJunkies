@@ -39,5 +39,8 @@ int main()
     assert(boiler->delivery == MqttDelivery::HeatingSnapshot && boiler->retained);
     const auto *load = mqttTopicSpec(MqttTopicId::LoadSet);
     assert(load->delivery == MqttDelivery::LoadCommand && load->maxQueueAgeMs == 10000);
+    const auto *weather = mqttTopicSpec(MqttTopicId::WeatherForecast);
+    assert(std::strcmp(weather->path, "energy/weather/forecast") == 0);
+    assert(weather->direction == MqttDirection::Publish && !weather->retained);
     std::cout << "MQTT topic catalog tests passed\n";
 }

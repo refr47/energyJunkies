@@ -32,6 +32,7 @@ enum class MqttTopicId : uint8_t {
     LoadState,
     LoadSet,
     FroniusTelemetry,
+    WeatherForecast,
     Count,
     None = 255
 };

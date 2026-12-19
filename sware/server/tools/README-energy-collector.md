@@ -1,0 +1,84 @@
+# MQTT-Energiedaten in SQLite sammeln
+
+Dieses eigenständige Werkzeug läuft auf dem Raspberry Pi. Es verändert die
+ESP32-Regelung nicht und braucht selbst keine Modbus-Verbindung.
+
+```sh
+python3 -m pip install -r requirements-energy-collector.txt
+python3 energy_collector.py --host raspi.local --db /pfad/zu/energy.sqlite3
+```
+
+Optional: `--port`, `--user`, `--password`, `--max-age` (Standard 120 Sekunden)
+und `--heartbeat` (Standard 900 Sekunden). Die fünf numerischen Fronius-Topics
+werden einzeln abonniert; zusätzlich werden `energy/fronius/telemetry` und
+`energy/weather/forecast` abonniert.
+Falls die Topic-Pfade im ESP32-Build überschrieben wurden, müssen sie im
+Skript entsprechend angepasst werden.
+
+`fronius_values` enthält den Eingangswert jeder Änderung und einen
+Kontrollwert mindestens alle 15 Minuten, sofern der Sender weiter publiziert.
+`meter_snapshots` enthält jeden empfangenen Meter-Datensatz samt den zum
+Empfangszeitpunkt frischen Fronius-Werten. Ein noch nie empfangener oder zu
+alter Wert bleibt SQL `NULL`; ein empfangener Wert `0` bleibt `0`.
+Die Herkunft der kopierten Werte ist über die Spalten `*_received_at_ms`
+nachvollziehbar. Die im ESP32-Payload enthaltene `mqtt`-Kopie wird bewusst
+nicht als eigenständige Quelle gespeichert. Retained MQTT-Nachrichten werden
+ignoriert, da sie keinen verlässlichen ursprünglichen Messzeitpunkt besitzen.
+Die ESP32-Uhrzeit wird getrennt als `device_ts_s` aufbewahrt; für die
+Eingangsreihenfolge zählt die Pi-Zeit `received_at_ms` (UTC, Millisekunden).
+
+`forecast_runs` enthält die Ausgabezeit und den Empfangsstatus einer
+Wetterprognose. `forecast_hours` enthält die 24 stündlichen Werte der Ausgabe:
+Intervallende, Einstrahlung, Bewölkung, Temperatur und prognostizierte
+PV-Leistung. Vier MQTT-Teile bilden eine Ausgabe. Eine unvollständige Ausgabe
+bleibt gespeichert, wird aber von der Abfrage nicht als gültige Prognose
+verwendet. Erneute Ausgaben für dieselbe Zielstunde bleiben als eigene
+Versionen erhalten.
+
+Zählerstände werden bei jedem empfangenen Meter-Datensatz gespeichert, auch
+wenn sie sich nicht geändert haben. Fehlerhafte Nachrichten werden geloggt und
+nicht gespeichert. Ein Ausfall des Meters verhindert nicht die unabhängige
+Speicherung der Fronius-Einzelwerte. Es gibt keine automatische Löschung oder
+harte Datenbankgröße: Bis eine Abfrage und Archivierung festgelegt sind,
+bleibt die vollständige Historie erhalten. Speicherplatz und SQLite-WAL-Datei
+sollten auf dem Pi überwacht werden; die Datenbank gehört auf ein lokales
+Dateisystem und sollte regelmäßig gesichert werden.
+
+Vorzeichen der Akku- und Netzleistung entsprechen unverändert den jeweiligen
+Fronius-MQTT-Payloads. Eine Umrechnung in Lade- und Entladeleistung sollte erst
+nach Prüfung der tatsächlichen Senderkonvention erfolgen.
+
+## Historische Abfrage
+
+Die Abfrage ist eigenständig und öffnet die SQLite-Datei schreibgeschützt:
+
+```sh
+python3 energy_query.py --db /pfad/zu/energy.sqlite3 state --at 2026-12-19T14:00:00+01:00
+python3 energy_query.py --db /pfad/zu/energy.sqlite3 series --from 2026-12-19T00:00:00+01:00 --to 2026-12-20T00:00:00+01:00 --step-minutes 15
+```
+
+`state` liefert ein JSON-Objekt, `series` ein JSON-Objekt pro Zeile. `--at`
+und `--from` sind inklusive, `--to` exklusiv. Zeitangaben müssen eine Zeitzone
+enthalten; die interne Ausgabe verwendet UTC-Millisekunden. Die Abfrage wählt
+nur den letzten bereits empfangenen Meter-Snapshot. Meter und Einzelwerte
+erhalten jeweils `valid`, `age_ms` und den Empfangszeitpunkt. Ein Wert älter
+als `--max-age` (Standard 120 Sekunden) wird als `null` ausgegeben. Ein
+unbekannter Wert wird nicht zu 0 und eine Lücke nicht unbegrenzt fortgeschrieben.
+`state` liefert auch die zu diesem Zeitpunkt bereits vollständig empfangene
+Wetterprognose mit ihren zukünftigen Stundeneinträgen. `series` liefert zur
+Vermeidung wiederholter Daten die Ausgabezeit und nur die nächste Stunde;
+die volle Stundenreihe kann über `state` für denselben Zeitpunkt gelesen werden.
+
+Die regelmäßige Reihe ist eine Vorbereitung für spätere Trainingsdaten. Sie
+enthält noch keine Preise, Schaltentscheidungen oder Zielwerte.
+Diese müssen mit ihrem damaligen Verfügbarkeitszeitpunkt ergänzt werden; sonst
+könnten zukünftige Informationen in historische Eingaben gelangen. Auch nach
+einem Training löscht die Abfrage keine Daten.
+
+Da die Abfrage den zuletzt gespeicherten Meter-Snapshot verwendet, erscheinen
+Fronius-Einzelwerte erst mit dem nächsten Meter-Datensatz in `state` oder
+`series`. Fällt der Meter-Dienst aus, wird der Zustand nach Ablauf von
+`--max-age` ungültig, obwohl einzelne Fronius-Topics weiter gespeichert werden.
+Für eine spätere Live-Optimierung wäre daher ein gesonderter aktueller Zustand
+aus dem laufenden MQTT-Empfang sinnvoll; die historische Abfrage bleibt
+zeitlich reproduzierbar.
