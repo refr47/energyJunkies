@@ -20,6 +20,18 @@
     </section>
 
     <section v-else-if="activeTab === 'energie'" aria-label="Live-Energiebilanz" class="space-y-6">
+      <details class="rounded-xl bg-white px-4 py-3 text-sm text-slate-600 shadow-sm">
+        <summary class="cursor-pointer font-semibold" :class="liveData?.energyQuality?.valid ? 'text-emerald-700' : 'text-amber-700'">
+          Live-Messung: {{ liveData?.energyQuality?.valid && isConnected ? 'aktuell' : 'nicht verfügbar oder veraltet' }}
+          · {{ liveData?.energyQuality?.source || dataSource || 'keine Quelle' }}
+        </summary>
+        <p class="mt-2">Alter: {{ liveData?.energyQuality?.ageMs == null ? 'unbekannt' : Math.round(liveData.energyQuality.ageMs / 1000) + ' s' }}
+          · Messzeit: {{ liveData?.energyQuality?.sampledAt ? new Date(liveData.energyQuality.sampledAt * 1000).toLocaleString('de-AT') : 'unbekannt' }}</p>
+        <p>Wetterprognose: {{ liveData?.forecastQuality?.valid ? 'gültig' : 'nicht verfügbar' }}
+          <span v-if="liveData?.forecastQuality?.validUntil">· gültig bis {{ new Date(liveData.forecastQuality.validUntil * 1000).toLocaleString('de-AT') }}</span>
+        </p>
+        <p class="mt-1 text-xs">Zählerstände und die Qualität einzelner MQTT-Werte stehen unter Energie → Bilanz.</p>
+      </details>
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div class="rounded-3xl bg-white p-5 shadow-sm lg:col-span-8 md:p-8">
           <div class="mb-6 flex items-center justify-between gap-3">
@@ -36,6 +48,7 @@
       </div>
       <GridDemandSummary :demand="liveData?.gridDemand" :loads="liveData?.externalLoads" />
       <router-link to="/energie/netzbezug" class="inline-block font-semibold text-indigo-700 underline">Netzbezug und Viertelstundenlimit ansehen</router-link>
+      <router-link to="/energie/bilanz" class="ml-4 inline-block font-semibold text-indigo-700 underline">Tagesbilanz ansehen</router-link>
     </section>
 
     <HeatingPlanView v-else-if="activeTab === 'tagesplan'" :live-data="liveData" :is-connected="isConnected" />

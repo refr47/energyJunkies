@@ -15,6 +15,7 @@ try {
       routes: [
         { path: '/dashboard/:tab', component: HomeView },
         { path: '/energie/netzbezug', component: { template: '<div />' } },
+        { path: '/energie/bilanz', component: { template: '<div />' } },
         { path: '/setup', component: { template: '<div />' } },
       ],
     });

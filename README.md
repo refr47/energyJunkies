@@ -26,7 +26,7 @@ Die Agents erledigen dies in der Regel schon recht gut und damit wächst auch di
 * Reine neuronale Netze garantieren keine harten Sicherheitsgrenzen (z. B. Mindestlaufzeiten, Netzvorgaben)
 * Es wird eine **hybride Architektur** angepeilt: Harte Regeln bleiben bestehen, komplexe Optimierungen übernehmen spezialisierte Modelle.
 
-### AI-basierte Entwicklung (Phase 3)
+### AI-basierte Entwicklung (Phase 3 - in Planung)
 Wie schon erwähnt, nimmt die Komplexität - gerade bei AI erzeugtem Code - relativ rasch zu. Daher soll der komplexe Teil auf eine AI ausgelagert und harte Regeln (z.B. 1/4 Stunden Messung des Netzbetreibers) werden herkömmlich als Regel realisiert (hybrider Ansatz). Dafür müssen jedoch entsprechende Daten gesammelt werden, damit eine lokale AI programmatisch eingesetzt werden kann. 
 
 ---
@@ -93,19 +93,26 @@ Der MQTT-Service kann auf einem Rasperry oder sonst wo laufen.  Wenn er fehlt, r
 
 ### Web-GUI (Vue.js)
 Das Frontend wurde mit **Vue** und **tailwind** (unterstützt durch *Codex*) entwickelt und gliedert sich in folgende Bereiche:
-- **Dashboard:** mir den Tabs:
-    - [Boilermanagement](sware/server/Documentation/guiDashboard0.png)
-    - [Energiebilanz](sware/server/Documentation/guiDashboard1.png) 
-    - [Tagesplan](sware/server/Documentation/guiDashboard2.png) 
-    - [Legionellen](sware/server/Documentation/guiDashboard3.png) 
-    - [Energievorhersage](sware/server/Documentation/guiDashboard4.png)
-    - [Netzwerk](sware/server/Documentation/guiDashboard5.png)
-- **Setup:** [Systemkonfiguration]()   
-* **Energiemanagement:** Energie-Tagesplan, Lokale Viertelstunde
+- **Dashboard:** mit den Tabs:
+    - [Boilermanagement](sware/server/Documentation/gui/guiDashboard0.png)
+    - [Energiebilanz](sware/server/Documentation/gui/guiDashboard1.png) 
+    - [Tagesplan](sware/server/Documentation/gui/guiDashboard2.png) 
+    - [Legionellen](sware/server/Documentation/gui/guiDashboard3.png) 
+    - [Energievorhersage](sware/server/Documentation/gui/guiDashboard4.png)
+    - [Netzwerk](sware/server/Documentation/gui/guiDashboard5.png)
+- **Setup:** mit den Tabs:
+    - [Netzwerk und Geräte](sware/server/Documentation/gui/guiSetup0.png)  
+    - [Heizung und Speicher](sware/server/Documentation/gui/guiSetup1.png)  
+    - [Datendienst](sware/server/Documentation/gui/guiSetup2.png)  
+    - [Abfragen und Zeiten](sware/server/Documentation/gui/guiSetup3.png)  
+
+* **Energiemanagement:**  mit den Tabs:
+    - [Netzbezug](sware/server/Documentation/gui/guiEnergie0.png)
+    - [Viertelstundenbezug](sware/server/Documentation/gui/guiEnergie1.png)
 
 
 ### Dokumentation & Versionsverwaltung
-* **Code-Doku:** Automatisiert generiert via **Doxygen** und **Graphviz** (teilweise aufbereitet mit *Codex*).
+* **Code-Doku:** Automatisiert generiert via **Doxygen** und **Graphviz** (teilweise aufbereitet mit *Codex*),  [Dokumentation in HTML](sware/server/Documentation/html/index.html)
 * **Installation:** Schritt-für-Schritt-Anleitung in der [install.md](sware/server/Documentation/install/install.md).
 * **Git-Workflow:** Produktive, installierbare Releases liegen im `main`-Branch; die laufende Entwicklung findet in separaten Feature-Branches statt.
 
@@ -134,8 +141,8 @@ Das Frontend wurde mit **Vue** und **tailwind** (unterstützt durch *Codex*) ent
 
 ## 6. Offene Ideen & Notizen zur Weiterentwicklung
 
-* **WLAN & Erst-Setup:** Statt einer statischen `setup.h`-Datei bootet der ESP32 im Setup-Modus als eigener Access Point (AP). Zugangsdaten werden per Web-Oberfläche/App eingegeben und im EEPROM/Flash gespeichert (bekannte Ansätze: *WiFiManager* oder *WebConfig*).
+
 * **Dynamische Tarife & Nachtbetrieb:** Nutzung günstiger Nacht- oder Börsenstromtarife zum Laden des Akkus bzw. Aufheizen des Boilers, falls die Wetterprognose wenig PV-Ertrag vorhersagt. Perspektivisch auch Abstimmung auf variable Einspeisetarife.
-* **Pool-Steuerung:** Drehzahlregelung der Poolpumpe über Frequenzumformer je nach Wasserqualität; Schalten der Pool-Wärmepumpe bei PV-Überschuss (z. B. per TCP).
+* **Pool-Steuerung:** Drehzahlregelung der Poolpumpe über Frequenzumformer je nach Wasserqualität; Schalten der Pool-Wädrmepumpe bei PV-Überschuss (z. B. per TCP).
 * **Apple HomeKit:** Simulation eines virtuellen Schalters am ESP32 (*„PV-Überschuss = ON“* ab einstellbarer Watt-Schwelle), um bestehende HomeKit-Geräte (z. B. geflashte Shellys) ohne komplexe Logik anzusteuern.
-* **Shelly-Besonderheit:** Shellys lassen sich gut per REST/MQTT einbinden, schalten sich aber bei WLAN-Verlust (z. B. Nachtabschaltung des Routers) ab und erfordern aktuell ein manuelles Wiedereinschalten per App.
+* **Shelly-Support:** Shellys lassen sich gut per REST/MQTT einbinden, schalten sich aber bei WLAN-Verlust (z. B. Nachtabschaltung des Routers) ab und erfordern aktuell ein manuelles Wiedereinschalten per App.

@@ -24,6 +24,7 @@
 #include <ArduinoJson.h>
 #include <atomic>
 #include <algorithm>
+#include <ctime>
 
 // ──────────────────────────────────────────────────────────────────────────
 // Defines
@@ -282,6 +283,15 @@ static void buildLiveEnergyData(JsonObject &live, const WEBSOCK_DATA &data)
     {
         live["dataSource"] = "none";
     }
+    JsonObject quality = live["energyQuality"].to<JsonObject>();
+    quality["source"] = source ? source->name() : "none";
+    quality["valid"] = es.valid && es.sampleSequence != 0;
+    if (es.sampleSequence) quality["ageMs"] = uint32_t(millis() - es.sampledAt);
+    else quality["ageMs"] = nullptr;
+    const time_t wallClock = time(nullptr);
+    if (es.sampleSequence && wallClock >= 1704067200)
+        quality["sampledAt"] = static_cast<int64_t>(wallClock - uint32_t(millis() - es.sampledAt) / 1000U);
+    else quality["sampledAt"] = nullptr;
     // else if (data.states.modbusOK)
     // {
     //     live[PRODUKTION] = data.energyState.p_pv;
@@ -356,6 +366,12 @@ static void buildLiveDeviceData(JsonObject &live, const WEBSOCK_DATA &data)
     live["weatherOutTemp"]     = data.pidContainer.weatherOutTemp;
     // ── Weather prediction consideration status ──
     live["weatherPredictionUsed"] = data.pidContainer.weatherBonus > 0 ? 1 : 0;
+    JsonObject forecastQuality = live["forecastQuality"].to<JsonObject>();
+    forecastQuality["source"] = "weather_api";
+    forecastQuality["valid"] = data.pidContainer.forecastValid;
+    if (data.pidContainer.forecastValid)
+        forecastQuality["validUntil"] = data.pidContainer.forecastValidUntil;
+    else forecastQuality["validUntil"] = nullptr;
 
 #ifdef TINYNN_ENABLE
     // ── TinyNN-Neural-Network Prediction ──

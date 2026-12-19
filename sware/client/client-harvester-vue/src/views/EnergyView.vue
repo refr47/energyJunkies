@@ -12,7 +12,8 @@
       </div>
     </nav>
     <section :id="`energy-panel-${activeIndex}`" role="tabpanel" :aria-labelledby="`energy-tab-${activeIndex}`" tabindex="0">
-      <GridDemandView v-if="activeIndex === 0" :live-data="liveData" :is-connected="isConnected" />
+      <PiEnergyOverview v-if="activeIndex === 0 || activeIndex === 3" :key="activeIndex" :mode="activeIndex === 0 ? 'balance' : 'forecast'" />
+      <GridDemandView v-else-if="activeIndex === 1" :live-data="liveData" :is-connected="isConnected" />
       <GridDemandHistoryView v-else />
     </section>
   </div>
@@ -23,15 +24,18 @@ import { computed, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import GridDemandView from './GridDemandView.vue';
 import GridDemandHistoryView from './GridDemandHistoryView.vue';
+import PiEnergyOverview from '../components/home/PiEnergyOverview.vue';
 
 defineProps({ liveData: Object, isConnected: Boolean });
 const route = useRoute();
 const router = useRouter();
 const tabs = [
+  { path: '/energie/bilanz', label: 'Bilanz' },
   { path: '/energie/netzbezug', label: 'Netzbezug' },
-  { path: '/energie/verlauf', label: 'Viertelstundenverlauf' }
+  { path: '/energie/verlauf', label: 'Viertelstundenverlauf' },
+  { path: '/energie/prognose', label: 'PV-Prognose' }
 ];
-const activeIndex = computed(() => route.path === tabs[1].path ? 1 : 0);
+const activeIndex = computed(() => Math.max(0, tabs.findIndex(tab => tab.path === route.path)));
 
 const onTabKeydown = async (event, index) => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;

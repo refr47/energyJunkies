@@ -85,3 +85,32 @@ Fronius-Einzelwerte erst mit dem nächsten Meter-Datensatz in `state` oder
 Für eine spätere Live-Optimierung wäre daher ein gesonderter aktueller Zustand
 aus dem laufenden MQTT-Empfang sinnvoll; die historische Abfrage bleibt
 zeitlich reproduzierbar.
+
+## Lesende API für die Energie-Seite
+
+Die Vue-Seite „Energie“ lädt Tages-, Monats- und Jahresbilanzen sowie die
+stündliche PV-Prognose über einen kleinen HTTP-Dienst auf dem Raspberry Pi.
+Der Dienst liest SQLite schreibgeschützt und verwendet keine zusätzliche
+Python-Bibliothek:
+
+```sh
+python3 energy_api.py --db /pfad/zu/energy.sqlite3 \
+  --bind 0.0.0.0 --port 8765 --allow-origin http://esp32.local
+```
+
+`--allow-origin` muss genau der Browser-Adresse des ESP32 entsprechen,
+einschließlich eines gegebenenfalls verwendeten Ports. Standardmäßig bindet
+der Dienst nur an `127.0.0.1`; für Zugriff vom Browser im LAN ist `--bind`
+wie oben nötig. Auf der Energie-Seite kann die Pi-Adresse eingetragen werden,
+zum Beispiel `http://raspi.local:8765`. Sie wird nur im Browser gespeichert.
+Falls keine Adresse gespeichert wurde, versucht der Client den im Setup
+eingetragenen MQTT-Host mit Port 8765.
+
+`GET /api/v1/energy/overview?period=day|month|year` liefert Bilanz, letzte
+vollständige Prognose und Alter der einzelnen Messwertgruppen. Zählerdifferenzen
+werden nur zwischen plausibel aufeinanderfolgenden Messungen verwendet;
+PV- und Hausenergie sind Integrale der Leistungswerte und damit Schätzungen.
+Die API kennzeichnet Lücken durch `coverage`; Quoten bleiben bei weniger als
+95 % Abdeckung `null`. Die Eigenverbrauchsquote setzt voraus, dass keine aus
+dem Netz geladene Batterieenergie eingespeist wird. Der Dienst bietet derzeit
+keine Benutzeranmeldung; nur im vertrauten lokalen Netz betreiben.

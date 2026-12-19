@@ -11,9 +11,11 @@ const routes = [
   { path: "/about", component: () => import("../views/AboutView.vue") },
   { path: "/logs", component: LogView },
   { path: "/heizplan", redirect: "/dashboard/tagesplan" },
-  { path: "/energie", redirect: "/energie/netzbezug" },
+  { path: "/energie", redirect: "/energie/bilanz" },
+  { path: "/energie/bilanz", component: () => import("../views/EnergyView.vue") },
   { path: "/energie/netzbezug", component: () => import("../views/EnergyView.vue") },
   { path: "/energie/verlauf", component: () => import("../views/EnergyView.vue") },
+  { path: "/energie/prognose", component: () => import("../views/EnergyView.vue") },
   { path: "/netzbezug", redirect: "/energie/netzbezug" },
   { path: "/netzbezug/verlauf", redirect: "/energie/verlauf" },
 ];

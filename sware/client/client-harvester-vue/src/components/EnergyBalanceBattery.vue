@@ -4,7 +4,7 @@
     <!-- Kopfzeile -->
     <div class="px-5 pt-4 pb-3 flex items-center justify-between">
       <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Batterie-Status</span>
-      <span class="text-[10px] text-slate-300 font-medium">{{ aakPower }} kW Kapazität</span>
+      <span class="text-[10px] text-slate-500 font-medium">{{ (aakPower / 1000).toFixed(1) }} kWh Kapazität</span>
     </div>
 
     <!-- Akkusymbol -->
@@ -111,6 +111,6 @@ const statusDot = computed(() => {
 });
 
 const remainingKwh = computed(() =>
-  ((aakStat.value / 100) * aakPower.value).toFixed(1)
+  ((aakStat.value / 100) * aakPower.value / 1000).toFixed(1)
 );
 </script>

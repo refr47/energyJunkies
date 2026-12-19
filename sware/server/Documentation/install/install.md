@@ -26,11 +26,15 @@ Das Projekt via Github clonen; PlattformIO wird die gesamte Toolchain des esp32 
 
 ## Implementierung
 
-Der ESP32 läuft prinzipiell auf RTOS und kann auch in diesem Modus programmiert werden ([https://tutoduino.fr/en/discover-freertos-on-an-esp32-with-platformio/]()). Die Anzahl der verfügbaren Bibliotheken ist überschaubar, daher werden die meisten Projekte im "Arduino"-Modus betrieben (Arduino Framework). Man kann dann alle für Arduino geschriebenen Bibliotheken verwenden und auch die Programmstruktur ist analog aufgebaut (*setup() und loop()*). Da jeder Arduino-Bibliotheken erzeugen und veröffentlichen kann, gibt es keine Qualitätskontrolle. Prinzipiell kann C bzw. C++ eingesetzt werden, wobei aber bei bestimmten Objekten (z.B. String) Vorsicht geboten ist, da die dynamische Speicherverwaltung teilweise Probleme aufwirft, die dann zum Absturz des Programmes führen und es zu einem Neustart kommt. Im ungünstigen Fall kommt es zu einer Loop (Fehler, booten). Die Bibliotheken weisen teilweise eine geringe Qualität auf und können aufgrund auftretender Seiteneffekte zu Problemen führen. Das Hauptproblem ist jedoch die schleißige Toolchain, sodass beispielsweise ein Debugging fast nicht möglich ist. Die JTAG-Untersützung wird zwar in der Doku erwähnt, aber wie man dann tatsächlich einen JTAG-Debugger anschließt, ist ein gut gehütetes Geheimnis.  Dazu kommt die Vielfalt an esp32-Modellen mit teilweise falsch dokumentierter PIN-Belegung und einer Minimal-Dokumentation. Grundsätzlich ist der ESP32 ein reichlich ausgestatteter µController, der am besten mit RTOS betrieben wird - aber dann fallen alle Arduino-Libs weg.
+Der ESP32 läuft prinzipiell auf RTOS und kann auch in diesem Modus programmiert werden ([https://tutoduino.fr/en/discover-freertos-on-an-esp32-with-platformio/]()). Die Anzahl der verfügbaren Bibliotheken für RTOS ist überschaubar, daher werden Bibliotheken des ARduio-Frameworks verwendet.
 
-Problematisch ist auch die Programmiersprache C mit der nicht vorhandenen Speicherverwaltung. Da es quasi keinen Debugger gibt, sucht man oft stundenlang einen Fehler, da nur der "Poor Man Debuger" in Form von printf zur Verfügung steht.
+Die grundsätzliche Prozess-Steuerung, Nebenläufigkeiten, Stackverwaltung wird jedoch auf RTOS-Funktionen ausgelagert. Daher gibt es in der main-FUnktion noch die Funktion **setup()**, wo im Zuge des Bootens die Software geladen und konfiguriert wird. Der für Arduino typische **loop()**-Bereich fällt weg.
 
-Recht nützlich ist jedoch das RTOS-API für die gesamte TaskVerwaltung, die es im Arduino Framework nicht gibit.
+ Prinzipiell kann C bzw. C++ eingesetzt werden, wobei aber bei bestimmten Objekten (z.B. String) Vorsicht geboten ist, da die dynamische Speicherverwaltung teilweise Probleme aufwirft, die dann zum Absturz des Programmes führen und es zu einem Neustart kommt. Im ungünstigen Fall kommt es zu einer Loop (Fehler, booten). Die Bibliotheken weisen teilweise eine geringe Qualität auf und können aufgrund auftretender Seiteneffekte zu Problemen führen. 
+ 
+ Grundsätzlich ist der ESP32 ein reichlich ausgestatteter µController, der im Hybridmodus (RTOS/Arduino FW) betrieben werden kann. 
+
+Durch den Einsatz von **codex** bzw. **claude** wird die Codierung überwiegend maschinell erzeugt. Dies führt - wie schon angeführt - zu unerwarteter Komplexität, sodass in Phase 3 ein hybrider Ansatz - komplexe Aufgaben durch KI - harte Regelungsaufgaben via herkömmlicher Regeln - gewählt wird. Dazu müssen aber noch die notwendigen Daten gesammelt werden.
 
 
 ## Display Configuration
@@ -40,25 +44,30 @@ Der Config-File **_User_Setup_Select.h_** befindet sich im TFT*eSPI-Verzeichnis 
 
 [User_Setup_Select.h](./tft/User_Setup_Select.h)
 
+**Hinweis** Es werden hier nur Basisinformationen angezeigt, da die Hardware meist im Keller neben einem Boiler installiert ist. 
+
 ## Temperatur-Sensorik
 
 Es werden 2 Temperaturfühler eingesetzt, die beim/am Boiler anzubringen sind. Es wird der Mittelwert der zwei Fühler genommen. Normalerweise stehen extra Einführungslöcher bereit. Die eingesetzten Fühler arbeiten relativ genau und die gemessene Temperatur hängt natürlich vom Standort der Messung ab. Die gemessene Temperatur als Mittelwert wird im WebInterface angezeigt und ist abzugleichen mit der Temperaturanzeige des Boilers. Die Ausschaltwerte sind entsprechend anzupassen. Als "Hardware-Sicherung" wirkt der Temperaturregler am Boiler, der bei Erreichen der Temperatur ausschaltet.
+
 Der eingesetzte Regler bzw. die Steuerung hat keine Informationen über diesen Temperaturregler und wenn dieser ausschaltet, wird - wenn die eingestellte Temperatur noch nicht erreicht wird - der Boiler trotzdem angesteuert. Im WebInterface werden dann die Phasen dann gegebenfalls als aktiv gekennzeichnet, obwohl die Heizung nicht mehr wirksam ist.
 
 ## Energiequellen (wer stellt die aktuellen Energiedaten zur Verfügung)
 Dzt. werden 4 unterschiedliche Datenquellen zur Verfügung gestellt, die dann via platform.ini und setup im Client GUI einstell-und kofigurierbar sind. Es kan naturgemäß immer nur eine Energiequelle definiert werden.
-mqttTopcis](./
 - Amis Reader
 - Fronius Solar Web API
 - Huawei Modbus
-- MQTT (z.B. Loxone stellt diese via MQTT zur Verfügung); die verwendeten Topics sind unter [mqttTopics.cpp][def] zu finden.ste
+- MQTT (z.B. Loxone stellt diese via MQTT zur Verfügung); die verwendeten Topics sind unter [mqttTopics.cpp][def] zu finden.
 
 Die Auswertung hängt eng mit der gewählten Energiequelle zusammen, denn je mehr Daten zur Verfügung stehen, desto besser kann der Regler dann das System steuern.
 Amis Reader stellt nur die aktuelle Einspeisung/Bezug vom öffentlichen Netzwerk zur Verfügung. Alle restlichen Energiequellen liefern zusätzliche Informationen über einen optionalen Akku (Laden/Entladen, Ladezustand), aktueller Verbrauch, Aufteilung zwischen Akku und öffentliches Netz usw. 
 
-Damit wird auch das GUI relativ umfangreich, da es dann zusätzliche Aufgaben wie Miteinbeziehung der Wetterprognose, eine kleine KI zur Verbesserung der Prognose, Legionellenüberwachung, Verteilung der Heizperioden über eine einstellbare Periode, Überwachung des Leistungsbezuges (für künftige Netzgeldabrechnung), usw. 
+Damit wird auch das GUI relativ umfangreich, da es dann zusätzliche Aufgaben wie Miteinbeziehung der Wetterprognose, eine kleine KI zur Verbesserung der Prognose, Legionellenüberwachung, Verteilung der Heizperioden über eine einstellbare Periode, Überwachung des Leistungsbezuges (für künftige Netzgeldabrechnung),usw. anzuzeigen sind.
 
-## Flashen
+**HInWEIS**
+Für die Phase 3 ist MQTT notwendig, da die umfangreiche Funktonalität in Bezug auf ein Energiemanagement durch Kommunikaiton mit den wichtigsten Geräten durchgeführt werden kann.
+
+## Flashen ---- OTA Support
 
 Prinzipiell gibt es 2 unterschiedliche Wege, den ESP32 zu flashen bzw. die Log-Meldungen via serielle Kommunikaiton (UART) auszuwerten:
 
@@ -114,7 +123,7 @@ pio run --target erase
 
 Dazu den Reset-Button drücken und dann unmittelbar darauf das Erase-KOmmando absetzen.
 
-**HINWEIS:** Falls ein schwerwiegender Fehler den ESP32 in einen undefinierten Zustand versetzt, wird dies in einem Stacktrace angezeigt und der ESP32 bootet neu. Dieser Stacktrace kann im OTA-Modus naturgemäß nicht angezeigt werden.
+**HINWEIS:** Falls ein schwerwiegender Fehler den ESP32 in einen undefinierten Zustand versetzt, wird dies in einem Stacktrace angezeigt und der ESP32 bootet neu. Dieser Stacktrace kann im OTA-Modus naturgemäß nicht angezeigt werden. Diese funktioniert nur via UART (USB).
 
 
 ## Einstellen diversers Flags (z.B. Log-Level) in ***platformio.ini***
