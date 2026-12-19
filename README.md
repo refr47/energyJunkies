@@ -18,14 +18,17 @@ Daraus entstand die ursprüngliche Idee einer **Überstromregelung für die Hei�
 ### Erweiterung zum Energiemanagement (Phase 2)
 Neue Vorgaben der Netzbetreiber (Lastaufteilung, Einhaltung von Bezugslimits, 15-Minuten-Abrechnungsintervalle bei Netzentgelten) sowie die Integration weiterer Systeme (Loxone, Shelly) erforderten eine Neuausrichtung.
 
-**Architektur / Programmierparadigma -Wechsel*
-Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **claude** hat sich das geamte Software-Engineerung-Umfeld drastisch geändert, wobei die Agents immer mehr die Codierung übernehmen. Dies reduziert die Fehleranfälligkeit und erhöht die Produktivität. Es verbleibt die Aufgabe der Spezifikation, d.h. die formale Beschreibung, welcher Code zu generieren ist. Dies kann recht schnell dazu führen, dass dieser relativ schnell wächst und die Komplexität ziemlich schnell zunimmt, sodass der "menschliche Programmierer" schnell die Übersicht verliert.
+**Architektur / Programmierparadigmen-Wechsel / Neuausrichtung**
+Durch den Einzug von leistungsfähigen AI-basierten Agents wie **codex** oder **claude** hat sich das geamte Software-Engineerung-Umfeld drastisch geändert, wobei die Agents immer mehr die Codierung übernehmen. Dies reduziert die Fehleranfälligkeit und erhöht die Produktivität. Es verbleibt die Aufgabe der Spezifikation, d.h. die formale Beschreibung, welcher Code zu generieren ist.
 
-* Rein regelbasierter Code stößt bei Mehrgrößen-Optimierungen (PV-Prognose, dynamische Tarife, Batterie-SoC, Wärmepumpe, Wallbox) an seine Grenzen und wird zu komplex und damit fehleranfällig.
-* Da reine neuronale Netze keine harten Sicherheitsgrenzen (z. B. Mindestlaufzeiten, Netzvorgaben) garantieren, wird eine **hybride Architektur** gewählt: Harte Regeln bleiben bestehen, komplexe Optimierungen übernehmen spezialisierte Modelle.
+Die Agents erledigen dies in der Regel schon recht gut und damit wächst auch die Komplexität. Dies kann beispielsweise durch aufwendige Algorithmen, komplizierte Klassenstrukturen oder Verwendung von anspruchsvollen Spracheigenschaften (speziell C++ in Verbindung mit Templates) verursacht werden. Damit kann die Übersicht schnell verloren gehen, wobei dies insbesondere bei logischen Fehlern zu aufwendigen Recherchen führt:
+* Rein regelbasierter Code stößt beispielsweise bei Mehrgrößen-Optimierungen (PV-Prognose, dynamische Tarife, Batterie-SoC, Wärmepumpe, Wallbox) an seine Grenzen und kann schnell eine Komplexität erreichen, die nur mehr schwer zu durchschauen ist.
+* Reine neuronale Netze garantieren keine harten Sicherheitsgrenzen (z. B. Mindestlaufzeiten, Netzvorgaben)
+* Es wird eine **hybride Architektur** angepeilt: Harte Regeln bleiben bestehen, komplexe Optimierungen übernehmen spezialisierte Modelle.
 
 ### AI-basierte Entwicklung (Phase 3)
-Wie schon erwähnt, nimmt die Komplexität - gerade bei AI erzeugtem Code - relativ rasch zu. Daher wird der komplexe Teil auf eine AI ausgelagert und die Standards werden herkömmlich realisiert (hybrider Ansatz). Dafür müssen jedoch entsprechende Daten gesammelt werden, damit eine lokale AI programmatisch eingesetzt werden kann. 
+Wie schon erwähnt, nimmt die Komplexität - gerade bei AI erzeugtem Code - relativ rasch zu. Daher soll der komplexe Teil auf eine AI ausgelagert und harte Regeln (z.B. 1/4 Stunden Messung des Netzbetreibers) werden herkömmlich als Regel realisiert (hybrider Ansatz). Dafür müssen jedoch entsprechende Daten gesammelt werden, damit eine lokale AI programmatisch eingesetzt werden kann. 
+
 ---
 
 ## 3. Anforderungen (Update)
@@ -47,7 +50,7 @@ Damit das HEMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorlie
 | Kategorie | Benötigte Daten / Schnittstellen |
 | :--- | :--- |
 | **Basisdaten (Obligatorisch)** | • PV-Ertrag<br>• Akku: Ladezustand (SoC), Laden/Entladen<br>• Öffentliches Netz: Einspeisung / Bezug |
-| **Zusatzinformationen** | • Wetterprognose & Verbrauchsstatistiken<br>• Verbrauchsdaten der Hauptverbraucher<br>• EVU-Vorgaben / Tarifdaten |
+| **Zusatzinformationen** | • Wetterprognose & Verbrauchsstatistiken<br>• Verbrauchsdaten der Hauptverbraucher<br>• EVU-Vorgaben / Tarifdaten / Verteilung des Stroms auf die Phasen |
 | **Unterstützte Protokolle / APIs** | • AMIS Reader<br>• Fronius Solar API<br>• Huawei (Modbus) & allgemeiner Modbus-Support (Akku)<br>• MQTT |
 
 ### Zu archivierende Daten:
@@ -79,17 +82,27 @@ Damit das HEMS alle Aufgaben erfüllen kann, müssen bestimmte Basisdaten vorlie
 
 ### Firmware (ESP32 & RTOS)
 Das reine Arduino-Framework erwies sich für komplexe Aufgaben als unzureichend (mangelhafte Task-Verwaltung, fehleranfällige Bibliotheken). Daher nutzt das System direkt die darunterliegenden **FreeRTOS-APIs** für:
-* Task- und Stack-Verwaltung
-* Semaphoren und Thread-Sicherheit
+* Prozesse
+* Stackverwaltung 
+* Nebenläufigkeietn
+* Synchronisation
 
 ### Kommunikation (MQTT)
 Für das Zusammenspiel vieler verschiedener Datenquellen und Verbraucher wird **MQTT** eingesetzt. Es bietet ein stabiles, leichtgewichtigeres Kommunikationsnetzwerk, das programmatisch sauber beherrschbar bleibt.
+Der MQTT-Service kann auf einem Rasperry oder sonst wo laufen.  Wenn er fehlt, reduziert sich das System auf die Ursprungsidee (Heizpatronensteuerung)
 
 ### Web-GUI (Vue.js)
-Das Frontend wurde mit **Vue** (unterstützt durch *Codex*) entwickelt und gliedert sich in folgende Bereiche:
-* **Dashboard:** Übersicht, Energie, Heizung, System
+Das Frontend wurde mit **Vue** und **tailwind** (unterstützt durch *Codex*) entwickelt und gliedert sich in folgende Bereiche:
+- **Dashboard:** mir den Tabs:
+    - [Boilermanagement](sware/server/Documentation/guiDashboard0.png)
+    - [Energiebilanz](sware/server/Documentation/guiDashboard1.png) 
+    - [Tagesplan](sware/server/Documentation/guiDashboard2.png) 
+    - [Legionellen](sware/server/Documentation/guiDashboard3.png) 
+    - [Energievorhersage](sware/server/Documentation/guiDashboard4.png)
+    - [Netzwerk](sware/server/Documentation/guiDashboard5.png)
+- **Setup:** [Systemkonfiguration]()   
 * **Energiemanagement:** Energie-Tagesplan, Lokale Viertelstunde
-* **Setup:** Systemkonfiguration
+
 
 ### Dokumentation & Versionsverwaltung
 * **Code-Doku:** Automatisiert generiert via **Doxygen** und **Graphviz** (teilweise aufbereitet mit *Codex*).
