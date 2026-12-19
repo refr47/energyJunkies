@@ -82,16 +82,9 @@
             </div>
 
             <div class="flex items-center gap-1 pr-2">
-              <router-link to="/" class="nav-btn" active-class="nav-btn-active">Dashboard</router-link>
+              <router-link to="/dashboard/boiler" class="nav-btn" :class="{ 'nav-btn-active': isDashboardRoute }">Dashboard</router-link>
               <router-link to="/setup" class="nav-btn" active-class="nav-btn-active">Setup</router-link>
-              <details ref="energyMenu" class="relative text-white text-sm" @keydown.esc="closeEnergyMenu">
-                <summary class="nav-btn cursor-pointer select-none" :class="{ 'nav-btn-active': isEnergyRoute }">Energie</summary>
-                <div class="absolute right-0 top-full mt-2 bg-zinc-800 border border-white/10 rounded-xl p-2 shadow-xl min-w-44 z-50 flex flex-col">
-                  <router-link to="/heizplan" @click="closeEnergyMenu" class="energy-menu-link" active-class="energy-menu-link-active">Tagesplan</router-link>
-                  <router-link to="/netzbezug" @click="closeEnergyMenu" class="energy-menu-link" active-class="energy-menu-link-active">Netzbezug</router-link>
-                  <router-link to="/netzbezug/verlauf" @click="closeEnergyMenu" class="energy-menu-link" active-class="energy-menu-link-active">Viertelstundenverlauf</router-link>
-                </div>
-              </details>
+              <router-link to="/energie/netzbezug" class="nav-btn" :class="{ 'nav-btn-active': isEnergyRoute }">Energie</router-link>
               <router-link to="/logs" class="nav-btn" active-class="nav-btn-active">Logs</router-link>
             </div>
           </div>
@@ -155,7 +148,7 @@
 
             <!-- Navigation Links -->
             <div class="px-2 space-y-1">
-              <router-link to="/" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10 transition-colors" active-class="bg-emerald-500/20 text-emerald-400">
+              <router-link to="/dashboard/boiler" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10 transition-colors" :class="{ 'bg-emerald-500/20 text-emerald-400': isDashboardRoute }">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                 Dashboard
               </router-link>
@@ -163,10 +156,7 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543-.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z" /></svg>
                 Setup
               </router-link>
-              <p class="px-4 pt-3 text-xs font-bold uppercase tracking-wider text-emerald-400">Energie</p>
-              <router-link to="/heizplan" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" active-class="bg-emerald-500/20 text-emerald-400">Tagesplan</router-link>
-              <router-link to="/netzbezug" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" active-class="bg-emerald-500/20 text-emerald-400">Netzbezug</router-link>
-              <router-link to="/netzbezug/verlauf" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" active-class="bg-emerald-500/20 text-emerald-400">Viertelstundenverlauf</router-link>
+              <router-link to="/energie/netzbezug" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10" :class="{ 'bg-emerald-500/20 text-emerald-400': isEnergyRoute }">Energie</router-link>
               <router-link to="/logs" @click="isMobileMenuOpen = false" class="flex items-center gap-3 px-4 py-3 rounded-xl text-white font-bold text-sm hover:bg-white/10 transition-colors" active-class="bg-emerald-500/20 text-emerald-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
                 Logs
@@ -195,22 +185,14 @@
 
 
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 const currentTime = ref('');
 let timer = null;
 const isMobileMenuOpen = ref(false);
-const energyMenu = ref(null);
 const route = useRoute();
-const isEnergyRoute = computed(() => ['/heizplan', '/netzbezug', '/netzbezug/verlauf'].includes(route.path));
-
-const closeEnergyMenu = () => {
-  if (energyMenu.value) energyMenu.value.open = false;
-};
-const closeEnergyMenuOutside = event => {
-  if (energyMenu.value && !energyMenu.value.contains(event.target)) closeEnergyMenu();
-};
-watch(() => route.path, closeEnergyMenu);
+const isDashboardRoute = computed(() => route.path.startsWith('/dashboard/'));
+const isEnergyRoute = computed(() => route.path.startsWith('/energie/'));
 
 defineProps({
   weather: { type: Object, required: true },
@@ -231,7 +213,6 @@ const updateTime = () => {
 };
 
 const closeDesktopMenu = () => {
-  closeEnergyMenu();
   if (window.innerWidth >= 1280) isMobileMenuOpen.value = false;
 };
 
@@ -241,13 +222,11 @@ onMounted(() => {
 
   // Menü schließen wenn Display auf Desktop wechselt
   window.addEventListener('resize', closeDesktopMenu);
-  document.addEventListener('pointerdown', closeEnergyMenuOutside);
 });
 
 onUnmounted(() => {
   clearInterval(timer);
   window.removeEventListener('resize', closeDesktopMenu);
-  document.removeEventListener('pointerdown', closeEnergyMenuOutside);
 });
 
 </script>
@@ -266,14 +245,6 @@ onUnmounted(() => {
 
 .nav-btn-active {
   @apply bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.4)];
-}
-
-.energy-menu-link {
-  @apply block rounded-lg px-3 py-2 text-sm text-slate-200 hover:bg-white/10 hover:text-white;
-}
-
-.energy-menu-link-active {
-  @apply bg-emerald-500/20 text-emerald-300;
 }
 
 .nav-link {

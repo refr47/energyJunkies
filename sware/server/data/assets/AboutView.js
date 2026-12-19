@@ -1,1 +1,1 @@
-import{T as e,v as t}from"./vendor.js";import{r as n}from"./index.js";var r={};function i(n,r){return e(),t(`h1`,null,`Über uns`)}var a=n(r,[[`render`,i]]);export{a as default};
+import{D as e,y as t}from"./vendor.js";import{r as n}from"./index.js";var r={};function i(n,r){return e(),t(`h1`,null,`Über uns`)}var a=n(r,[[`render`,i]]);export{a as default};

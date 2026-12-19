@@ -1,12 +1,12 @@
 <template>
   <div v-if="plan && plan.status !== 'disabled'" class="mb-4 rounded-2xl bg-white border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2 text-sm">
     <p><strong>Tagesplan:</strong> {{ status }}</p>
-    <div class="flex gap-4"><router-link to="/heizplan" class="text-emerald-700 underline">Plan</router-link><router-link to="/netzbezug" class="text-indigo-700 underline">Bezugslimit</router-link></div>
+    <div class="flex gap-4"><router-link to="/dashboard/tagesplan" class="text-emerald-700 underline">Plan</router-link><router-link to="/energie/netzbezug" class="text-indigo-700 underline">Bezugslimit</router-link></div>
   </div>
   <div v-if="legionellaAlert" class="mb-4 rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-2 text-sm"
     :class="legionellaAlert === 'heating' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'">
     <p><strong>Legionellenzyklus:</strong> {{ legionellaLabels[legionellaAlert] }}</p>
-    <router-link to="/heizplan" class="font-semibold underline">Details ansehen</router-link>
+    <router-link to="/dashboard/legionellen" class="font-semibold underline">Details ansehen</router-link>
   </div>
 </template>
 

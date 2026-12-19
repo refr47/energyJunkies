@@ -48,6 +48,9 @@ Vorzeichen der Akku- und Netzleistung entsprechen unverändert den jeweiligen
 Fronius-MQTT-Payloads. Eine Umrechnung in Lade- und Entladeleistung sollte erst
 nach Prüfung der tatsächlichen Senderkonvention erfolgen.
 
+
+
+
 ## Historische Abfrage
 
 Die Abfrage ist eigenständig und öffnet die SQLite-Datei schreibgeschützt:
