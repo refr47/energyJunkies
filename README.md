@@ -138,10 +138,10 @@ Die notwendigen Daten müssen gesammelt werden für die Auslagerung der Optimier
 Die notwendigen Daten werden per MQTT angeleifert und ein kleines Python-Script subskribiert die Topics und schreibt diese Daten in die SQLite. 
 
 
-Die genaue Dokumentation zu SQLITE ist [hier](./tools/README-energy-collector.md) zu finden. Die Python-Implementierung wird als Service gestartet,
+Die genaue Dokumentation zu SQLITE ist [hier](sware/server/tools/README-energy-collector.md) zu finden. Die Python-Implementierung wird als Service gestartet,
 
 #### Aggregation von Daten
-In der Auswertung des WebClients ist auch die ANzeige aggregierter Datenverläufe vorgesehen. Dies leistet analog dem Data Collector auch ein externes Python Script und wertet dazu die oben beschriebene [SQLite ](./tools/README-energy-collector.md) aus.
+In der Auswertung des WebClients ist auch die ANzeige aggregierter Datenverläufe vorgesehen. Dies leistet analog dem Data Collector auch ein externes Python Script und wertet dazu die oben beschriebene [SQLite ](sware/server/tools/README-energy-collector.md) aus.
 
 
 **Hinweis zu den Python Scripts** Da ein Modul installiert wird, empfieht es sich, ein virtuelles Python Environment einzurichten. 
