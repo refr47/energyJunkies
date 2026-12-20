@@ -120,12 +120,36 @@ Das Frontend wurde mit **Vue** und **tailwind** (unterstützt durch *Codex*) ent
 
 ## Tools
 
-Durch die erwähnte Erweiterung der Funktionalität sind externe Dienste notwendig. Dies werden insbesondere für die geplante Aufnahme eines AI-Modells und für Influx verwendet und sind optional. 
+Durch die erwähnte Erweiterung der Funktionalität sind externe Dienste notwendig. Dies werden insbesondere für die geplante Aufnahme eines AI-Modells und für Influx verwendet und sind optional.
 
-Die genaue Dokumentation zu SQLITE ist [hier](./tools/README-energy-collector.md) zu finden. Die Python-Implementierung wird als Service gestartet, der auf die MQTT Topics für das Sammeln der Daten triggert und diese dann in die SQLiteDB schreibt.
+Da im gegenständlichen Fall Loxone eingesetzt wird für die Steuerung und Loxone kein MQTT mitbringt, wird die PluginPlattform [Loxberry](https://wiki.loxberry.de/)eingesetzt, welche u.a. auch auf einem Raspberry eingesetzt werden kann. Hier können dann auch die notwendigen Tools wie [influxdb](https://www.influxdata.com/), [grafana](https://grafana.com/) und python in Betrieb genommen werden.  
 
-Analoges gilt für die [INFLUX}(./tools/README-influx.md), wobei der ESP32 die Daten nur dann an die ZeitreihenDB sendet, wenn diese als solche hineinkompiliert und im Setup aktiviert worden ist. 
+#### Influx/Grafana
+ Influx/Grafana wird vom esp32 mit Daten beliefert. Dazu muss nach der Installation von Influx im Setup 
+- URL
+- Organisation
+- Access Token 
+- Bucket
 
+eingetragen werden, das Häkchen gesetzt und in platformio.ini das Define -DFEATURE_INFLUX=1 gesetzt sein. 
+
+#### Data Collector 
+Die notwendigen Daten müssen gesammelt werden für die Auslagerung der Optimierung auf die AI; da der ESP32 nur begrenzt persistenten Speicher bietet und der µController auch nicht dafür vorgesehen ist, wird das Speichern einer sqliteDB übertragen, die auf den loxberry läuft.
+Die notwendigen Daten werden per MQTT angeleifert und ein kleines Python-Script subskribiert die Topics und schreibt diese Daten in die SQLite. 
+
+
+Die genaue Dokumentation zu SQLITE ist [hier](./tools/README-energy-collector.md) zu finden. Die Python-Implementierung wird als Service gestartet,
+
+#### Aggregation von Daten
+In der Auswertung des WebClients ist auch die ANzeige aggregierter Datenverläufe vorgesehen. Dies leistet analog dem Data Collector auch ein externes Python Script und wertet dazu die oben beschriebene [SQLite ](./tools/README-energy-collector.md) aus.
+
+
+**Hinweis zu den Python Scripts** Da ein Modul installiert wird, empfieht es sich, ein virtuelles Python Environment einzurichten. 
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r ......
+
+---
 
 ## 5. Hardware-Konzept
 
