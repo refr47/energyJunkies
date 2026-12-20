@@ -102,6 +102,16 @@ def counter(value: object) -> int:
     return value
 
 
+def meter_counter_wh(value: object) -> int:
+    """Accept scaled SunSpec Wh values and store whole Wh in SQLite."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("invalid energy counter")
+    number = finite_number(value)
+    if number < 0 or number >= 2**63 - 1:
+        raise ValueError("invalid energy counter")
+    return round(number)
+
+
 class EnergyCollector:
     def __init__(self, path: str | Path, *, max_age_s: int = 120,
                  heartbeat_s: int = 900):
@@ -159,8 +169,8 @@ class EnergyCollector:
             doc = json.loads(payload)
             if not isinstance(doc, dict):
                 raise ValueError("telemetry must be a JSON object")
-            import_wh = counter(doc.get("import_wh"))
-            export_wh = counter(doc.get("export_wh"))
+            import_wh = meter_counter_wh(doc.get("import_wh"))
+            export_wh = meter_counter_wh(doc.get("export_wh"))
             currents = doc.get("current_a")
             if not isinstance(currents, list) or len(currents) != 3:
                 raise ValueError("current_a must contain three entries")

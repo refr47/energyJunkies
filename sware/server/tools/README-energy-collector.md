@@ -3,10 +3,26 @@
 Dieses eigenständige Werkzeug läuft auf dem Raspberry Pi. Es verändert die
 ESP32-Regelung nicht und braucht selbst keine Modbus-Verbindung.
 
+
+Die Python-Skripte im tools-Verzeichnis gehören zum SQLite-Datenweg:
+
+| Skript | Aufgabe | Dauerhaft starten? |
+|---|---|---|
+| energy_collector.py | Empfängt Energie- und Prognosedaten über MQTT und speichert sie in SQLite. | Ja, für neue Daten. |
+| energy_api.py | Liest SQLite und liefert Bilanz und PV-Prognose an die Vue-Seite. | Ja, für diese beiden GUI-Tabs. |
+| energy_query.py | Fragt historische Daten für Auswertung und späteres KI-Training ab. | Nein, nur bei Bedarf. |
+
+a) Influx: Auf dem Raspi muss die InfluxDB laufen und vom ESP32 erreichbar sein. Das ESP32-Setup-Häkchen aktiviert dessen eigenen Schreib-Task. Kein Python-Skript aus tools ist für Influx nötig. Die Visualisierung erfolgt über InfluxDB oder optional Grafana.
+
+b) GUI: Die normale Live-GUI läuft über den ESP32 und benötigt keinen Python-Dienst. Für die Tabs Bilanz und PV-Prognose müssen zusätzlich der MQTT-Broker, energy_collector.py und energy_api.py laufen. Der Collector legt die SQLite-Datei an; danach kann die API mit derselben Datei gestartet werden. Im GUI muss die Pi-API-Adresse erreichbar sein.
+
 ```sh
 python3 -m pip install -r requirements-energy-collector.txt
 python3 energy_collector.py --host raspi.local --db /pfad/zu/energy.sqlite3
 ```
+
+--host: Host des mqtt servers
+--user, --password: authori für benutzung
 
 Optional: `--port`, `--user`, `--password`, `--max-age` (Standard 120 Sekunden)
 und `--heartbeat` (Standard 900 Sekunden). Die fünf numerischen Fronius-Topics

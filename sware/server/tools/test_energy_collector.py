@@ -52,6 +52,13 @@ class CollectorTest(unittest.TestCase):
             "SELECT import_wh FROM meter_snapshots"
         ).fetchall(), [(100,), (100,)])
 
+    def test_scaled_meter_counters_accept_fractional_wh(self):
+        self.assertTrue(self.receive(TELEMETRY_TOPIC, telemetry(1234.6, 25.2), 100))
+        self.assertEqual(self.collector.db.execute(
+            "SELECT import_wh, export_wh FROM meter_snapshots"
+        ).fetchone(), (1235, 25))
+        self.assertFalse(self.receive(TELEMETRY_TOPIC, telemetry(-1.0, 0), 110))
+
     def test_retained_and_invalid_values_cannot_seed_snapshot(self):
         self.assertFalse(self.receive("fronius/p_socc_prozent", b"70", 100,
                                       retained=True))
