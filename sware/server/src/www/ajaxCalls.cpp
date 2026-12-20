@@ -373,7 +373,7 @@ void ajaxCalls_handleGetSetup(AsyncWebServerRequest *request)
 #else
     data["capabilities"]["mqtt"] = false;
 #endif
-#ifdef FEATURE_INFLUX
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
     data["capabilities"]["influx"] = true;
     data["state"]["influxRevision"] = influx_appliedRevision();
     pending = pending || influx_appliedRevision() != revision;
@@ -465,7 +465,7 @@ void ajaxCalls_handleStoreSetup(JsonDocument &json,
 #ifndef FEATURE_MQTT
     if (setup.mqttEnabled) result["warnings"].add("MQTT ist in dieser Firmware nicht aktiviert; Einstellungen wurden gespeichert.");
 #endif
-#ifndef FEATURE_INFLUX
+#if !defined(FEATURE_INFLUX) || !FEATURE_INFLUX
     if (setup.influxEnabled) result["warnings"].add("Influx ist in dieser Firmware nicht aktiviert; Einstellungen wurden gespeichert.");
 #endif
     result["revision"] = revision;

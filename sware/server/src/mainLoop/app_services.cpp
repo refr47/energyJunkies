@@ -19,6 +19,9 @@
 #include "eprom.h"
 #include "hotUpdate.h"
 #include "esp_wifi.h"
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+#include "influx.h"
+#endif
 
 #ifdef FEATURE_MQTT
 #include "mqtt.h"
@@ -27,11 +30,6 @@
 #include "heatingPublisher.h"
 #endif
 #endif
-
-#ifdef FEATURE_INFLUX
-#include "influx.h"
-#endif
-
 
 #include "froniusSolarAPI.h"
 // ── Energy-Source Abstraction ──
@@ -494,10 +492,6 @@ class EnergySourceManager
 
         // energyState wird schon vom Adapter geloggt
 
-#ifdef FEATURE_INFLUX
-        influx_write(g_app.webSockData);
-#endif
-
         return true;
     }
 
@@ -588,6 +582,9 @@ void serviceWeather()
     if (appLockData(LOCK_TIMEOUT_DATA_MS)) {
         s_forecast = forecast;
         appUnlockData();
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+        influx_recordForecast(forecast);
+#endif
 #ifdef FEATURE_MQTT
         s_pendingWeatherPublish = forecast;
         s_pendingWeatherPart = 0;

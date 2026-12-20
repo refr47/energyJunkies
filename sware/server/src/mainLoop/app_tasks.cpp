@@ -40,6 +40,9 @@ static TaskHandle_t hTaskClock = NULL;
 static TaskHandle_t hTaskNetwork = NULL;
 static TaskHandle_t hTaskTemperature = NULL;
 static TaskHandle_t hTaskEnergy = NULL;
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+static TaskHandle_t hTaskInflux = NULL;
+#endif
 static TaskHandle_t hTaskFroniusMeter = NULL;
 static TaskHandle_t hTaskPid = NULL;
 static TaskHandle_t hTaskWeb = NULL;
@@ -152,9 +155,6 @@ static void taskEnergy(void* pvParameters)
         watchdogKick(wdId);
         const uint32_t revision = setupAppliedRevision();
         if (revision != configRevision) { attempted = false; configRevision = revision; }
-#ifdef FEATURE_INFLUX
-        influx_service();
-#endif
         serviceEnergySourceRegistration();
         const uint32_t interval = getAdaptiveEnergyInterval();
         if (interval == 0) {
@@ -181,6 +181,19 @@ static void taskEnergy(void* pvParameters)
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
+
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+static void taskInflux(void* pvParameters)
+{
+    (void)pvParameters;
+    const int wdId = watchdogRegister("Influx", 120000);
+    for (;;) {
+        watchdogKick(wdId);
+        influx_service();
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+#endif
 
 #if defined(FEATURE_MQTT) && defined(LOXONE_API)
 static void taskFroniusMeter(void *pvParameters)
@@ -564,6 +577,9 @@ void createAppTasks(WifiCredentials& credentials)
         createTask("Network",       taskNetwork,            "taskNetwork",             8192, nullptr, 2, &hTaskNetwork, 0);
         createTask("Temperature",   taskTemperature,        "taskTemperature",         6144, nullptr, 2, &hTaskTemperature, 1);
         createTask("Energy",        taskEnergy,             "taskEnergy",              8192, nullptr, 2, &hTaskEnergy, 1);
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+        createTask("Influx",        taskInflux,             "taskInflux",              8192, nullptr, 1, &hTaskInflux, 1);
+#endif
 #if defined(FEATURE_MQTT) && defined(LOXONE_API)
         createTask("FroniusMeter", taskFroniusMeter, "taskFroniusMeter", 8192, nullptr, 1, &hTaskFroniusMeter, 1);
 #endif

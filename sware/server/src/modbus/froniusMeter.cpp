@@ -11,6 +11,9 @@
 #include "energySource.h"
 #include "loxoneAsProvider.h"
 #include "mqtt.h"
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+#include "influx.h"
+#endif
 
 namespace {
     constexpr uint32_t MqttFieldMaxAgeMs = 120000;
@@ -161,6 +164,9 @@ void froniusMeterPoll()
 
     FroniusMeterSample meter{};
     if (!reader.read(inverterIp, meter)) return;
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+    influx_recordMeter(meter);
+#endif
 
     ENERGY_STATE mqttValues{};
     uint8_t freshMask = 0;

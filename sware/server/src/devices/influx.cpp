@@ -1,227 +1,357 @@
-#include <InfluxDbClient.h>
-#include <InfluxDbCloud.h>
-#include <stdio.h>
-#include <time.h>
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+
 #include "influx.h"
-#include "eprom.h"
-#include "app_state.h"
-#include "hotUpdate.h"
+
+#include <InfluxDbClient.h>
+#include <WiFi.h>
 #include <atomic>
+#include <cmath>
+#include <cstring>
+#include <ctime>
 
+#include "app_state.h"
+#include "energySource.h"
+#include "hotUpdate.h"
+#if defined(FEATURE_MQTT) && defined(LOXONE_API)
+#include "loxoneAsProvider.h"
+#endif
 #include "debugConsole.h"
-static InfluxDBClient client;
-static bool influxEnabled = false;
-// Data point
-static Point energy("energy");
-static Point boiler("boiler");
-static Point simulation("monitor");
-static Point inverter("inverter");
-static Point means("means");
 
-// static bool influxAvailable = false;
-//  static bool *isInfluxValid = &influxAvailable;
-static CALLBACK_GET_DATA webSockData;
+namespace {
+constexpr uint32_t WriteIntervalMs = 20000;
+constexpr uint32_t ForecastIntervalMs = 60000;
+constexpr uint32_t ReconnectIntervalMs = 30000;
+constexpr uint32_t MeterMaxAgeMs = 120000;
+constexpr uint32_t MqttFieldMaxAgeMs = 120000;
 
-static INFLUX_SETUP influxConfig{};
-static bool connected = false;
-static bool attempted = false;
-static uint32_t lastAttempt = 0;
-static std::atomic<uint32_t> applied{0};
-uint32_t influx_appliedRevision() { return applied.load(); }
+InfluxDBClient client;
+INFLUX_SETUP config{};
+bool enabled = false;
+bool connected = false;
+bool attempted = false;
+uint32_t lastAttemptMs = 0;
+uint32_t lastWriteMs = 0;
+uint32_t lastForecastMs = 0;
+bool wroteOnce = false;
+bool forecastWritten = false;
+bool energyWritten = false;
+uint32_t lastEnergySequence = 0;
+bool lastEnergyValid = false;
+uint32_t lastMeterSequence = 0;
+std::atomic<uint32_t> appliedRevision{0};
 
-bool influx_init(CALLBACK_GET_DATA getData)
+struct MeterSnapshot {
+    FroniusMeterSample value{};
+    uint32_t receivedAtMs = 0;
+    uint32_t sequence = 0;
+};
+
+portMUX_TYPE meterMux = portMUX_INITIALIZER_UNLOCKED;
+MeterSnapshot latestMeter{};
+
+struct ForecastSnapshot {
+    PROGNOSE value{};
+    uint32_t sequence = 0;
+};
+
+portMUX_TYPE forecastMux = portMUX_INITIALIZER_UNLOCKED;
+ForecastSnapshot latestForecast{};
+PROGNOSE activeForecast{};
+uint32_t activeForecastSequence = 0;
+unsigned nextForecastHour = 0;
+
+struct LiveSnapshot {
+    ENERGY_STATE energy{};
+    PID_CONTAINER pid{};
+    TEMPERATURE temperature{};
+    EnergyPollingConfig polling{};
+    bool batteryConfigured = false;
+    bool temperatureValid = false;
+    bool froniusEnabled = false;
+    bool energyValid = false;
+    uint8_t energyMask = 0;
+    EnergySourceType sourceType = EnergySourceType::SOURCE_NONE;
+    const char* sourceName = "unknown";
+};
+
+void setConnected(bool value)
 {
-    webSockData = getData;
-    return false; // The energy task owns configuration, connections and writes.
-}
-
-void influx_service()
-{
-    INFLUX_SETUP next;
-    bool enabled;
-    uint32_t revision;
-    if (!appLockConfig(50)) return;
-    next = g_app.webSockData.setupData.influxSetup;
-    enabled = g_app.webSockData.setupData.influxEnabled;
-    revision = setupAppliedRevision();
-    appUnlockConfig();
-    if (enabled != influxEnabled || memcmp(&next, &influxConfig, sizeof(next))) {
-        influxConfig = next;
-        influxEnabled = enabled;
-        connected = attempted = false;
-        if (enabled) {
-            client.setConnectionParams(next.influxHost, next.influxOrg, next.influxBucket, next.influxToken);
-            client.setInsecure();
-        }
-    }
-    applied.store(revision);
-    if (!enabled || WiFi.status() != WL_CONNECTED) connected = false;
-    else if (!connected && (!attempted || uint32_t(millis() - lastAttempt) >= 30000)) {
-        lastAttempt = millis();
-        attempted = true;
-        connected = client.validateConnection();
-    }
+    connected = value;
     if (appLockData(50)) {
-        g_app.webSockData.states.influx = connected;
+        g_app.webSockData.states.influx = value;
         appUnlockData();
     }
 }
 
-bool influx_write(WEBSOCK_DATA &webSockData)
+bool writePoint(Point& point)
 {
-    if (!influxEnabled || !connected) return false;
+    if (client.writePoint(point)) return true;
+    LOG_WARNING(TAG_INFLUX, "Influx write failed: %s", client.getLastErrorMessage().c_str());
+    setConnected(false);
+    return false;
+}
 
-    if (!webSockData.states.influx || !webSockData.states.networkOK)
-        return false;
+bool capture(LiveSnapshot& snapshot)
+{
+    if (!appLockData(50)) return false;
+    const WEBSOCK_DATA& data = g_app.webSockData;
+    snapshot.energy = data.energyState;
+    snapshot.pid = data.pidContainer;
+    snapshot.temperature = data.temperature;
+    snapshot.temperatureValid = data.states.tempSensorOK;
+    appUnlockData();
 
-    energy.clearFields();
-    boiler.clearFields();
-    // ── energyState ist quelle-agnostisch befüllt ──
-    if (webSockData.setupData.akku)
-    {
-        energy.addField("batteryPresent", true);
-        energy.addField("batteryPowerW", webSockData.energyState.p_akku);
-        energy.addField("batterySocPct", webSockData.energyState.soc);
+    if (!appLockConfig(50)) return false;
+    const Setup& setup = g_app.webSockData.setupData;
+    snapshot.batteryConfigured = setup.akku;
+    snapshot.polling = setup.energyPolling;
+    snapshot.froniusEnabled = setup.froniusModbusEnabled && setup.mqttEnabled;
+    appUnlockConfig();
+
+    const uint32_t age = uint32_t(millis() - snapshot.energy.sampledAt);
+    snapshot.energyValid = snapshot.energy.valid && snapshot.energy.sampleSequence != 0 &&
+        age <= energyMaxAge(snapshot.polling, snapshot.energy.saving);
+    snapshot.energyMask = snapshot.energyValid ? 0x1f : 0;
+
+    EnergySource* source = g_activeSource.load();
+    if (source) {
+        snapshot.sourceName = source->name();
+        snapshot.sourceType = source->type();
     }
-    else energy.addField("batteryPresent", false);
-    energy.addField("gridPowerW", webSockData.energyState.p_grid);
-    energy.addField("loadPowerW", webSockData.energyState.p_load);
-    energy.addField("pvPowerW", webSockData.energyState.p_pv);
-    // Existing sign convention: positive grid means import, negative means export.
-    // This is a measured grid surplus, not the PID's available heater budget.
-    energy.addField("gridSurplusW", -webSockData.energyState.p_grid);
-    energy.addField("availableWatt", -webSockData.energyState.p_grid); // compatibility
-    energy.addField("heaterPowerW", webSockData.pidContainer.mCurrentPower);
-    energy.addField("heaterBudgetW", webSockData.pidContainer.availableHeatingPowerW);
-    energy.addField("energyValid", webSockData.energyState.valid);
-    energy.addField("energySaving", webSockData.energyState.saving);
-    energy.addField("energyNight", webSockData.energyState.night);
-    energy.addField("sampleSequence", static_cast<int64_t>(webSockData.energyState.sampleSequence));
-    energy.addField("sampleAgeMs", static_cast<int64_t>(uint32_t(millis() - webSockData.energyState.sampledAt)));
-    energy.addField("pwm", webSockData.pidContainer.mAnalogOut);
-    energy.addField("relay1", webSockData.pidContainer.PID_PIN1);
-    energy.addField("relay2", webSockData.pidContainer.PID_PIN2);
-    energy.addField("weatherForecastValid", webSockData.pidContainer.forecastValid);
-    energy.addField("weatherForecastValidUntil", webSockData.pidContainer.forecastValidUntil);
-    energy.addField("pvForecastTodayWh", webSockData.pidContainer.forecastTodayWh);
-    energy.addField("pvForecastRemainingTodayWh", webSockData.pidContainer.forecastRemainingTodayWh);
-    energy.addField("pvForecastTomorrowWh", webSockData.pidContainer.forecastTomorrowWh);
-    energy.addField("pvForecastDayAfterTomorrowWh", webSockData.pidContainer.forecastDayAfterTomorrowWh);
-    energy.addField("weatherBonusC", webSockData.pidContainer.weatherBonus);
-    energy.addField("weatherPvRatio", webSockData.pidContainer.weatherPvRatio);
-    energy.addField("weatherCloudAverage", webSockData.pidContainer.weatherCloudAvg);
-    energy.addField("weatherOutsideTempC", webSockData.pidContainer.weatherOutTemp);
-
-    boiler.addField("temperature1", webSockData.temperature.sensor1);
-    boiler.addField("temperature2", webSockData.temperature.sensor2);
-
-    String proto = client.pointToLineProtocol(energy);
-    if (!client.writePoint(energy))
-    {
-        connected = false;
-        Serial.print("InfluxDB write failed: ");
-        Serial.println(client.getLastErrorMessage());
-        return false;
+    // AMIS provides grid import/export power, not household load or PV output.
+    if (snapshot.sourceType == EnergySourceType::SOURCE_AMIS)
+        snapshot.energyMask &= 0x01;
+#if defined(FEATURE_MQTT) && defined(LOXONE_API)
+    if (source && source->type() == EnergySourceType::SOURCE_LOXONE) {
+        ENERGY_STATE mqttValues{};
+        uint8_t freshMask = 0;
+        if (!static_cast<LoxoneAsProvider*>(source)->freshSnapshot(
+                mqttValues, freshMask, MqttFieldMaxAgeMs)) {
+            snapshot.energyValid = false;
+            snapshot.energyMask = 0;
+        } else {
+            snapshot.energy.p_grid = mqttValues.p_grid;
+            snapshot.energy.p_load = mqttValues.p_load;
+            snapshot.energy.p_pv = mqttValues.p_pv;
+            snapshot.energy.p_akku = mqttValues.p_akku;
+            snapshot.energy.soc = mqttValues.soc;
+            snapshot.energyMask = snapshot.energyValid ? freshMask : 0;
+            snapshot.energyValid = snapshot.energyMask != 0;
+        }
     }
-    proto = client.pointToLineProtocol(boiler);
-    if (!client.writePoint(boiler))
-    {
-        connected = false;
-        Serial.print("InfluxDB write failed: ");
-        Serial.println(client.getLastErrorMessage());
-        return false;
-    }
+#endif
     return true;
 }
 
-bool influx_write_test(double boilerData, double availableWatt)
+bool writeEnergy(const LiveSnapshot& sample)
 {
-    if (!influxEnabled || !connected) return false;
-    WEBSOCK_DATA data = webSockData();
-    if (!data.states.influx || !data.states.networkOK)
-        return false;
-    /* DBGf("influx_write_test BEGIN, isValid: %d", *isInfluxValid); */
+    if (energyWritten && sample.energy.sampleSequence == lastEnergySequence &&
+        sample.energyValid == lastEnergyValid) return true;
 
-    simulation.clearFields();
-    simulation.addField("pwm", data.pidContainer.mAnalogOut);
-    simulation.addField("relay1", data.pidContainer.PID_PIN1);
-    simulation.addField("relay2", data.pidContainer.PID_PIN2);
-    simulation.addField("storage", boilerData);
-    simulation.addField("availableWatt", availableWatt);
-    simulation.addField("ForceHeating", data.setupData.forceHeating);
-    String proto = client.pointToLineProtocol(simulation);
-    if (!client.writePoint(simulation))
-    {
-        connected = false;
-        Serial.print("InfluxDB write failed (simulation): ");
-        Serial.println(client.getLastErrorMessage());
-        return false;
+    Point point("energy");
+    point.addTag("source", sample.sourceName);
+    point.addField("valid", sample.energyValid);
+    if (sample.energy.sampleSequence != 0)
+        point.addField("sampleAgeMs", static_cast<int64_t>(uint32_t(millis() - sample.energy.sampledAt)));
+    if (sample.energyValid) {
+        const ENERGY_STATE& value = sample.energy;
+        if ((sample.energyMask & 0x01) && std::isfinite(value.p_grid))
+            point.addField("gridPowerW", value.p_grid); // Positive: Bezug; negative: Einspeisung.
+        if ((sample.energyMask & 0x02) && std::isfinite(value.p_load))
+            point.addField("loadPowerW", value.p_load); // Vorzeichen der aktiven Datenquelle.
+        if ((sample.energyMask & 0x04) && std::isfinite(value.p_pv))
+            point.addField("pvPowerW", value.p_pv);
+        if (sample.batteryConfigured) {
+            if ((sample.energyMask & 0x08) && std::isfinite(value.p_akku))
+                point.addField("batteryPowerW", value.p_akku);
+            if ((sample.energyMask & 0x10) && std::isfinite(value.soc) && value.soc >= 0 && value.soc <= 100)
+                point.addField("batterySocPct", value.soc);
+        }
     }
+    if (!writePoint(point)) return false;
+    lastEnergySequence = sample.energy.sampleSequence;
+    lastEnergyValid = sample.energyValid;
+    energyWritten = true;
     return true;
 }
 
-bool influx_write_production(double pv, double akku, double load)
+bool writeBoiler(const LiveSnapshot& sample)
 {
-    if (!influxEnabled || !connected) return false;
-    // DBGf("influx_write_production BEGIN");
-    WEBSOCK_DATA data = webSockData();
-    if (!data.states.influx || !data.states.networkOK)
-        return false;
-
-    inverter.clearFields();
-    inverter.addField("pv", pv);
-    inverter.addField("akku", akku);
-    inverter.addField("load", load);
-
-    String proto = client.pointToLineProtocol(inverter);
-    if (!client.writePoint(inverter))
-    {
-        connected = false;
-        Serial.print("InfluxDB write failed (inverter): ");
-        Serial.println(client.getLastErrorMessage());
-        return false;
+    Point point("boiler");
+    point.addField("temperatureValid", sample.temperatureValid);
+    if (sample.temperatureValid) {
+        point.addField("temperature1C", static_cast<int64_t>(sample.temperature.sensor1));
+        point.addField("temperature2C", static_cast<int64_t>(sample.temperature.sensor2));
     }
+    point.addField("heaterPowerW", sample.pid.mCurrentPower);
+    point.addField("heaterBudgetW", static_cast<int64_t>(sample.pid.availableHeatingPowerW));
+    point.addField("relayL1", sample.pid.PID_PIN1 != 0);
+    point.addField("relayL2", sample.pid.PID_PIN2 != 0);
+    point.addField("pwm", static_cast<int64_t>(sample.pid.mAnalogOut));
+    return writePoint(point);
+}
+
+bool writeMeter(const LiveSnapshot& sample)
+{
+    if (!sample.froniusEnabled || sample.sourceType != EnergySourceType::SOURCE_LOXONE) return true;
+    MeterSnapshot meter;
+    portENTER_CRITICAL(&meterMux);
+    meter = latestMeter;
+    portEXIT_CRITICAL(&meterMux);
+    if (!meter.sequence || meter.sequence == lastMeterSequence ||
+        uint32_t(millis() - meter.receivedAtMs) > MeterMaxAgeMs) return true;
+
+    Point point("smart_meter");
+    point.addTag("source", "fronius_modbus");
+    point.addField("importWh", meter.value.importWh);
+    point.addField("exportWh", meter.value.exportWh);
+    const char* const names[] = {"currentL1A", "currentL2A", "currentL3A"};
+    double smallest = 0;
+    double largest = 0;
+    bool allPhases = meter.value.currentValidMask == 0x07;
+    for (unsigned i = 0; i < 3; ++i) {
+        if (!(meter.value.currentValidMask & (1U << i)) ||
+            !std::isfinite(meter.value.currentA[i]) || meter.value.currentA[i] < 0) {
+            allPhases = false;
+            continue;
+        }
+        const double current = meter.value.currentA[i];
+        point.addField(names[i], current);
+        if (i == 0 || current < smallest) smallest = current;
+        if (i == 0 || current > largest) largest = current;
+    }
+    if (allPhases) {
+        point.addField("currentMaxA", largest);
+        point.addField("currentSpreadA", largest - smallest);
+    }
+    if (!writePoint(point)) return false;
+    lastMeterSequence = meter.sequence;
     return true;
 }
 
-// static Point means("means");
-
-bool influx_write_mean_val(double watt)
+bool writeForecast(const LiveSnapshot& sample)
 {
-    if (!influxEnabled || !connected) return false;
-    WEBSOCK_DATA data = webSockData();
-    if (!data.states.influx || !data.states.networkOK)
-        return false;
+    Point point("pv_forecast");
+    const bool valid = sample.pid.forecastValid &&
+        sample.pid.forecastValidUntil > static_cast<int64_t>(time(nullptr));
+    point.addField("valid", valid);
+    if (valid) {
+        point.addField("todayWh", static_cast<int64_t>(sample.pid.forecastTodayWh));
+        point.addField("remainingTodayWh", static_cast<int64_t>(sample.pid.forecastRemainingTodayWh));
+        point.addField("tomorrowWh", static_cast<int64_t>(sample.pid.forecastTomorrowWh));
+        point.addField("dayAfterTomorrowWh", static_cast<int64_t>(sample.pid.forecastDayAfterTomorrowWh));
+    }
+    return writePoint(point);
+}
 
-    means.clearFields();
-    means.addField("availableW", watt);
-    String proto = client.pointToLineProtocol(means);
-    if (!client.writePoint(means))
-    {
-        connected = false;
-        Serial.print("InfluxDB write failed (means): ");
-        Serial.println(client.getLastErrorMessage());
-        return false;
+bool writeForecastHours()
+{
+    ForecastSnapshot incoming;
+    portENTER_CRITICAL(&forecastMux);
+    incoming = latestForecast;
+    portEXIT_CRITICAL(&forecastMux);
+    if (incoming.sequence != activeForecastSequence) {
+        activeForecast = incoming.value;
+        activeForecastSequence = incoming.sequence;
+        nextForecastHour = 0;
+    }
+    if (!activeForecastSequence || !activeForecast.valid) return true;
+
+    // At most four HTTP writes per pass; the Influx task remains responsive.
+    for (unsigned count = 0; count < 4 && nextForecastHour < activeForecast.hourCount; ++count) {
+        const FORECAST_HOUR& hour = activeForecast.hours[nextForecastHour];
+        Point point("pv_forecast_hour");
+        point.addTag("source", "weather_api");
+        point.addField("pvPowerW", static_cast<int64_t>(hour.pvPower));
+        point.addField("irradiationWm2", hour.irradiation);
+        point.addField("cloudPct", hour.cloud);
+        point.addField("temperatureC", hour.temperature);
+        point.addField("issuedAtS", static_cast<int64_t>(activeForecast.issuedAt));
+        // The point's timestamp is the target interval end. A newer forecast
+        // replaces the same hour in Influx; SQLite keeps all forecast versions.
+        point.setTime(static_cast<unsigned long long>(hour.end) * 1000000000ULL);
+        if (!writePoint(point)) return false;
+        ++nextForecastHour;
     }
     return true;
 }
+} // namespace
 
-bool influx_write_mean(double mean)
+uint32_t influx_appliedRevision() { return appliedRevision.load(); }
+
+void influx_recordMeter(const FroniusMeterSample& sample)
 {
-    if (!influxEnabled || !connected) return false;
-    WEBSOCK_DATA data = webSockData();
-    if (!data.states.influx || !data.states.networkOK)
-        return false;
-
-    means.clearFields();
-    means.addField("availableW", mean);
-    String proto = client.pointToLineProtocol(means);
-    if (!client.writePoint(means))
-    {
-        connected = false;
-        Serial.print("InfluxDB write failed (means): ");
-        Serial.println(client.getLastErrorMessage());
-        return false;
-    }
-    return true;
+    portENTER_CRITICAL(&meterMux);
+    latestMeter.value = sample;
+    latestMeter.receivedAtMs = millis();
+    if (++latestMeter.sequence == 0) ++latestMeter.sequence;
+    portEXIT_CRITICAL(&meterMux);
 }
+
+void influx_recordForecast(const PROGNOSE& forecast)
+{
+    portENTER_CRITICAL(&forecastMux);
+    latestForecast.value = forecast;
+    if (++latestForecast.sequence == 0) ++latestForecast.sequence;
+    portEXIT_CRITICAL(&forecastMux);
+}
+
+void influx_service()
+{
+    INFLUX_SETUP next{};
+    bool nextEnabled = false;
+    uint32_t revision = 0;
+    if (!appLockConfig(50)) return;
+    next = g_app.webSockData.setupData.influxSetup;
+    nextEnabled = g_app.webSockData.setupData.influxEnabled;
+    revision = setupAppliedRevision();
+    appUnlockConfig();
+
+    if (nextEnabled != enabled || memcmp(&next, &config, sizeof(config))) {
+        config = next;
+        enabled = nextEnabled;
+        attempted = false;
+        wroteOnce = forecastWritten = energyWritten = false;
+        lastEnergySequence = lastMeterSequence = 0;
+        activeForecastSequence = 0;
+        nextForecastHour = 0;
+        setConnected(false);
+        if (enabled) {
+            client.setConnectionParams(config.influxHost, config.influxOrg,
+                                       config.influxBucket, config.influxToken);
+            client.setInsecure();
+        }
+    }
+    appliedRevision.store(revision);
+    if (!enabled || WiFi.status() != WL_CONNECTED) {
+        setConnected(false);
+        return;
+    }
+
+    const uint32_t now = millis();
+    if (!connected) {
+        if (attempted && uint32_t(now - lastAttemptMs) < ReconnectIntervalMs) return;
+        attempted = true;
+        lastAttemptMs = now;
+        setConnected(client.validateConnection());
+        if (!connected) {
+            LOG_WARNING(TAG_INFLUX, "Influx connection failed: %s", client.getLastErrorMessage().c_str());
+            return;
+        }
+    }
+    if (!writeForecastHours()) return;
+    if (wroteOnce && uint32_t(now - lastWriteMs) < WriteIntervalMs) return;
+
+    LiveSnapshot sample;
+    if (!capture(sample)) return;
+    if (!writeEnergy(sample) || !writeBoiler(sample) || !writeMeter(sample)) return;
+    if (!forecastWritten || uint32_t(now - lastForecastMs) >= ForecastIntervalMs) {
+        if (!writeForecast(sample)) return;
+        lastForecastMs = now;
+        forecastWritten = true;
+    }
+    lastWriteMs = now;
+    wroteOnce = true;
+}
+
+#endif // FEATURE_INFLUX

@@ -67,7 +67,7 @@ Damit wird auch das GUI relativ umfangreich, da es dann zusätzliche Aufgaben wi
 **HInWEIS**
 Für die Phase 3 ist MQTT notwendig, da die umfangreiche Funktonalität in Bezug auf ein Energiemanagement durch Kommunikaiton mit den wichtigsten Geräten durchgeführt werden kann.
 
-## Flashen ---- OTA Support
+## Flashen / OTA Support
 
 Prinzipiell gibt es 2 unterschiedliche Wege, den ESP32 zu flashen bzw. die Log-Meldungen via serielle Kommunikaiton (UART) auszuwerten:
 
@@ -126,31 +126,45 @@ Dazu den Reset-Button drücken und dann unmittelbar darauf das Erase-KOmmando ab
 **HINWEIS:** Falls ein schwerwiegender Fehler den ESP32 in einen undefinierten Zustand versetzt, wird dies in einem Stacktrace angezeigt und der ESP32 bootet neu. Dieser Stacktrace kann im OTA-Modus naturgemäß nicht angezeigt werden. Diese funktioniert nur via UART (USB).
 
 
-## Einstellen diversers Flags (z.B. Log-Level) in ***platformio.ini***
+## Konfiguration in ***platformio.ini***
 
 Diese Initialisierung-/Configdatei ist zentraler Bestandteil für das Laden von Bibliotheken und dem Compile-Vorgang, der u.a. durch diverse ***Defines*** gesteuert wird (bedingtes Compile). Im Sourcecode ist dann oftmals die ***ifdef*** Anweisung zu sehen, dass bestimmte Teile vom COmpile-Vorgang ein- bzw. ausschließt. Die wichtigsten Flags wären:
 
-***Hinweis***: Das Define ist deaktiviert, wenn es einen anderen Namen hat, z.B. -DEJ1; platformIO sorgt sich dann um den Rest im Sourcecode, d.h. dieser Bereich wird dann vom COmpilevorgang automatisch ausgeschlossen.
+***Hinweis***: Der Aufbau der [platformio.ini](../../platformio.ini) ist übsichtlich strukturiert und selbst erlärend. d
 
-- DUSE_ESP_IDF_LOG            # log system des esp nutzen
-- DLOGFILE_SYS='"/logSYS.txt"'                    # Name des Logfiles am CardREader
-- DTAG='"EJunkies"'                               # Tag für ESP Logging System
-- DWEB=1 # Zusätzliche FUnktionalität für REST
-- DCORS_DEBUG=1   # Debug der REST API
-- DTEST_PID_WWWW1=1  # Test des Reglers, wobei dann die in der RestSchnittstelle unter Stammdaten eingegeben Daten nach dem Speichern übernommen werden
-- DMQTT='"10.0.0.2"'   # falls man einen mqtt-Server nutzt
-- -DMODBUS_VERBOSE=1 	# Modbus Kommunikation im Debug-Modus
+### Einstellen der Datenquellen:
+- Es kann nur eine per Define eingestellt werden, wobei dann im Gui unter Setup die notwendigen Daten (z.B. IP-Adresse) einzutragen ist.
+- Es kann immer nur eine Datenquelle selektiert werden, für die dann auch der entsprechende Code erzeugt wird. Wenn mehrere ausgewählt werden, ist das Ergebnis nicht definiert und der Algorithmus wird nicht mehr korrekt funktionieren. **Es wird nicht überprüft, ob diese Bedingung eingehalten wird**.
 
-  -DFRONIUS_IV=1		# Bei eineme Fronius WR: zusätzlich Verwendung des Solar API (http Protokoll), da mehr Infos dann zur Verfügung stehen (besonders wenn ein Akku verwendet wird)
-- DWEATHER_API='"https://api.open-meteo.com"' # für künftige Versionen die URL der verwendeten meterologischen Daten
-- -DINFLUX='"http://rantanplan-ethernet:8086"' # Datenaufzeichnung per Influx-DB, Attribute sind in influx.cpp zu finden.
-- -DAMIS_READER_DEV=1 # Amis Reader Support - nur Siemens TD3511 Geräte  `<img src="./img/amis-02.jpg"  style="width:100px;"/>`; wenn Fronius und Amis-Reader aktiviert ist, hat Fronius den Vorzug; Wenn kein Fronius IV eingesetzt wird, hat man wesentlich weniger Daten zur Verfügung, da der Amis-Reader nur den Im-/Export zur Verfügung stellt.
-- -DSHELLY=1  # Shelly Geräte einbinden, per REST-API ansteuern
-- -DLOG_LEVEL_ESP=4 # LOG-Level (5 (LOG_VERBOSE) höchstes, 1 (LOG_DEBUG) niedrigstes
-- Logfile: Es wird in der aktuellen Version von VSCode immer ein Logfile angelegt. Dies kann über die ``plattform.ini`` (monitor_filters =
-  esp32_exception_decoder
-  time
-  log2file) gesteuert werden, wobei beispielsweise auch das Datum automatisch hinzugefügt wird. Der Logfile ist im Order "log" zu finden und es wird bei jedem Restart ein neuer Logfile angelegt. Die Formatierung der Logzeilen erfolgt per Makro im File ``debugConsole.h``.
+- AMIS-Reader:
+  -DAMIS_READER_DEV=1
+- HUAWEI:
+  -DHUAWEI_MODBUS=1 
+- Fronius Solar API:
+  -DFRONIUS_SOLAR_API=1
+	-DFRONIUS_IV=1
+- MQTT:
+  -DFEATURE_MQTT=1
+- LOXONE:
+  -DLOXONE_API=1
+
+**Hinweis zu Loxone**: Loxone wird per MQTT eingebunden 
+
+### Wetterprogonose
+
+-DWEATHER_API='"https://api.open-meteo.com"'
+
+### Infux
+
+-DFEATURE_INFLUX=1
+
+### Shelly
+
+ -DSHELLY=1
+ 
+  **Hinweis**: Derzeit nur eingeschränkter Support
+
+
 
 ## Dokumentation
 Die [Dokumentation](../Documentation/html/index.html) wurde mittels doxygen & graphviz erstellt 
@@ -168,11 +182,7 @@ Der Compile-/Flashvorgang kann per GUI (z.B. VSCode mit PlatformIO-Plugin) oder 
 
 Der E-Harvester speichert sich die Konfigurationsdaten im Flash-Speicher und die REST-Schnittstelle bedient sich dieser Daten und speichert dort diese auch wieder ab.
 
-Es gibt da Stammdaten und Mobilitätsdaten und die Logfiles
 
-- Stammdaten: Alles, was man für den Betrieb so braucht (ESSID, PID-Einstellungen, ....)
-- Mobilitätsdaten: Ein Teil der Informationen wird über das kleine Display ausgegeben, die meisten werden per WWW zur Verfügung gestellt. Es sind Life-daten (die Daten werden per "WebSockets" aktualisiert)
-- Logfiles: Es wird einiges mitprotokolliert und auf dem CardReader gespeichert. Diese Logfiles können via Browser heruntergeladen werden.
 
 ### Access-Point Modus
 
@@ -196,21 +206,6 @@ Es gibt da Stammdaten und Mobilitätsdaten und die Logfiles
 
 * Sämtliche Schritte werden am Display angezeigt und bei einem Fehler wird dies rot gekenntzeichnet.
 
-## WebInterface
-
-Das WebInterface ist mit VUE realisiert und die Kommunikation des Clients mit dem Server wird per
-
-- Ajax (Stammdaten) und
-- WebSockets (Aktuelle Daten)
-  durchgeführt.
-
-### Stammdaten
-
-Wie schon erwähnt, wird die gesamte Konfiguration per WebInterface durchgeführt, wobei die Konfigurationsdaten wiederum in einem separaten Flashbereich abgespeichert werden. Es werden keine gesonderten Anforderungen an die Firewall gestellt, sämtlicher Traffic läuft - zumindest dzt - noch über Port 80. Die einzelnen Parameter sind selbst erklärend und müssen nach dem Updaten an den Server gesendet werden. Einige Parameter unterstützen ein "HotUpdate" und werden im laufenden Betrieb übernommen, andere wie beispielsweise Netzwerk-SSID bzw. Password führen zu einem Neustart.
-
-## Aktuelle Daten
-
-Je nach verfügbarem DatenInterface (Fronius oder AMIS-Reader, Akku) werden unterschiedliche Bewegungsdaten angezeigt bzw. auch aktualisiert.
 
 ## Verhalten/Reconnect
 

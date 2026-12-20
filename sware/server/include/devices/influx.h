@@ -1,14 +1,11 @@
 #pragma once
-#include "defines.h"
-#ifdef FEATURE_INFLUX
 
-bool influx_init(CALLBACK_GET_DATA getData);
+#if defined(FEATURE_INFLUX) && FEATURE_INFLUX
+#include "froniusMeterModel.h"
+#include "weather.h"
+
 void influx_service();
+void influx_recordMeter(const FroniusMeterSample& sample);
+void influx_recordForecast(const PROGNOSE& forecast);
 uint32_t influx_appliedRevision();
-bool influx_write(WEBSOCK_DATA &);
-bool influx_write_test(double availableData, double availableDataAfter);
-bool influx_write_production(double pv, double akku, double load);
-bool influx_write_mean_val(double watt);
-bool influx_write_mean(double mean);
-
 #endif

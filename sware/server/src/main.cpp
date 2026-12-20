@@ -43,9 +43,6 @@
 #include "mqtt.h"
 #endif
 
-#ifdef FEATURE_INFLUX
-#include "influx.h"
-#endif
 #ifdef AMIS_READER_DEV
 #include "amisReader.h"
 #endif
@@ -211,10 +208,6 @@ void setup()
             PWM_FOR_PID);
 
         //g_app.pinManager.testPins(RELAY_L1, RELAY_L2, PWM_FOR_PID);
-
-#ifdef FEATURE_INFLUX
-        g_app.webSockData.states.influx = influx_init(getDataForWebSocket);
-#endif
 
 #ifdef SHELLY
         if (g_app.webSockData.states.networkOK)

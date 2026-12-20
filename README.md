@@ -118,6 +118,15 @@ Das Frontend wurde mit **Vue** und **tailwind** (unterstützt durch *Codex*) ent
 
 ---
 
+## Tools
+
+Durch die erwähnte Erweiterung der Funktionalität sind externe Dienste notwendig. Dies werden insbesondere für die geplante Aufnahme eines AI-Modells und für Influx verwendet und sind optional. 
+
+Die genaue Dokumentation zu SQLITE ist [hier](./tools/README-energy-collector.md) zu finden. Die Python-Implementierung wird als Service gestartet, der auf die MQTT Topics für das Sammeln der Daten triggert und diese dann in die SQLiteDB schreibt.
+
+Analoges gilt für die [INFLUX}(./tools/README-influx.md), wobei der ESP32 die Daten nur dann an die ZeitreihenDB sendet, wenn diese als solche hineinkompiliert und im Setup aktiviert worden ist. 
+
+
 ## 5. Hardware-Konzept
 
 ### Sicherheit & Peripherie
